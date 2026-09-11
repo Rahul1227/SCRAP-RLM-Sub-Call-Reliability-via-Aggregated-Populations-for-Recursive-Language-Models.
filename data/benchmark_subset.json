@@ -1,0 +1,20 @@
+[
+  {
+    "id": "toy_marbles",
+    "context": "A glass jar starts with 3 red marbles and 2 blue marbles. Later, 4 red marbles are added and 1 blue marble is removed.",
+    "question": "How many marbles are in the jar, and how many are red?",
+    "answer": "8 total marbles, 7 red"
+  },
+  {
+    "id": "toy_library",
+    "context": "Mira borrowed 5 books from the library on Monday. She returned 2 books on Wednesday and borrowed 3 more books on Friday.",
+    "question": "How many library books does Mira have after Friday?",
+    "answer": "6"
+  },
+  {
+    "id": "toy_schedule",
+    "context": "The workshop begins at 9:00 AM. The first session lasts 45 minutes, the break lasts 15 minutes, and the second session lasts 30 minutes.",
+    "question": "What time does the second session end?",
+    "answer": "10:30 AM"
+  }
+]

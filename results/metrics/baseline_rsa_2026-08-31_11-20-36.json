@@ -1,0 +1,29 @@
+{
+  "condition": "baseline_rsa",
+  "created_at": "2026-08-31T11:22:49.245242",
+  "summary": {
+    "num_examples": 1,
+    "accuracy": 1.0,
+    "failure_rate": 0.0,
+    "tokens": {
+      "model_usage_summaries": {
+        "aggregator_proxy_accounting_pending": {
+          "total_calls": 12,
+          "total_input_tokens": 2252,
+          "total_output_tokens": 2252
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "aime2025_I_1",
+      "question": "Find the sum of all integer bases $b>9$ for which $17_{b}$ is a divisor of $97_{b}$.",
+      "answer": "70",
+      "prediction": "The numbers written in base \\(b\\) are  \n\n\\[\n17_{b}=1\\cdot b+7=b+7 ,\\qquad \n97_{b}=9\\cdot b+7 .\n\\]\n\nHence the condition \u201c\\(17_{b}\\) divides \\(97_{b}\\)\u201d is  \n\n\\[\nb+7 \\mid 9b+7 .\n\\]\n\n---\n\n### Reduce the divisibility condition  \n\nWrite \\(9b+7\\) in terms of \\(b+7\\):\n\n\\[\n9b+7 = 9(b+7)-56 .\n\\]\n\nTherefore  \n\n\\[\n9b+7 \\equiv -56 \\pmod{b+7},\n\\]\n\nso  \n\n\\[\nb+7 \\mid 56 .\n\\]\n\n---\n\n### Find admissible bases  \n\nBecause the base must be an integer larger than the largest digit that appears, we need  \n\n\\[\nb>9\\qquad\\Longrightarrow\\qquad b+7>16 .\n\\]\n\nThe positive divisors of \\(56\\) are  \n\n\\[\n1,\\;2,\\;4,\\;7,\\;8,\\;14,\\;28,\\;56 .\n\\]\n\nOnly the ones exceeding \\(16\\) are \\(28\\) and \\(56\\). Thus  \n\n\\[\n\\begin{aligned}\nb+7 &= 28 \\;\\Longrightarrow\\; b = 21,\\\\[2mm]\nb+7 &= 56 \\;\\Longrightarrow\\; b = 49.\n\\end{aligned}\n\\]\n\nBoth bases are greater than \\(9\\) and satisfy the original divisibility:\n\n* For \\(b=21\\): \\(17_{21}=21+7=28,\\; 97_{21}=9\\cdot21+7=196,\\; 196/28=7\\).\n* For \\(b=49\\): \\(17_{49}=49+7=56,\\; 97_{49}=9\\cdot49+7=448,\\; 448/56=8\\).\n\n---\n\n### Sum of all such bases  \n\n\\[\n21+49 = 70.\n\\]\n\n\\[\n\\boxed{70}\n\\]\n\n**Final answer:**  \nFinal answer: 70",
+      "extracted_answer": "70",
+      "correct": true,
+      "extraction_failed": false
+    }
+  ]
+}

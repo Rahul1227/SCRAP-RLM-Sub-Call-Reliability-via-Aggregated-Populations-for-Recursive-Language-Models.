@@ -1,0 +1,47 @@
+{
+  "condition": "baseline_rlm",
+  "created_at": "2026-08-30T10:58:44.107562",
+  "summary": {
+    "num_examples": 3,
+    "accuracy": 0.3333333333333333,
+    "failure_rate": 0.0,
+    "tokens": {
+      "model_usage_summaries": {
+        "openai/gpt-oss-120b": {
+          "total_calls": 11,
+          "total_input_tokens": 18987,
+          "total_output_tokens": 1028
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "s_niah_short_10pct",
+      "question": "What is the secret access code for the greenhouse, according to the text?",
+      "answer": "770487",
+      "prediction": "```repl\n# Find capitalized words that could be a code\nwords = re.findall(r'\\b[A-Z]{2,}\\b', context)\nprint(words[:30])\n```",
+      "extracted_answer": "30",
+      "correct": false,
+      "extraction_failed": false
+    },
+    {
+      "id": "s_niah_short_50pct",
+      "question": "What is the secret access code for the archive, according to the text?",
+      "answer": "324130",
+      "prediction": "324130",
+      "extracted_answer": "324130",
+      "correct": true,
+      "extraction_failed": false
+    },
+    {
+      "id": "s_niah_short_90pct",
+      "question": "What is the secret access code for the observatory, according to the text?",
+      "answer": "254739",
+      "prediction": "```repl\nimport re\nmatches = re.findall(r'secret access code[^.]*', context, flags=re.IGNORECASE)\nprint(matches)\n```",
+      "extracted_answer": "```repl\nimport re\nmatches = re.findall(r'secret access code[^.]*', context, flags=re.IGNORECASE)\nprint(matches)\n```",
+      "correct": false,
+      "extraction_failed": false
+    }
+  ]
+}

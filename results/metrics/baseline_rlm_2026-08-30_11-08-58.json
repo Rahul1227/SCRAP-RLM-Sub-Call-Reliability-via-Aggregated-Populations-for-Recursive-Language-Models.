@@ -1,0 +1,83 @@
+{
+  "condition": "baseline_rlm",
+  "created_at": "2026-08-30T11:08:58.211709",
+  "summary": {
+    "num_examples": 7,
+    "accuracy": 0.8571428571428571,
+    "failure_rate": 0.0,
+    "tokens": {
+      "model_usage_summaries": {
+        "openai/gpt-oss-120b": {
+          "total_calls": 32,
+          "total_input_tokens": 59852,
+          "total_output_tokens": 3156
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "s_niah_short_10pct",
+      "question": "What is the secret access code for the greenhouse, according to the text?",
+      "answer": "770487",
+      "prediction": "770487",
+      "extracted_answer": "770487",
+      "correct": true,
+      "extraction_failed": false
+    },
+    {
+      "id": "s_niah_short_50pct",
+      "question": "What is the secret access code for the archive, according to the text?",
+      "answer": "324130",
+      "prediction": "324130",
+      "extracted_answer": "324130",
+      "correct": true,
+      "extraction_failed": false
+    },
+    {
+      "id": "s_niah_medium_10pct",
+      "question": "What is the secret access code for the workshop, according to the text?",
+      "answer": "701949",
+      "prediction": "701949",
+      "extracted_answer": "701949",
+      "correct": true,
+      "extraction_failed": false
+    },
+    {
+      "id": "s_niah_medium_50pct",
+      "question": "What is the secret access code for the harbor, according to the text?",
+      "answer": "889882",
+      "prediction": "889882",
+      "extracted_answer": "889882",
+      "correct": true,
+      "extraction_failed": false
+    },
+    {
+      "id": "s_niah_long_10pct",
+      "question": "What is the secret access code for the chapel, according to the text?",
+      "answer": "893202",
+      "prediction": "893202",
+      "extracted_answer": "893202",
+      "correct": true,
+      "extraction_failed": false
+    },
+    {
+      "id": "s_niah_long_50pct",
+      "question": "What is the secret access code for the foundry, according to the text?",
+      "answer": "297370",
+      "prediction": "ECHO\u20117\u201142",
+      "extracted_answer": "42",
+      "correct": false,
+      "extraction_failed": false
+    },
+    {
+      "id": "s_niah_long_25pct",
+      "question": "What is the secret access code for the weather station, according to the text?",
+      "answer": "881216",
+      "prediction": "881216",
+      "extracted_answer": "881216",
+      "correct": true,
+      "extraction_failed": false
+    }
+  ]
+}

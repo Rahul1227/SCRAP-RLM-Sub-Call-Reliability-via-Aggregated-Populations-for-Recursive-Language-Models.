@@ -1,0 +1,70 @@
+{
+  "condition": "combined",
+  "created_at": "2026-09-04T11:56:31.114210",
+  "run_config": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "reasoning_effort": "low",
+    "rlm_max_iterations": 6,
+    "rlm_max_depth": 2,
+    "rlm_max_concurrent_subcalls": 1
+  },
+  "summary": {
+    "num_examples": 3,
+    "accuracy": 0.3333333333333333,
+    "failure_rate": 0.0,
+    "tokens": {
+      "model_usage_summaries": {
+        "openai/gpt-oss-120b": {
+          "total_calls": 7,
+          "total_input_tokens": 12234,
+          "total_output_tokens": 652
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "s_niah_real_short_10pct",
+      "question": "When did the Warsaw Uprising begin?",
+      "answer": "August 1944",
+      "prediction": "August 1, 1944",
+      "extracted_answer": "August 1, 1944",
+      "correct": false,
+      "extraction_failed": false,
+      "context_words": 916,
+      "needle_depth_fraction": 0.1,
+      "source_title": "Warsaw",
+      "task_type": "long_context",
+      "elapsed_seconds": 6.421999999999571
+    },
+    {
+      "id": "s_niah_real_short_90pct",
+      "question": "What city is near a major statue of Genghis Khan?",
+      "answer": "Ulaanbaatar",
+      "prediction": "Ulaanbaatar",
+      "extracted_answer": "Ulaanbaatar",
+      "correct": true,
+      "extraction_failed": false,
+      "context_words": 883,
+      "needle_depth_fraction": 0.9,
+      "source_title": "Genghis_Khan",
+      "task_type": "long_context",
+      "elapsed_seconds": 34.5
+    },
+    {
+      "id": "s_niah_real_medium_50pct",
+      "question": "What is considered the epitome of the Rhine romanticism? ",
+      "answer": "Middle Rhine Valley",
+      "prediction": "[ERROR: no answer produced]",
+      "extracted_answer": "[ERROR: no answer produced]",
+      "correct": false,
+      "extraction_failed": false,
+      "context_words": 3072,
+      "needle_depth_fraction": 0.5,
+      "source_title": "Rhine",
+      "task_type": "long_context",
+      "elapsed_seconds": 11.186999999999898
+    }
+  ]
+}

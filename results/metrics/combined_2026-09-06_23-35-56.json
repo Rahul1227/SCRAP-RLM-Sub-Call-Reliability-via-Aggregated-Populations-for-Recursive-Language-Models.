@@ -1,0 +1,126 @@
+{
+  "condition": "combined",
+  "created_at": "2026-09-06T23:41:06.223845",
+  "run_config": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "reasoning_effort": "low",
+    "rlm_max_iterations": 6,
+    "rlm_max_depth": 2,
+    "rlm_max_concurrent_subcalls": 1
+  },
+  "summary": {
+    "num_examples": 7,
+    "accuracy": 0.2857142857142857,
+    "failure_rate": 0.0,
+    "tokens": {
+      "model_usage_summaries": {
+        "openai/gpt-oss-120b": {
+          "total_calls": 27,
+          "total_input_tokens": 52624,
+          "total_output_tokens": 3662
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "s_niah_real_short_10pct",
+      "question": "When did the Warsaw Uprising begin?",
+      "answer": "August 1944",
+      "prediction": "[ERROR: no answer produced]",
+      "extracted_answer": "[ERROR: no answer produced]",
+      "correct": false,
+      "extraction_failed": false,
+      "context_words": 916,
+      "needle_depth_fraction": 0.1,
+      "source_title": "Warsaw",
+      "task_type": "long_context",
+      "elapsed_seconds": 3.5780000000013388
+    },
+    {
+      "id": "s_niah_real_short_50pct",
+      "question": "What position does Von Miller play?",
+      "answer": "linebacker",
+      "prediction": "linebacker",
+      "extracted_answer": "linebacker",
+      "correct": true,
+      "extraction_failed": false,
+      "context_words": 861,
+      "needle_depth_fraction": 0.5,
+      "source_title": "Super_Bowl_50",
+      "task_type": "long_context",
+      "elapsed_seconds": 16.85899999999674
+    },
+    {
+      "id": "s_niah_real_medium_10pct",
+      "question": "What is the process of turning CO2 into organic molecules called?",
+      "answer": "the Calvin cycle",
+      "prediction": "photosynthesis",
+      "extracted_answer": "photosynthesis",
+      "correct": false,
+      "extraction_failed": false,
+      "context_words": 3103,
+      "needle_depth_fraction": 0.1,
+      "source_title": "Chloroplast",
+      "task_type": "long_context",
+      "elapsed_seconds": 44.35899999999674
+    },
+    {
+      "id": "s_niah_real_medium_50pct",
+      "question": "What is considered the epitome of the Rhine romanticism? ",
+      "answer": "Middle Rhine Valley",
+      "prediction": "Error: Connection error.",
+      "extracted_answer": "Error: Connection error.",
+      "correct": false,
+      "extraction_failed": false,
+      "context_words": 3072,
+      "needle_depth_fraction": 0.5,
+      "source_title": "Rhine",
+      "task_type": "long_context",
+      "elapsed_seconds": 72.90600000000268
+    },
+    {
+      "id": "s_niah_real_long_10pct",
+      "question": "When was the Parental Leave directive created?",
+      "answer": "1996",
+      "prediction": "[ERROR: no answer produced]",
+      "extracted_answer": "[ERROR: no answer produced]",
+      "correct": false,
+      "extraction_failed": false,
+      "context_words": 8078,
+      "needle_depth_fraction": 0.1,
+      "source_title": "European_Union_law",
+      "task_type": "long_context",
+      "elapsed_seconds": 3.125
+    },
+    {
+      "id": "s_niah_real_long_50pct",
+      "question": "What other sources of high oxidative potential can add to a fire?",
+      "answer": "compounds of oxygen",
+      "prediction": "Peroxides, chlorates, nitrates, perchlorates, and dichromates.",
+      "extracted_answer": "Peroxides, chlorates, nitrates, perchlorates, and dichromates.",
+      "correct": false,
+      "extraction_failed": false,
+      "context_words": 8110,
+      "needle_depth_fraction": 0.5,
+      "source_title": "Oxygen",
+      "task_type": "long_context",
+      "elapsed_seconds": 74.53100000000268
+    },
+    {
+      "id": "s_niah_real_long_25pct",
+      "question": "What percentage was the increase of agricultural products in 2003-04?",
+      "answer": "17%",
+      "prediction": "17%",
+      "extracted_answer": "17%",
+      "correct": true,
+      "extraction_failed": false,
+      "context_words": 8087,
+      "needle_depth_fraction": 0.25,
+      "source_title": "Victoria_(Australia)",
+      "task_type": "long_context",
+      "elapsed_seconds": 94.15600000000268
+    }
+  ]
+}

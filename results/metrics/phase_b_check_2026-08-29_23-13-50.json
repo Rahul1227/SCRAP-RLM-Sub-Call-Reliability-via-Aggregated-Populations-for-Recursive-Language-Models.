@@ -1,0 +1,61 @@
+{
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "timestamp": "2026-08-29T23:12:38.063574",
+  "connection_check": {
+    "reply": "OK",
+    "elapsed_seconds": 1.360000000000582
+  },
+  "small_run": {
+    "population_size": 2,
+    "aggregation_k": 2,
+    "num_rounds": 1,
+    "total_calls": 4,
+    "initial_candidates": [
+      "19",
+      "19"
+    ],
+    "rounds": [
+      [
+        "19",
+        "19"
+      ]
+    ],
+    "final_answer": "19",
+    "expected_answer": "19",
+    "correct": true,
+    "candidates_changed": false,
+    "elapsed_seconds": 15.671000000002095
+  },
+  "full_run": {
+    "population_size": 4,
+    "aggregation_k": 2,
+    "num_rounds": 2,
+    "total_calls": 12,
+    "initial_candidates": [
+      "19",
+      "19",
+      "19",
+      "19"
+    ],
+    "rounds": [
+      [
+        "19",
+        "19",
+        "19",
+        "19"
+      ],
+      [
+        "19",
+        "19",
+        "19",
+        "19"
+      ]
+    ],
+    "final_answer": "19",
+    "expected_answer": "19",
+    "correct": true,
+    "candidates_changed": false,
+    "elapsed_seconds": 55.625
+  }
+}

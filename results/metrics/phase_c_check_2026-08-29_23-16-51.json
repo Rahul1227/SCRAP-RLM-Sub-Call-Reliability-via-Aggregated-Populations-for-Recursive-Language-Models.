@@ -1,0 +1,38 @@
+{
+  "timestamp": "2026-08-29T23:16:51.849295",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "What is 12 + 7? Reply with just the number, nothing else."
+      }
+    ]
+  },
+  "response": {
+    "id": "chatcmpl-65e59036a60d4484b6b1f86550a79059",
+    "object": "chat.completion",
+    "created": 1788025611,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "19"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 12,
+      "completion_tokens": 1,
+      "total_tokens": 13
+    }
+  },
+  "answer": "19",
+  "expected_answer": "19",
+  "correct": true,
+  "elapsed_seconds": 55.515999999995984
+}

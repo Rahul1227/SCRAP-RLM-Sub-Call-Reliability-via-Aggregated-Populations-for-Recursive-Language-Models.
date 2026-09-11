@@ -1,0 +1,6 @@
+[submodule "RSA"]
+	path = RSA
+	url = https://github.com/HyperPotatoNeo/RSA.git
+[submodule "rlm"]
+	path = rlm
+	url = https://github.com/alexzhang13/rlm.git

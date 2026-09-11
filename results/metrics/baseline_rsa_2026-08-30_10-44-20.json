@@ -1,0 +1,47 @@
+{
+  "condition": "baseline_rsa",
+  "created_at": "2026-08-30T10:52:48.404883",
+  "summary": {
+    "num_examples": 3,
+    "accuracy": 1.0,
+    "failure_rate": 0.0,
+    "tokens": {
+      "model_usage_summaries": {
+        "aggregator_proxy_accounting_pending": {
+          "total_calls": 36,
+          "total_input_tokens": 7477,
+          "total_output_tokens": 7477
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "aime2025_I_1",
+      "question": "Find the sum of all integer bases $b>9$ for which $17_{b}$ is a divisor of $97_{b}$.",
+      "answer": "70",
+      "prediction": "**Solution**\n\nIn base \\(b\\) the two numbers are  \n\n\\[\n17_{b}=1\\cdot b+7 = b+7 ,\\qquad \n97_{b}=9\\cdot b+7 = 9b+7 .\n\\]\n\nWe need the integer bases \\(b>9\\) for which  \n\n\\[\nb+7 \\mid 9b+7 .\n\\]\n\n---\n\n### Reduce the divisibility condition  \n\nWrite \\(9b+7\\) in terms of \\(b+7\\):\n\n\\[\n9b+7 = 9(b+7)-9\\cdot7+7 = 9(b+7)-56 .\n\\]\n\nThus the remainder when \\(9b+7\\) is divided by \\(b+7\\) is \\(-56\\).  \nFor exact divisibility this remainder must be \\(0\\); equivalently  \n\n\\[\nb+7 \\mid 56 .\n\\]\n\n---\n\n### Find admissible bases  \n\nThe positive divisors of \\(56\\) are  \n\n\\[\n1,\\;2,\\;4,\\;7,\\;8,\\;14,\\;28,\\;56 .\n\\]\n\nBecause a digit \\(9\\) appears in the representation \\(97_b\\), the base must satisfy \\(b>9\\); hence \\(b+7>16\\).  \nThe divisors of \\(56\\) that exceed \\(16\\) are \\(28\\) and \\(56\\).\n\nSet each equal to \\(b+7\\):\n\n\\[\n\\begin{aligned}\nb+7 = 28 &\\Longrightarrow b = 21,\\\\\nb+7 = 56 &\\Longrightarrow b = 49.\n\\end{aligned}\n\\]\n\nBoth \\(b=21\\) and \\(b=49\\) indeed satisfy \\(b+7\\mid 9b+7\\) and keep all digits less than the base.\n\n---\n\n### Sum of all such bases  \n\n\\[\n21+49 = 70 .\n\\]\n\n---\n\n**Final answer:**  \nFinal answer: 70",
+      "extracted_answer": "70",
+      "correct": true,
+      "extraction_failed": false
+    },
+    {
+      "id": "aime2025_I_2",
+      "question": "On $\\triangle ABC$ points $A,D,E$, and $B$ lie that order on side $\\overline{AB}$ with $AD=4, DE=16$, and $EB=8$. Points $A,F,G$, and $C$ lie in that order on side $\\overline{AC}$ with $AF=13, FG=52$, and $GC=26$. Let $M$ be the reflection of $D$ through $F$, and let $N$ be the reflection of $G$ through $E$. Quadrilateral $DEGF$ has area 288. Find the area of heptagon $AFNBCEM$.",
+      "answer": "588",
+      "prediction": "**Solution**\n\nPlace the triangle in the plane with  \n\n\\[\nA=(0,0),\\qquad B=(28,0)\n\\]\n\nso that the points on \\(\\overline{AB}\\) are  \n\n\\[\nD=(4,0),\\qquad E=(20,0).\n\\]\n\nLet the line \\(\\overline{AC}\\) have slope \\(m\\); write every point on it as a scalar multiple of \\((1,m)\\).\nSince  \n\n\\[\nAF+FG+GC = 13+52+26 = 91,\n\\]\n\nthe coordinates are  \n\n\\[\n\\begin{aligned}\nF &= (13,13m),\\\\\nG &= (65,65m),\\\\\nC &= (91,91m).\n\\end{aligned}\n\\]\n\n---\n\n### 1.  Determine the slope \\(m\\)\n\nThe quadrilateral \\(DEGF\\) has vertices  \n\n\\[\nD(4,0),\\;E(20,0),\\;G(65,65m),\\;F(13,13m).\n\\]\n\nUsing the shoelace formula,\n\n\\[\n\\begin{aligned}\n\\text{Area}(DEGF)\n&=\\frac12\\bigl|4\\cdot0+20\\cdot65m+65\\cdot13m+13\\cdot0 \\\\\n&\\qquad-(0\\cdot20+0\\cdot65+65m\\cdot13+13m\\cdot4)\\bigr|  \\\\\n&=\\frac12\\bigl|1300m-52m\\bigr|\n=624|m|.\n\\end{aligned}\n\\]\n\nWe are told this area equals \\(288\\); hence  \n\n\\[\n624|m|=288\\quad\\Longrightarrow\\quad |m|=\\frac{6}{13}.\n\\]\n\nTaking the positive value (the triangle is oriented counter\u2011clockwise),\n\n\\[\nm=\\frac{6}{13}.\n\\]\n\nThus  \n\n\\[\nF=(13,6),\\qquad G=(65,30),\\qquad C=(91,42).\n\\]\n\n---\n\n### 2.  Reflected points \\(M\\) and \\(N\\)\n\n*Reflection of \\(D\\) through \\(F\\):*  \n\\(F\\) is the midpoint of \\(\\overline{DM}\\), so  \n\n\\[\nM = 2F-D = (2\\cdot13-4,\\;2\\cdot6-0) = (22,12).\n\\]\n\n*Reflection of \\(G\\) through \\(E\\):*  \n\\(E\\) is the midpoint of \\(\\overline{GN}\\), so  \n\n\\[\nN = 2E-G = (2\\cdot20-65,\\;2\\cdot0-30) = (-25,-30).\n\\]\n\n---\n\n### 3.  Vertices of the heptagon \\(AFNBCEM\\)\n\nGoing around the boundary we meet the points in the order  \n\n\\[\nA(0,0),\\;F(13,6),\\;N(-25,-30),\\;B(28,0),\\;C(91,42),\\;E(20,0),\\;M(22,12).\n\\]\n\n---\n\n### 4.  Area of the heptagon\n\nApply the shoelace formula.\n\n\\[\n\\begin{array}{c|c}\nx_i & y_i \\\\ \\hline\n0   & 0   \\\\\n13  & 6   \\\\\n-25 & -30 \\\\\n28  & 0   \\\\\n91  & 42  \\\\\n20  & 0   \\\\\n22  & 12  \\\\\n\\end{array}\n\\]\n\n\\[\n\\begin{aligned}\nS_1 &= \\sum x_i y_{i+1}\n     =0\\cdot6 + 13(-30) + (-25)0 + 28\\cdot42 + 91\\cdot0 + 20\\cdot12 + 22\\cdot0 \\\\\n    &= -390 + 1176 + 240 = 1026,\\\\[2mm]\nS_2 &= \\sum y_i x_{i+1}\n     =0\\cdot13 + 6(-25) + (-30)28 + 0\\cdot91 + 42\\cdot20 + 0\\cdot22 + 12\\cdot0 \\\\\n    &= -150 -840 + 840 = -150.\n\\end{aligned}\n\\]\n\n\\[\n\\text{Area}= \\frac12\\bigl|S_1-S_2\\bigr|\n            =\\frac12\\bigl|1026-(-150)\\bigr|\n            =\\frac12\\cdot1176 = 588.\n\\]\n\n---\n\n**Final answer**\n\n\\[\n\\boxed{588}\n\\]",
+      "extracted_answer": "588",
+      "correct": true,
+      "extraction_failed": false
+    },
+    {
+      "id": "aime2025_I_3",
+      "question": "The 9 members of a baseball team went to an ice cream parlor after their game. Each player had a singlescoop cone of chocolate, vanilla, or strawberry ice cream. At least one player chose each flavor, and the number of players who chose chocolate was greater than the number of players who chose vanilla, which was greater than the number of players who chose strawberry. Let $N$ be the number of different assignments of flavors to players that meet these conditions. Find the remainder when $N$ is divided by 1000.",
+      "answer": "16",
+      "prediction": "Let  \n\n\\[\nc=\\text{number of players who chose chocolate},\\qquad \nv=\\text{number of players who chose vanilla},\\qquad \ns=\\text{number of players who chose strawberry}.\n\\]\n\nEach of the 9 players gets exactly one scoop, so  \n\n\\[\nc+v+s = 9,\n\\]\n\nand the problem states  \n\n\\[\nc>v>s\\ge 1 .\n\\]\n\n--------------------------------------------------------------------\n### 1. Find all possible triples \\((c,v,s)\\)\n\nBecause \\(s\\ge 1\\) we try the possible values of \\(s\\).\n\n* **\\(s=1\\).** Then \\(c+v = 8\\) with \\(c>v>1\\).  \n  The only integer pairs satisfying this are  \n\n  \\[\n  (c,v)=(6,2),\\;(5,3),\n  \\]\n\n  giving triples \\((6,2,1)\\) and \\((5,3,1)\\).\n\n* **\\(s=2\\).** Then \\(c+v = 7\\) with \\(c>v>2\\).  \n  The only possibility is  \n\n  \\[\n  (c,v)=(4,3),\n  \\]\n\n  giving the triple \\((4,3,2)\\).\n\n* **\\(s\\ge 3\\).** Then \\(c+v = 9-s\\le 6\\).  \n  But we would need \\(c>v>s\\ge 3\\), which forces \\(c\\ge 5\\) and \\(v\\ge 4\\), giving \\(c+v\\ge 9\\), a contradiction.  \n\nThus the admissible triples are  \n\n\\[\n(6,2,1),\\qquad (5,3,1),\\qquad (4,3,2).\n\\]\n\n--------------------------------------------------------------------\n### 2. Count assignments for each triple\n\nThe players are distinct, so for a fixed triple the number of ways to assign the flavors is the multinomial coefficient  \n\n\\[\n\\frac{9!}{c!\\,v!\\,s!}.\n\\]\n\n\\[\n\\begin{aligned}\n(6,2,1):&\\ \\frac{9!}{6!\\,2!\\,1!}=252,\\\\[2mm]\n(5,3,1):&\\ \\frac{9!}{5!\\,3!\\,1!}=504,\\\\[2mm]\n(4,3,2):&\\ \\frac{9!}{4!\\,3!\\,2!}=1260.\n\\end{aligned}\n\\]\n\n--------------------------------------------------------------------\n### 3. Total number of assignments\n\n\\[\nN = 252 + 504 + 1260 = 2016.\n\\]\n\n--------------------------------------------------------------------\n### 4. Remainder modulo \\(1000\\)\n\n\\[\n2016 \\equiv 16 \\pmod{1000}.\n\\]\n\n--------------------------------------------------------------------\n**Final answer:** 16.",
+      "extracted_answer": "16",
+      "correct": true,
+      "extraction_failed": false
+    }
+  ]
+}
