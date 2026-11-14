@@ -1,0 +1,81 @@
+{
+  "frozen_at": "2026-11-14T19:12:32.761982",
+  "python_version": "3.11.15 | packaged by Anaconda, Inc. | (main, Jun 11 2026, 15:12:53) [MSC v.1942 64 bit (AMD64)]",
+  "method": {
+    "benchmark_path": "data/compact_qa_eval.json",
+    "benchmark_sha256": "dfcb89431a9e219be8922b62ce6a8b7bc700aa6940d09e73c9af0784ff2a9cfd",
+    "scoring_version": "qa-alias-exact-f1-v1",
+    "max_input_characters": 16000,
+    "allow_cross_provider_fallback": false,
+    "method_version": "evidence-verified-rlm-v2",
+    "verification_protocol": "evidence-verified-rlm-v2",
+    "evidence_max_characters": 8000,
+    "verification_fallback": "budget_checked_full_context",
+    "evidence_policy": "full_context_when_budget_fits",
+    "root_temperature": 0.0,
+    "compact_root_action": "verify_context_without_initial_exploration",
+    "root_backend": "thesis_fallback",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "max_completion_tokens": 1000,
+    "fallback_backends": [
+      {
+        "label": "active",
+        "model": "openai/gpt-oss-120b"
+      },
+      {
+        "label": "groq-2",
+        "model": "openai/gpt-oss-120b"
+      },
+      {
+        "label": "groq-3",
+        "model": "openai/gpt-oss-120b"
+      }
+    ],
+    "reasoning_effort": "low",
+    "rlm_max_iterations": 4,
+    "rlm_max_depth": 2,
+    "rlm_max_concurrent_subcalls": 1,
+    "population_size": 3,
+    "aggregation_k": 2,
+    "num_rounds": 1,
+    "aggregation_outputs_per_round": 1,
+    "aggregation_temperature": 0.7,
+    "aggregation_seed": 7,
+    "consensus_guard_min_votes": 2
+  },
+  "max_examples_per_run": 0,
+  "source_sha256": {
+    "experiments\\check_backends.py": "77511978ff2410cc2d3648caf714f05b3aa3f3bc191c183ccce035abfb8e80ef",
+    "experiments\\compare_aggregation.py": "528636d5dd6ddd826d57ecabdf6b2ec100e22519c0c3f4631062f778a1c5acf6",
+    "experiments\\compare_runs.py": "c0c6b20dc257278f022543e0071b97e6d22f4cf548ba714f20226db1b01d19ab",
+    "experiments\\configure_compact.py": "74a137d40267b1fef6cd1ae67b2395b8c675f72b7c0758c1120cbe780dbf05f4",
+    "experiments\\freeze_evaluation.py": "a2dc46167fd32f5bf9492a5ac7b99e44b7d6653b30852d3487f373faca2e73c9",
+    "experiments\\plot_results.py": "c1527b591d0e46d4648afffbdf0d5d675f6ceb39b9b6b6c606c8160d6f2232ab",
+    "experiments\\rescore_metrics.py": "238e05c5a56211080db6bab548a65f0f40e275a2dd0385a9ddebceac248cd5b1",
+    "experiments\\run_ablation.py": "d01324f1b308c43d0abd6c2085189de646392f80d4feda5f189fc9cedc7ce4a2",
+    "experiments\\run_baseline_rlm.py": "6bbe69e5033ec4dda9eddbfb3e09abfc8156252fde37376eb6a353fcafc53fd2",
+    "experiments\\run_baseline_rsa.py": "40dca09aa33abe68e35666b4dc0dde7f38b69fd10a5990117dd6191d5f90e40c",
+    "experiments\\run_combined.py": "a391ed83713784f34e8294428f4ac071c30dc2c60e232156bf76b372e5f020ad",
+    "experiments\\verify_aggregator.py": "e850869b83e62fcd349332827008c1caea4aa3f60f86a1f602564efed60379ff",
+    "experiments\\verify_groq_connection.py": "24fbb68848ac7cb36d8d54ff03546cdeaff0e2384c8204868f9c111563f2dd36",
+    "experiments\\verify_proxy_server.py": "7dd818ae4ebd5279d838cadee77ad57d4efca95119d39c828d070ed75a7eb418",
+    "src\\__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "src\\aggregator.py": "828605955dd9f946f60753729e19451d3e3e42dcbcf8ecc5fba51ce2cce5accd",
+    "src\\compact_benchmark.py": "56da1bcc4ccd3dca47ba5139a4854bcf903ef8f1f4bd588327eb00f6143ceb50",
+    "src\\config.py": "b62695c7c15ed59558c911c46c236f836e8466a53117ea5ca29abb1037e005c6",
+    "src\\filler_text.py": "55f662f409cfbe6d0e699a56a59d0417d0371ab48e504f5fda90a090daa27d34",
+    "src\\niah_generator.py": "5a06d3b885ca3e3d2a3f1c510871cc112efee28eebf0c0933be94d2992b0acb2",
+    "src\\nim_client.py": "80a094ded294ecc2d9dd38ff14baeeb5a05a67b6765953fc504a1862bf8cbb30",
+    "src\\progress.py": "b7f6f96de9d7faabf0380108caee9800ad2ffecbeb6bf5d6ffb7fad2b6b9515b",
+    "src\\prompts.py": "2fdfbe8eb43ace3af8b9455c755f313d1b4ce8ff9133ea23c20ba1895dbe68d4",
+    "src\\proxy_server.py": "937fc2407bb883d2d0a65b4e25f66679b20e0ae5e2ab52da9347cbc7dde34338",
+    "src\\qa_metrics.py": "3d01b2e9e5bb30c01fd5faa51305a0710141b1aa9b83263d6473c552303eb00e",
+    "src\\real_niah_generator.py": "0e12a3b48eec3caa9329c78584f0161b2ad2efcd28a61fa7e0c333a809ba29b4",
+    "src\\rlm_client.py": "fc54a9bafac3a58e6d8ff54aacecabf4a009e22737ee329f99fc91798a3f50f0",
+    "src\\scoring.py": "62feb221cf7316e930a086aee73607a35ae8fbdb8c2ae2e90b65841c86fba75a",
+    "src\\verification_protocol.py": "d16888700898d78cea597a426ecc76cdacf1e49701d6bfed0e7b119486c01b11"
+  },
+  "dataset_manifest_sha256": "8cc5f3cac2f25e06cb23aeb31f0b09cc6acd8c83afd8f3defef2196b0db73f51",
+  "evaluation_rule": "Run every selected example for all three conditions with this fixed method. Keep failures and all earlier development runs. No tuning or question selection based on evaluation outcomes."
+}

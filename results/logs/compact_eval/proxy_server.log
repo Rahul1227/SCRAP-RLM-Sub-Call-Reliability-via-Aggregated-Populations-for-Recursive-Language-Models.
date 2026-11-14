@@ -1,0 +1,103 @@
+2026-11-14 19:12:48,105 INFO proxy_server Proxy server started.
+2026-11-14 19:20:41,563 INFO proxy_server Proxy request chatcmpl-74194205665c41c1a25b1598f53ca6ad received with 1 messages.
+2026-11-14 19:20:42,411 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-14 19:20:42,411 WARNING src.nim_client Backend 'active' is unavailable (RateLimitError); switching immediately to 'groq-2'.
+2026-11-14 19:20:47,256 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:20:52,114 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:20:57,377 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:21:02,459 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:21:02,459 INFO proxy_server Proxy request chatcmpl-74194205665c41c1a25b1598f53ca6ad completed.
+2026-11-14 19:21:03,459 INFO proxy_server Proxy request chatcmpl-9490b7f1199b4e07aa4806a09be5c98c received with 1 messages.
+2026-11-14 19:21:07,115 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:21:11,896 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:21:17,053 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:21:21,967 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:21:21,969 INFO proxy_server Proxy request chatcmpl-9490b7f1199b4e07aa4806a09be5c98c completed.
+2026-11-14 19:21:27,818 INFO proxy_server Proxy request chatcmpl-1c87e806e63b4f7f908ec370a92897b2 received with 1 messages.
+2026-11-14 19:21:27,895 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-14 19:21:27,895 WARNING src.nim_client RateLimitError; retrying in 2.50 seconds after attempt 1 on backend 'groq-2'.
+2026-11-14 19:21:33,256 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:21:38,382 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:21:43,319 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:21:48,210 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:21:48,213 INFO proxy_server Proxy request chatcmpl-1c87e806e63b4f7f908ec370a92897b2 completed.
+2026-11-14 19:21:54,813 INFO proxy_server Proxy request chatcmpl-5b106f0b52cf4a99aea0b2aa822c2343 received with 1 messages.
+2026-11-14 19:21:57,244 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:21:59,846 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-14 19:21:59,846 WARNING src.nim_client RateLimitError; retrying in 3.50 seconds after attempt 1 on backend 'groq-2'.
+2026-11-14 19:22:05,209 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:22:10,365 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:22:14,879 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-14 19:22:14,879 WARNING src.nim_client RateLimitError; retrying in 3.50 seconds after attempt 1 on backend 'groq-2'.
+2026-11-14 19:22:20,459 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:22:20,459 INFO proxy_server Proxy request chatcmpl-5b106f0b52cf4a99aea0b2aa822c2343 completed.
+2026-11-14 19:22:26,131 INFO proxy_server Proxy request chatcmpl-f095039353cf4d10bd4e89a6bbdac309 received with 1 messages.
+2026-11-14 19:22:26,646 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:22:31,653 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:22:36,632 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:22:41,605 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:22:41,620 INFO proxy_server Proxy request chatcmpl-f095039353cf4d10bd4e89a6bbdac309 completed.
+2026-11-14 19:22:47,746 INFO proxy_server Proxy request chatcmpl-6173d1db293341609c97ee2f0b01b52c received with 1 messages.
+2026-11-14 19:22:48,258 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:22:52,792 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-14 19:22:52,792 WARNING src.nim_client RateLimitError; retrying in 2.50 seconds after attempt 1 on backend 'groq-2'.
+2026-11-14 19:22:58,112 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:23:03,311 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:23:07,813 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-14 19:23:07,814 WARNING src.nim_client RateLimitError; retrying in 3.50 seconds after attempt 1 on backend 'groq-2'.
+2026-11-14 19:23:13,145 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:23:13,147 INFO proxy_server Proxy request chatcmpl-6173d1db293341609c97ee2f0b01b52c completed.
+2026-11-14 19:23:19,596 INFO proxy_server Proxy request chatcmpl-bc935017156d4923a1dd5b2d6cb7044f received with 1 messages.
+2026-11-14 19:23:20,466 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:23:24,628 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-14 19:23:24,645 WARNING src.nim_client RateLimitError; retrying in 2.50 seconds after attempt 1 on backend 'groq-2'.
+2026-11-14 19:23:30,138 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:23:35,145 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:23:39,650 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-14 19:23:39,651 WARNING src.nim_client RateLimitError; retrying in 1.50 seconds after attempt 1 on backend 'groq-2'.
+2026-11-14 19:23:45,099 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:23:45,131 INFO proxy_server Proxy request chatcmpl-bc935017156d4923a1dd5b2d6cb7044f completed.
+2026-11-14 19:23:52,028 INFO proxy_server Proxy request chatcmpl-a06938d244294352964884575edc1d14 received with 1 messages.
+2026-11-14 19:23:52,157 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-14 19:23:52,157 WARNING src.nim_client RateLimitError; retrying in 1.50 seconds after attempt 1 on backend 'groq-2'.
+2026-11-14 19:23:57,588 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:24:03,019 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:24:07,083 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-14 19:24:07,083 WARNING src.nim_client RateLimitError; retrying in 2.50 seconds after attempt 1 on backend 'groq-2'.
+2026-11-14 19:24:12,696 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:24:17,100 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-14 19:24:17,101 WARNING src.nim_client RateLimitError; retrying in 1.50 seconds after attempt 1 on backend 'groq-2'.
+2026-11-14 19:24:22,735 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:24:22,737 INFO proxy_server Proxy request chatcmpl-a06938d244294352964884575edc1d14 completed.
+2026-11-14 19:24:28,312 INFO proxy_server Proxy request chatcmpl-f23ec7e11d9c4b2bacf9b5eb2811d630 received with 1 messages.
+2026-11-14 19:24:34,105 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:24:34,162 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-14 19:24:34,163 WARNING src.nim_client RateLimitError; retrying in 2.50 seconds after attempt 1 on backend 'groq-2'.
+2026-11-14 19:24:39,585 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:24:44,471 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:24:49,213 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-14 19:24:49,214 WARNING src.nim_client RateLimitError; retrying in 3.50 seconds after attempt 1 on backend 'groq-2'.
+2026-11-14 19:24:54,684 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:24:54,684 INFO proxy_server Proxy request chatcmpl-f23ec7e11d9c4b2bacf9b5eb2811d630 completed.
+2026-11-14 19:25:00,104 INFO proxy_server Proxy request chatcmpl-7b195c75b6874f7c87ea742da49424c6 received with 1 messages.
+2026-11-14 19:25:00,195 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-14 19:25:00,196 WARNING src.nim_client RateLimitError; retrying in 2.50 seconds after attempt 1 on backend 'groq-2'.
+2026-11-14 19:25:05,584 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:25:10,407 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:25:15,624 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:25:20,167 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-14 19:25:20,168 WARNING src.nim_client RateLimitError; retrying in 1.50 seconds after attempt 1 on backend 'groq-2'.
+2026-11-14 19:25:26,003 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:25:26,005 INFO proxy_server Proxy request chatcmpl-7b195c75b6874f7c87ea742da49424c6 completed.
+2026-11-14 19:26:16,344 INFO proxy_server Proxy request chatcmpl-22386c83c4fe4f55a91681223e35ef2b received with 1 messages.
+2026-11-14 19:26:16,891 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:26:21,894 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:26:26,685 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:26:31,878 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:26:31,879 INFO proxy_server Proxy request chatcmpl-22386c83c4fe4f55a91681223e35ef2b completed.
+2026-11-14 19:26:37,493 INFO proxy_server Proxy request chatcmpl-869dad2593924b52aa18819d064f1945 received with 1 messages.
+2026-11-14 19:26:39,047 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:26:43,037 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:26:48,103 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:26:52,817 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 19:26:52,820 INFO proxy_server Proxy request chatcmpl-869dad2593924b52aa18819d064f1945 completed.

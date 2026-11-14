@@ -1,0 +1,315 @@
+{
+  "num_examples": 12,
+  "shared_config": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "reasoning_effort": "low",
+    "max_completion_tokens": 1000,
+    "population_size": 3,
+    "aggregation_k": 2,
+    "num_rounds": 1,
+    "aggregation_outputs_per_round": 1,
+    "aggregation_temperature": 0.7,
+    "aggregation_seed": 7,
+    "benchmark_sha256": "dfcb89431a9e219be8922b62ce6a8b7bc700aa6940d09e73c9af0784ff2a9cfd",
+    "scoring_version": "qa-alias-exact-f1-v1",
+    "max_input_characters": 16000,
+    "allow_cross_provider_fallback": false
+  },
+  "summary": {
+    "baseline_rlm": {
+      "correct_strict": 9,
+      "num_examples": 12,
+      "strict_exact_match": 0.75,
+      "token_f1": 0.8814814814814814,
+      "legacy_accuracy": 0.6666666666666666,
+      "failures": 0,
+      "mean_elapsed_seconds": 11.75525000000016,
+      "proxy": null,
+      "full_context_verification_fallbacks": 0,
+      "root_selected_full_context": 12,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 12,
+            "total_input_tokens": 6565,
+            "total_output_tokens": 480
+          },
+          "openai/gpt-oss-120b:direct-subcall": {
+            "total_calls": 12,
+            "total_input_tokens": 9950,
+            "total_output_tokens": 502
+          }
+        }
+      }
+    },
+    "baseline_rsa_long_context": {
+      "correct_strict": 9,
+      "num_examples": 12,
+      "strict_exact_match": 0.75,
+      "token_f1": 0.8722222222222221,
+      "legacy_accuracy": 0.75,
+      "failures": 0,
+      "mean_elapsed_seconds": 21.314999999999902,
+      "proxy": null,
+      "full_context_verification_fallbacks": 0,
+      "root_selected_full_context": 0,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 48,
+            "total_input_tokens": 40243,
+            "total_output_tokens": 1722
+          }
+        }
+      }
+    },
+    "combined": {
+      "correct_strict": 11,
+      "num_examples": 12,
+      "strict_exact_match": 0.9166666666666666,
+      "token_f1": 0.9868421052631579,
+      "legacy_accuracy": 0.8333333333333334,
+      "failures": 0,
+      "mean_elapsed_seconds": 31.084666666666635,
+      "proxy": {
+        "requests": 12,
+        "upstream_calls": 48,
+        "failures": 0,
+        "elapsed_seconds": 265.704,
+        "physical_attempts": 63,
+        "logical_calls_including_failed": 48,
+        "reported_prompt_tokens": 41724,
+        "reported_completion_tokens": 2248,
+        "backend_calls": {
+          "active:openai/gpt-oss-120b": 1,
+          "groq-2:openai/gpt-oss-120b": 62
+        }
+      },
+      "full_context_verification_fallbacks": 0,
+      "root_selected_full_context": 12,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 12,
+            "total_input_tokens": 7077,
+            "total_output_tokens": 480
+          },
+          "openai/gpt-oss-120b-via-aggregator": {
+            "total_calls": 12,
+            "total_input_tokens": 41724,
+            "total_output_tokens": 2248
+          }
+        }
+      }
+    }
+  },
+  "combined_vs_baselines": {
+    "baseline_rlm": {
+      "wins": 2,
+      "losses": 0,
+      "ties": 10,
+      "accuracy_delta": 0.16666666666666666,
+      "paired_exact_p_value_two_sided": 0.5
+    },
+    "baseline_rsa_long_context": {
+      "wins": 2,
+      "losses": 0,
+      "ties": 10,
+      "accuracy_delta": 0.16666666666666666,
+      "paired_exact_p_value_two_sided": 0.5
+    }
+  },
+  "combined_higher_strict_accuracy_than_both": true,
+  "combined_matches_or_exceeds_both": true,
+  "paired_p_below_0_05_against_both_unadjusted": false,
+  "protocol_issues": [],
+  "interpretation": "One run per method on the fixed benchmark; does not establish general superiority. Protocol issues include failures or noncompliant delegation. Legacy accuracy includes substring matches; strict EM and token F1 are reported separately. Retry and aggregation token costs are not fully measured.",
+  "examples": [
+    {
+      "id": "compact_eval_01",
+      "question": "How many Americans are richer than more than half of all citizens?",
+      "answer": "400",
+      "predictions": {
+        "baseline_rlm": "UNKNOWN",
+        "baseline_rsa_long_context": "400 Americans.",
+        "combined": "400"
+      },
+      "strict_correct": {
+        "baseline_rlm": false,
+        "baseline_rsa_long_context": false,
+        "combined": true
+      }
+    },
+    {
+      "id": "compact_eval_02",
+      "question": "What are Ctenophora commonly known as?",
+      "answer": "comb jellies",
+      "predictions": {
+        "baseline_rlm": "comb jellies",
+        "baseline_rsa_long_context": "Comb jellies.",
+        "combined": "comb jellies"
+      },
+      "strict_correct": {
+        "baseline_rlm": true,
+        "baseline_rsa_long_context": true,
+        "combined": true
+      }
+    },
+    {
+      "id": "compact_eval_03",
+      "question": "In what year did Nikola Tesla emigrate to the United States?",
+      "answer": "1884",
+      "predictions": {
+        "baseline_rlm": "1884",
+        "baseline_rsa_long_context": "1884",
+        "combined": "1884"
+      },
+      "strict_correct": {
+        "baseline_rlm": true,
+        "baseline_rsa_long_context": true,
+        "combined": true
+      }
+    },
+    {
+      "id": "compact_eval_04",
+      "question": "Where was France's Huguenot population largely centered?",
+      "answer": "the southern and central parts of France",
+      "predictions": {
+        "baseline_rlm": "Southern and central France.",
+        "baseline_rsa_long_context": "Southern and central parts of France.",
+        "combined": "Southern and central parts of France."
+      },
+      "strict_correct": {
+        "baseline_rlm": false,
+        "baseline_rsa_long_context": true,
+        "combined": true
+      }
+    },
+    {
+      "id": "compact_eval_05",
+      "question": "What is Southern California often abbreviated as?",
+      "answer": "SoCal",
+      "predictions": {
+        "baseline_rlm": "SoCal",
+        "baseline_rsa_long_context": "SoCal",
+        "combined": "SoCal"
+      },
+      "strict_correct": {
+        "baseline_rlm": true,
+        "baseline_rsa_long_context": true,
+        "combined": true
+      }
+    },
+    {
+      "id": "compact_eval_06",
+      "question": "What organization is the IPCC a part of?",
+      "answer": "the United Nations",
+      "predictions": {
+        "baseline_rlm": "United Nations",
+        "baseline_rsa_long_context": "United Nations.",
+        "combined": "United Nations"
+      },
+      "strict_correct": {
+        "baseline_rlm": true,
+        "baseline_rsa_long_context": true,
+        "combined": true
+      }
+    },
+    {
+      "id": "compact_eval_07",
+      "question": "What project put the first Americans into space?",
+      "answer": "Project Mercury",
+      "predictions": {
+        "baseline_rlm": "Project Mercury",
+        "baseline_rsa_long_context": "Project Mercury.",
+        "combined": "Project Mercury"
+      },
+      "strict_correct": {
+        "baseline_rlm": true,
+        "baseline_rsa_long_context": true,
+        "combined": true
+      }
+    },
+    {
+      "id": "compact_eval_08",
+      "question": "where is the Victoria and Albert Museum located?",
+      "answer": "The V&A is located in the Brompton district of the Royal Borough of Kensington and Chelsea",
+      "predictions": {
+        "baseline_rlm": "Brompton, Royal Borough of Kensington and Chelsea, London.",
+        "baseline_rsa_long_context": "The Victoria and Albert Museum is located in the Brompton district of the Royal Borough of Kensington and Chelsea, London.",
+        "combined": "Brompton district, Royal Borough of Kensington and Chelsea, London."
+      },
+      "strict_correct": {
+        "baseline_rlm": false,
+        "baseline_rsa_long_context": false,
+        "combined": false
+      }
+    },
+    {
+      "id": "compact_eval_09",
+      "question": "Which name is also used to describe the Amazon rainforest in English?",
+      "answer": "also known in English as Amazonia or the Amazon Jungle,",
+      "predictions": {
+        "baseline_rlm": "Amazonia",
+        "baseline_rsa_long_context": "Amazonia",
+        "combined": "Amazonia"
+      },
+      "strict_correct": {
+        "baseline_rlm": true,
+        "baseline_rsa_long_context": true,
+        "combined": true
+      }
+    },
+    {
+      "id": "compact_eval_10",
+      "question": "What branch of theoretical computer science deals with broadly classifying computational problems by difficulty and class of relationship?",
+      "answer": "Computational complexity theory",
+      "predictions": {
+        "baseline_rlm": "Computational complexity theory",
+        "baseline_rsa_long_context": "Computational complexity theory.",
+        "combined": "Computational complexity theory"
+      },
+      "strict_correct": {
+        "baseline_rlm": true,
+        "baseline_rsa_long_context": true,
+        "combined": true
+      }
+    },
+    {
+      "id": "compact_eval_11",
+      "question": "When was the French and Indian War?",
+      "answer": "1754\u20131763",
+      "predictions": {
+        "baseline_rlm": "1754\u20131763",
+        "baseline_rsa_long_context": "The French and Indian War lasted from\u202f1754\u202fto\u202f1763.",
+        "combined": "1754\u20131763"
+      },
+      "strict_correct": {
+        "baseline_rlm": true,
+        "baseline_rsa_long_context": false,
+        "combined": true
+      }
+    },
+    {
+      "id": "compact_eval_12",
+      "question": "What is a course of study called?",
+      "answer": "the curriculum.",
+      "predictions": {
+        "baseline_rlm": "curriculum",
+        "baseline_rsa_long_context": "Curriculum.",
+        "combined": "curriculum"
+      },
+      "strict_correct": {
+        "baseline_rlm": true,
+        "baseline_rsa_long_context": true,
+        "combined": true
+      }
+    }
+  ],
+  "source_files": [
+    "results\\metrics\\compact_eval\\baseline_rlm_2026-11-14_19-12-58.json",
+    "results\\metrics\\compact_eval\\baseline_rsa_long_context_2026-11-14_19-16-04.json",
+    "results\\metrics\\compact_eval\\combined_2026-11-14_19-20-39.json"
+  ]
+}

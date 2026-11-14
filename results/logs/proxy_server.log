@@ -14,3 +14,298 @@
 2026-08-29 23:16:46,938 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
 2026-08-29 23:16:51,832 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
 2026-08-29 23:16:51,832 INFO proxy_server Proxy request chatcmpl-65e59036a60d4484b6b1f86550a79059 completed.
+2026-09-11 11:55:49,630 INFO proxy_server Proxy server started.
+2026-09-11 12:15:12,356 INFO proxy_server Proxy request chatcmpl-194bb6f61b5447759e0deb000cb2d9c9 received with 1 messages.
+2026-09-11 12:15:13,344 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-11 12:15:17,889 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-11 12:15:22,691 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-11 12:15:27,831 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-11 12:15:27,831 INFO proxy_server Proxy request chatcmpl-194bb6f61b5447759e0deb000cb2d9c9 completed.
+2026-09-11 12:18:05,244 INFO proxy_server Proxy request chatcmpl-506ab703a2f3490bba5630b93c1b08ba received with 1 messages.
+2026-09-11 12:18:05,902 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-11 12:18:10,822 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-11 12:18:15,823 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-11 12:18:20,835 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-11 12:18:20,846 INFO proxy_server Proxy request chatcmpl-506ab703a2f3490bba5630b93c1b08ba completed.
+2026-09-11 12:18:54,857 INFO proxy_server Proxy request chatcmpl-2afc87bdfa904626a70b70fa64d8024b received with 1 messages.
+2026-09-11 12:18:55,526 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-11 12:19:00,430 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-11 12:19:05,631 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-11 12:19:10,488 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-11 12:19:10,504 INFO proxy_server Proxy request chatcmpl-2afc87bdfa904626a70b70fa64d8024b completed.
+2026-09-11 12:19:41,736 INFO proxy_server Proxy request chatcmpl-fd5f1ba136ec430a81e208730ba9a2b2 received with 1 messages.
+2026-09-11 12:19:44,244 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-11 12:19:48,961 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-11 12:19:51,808 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-09-11 12:19:51,810 INFO openai._base_client Retrying request in 3.000000 seconds
+2026-09-11 12:19:57,258 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-11 12:19:57,326 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-09-11 12:19:57,328 INFO openai._base_client Retrying request in 20.000000 seconds
+2026-09-11 12:20:21,457 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-11 12:20:21,478 INFO proxy_server Proxy request chatcmpl-fd5f1ba136ec430a81e208730ba9a2b2 completed.
+2026-09-11 12:21:49,507 INFO proxy_server Proxy request chatcmpl-cc063849bcce475eba44f0ccb0b27b7a received with 1 messages.
+2026-09-11 12:21:50,010 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-11 12:21:55,089 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-11 12:22:00,067 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-11 12:22:05,344 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-11 12:22:05,345 INFO proxy_server Proxy request chatcmpl-cc063849bcce475eba44f0ccb0b27b7a completed.
+2026-09-11 12:35:35,908 INFO proxy_server Proxy server started.
+2026-09-13 22:38:13,805 INFO proxy_server Proxy server started.
+2026-09-13 22:38:40,292 INFO proxy_server Proxy request chatcmpl-eeb819288ad04d12bb9bad47bb3025ad received with 1 messages.
+2026-09-13 22:38:41,369 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 22:38:45,847 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 22:38:50,851 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 22:38:55,866 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 22:38:55,866 INFO proxy_server Proxy request chatcmpl-eeb819288ad04d12bb9bad47bb3025ad completed.
+2026-09-13 22:39:22,348 INFO proxy_server Proxy request chatcmpl-c3f9b3eba6564216bfe318873f59d76c received with 1 messages.
+2026-09-13 22:39:22,422 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-09-13 22:39:22,422 INFO openai._base_client Retrying request in 1.000000 seconds
+2026-09-13 22:39:23,880 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 22:39:27,635 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 22:39:33,001 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 22:39:37,786 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 22:39:37,797 INFO proxy_server Proxy request chatcmpl-c3f9b3eba6564216bfe318873f59d76c completed.
+2026-09-13 22:40:01,670 INFO proxy_server Proxy request chatcmpl-95ec50f379d5484ab1f993d85a8f3b14 received with 1 messages.
+2026-09-13 22:40:01,782 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-09-13 22:40:01,782 INFO openai._base_client Retrying request in 2.000000 seconds
+2026-09-13 22:40:04,373 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 22:40:07,190 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 22:40:12,453 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 22:40:17,125 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 22:40:17,125 INFO proxy_server Proxy request chatcmpl-95ec50f379d5484ab1f993d85a8f3b14 completed.
+2026-09-13 22:40:58,305 INFO proxy_server Proxy request chatcmpl-4c1bc416731649ce9a69260df33b121f received with 1 messages.
+2026-09-13 22:40:59,376 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-09-13 22:40:59,392 INFO openai._base_client Retrying request in 3.000000 seconds
+2026-09-13 22:41:03,161 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 22:41:03,495 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 22:41:09,032 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 22:41:13,671 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 22:41:13,671 INFO proxy_server Proxy request chatcmpl-4c1bc416731649ce9a69260df33b121f completed.
+2026-09-13 22:42:01,831 INFO proxy_server Proxy request chatcmpl-ed7a37c796564acc8f981e15c62d253f received with 1 messages.
+2026-09-13 22:42:02,350 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 22:42:07,000 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 22:42:12,255 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 22:42:17,163 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 22:42:17,163 INFO proxy_server Proxy request chatcmpl-ed7a37c796564acc8f981e15c62d253f completed.
+2026-09-13 22:43:23,802 INFO proxy_server Proxy request chatcmpl-72e7739e0b9c4768895408626d56fe27 received with 1 messages.
+2026-09-13 22:43:25,348 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 22:43:29,378 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 22:43:34,405 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 22:43:40,080 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 22:43:40,084 WARNING src.nim_client Response had no message content (finish_reason='stop'); likely the model spent its whole token budget on hidden reasoning.; retrying in 2.00 seconds after attempt 1 on backend 'active'.
+2026-09-13 22:43:44,361 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 22:43:44,363 INFO proxy_server Proxy request chatcmpl-72e7739e0b9c4768895408626d56fe27 completed.
+2026-09-13 22:56:14,446 INFO proxy_server Proxy server started.
+2026-09-13 23:12:52,216 INFO proxy_server Proxy request chatcmpl-7d23de5fc6844aa5910d41d275ecf8cb received with 1 messages.
+2026-09-13 23:12:53,171 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 23:12:57,590 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 23:13:02,791 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 23:13:07,705 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 23:13:07,705 INFO proxy_server Proxy request chatcmpl-7d23de5fc6844aa5910d41d275ecf8cb completed.
+2026-09-13 23:13:14,683 INFO proxy_server Proxy request chatcmpl-3efff88ebebf44d8954182f3851f3e2b received with 1 messages.
+2026-09-13 23:13:15,286 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 23:13:20,591 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 23:13:25,114 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 23:13:30,213 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 23:13:30,213 INFO proxy_server Proxy request chatcmpl-3efff88ebebf44d8954182f3851f3e2b completed.
+2026-09-13 23:13:34,871 INFO proxy_server Proxy request chatcmpl-1f091bb2257044c5ba8d74b09a69756e received with 1 messages.
+2026-09-13 23:13:35,437 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 23:13:40,466 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 23:13:45,495 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 23:13:50,335 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 23:13:50,335 INFO proxy_server Proxy request chatcmpl-1f091bb2257044c5ba8d74b09a69756e completed.
+2026-09-13 23:14:11,543 INFO proxy_server Proxy request chatcmpl-19f7c882c79c4fe6917ad6d8eb2cfec8 received with 1 messages.
+2026-09-13 23:14:12,135 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 23:14:17,243 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 23:14:21,576 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-09-13 23:14:21,576 INFO openai._base_client Retrying request in 3.000000 seconds
+2026-09-13 23:14:24,970 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 23:14:27,114 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 23:14:27,119 INFO proxy_server Proxy request chatcmpl-19f7c882c79c4fe6917ad6d8eb2cfec8 completed.
+2026-09-13 23:15:02,723 INFO proxy_server Proxy request chatcmpl-1039288bceec4900b90dfa8cb35b7636 received with 1 messages.
+2026-09-13 23:15:03,400 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 23:15:08,219 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 23:15:13,255 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 23:15:18,305 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 23:15:18,307 INFO proxy_server Proxy request chatcmpl-1039288bceec4900b90dfa8cb35b7636 completed.
+2026-09-13 23:15:39,339 INFO proxy_server Proxy request chatcmpl-40c5c83ce6994588acd39f9e5138103e received with 1 messages.
+2026-09-13 23:15:39,665 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 23:15:44,737 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 23:15:49,842 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 23:15:54,694 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-09-13 23:15:54,695 INFO proxy_server Proxy request chatcmpl-40c5c83ce6994588acd39f9e5138103e completed.
+2026-11-14 18:00:08,795 INFO proxy_server Proxy server started.
+2026-11-14 18:21:27,677 INFO proxy_server Proxy request chatcmpl-f82826a7430240ea85b8ac52dd4bef11 received with 1 messages.
+2026-11-14 18:21:29,061 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 18:21:33,100 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 18:21:38,160 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 18:21:43,183 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 18:21:43,185 INFO proxy_server Proxy request chatcmpl-f82826a7430240ea85b8ac52dd4bef11 completed.
+2026-11-14 18:21:59,928 INFO proxy_server Proxy request chatcmpl-68ae14bd10a547e49bc301253d2f27fa received with 1 messages.
+2026-11-14 18:22:00,456 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 18:22:05,327 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 18:22:10,420 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 18:22:16,180 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 18:22:16,182 INFO proxy_server Proxy request chatcmpl-68ae14bd10a547e49bc301253d2f27fa completed.
+2026-11-14 18:22:32,860 INFO proxy_server Proxy request chatcmpl-e038e5230e2540fe97675b5bc05924f4 received with 1 messages.
+2026-11-14 18:22:33,441 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 18:22:38,277 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 18:22:43,267 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 18:22:48,519 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 18:22:48,521 INFO proxy_server Proxy request chatcmpl-e038e5230e2540fe97675b5bc05924f4 completed.
+2026-11-14 18:23:04,855 INFO proxy_server Proxy request chatcmpl-11587948183c4c3db421b958aca20a5b received with 1 messages.
+2026-11-14 18:23:05,410 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 18:23:10,385 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 18:23:15,373 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 18:23:20,289 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 18:23:20,290 INFO proxy_server Proxy request chatcmpl-11587948183c4c3db421b958aca20a5b completed.
+2026-11-14 18:24:23,592 INFO proxy_server Proxy request chatcmpl-396095780f05428a82af364fb81706f6 received with 1 messages.
+2026-11-14 18:24:23,873 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 18:24:29,013 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 18:24:33,834 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 18:24:39,090 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 18:24:39,091 INFO proxy_server Proxy request chatcmpl-396095780f05428a82af364fb81706f6 completed.
+2026-11-14 18:26:14,494 INFO proxy_server Proxy request chatcmpl-fc60e8c593734091bd724c1fcbb91636 received with 1 messages.
+2026-11-14 18:26:15,373 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 18:26:20,800 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 18:26:25,670 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 18:26:30,786 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-14 18:26:30,790 INFO proxy_server Proxy request chatcmpl-fc60e8c593734091bd724c1fcbb91636 completed.
+2026-11-14 18:28:49,277 INFO proxy_server Proxy request chatcmpl-d8ea115325ff4e0587b2f5a4638457a9 received with 1 messages.
+2026-11-14 18:28:50,410 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-14 18:28:50,410 WARNING src.nim_client Backend 'active' is unavailable (RateLimitError); switching immediately to 'groq-2'.
+2026-11-14 18:28:54,401 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 413 Payload Too Large"
+2026-11-14 18:28:54,401 WARNING src.nim_client Backend 'groq-2' is unavailable (APIStatusError); switching immediately to 'groq-3'.
+2026-11-14 18:28:59,395 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 413 Payload Too Large"
+2026-11-14 18:28:59,396 WARNING src.nim_client Backend 'groq-3' is unavailable (APIStatusError); switching immediately to 'nim'.
+2026-11-14 18:29:04,416 INFO httpx2 HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 410 Gone"
+2026-11-14 18:29:09,332 INFO httpx2 HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 410 Gone"
+2026-11-14 18:29:14,341 INFO httpx2 HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 410 Gone"
+2026-11-14 18:29:14,342 ERROR proxy_server Proxy request chatcmpl-d8ea115325ff4e0587b2f5a4638457a9 failed.
+Traceback (most recent call last):
+  File "C:\Users\KIIT01\Desktop\Thesis\src\proxy_server.py", line 145, in chat_completions
+    answer, trace = aggregator.aggregate_with_trace(request.messages)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIIT01\Desktop\Thesis\src\aggregator.py", line 78, in aggregate_with_trace
+    initial_candidates = self._generate_population(messages, on_call_complete)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIIT01\Desktop\Thesis\src\aggregator.py", line 121, in _generate_population
+    results.append(future.result())
+                   ^^^^^^^^^^^^^^^
+  File "C:\Users\KIIT01\anaconda3\envs\thesis-rlm\Lib\concurrent\futures\_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIIT01\anaconda3\envs\thesis-rlm\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\KIIT01\anaconda3\envs\thesis-rlm\Lib\concurrent\futures\thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIIT01\Desktop\Thesis\src\nim_client.py", line 137, in chat_completion
+    return self._call_with_retry(messages, temperature)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIIT01\Desktop\Thesis\src\nim_client.py", line 168, in _call_with_retry
+    return self._send_completion(messages, temperature, backend_index)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIIT01\Desktop\Thesis\src\nim_client.py", line 273, in _send_completion
+    response = client.chat.completions.create(**kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIIT01\anaconda3\envs\thesis-rlm\Lib\site-packages\openai\_utils\_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIIT01\anaconda3\envs\thesis-rlm\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1296, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\KIIT01\anaconda3\envs\thesis-rlm\Lib\site-packages\openai\_base_client.py", line 1368, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIIT01\anaconda3\envs\thesis-rlm\Lib\site-packages\openai\_base_client.py", line 1141, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.APIStatusError: Error code: 410 - {'type': 'about:blank', 'title': 'Gone', 'status': 410, 'detail': "The model 'minimaxai/minimax-m3' has reached its end of life on 2026-09-09T09:00:00Z and is no longer available."}
+2026-11-14 18:29:14,806 INFO proxy_server Proxy request chatcmpl-64543a58cb2f4cc491d4513bd138874b received with 1 messages.
+2026-11-14 18:29:19,328 INFO httpx2 HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 410 Gone"
+2026-11-14 18:29:24,335 INFO httpx2 HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 410 Gone"
+2026-11-14 18:29:29,344 INFO httpx2 HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 410 Gone"
+2026-11-14 18:29:29,344 ERROR proxy_server Proxy request chatcmpl-64543a58cb2f4cc491d4513bd138874b failed.
+Traceback (most recent call last):
+  File "C:\Users\KIIT01\Desktop\Thesis\src\proxy_server.py", line 145, in chat_completions
+    answer, trace = aggregator.aggregate_with_trace(request.messages)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIIT01\Desktop\Thesis\src\aggregator.py", line 78, in aggregate_with_trace
+    initial_candidates = self._generate_population(messages, on_call_complete)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIIT01\Desktop\Thesis\src\aggregator.py", line 121, in _generate_population
+    results.append(future.result())
+                   ^^^^^^^^^^^^^^^
+  File "C:\Users\KIIT01\anaconda3\envs\thesis-rlm\Lib\concurrent\futures\_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIIT01\anaconda3\envs\thesis-rlm\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\KIIT01\anaconda3\envs\thesis-rlm\Lib\concurrent\futures\thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIIT01\Desktop\Thesis\src\nim_client.py", line 137, in chat_completion
+    return self._call_with_retry(messages, temperature)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIIT01\Desktop\Thesis\src\nim_client.py", line 168, in _call_with_retry
+    return self._send_completion(messages, temperature, backend_index)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIIT01\Desktop\Thesis\src\nim_client.py", line 273, in _send_completion
+    response = client.chat.completions.create(**kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIIT01\anaconda3\envs\thesis-rlm\Lib\site-packages\openai\_utils\_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIIT01\anaconda3\envs\thesis-rlm\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1296, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\KIIT01\anaconda3\envs\thesis-rlm\Lib\site-packages\openai\_base_client.py", line 1368, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIIT01\anaconda3\envs\thesis-rlm\Lib\site-packages\openai\_base_client.py", line 1141, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.APIStatusError: Error code: 410 - {'type': 'about:blank', 'title': 'Gone', 'status': 410, 'detail': "The model 'minimaxai/minimax-m3' has reached its end of life on 2026-09-09T09:00:00Z and is no longer available."}
+2026-11-14 18:29:30,296 INFO proxy_server Proxy request chatcmpl-e223b925cad44820897e778d1795deeb received with 1 messages.
+2026-11-14 18:29:34,356 INFO httpx2 HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 410 Gone"
+2026-11-14 18:29:39,361 INFO httpx2 HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 410 Gone"
+2026-11-14 18:29:44,360 INFO httpx2 HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 410 Gone"
+2026-11-14 18:29:44,361 ERROR proxy_server Proxy request chatcmpl-e223b925cad44820897e778d1795deeb failed.
+Traceback (most recent call last):
+  File "C:\Users\KIIT01\Desktop\Thesis\src\proxy_server.py", line 145, in chat_completions
+    answer, trace = aggregator.aggregate_with_trace(request.messages)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIIT01\Desktop\Thesis\src\aggregator.py", line 78, in aggregate_with_trace
+    initial_candidates = self._generate_population(messages, on_call_complete)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIIT01\Desktop\Thesis\src\aggregator.py", line 121, in _generate_population
+    results.append(future.result())
+                   ^^^^^^^^^^^^^^^
+  File "C:\Users\KIIT01\anaconda3\envs\thesis-rlm\Lib\concurrent\futures\_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIIT01\anaconda3\envs\thesis-rlm\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\KIIT01\anaconda3\envs\thesis-rlm\Lib\concurrent\futures\thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIIT01\Desktop\Thesis\src\nim_client.py", line 137, in chat_completion
+    return self._call_with_retry(messages, temperature)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIIT01\Desktop\Thesis\src\nim_client.py", line 168, in _call_with_retry
+    return self._send_completion(messages, temperature, backend_index)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIIT01\Desktop\Thesis\src\nim_client.py", line 273, in _send_completion
+    response = client.chat.completions.create(**kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIIT01\anaconda3\envs\thesis-rlm\Lib\site-packages\openai\_utils\_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIIT01\anaconda3\envs\thesis-rlm\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1296, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\KIIT01\anaconda3\envs\thesis-rlm\Lib\site-packages\openai\_base_client.py", line 1368, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIIT01\anaconda3\envs\thesis-rlm\Lib\site-packages\openai\_base_client.py", line 1141, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.APIStatusError: Error code: 410 - {'type': 'about:blank', 'title': 'Gone', 'status': 410, 'detail': "The model 'minimaxai/minimax-m3' has reached its end of life on 2026-09-09T09:00:00Z and is no longer available."}

@@ -1,0 +1,172 @@
+{
+  "condition": "combined",
+  "created_at": "2026-09-11T12:22:05.724227",
+  "run_config": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "reasoning_effort": "low",
+    "rlm_max_iterations": 6,
+    "rlm_max_depth": 2,
+    "rlm_max_concurrent_subcalls": 1
+  },
+  "summary": {
+    "num_examples": 7,
+    "accuracy": 0.2857142857142857,
+    "failure_rate": 0.0,
+    "tokens": {
+      "model_usage_summaries": {
+        "openai/gpt-oss-120b": {
+          "total_calls": 40,
+          "total_input_tokens": 73172,
+          "total_output_tokens": 3927
+        },
+        "openai/gpt-oss-120b-via-aggregator": {
+          "total_calls": 5,
+          "total_input_tokens": 210,
+          "total_output_tokens": 657
+        }
+      }
+    },
+    "proxy": {
+      "requests": 5,
+      "upstream_calls": 20,
+      "failures": 0,
+      "elapsed_seconds": 102.296
+    }
+  },
+  "examples": [
+    {
+      "id": "s_niah_real_short_10pct",
+      "question": "When did the Warsaw Uprising begin?",
+      "answer": "August 1944",
+      "prediction": "1\u202fAugust\u202f1944",
+      "extracted_answer": "1\u202fAugust\u202f1944",
+      "correct": false,
+      "extraction_failed": false,
+      "context_words": 916,
+      "needle_depth_fraction": 0.1,
+      "source_title": "Warsaw",
+      "task_type": "long_context",
+      "elapsed_seconds": 22.125,
+      "rlm_subcalls": 1,
+      "proxy_requests": 1,
+      "proxy_upstream_calls": 4,
+      "proxy_failures": 0,
+      "proxy_elapsed_seconds": 15.469
+    },
+    {
+      "id": "s_niah_real_short_50pct",
+      "question": "What position does Von Miller play?",
+      "answer": "linebacker",
+      "prediction": "Von\u202fMiller plays linebacker.",
+      "extracted_answer": "Von\u202fMiller plays linebacker.",
+      "correct": false,
+      "extraction_failed": false,
+      "context_words": 861,
+      "needle_depth_fraction": 0.5,
+      "source_title": "Super_Bowl_50",
+      "task_type": "long_context",
+      "elapsed_seconds": 47.78100000000086,
+      "rlm_subcalls": 0,
+      "proxy_requests": 1,
+      "proxy_upstream_calls": 4,
+      "proxy_failures": 0,
+      "proxy_elapsed_seconds": 15.469
+    },
+    {
+      "id": "s_niah_real_medium_10pct",
+      "question": "What is the process of turning CO2 into organic molecules called?",
+      "answer": "the Calvin cycle",
+      "prediction": "photosynthesis",
+      "extracted_answer": "photosynthesis",
+      "correct": false,
+      "extraction_failed": false,
+      "context_words": 3103,
+      "needle_depth_fraction": 0.1,
+      "source_title": "Chloroplast",
+      "task_type": "long_context",
+      "elapsed_seconds": 43.67200000000048,
+      "rlm_subcalls": 0,
+      "proxy_requests": 1,
+      "proxy_upstream_calls": 4,
+      "proxy_failures": 0,
+      "proxy_elapsed_seconds": 15.469
+    },
+    {
+      "id": "s_niah_real_medium_50pct",
+      "question": "What is considered the epitome of the Rhine romanticism? ",
+      "answer": "Middle Rhine Valley",
+      "prediction": "The Middle Rhine Valley",
+      "extracted_answer": "The Middle Rhine Valley",
+      "correct": true,
+      "extraction_failed": false,
+      "context_words": 3072,
+      "needle_depth_fraction": 0.5,
+      "source_title": "Rhine",
+      "task_type": "long_context",
+      "elapsed_seconds": 81.4369999999999,
+      "rlm_subcalls": 1,
+      "proxy_requests": 2,
+      "proxy_upstream_calls": 8,
+      "proxy_failures": 0,
+      "proxy_elapsed_seconds": 31.078
+    },
+    {
+      "id": "s_niah_real_long_10pct",
+      "question": "When was the Parental Leave directive created?",
+      "answer": "1996",
+      "prediction": "1996",
+      "extracted_answer": "1996",
+      "correct": true,
+      "extraction_failed": false,
+      "context_words": 8078,
+      "needle_depth_fraction": 0.1,
+      "source_title": "European_Union_law",
+      "task_type": "long_context",
+      "elapsed_seconds": 49.60900000000038,
+      "rlm_subcalls": 1,
+      "proxy_requests": 3,
+      "proxy_upstream_calls": 12,
+      "proxy_failures": 0,
+      "proxy_elapsed_seconds": 46.718
+    },
+    {
+      "id": "s_niah_real_long_50pct",
+      "question": "What other sources of high oxidative potential can add to a fire?",
+      "answer": "compounds of oxygen",
+      "prediction": "Peroxides, chlorates, nitrates, perchlorates, and dichromates.",
+      "extracted_answer": "Peroxides, chlorates, nitrates, perchlorates, and dichromates.",
+      "correct": false,
+      "extraction_failed": false,
+      "context_words": 8110,
+      "needle_depth_fraction": 0.5,
+      "source_title": "Oxygen",
+      "task_type": "long_context",
+      "elapsed_seconds": 71.14000000000124,
+      "rlm_subcalls": 1,
+      "proxy_requests": 4,
+      "proxy_upstream_calls": 16,
+      "proxy_failures": 0,
+      "proxy_elapsed_seconds": 86.452
+    },
+    {
+      "id": "s_niah_real_long_25pct",
+      "question": "What percentage was the increase of agricultural products in 2003-04?",
+      "answer": "17%",
+      "prediction": "25%",
+      "extracted_answer": "25%",
+      "correct": false,
+      "extraction_failed": false,
+      "context_words": 8087,
+      "needle_depth_fraction": 0.25,
+      "source_title": "Victoria_(Australia)",
+      "task_type": "long_context",
+      "elapsed_seconds": 103.8130000000001,
+      "rlm_subcalls": 1,
+      "proxy_requests": 5,
+      "proxy_upstream_calls": 20,
+      "proxy_failures": 0,
+      "proxy_elapsed_seconds": 102.296
+    }
+  ]
+}

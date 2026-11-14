@@ -1,0 +1,180 @@
+{
+  "num_examples": 3,
+  "shared_config": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "reasoning_effort": "low",
+    "max_completion_tokens": 1000,
+    "population_size": 3,
+    "aggregation_k": 2,
+    "num_rounds": 1,
+    "aggregation_outputs_per_round": 1,
+    "aggregation_temperature": 0.7,
+    "aggregation_seed": 7,
+    "benchmark_sha256": "c8adf7d0c62ba402b2ea03a319a5c2da3f8e2d57acee6358d5863b85e0847da3",
+    "scoring_version": "qa-alias-exact-f1-v1",
+    "max_input_characters": 16000,
+    "allow_cross_provider_fallback": false
+  },
+  "summary": {
+    "baseline_rlm": {
+      "correct_strict": 3,
+      "num_examples": 3,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "legacy_accuracy": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 10.640333333334032,
+      "proxy": null,
+      "full_context_verification_fallbacks": 0,
+      "root_selected_full_context": 3,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 3,
+            "total_input_tokens": 1643,
+            "total_output_tokens": 120
+          },
+          "openai/gpt-oss-120b:direct-subcall": {
+            "total_calls": 3,
+            "total_input_tokens": 2454,
+            "total_output_tokens": 82
+          }
+        }
+      }
+    },
+    "baseline_rsa_long_context": {
+      "correct_strict": 3,
+      "num_examples": 3,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "legacy_accuracy": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 18.468666666666348,
+      "proxy": null,
+      "full_context_verification_fallbacks": 0,
+      "root_selected_full_context": 0,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 12,
+            "total_input_tokens": 9888,
+            "total_output_tokens": 312
+          }
+        }
+      }
+    },
+    "combined": {
+      "correct_strict": 3,
+      "num_examples": 3,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "legacy_accuracy": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 23.333333333334547,
+      "proxy": {
+        "requests": 3,
+        "upstream_calls": 12,
+        "failures": 0,
+        "elapsed_seconds": 51.407,
+        "physical_attempts": 13,
+        "logical_calls_including_failed": 12,
+        "reported_prompt_tokens": 10284,
+        "reported_completion_tokens": 393,
+        "backend_calls": {
+          "active:openai/gpt-oss-120b": 1,
+          "groq-2:openai/gpt-oss-120b": 12
+        }
+      },
+      "full_context_verification_fallbacks": 0,
+      "root_selected_full_context": 3,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 3,
+            "total_input_tokens": 1643,
+            "total_output_tokens": 120
+          },
+          "openai/gpt-oss-120b-via-aggregator": {
+            "total_calls": 3,
+            "total_input_tokens": 10284,
+            "total_output_tokens": 393
+          }
+        }
+      }
+    }
+  },
+  "combined_vs_baselines": {
+    "baseline_rlm": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 3,
+      "accuracy_delta": 0.0,
+      "paired_exact_p_value_two_sided": 1.0
+    },
+    "baseline_rsa_long_context": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 3,
+      "accuracy_delta": 0.0,
+      "paired_exact_p_value_two_sided": 1.0
+    }
+  },
+  "combined_higher_strict_accuracy_than_both": false,
+  "combined_matches_or_exceeds_both": true,
+  "paired_p_below_0_05_against_both_unadjusted": false,
+  "protocol_issues": [],
+  "interpretation": "One run per method on the fixed benchmark; does not establish general superiority. Protocol issues include failures or noncompliant delegation. Legacy accuracy includes substring matches; strict EM and token F1 are reported separately. Retry and aggregation token costs are not fully measured.",
+  "examples": [
+    {
+      "id": "compact_dev_01",
+      "question": "What is it called when people in society rebel against laws they think are unfair?",
+      "answer": "Civil disobedience",
+      "predictions": {
+        "baseline_rlm": "Civil disobedience",
+        "baseline_rsa_long_context": "Civil disobedience.",
+        "combined": "Civil disobedience"
+      },
+      "strict_correct": {
+        "baseline_rlm": true,
+        "baseline_rsa_long_context": true,
+        "combined": true
+      }
+    },
+    {
+      "id": "compact_dev_02",
+      "question": "What individual is the school named after?",
+      "answer": "John Harvard",
+      "predictions": {
+        "baseline_rlm": "John Harvard",
+        "baseline_rsa_long_context": "John Harvard",
+        "combined": "John Harvard"
+      },
+      "strict_correct": {
+        "baseline_rlm": true,
+        "baseline_rsa_long_context": true,
+        "combined": true
+      }
+    },
+    {
+      "id": "compact_dev_03",
+      "question": "What is the process of constructing a building or infrastructure?",
+      "answer": "Construction",
+      "predictions": {
+        "baseline_rlm": "Construction",
+        "baseline_rsa_long_context": "Construction.",
+        "combined": "Construction"
+      },
+      "strict_correct": {
+        "baseline_rlm": true,
+        "baseline_rsa_long_context": true,
+        "combined": true
+      }
+    }
+  ],
+  "source_files": [
+    "results\\metrics\\compact_dev\\baseline_rlm_2026-11-14_19-09-39.json",
+    "results\\metrics\\compact_dev\\baseline_rsa_long_context_2026-11-14_19-05-04.json",
+    "results\\metrics\\compact_dev\\combined_2026-11-14_19-10-24.json"
+  ]
+}

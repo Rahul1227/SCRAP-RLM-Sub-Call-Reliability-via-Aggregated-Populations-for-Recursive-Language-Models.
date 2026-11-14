@@ -1,0 +1,285 @@
+{
+  "num_examples": 11,
+  "shared_config": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "reasoning_effort": "low",
+    "max_completion_tokens": 1000,
+    "population_size": 3,
+    "aggregation_k": 2,
+    "num_rounds": 1,
+    "aggregation_outputs_per_round": 1,
+    "aggregation_temperature": 0.7,
+    "aggregation_seed": 7
+  },
+  "summary": {
+    "baseline_rlm": {
+      "correct_strict": 2,
+      "num_examples": 11,
+      "strict_exact_match": 0.18181818181818182,
+      "token_f1": 0.2571428571428571,
+      "legacy_accuracy": 0.36363636363636365,
+      "failures": 1,
+      "mean_elapsed_seconds": 39.06827272727258,
+      "proxy": null
+    },
+    "baseline_rsa_long_context": {
+      "correct_strict": 5,
+      "num_examples": 11,
+      "strict_exact_match": 0.45454545454545453,
+      "token_f1": 0.4848484848484848,
+      "legacy_accuracy": 0.45454545454545453,
+      "failures": 5,
+      "mean_elapsed_seconds": 48.30809090909067,
+      "proxy": null
+    },
+    "combined": {
+      "correct_strict": 3,
+      "num_examples": 11,
+      "strict_exact_match": 0.2727272727272727,
+      "token_f1": 0.27652495056921617,
+      "legacy_accuracy": 0.2727272727272727,
+      "failures": 1,
+      "mean_elapsed_seconds": 50.906181818181885,
+      "proxy": {
+        "requests": 9,
+        "upstream_calls": 24,
+        "failures": 3,
+        "elapsed_seconds": 148.31
+      }
+    }
+  },
+  "combined_vs_baselines": {
+    "baseline_rlm": {
+      "wins": 2,
+      "losses": 1,
+      "ties": 8,
+      "accuracy_delta": 0.09090909090909091,
+      "paired_exact_p_value_two_sided": 1.0
+    },
+    "baseline_rsa_long_context": {
+      "wins": 1,
+      "losses": 3,
+      "ties": 7,
+      "accuracy_delta": -0.18181818181818182,
+      "paired_exact_p_value_two_sided": 0.625
+    }
+  },
+  "combined_higher_strict_accuracy_than_both": false,
+  "paired_p_below_0_05_against_both_unadjusted": false,
+  "protocol_issues": [
+    {
+      "condition": "baseline_rlm",
+      "id": "s_niah_real_medium_90pct",
+      "recorded_subcalls": 2
+    },
+    {
+      "condition": "baseline_rlm",
+      "id": "s_niah_real_long_90pct",
+      "recorded_subcalls": 0
+    },
+    {
+      "condition": "baseline_rlm",
+      "id": "s_niah_real_long_25pct",
+      "recorded_subcalls": 0
+    },
+    {
+      "condition": "combined",
+      "id": "s_niah_real_short_10pct",
+      "recorded_subcalls": 0
+    },
+    {
+      "condition": "combined",
+      "id": "s_niah_real_long_10pct",
+      "recorded_subcalls": 0
+    },
+    {
+      "condition": "combined",
+      "id": "s_niah_real_long_90pct",
+      "recorded_subcalls": 0
+    },
+    {
+      "condition": "combined",
+      "id": "s_niah_real_long_25pct",
+      "recorded_subcalls": 0
+    },
+    {
+      "condition": "combined",
+      "id": "s_niah_real_long_75pct",
+      "recorded_subcalls": 0
+    }
+  ],
+  "interpretation": "One run per method on the fixed benchmark; does not establish general superiority. Protocol issues include failures or noncompliant delegation. Legacy accuracy includes substring matches; strict EM and token F1 are reported separately. Retry and aggregation token costs are not fully measured.",
+  "examples": [
+    {
+      "id": "s_niah_real_short_10pct",
+      "question": "When did the Warsaw Uprising begin?",
+      "answer": "August 1944",
+      "predictions": {
+        "baseline_rlm": "August\u202f1944",
+        "baseline_rsa_long_context": "August\u202f1944.",
+        "combined": "```repl\nresponse = llm_query(f\"Question: When did the Warsaw Uprising begin?\\nContext: {snippet}\\nAnswer only the date.\", model=None)\nanswer[\"content\"] = response.strip()\nanswer[\"ready\"] = True\nresponse\n```"
+      },
+      "strict_correct": {
+        "baseline_rlm": true,
+        "baseline_rsa_long_context": true,
+        "combined": false
+      }
+    },
+    {
+      "id": "s_niah_real_short_50pct",
+      "question": "What position does Von Miller play?",
+      "answer": "linebacker",
+      "predictions": {
+        "baseline_rlm": "Linebacker.",
+        "baseline_rsa_long_context": "Linebacker",
+        "combined": "Linebacker"
+      },
+      "strict_correct": {
+        "baseline_rlm": true,
+        "baseline_rsa_long_context": true,
+        "combined": true
+      }
+    },
+    {
+      "id": "s_niah_real_short_90pct",
+      "question": "What city is near a major statue of Genghis Khan?",
+      "answer": "Ulaanbaatar",
+      "predictions": {
+        "baseline_rlm": "Ulaanbaatar, the capital of Mongolia.",
+        "baseline_rsa_long_context": "Ulaanbaatar",
+        "combined": "Ulaanbaatar"
+      },
+      "strict_correct": {
+        "baseline_rlm": false,
+        "baseline_rsa_long_context": true,
+        "combined": true
+      }
+    },
+    {
+      "id": "s_niah_real_medium_10pct",
+      "question": "What is the process of turning CO2 into organic molecules called?",
+      "answer": "the Calvin cycle",
+      "predictions": {
+        "baseline_rlm": "Carbon fixation",
+        "baseline_rsa_long_context": "Calvin cycle.",
+        "combined": "Carbon fixation."
+      },
+      "strict_correct": {
+        "baseline_rlm": false,
+        "baseline_rsa_long_context": true,
+        "combined": false
+      }
+    },
+    {
+      "id": "s_niah_real_medium_50pct",
+      "question": "What is considered the epitome of the Rhine romanticism? ",
+      "answer": "Middle Rhine Valley",
+      "predictions": {
+        "baseline_rlm": "The passage states that the epitome of Rhine romanticism is the **Middle Rhine Valley**.",
+        "baseline_rsa_long_context": "The Middle Rhine Valley.",
+        "combined": "Lorelei rock."
+      },
+      "strict_correct": {
+        "baseline_rlm": false,
+        "baseline_rsa_long_context": true,
+        "combined": false
+      }
+    },
+    {
+      "id": "s_niah_real_medium_90pct",
+      "question": "Within the 30 days how many digiboxes had been sold?",
+      "answer": "100,000",
+      "predictions": {
+        "baseline_rlm": "The provided context does not contain any information about digibox sales, so the number cannot be determined.",
+        "baseline_rsa_long_context": "100,000 digiboxes had been sold.",
+        "combined": "100,000"
+      },
+      "strict_correct": {
+        "baseline_rlm": false,
+        "baseline_rsa_long_context": false,
+        "combined": true
+      }
+    },
+    {
+      "id": "s_niah_real_long_10pct",
+      "question": "When was the Parental Leave directive created?",
+      "answer": "1996",
+      "predictions": {
+        "baseline_rlm": "2019",
+        "baseline_rsa_long_context": "[ERROR: no answer produced]",
+        "combined": "```repl\n# Prepare the passage that contains the answer\npassage = context[idx-200:idx+200]\n\n# Use a single sub-LLM call to extract the answer\nresponse = llm_query(\n    f\"Answer the following question using only the information in the provided passage. \"\n    f\"Question: When was the Parental Leave directive created? \"\n    f\"Passage: \\\"{passage}\\\" \"\n    f\"Provide a concise answer (e.g., a year) without any additional explanation.\",\n    model=None\n)\n\n# Store the final answer\nanswer[\"content\"] = response.strip()\nanswer[\"ready\"] = True\nanswer\n```"
+      },
+      "strict_correct": {
+        "baseline_rlm": false,
+        "baseline_rsa_long_context": false,
+        "combined": false
+      }
+    },
+    {
+      "id": "s_niah_real_long_50pct",
+      "question": "What other sources of high oxidative potential can add to a fire?",
+      "answer": "compounds of oxygen",
+      "predictions": {
+        "baseline_rlm": "- Peroxides  \n- Chlorates  \n- Nitrates  \n- Perchlorates  \n- Dichromates",
+        "baseline_rsa_long_context": "[ERROR: no answer produced]",
+        "combined": "- Organic peroxides (e.g., benzoyl peroxide, cumene hydroperoxide, tert\u2011butyl hydroperoxide)  \n- Inorganic peroxides (e.g., sodium peroxide, calcium peroxide, barium peroxide)  \n- Alkali metal superoxides (e.g., potassium superoxide, sodium superoxide)  \n- Halogen oxides and peroxy\u2011acids (e.g., chlorine dioxide, dichlorine heptoxide, peracetic acid)  \n- Nitrate, chlorate and perchlorate salts (e.g., potassium nitrate, ammonium nitrate, potassium chlorate, ammonium perchlorate)  \n- Nitrite, chromate, dichromate and permanganate salts (e.g., sodium nitrite, potassium chromate, sodium dichromate, potassium permanganate)  \n- Heavy\u2011metal oxides with strong oxidizing ability (e.g., manganese(VII) oxide, lead dioxide, manganese dioxide)  \n- Fluorine\u2011containing oxidizers (e.g., fluorine gas, chlorine trifluoride)  \n- High\u2011energy oxidizing gases (e.g., ozone, hydrogen peroxide vapor)  \n- Nitrogen oxides in concentrated form (e.g., dinitrogen tetroxide, nitrogen dioxide)  \n- Hypergolic fuels and oxidizers (e.g., hydrazine with nitrogen tetroxide)  \n- Reactive metal powders when mixed with oxidizers (e.g., finely divided aluminum, magnesium, titanium)  \n- Organic nitrates and nitro compounds (e.g., nitroglycerin, nitrocellulose, TNT)  \n- Explosive oxidizers (e.g., picric acid, lead azide, mercury fulminate)"
+      },
+      "strict_correct": {
+        "baseline_rlm": false,
+        "baseline_rsa_long_context": false,
+        "combined": false
+      }
+    },
+    {
+      "id": "s_niah_real_long_90pct",
+      "question": "Which district in Fresno is known as the center for the heavy metal community?",
+      "answer": "Tower District",
+      "predictions": {
+        "baseline_rlm": "[ERROR: no answer produced]",
+        "baseline_rsa_long_context": "[ERROR: no answer produced]",
+        "combined": "```repl\n# Locate the passage that answers the question\nanswer_passage = \"\"\nfor line in context.splitlines():\n    if \"Fresno\" in line and \"heavy metal\" in line.lower():\n        answer_passage = line\n        break\n\nprint(\"Answer passage found:\", answer_passage)\n\n# Use llm_query to verify and extract the concise answer\nverification = llm_query(\n    f\"\"\"Question: Which district in Fresno is known as the center for the heavy metal community?\n\nContext passage: {answer_passage}\n\nProvide only the district name as the answer.\"\"\"\n)\n\nprint(\"Verification result:\", verification)\n\n# Set final answer\nanswer[\"content\"] = verification.strip()\nanswer[\"ready\"] = True\n```"
+      },
+      "strict_correct": {
+        "baseline_rlm": false,
+        "baseline_rsa_long_context": false,
+        "combined": false
+      }
+    },
+    {
+      "id": "s_niah_real_long_25pct",
+      "question": "What percentage was the increase of agricultural products in 2003-04?",
+      "answer": "17%",
+      "predictions": {
+        "baseline_rlm": "I cannot provide a final answer because no specific question was supplied. Please provide the question you would like answered from the context.",
+        "baseline_rsa_long_context": "[ERROR: no answer produced]",
+        "combined": ""
+      },
+      "strict_correct": {
+        "baseline_rlm": false,
+        "baseline_rsa_long_context": false,
+        "combined": false
+      }
+    },
+    {
+      "id": "s_niah_real_long_75pct",
+      "question": "In what year was Wisconsin v. Yoder decided at the Supreme Court?",
+      "answer": "1972",
+      "predictions": {
+        "baseline_rlm": "The passage indicates that the context contains **53,356 characters**.",
+        "baseline_rsa_long_context": "[ERROR: no answer produced]",
+        "combined": "Error: Internal Server Error"
+      },
+      "strict_correct": {
+        "baseline_rlm": false,
+        "baseline_rsa_long_context": false,
+        "combined": false
+      }
+    }
+  ],
+  "source_files": [
+    "results\\metrics\\baseline_rlm_2026-11-14_18-00-41.json",
+    "results\\metrics\\baseline_rsa_long_context_2026-11-14_18-09-03.json",
+    "results\\metrics\\combined_2026-11-14_18-20-24.json"
+  ]
+}

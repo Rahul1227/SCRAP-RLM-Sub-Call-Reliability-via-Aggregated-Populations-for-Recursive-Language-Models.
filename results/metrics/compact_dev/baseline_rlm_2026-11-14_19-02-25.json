@@ -1,0 +1,181 @@
+{
+  "condition": "baseline_rlm",
+  "created_at": "2026-11-14T19:02:48.354025",
+  "run_config": {
+    "benchmark_path": "data/compact_qa_dev.json",
+    "benchmark_sha256": "c8adf7d0c62ba402b2ea03a319a5c2da3f8e2d57acee6358d5863b85e0847da3",
+    "scoring_version": "qa-alias-exact-f1-v1",
+    "max_input_characters": 16000,
+    "allow_cross_provider_fallback": false,
+    "method_version": "evidence-verified-rlm-v2",
+    "verification_protocol": "evidence-verified-rlm-v2",
+    "evidence_max_characters": 8000,
+    "verification_fallback": "budget_checked_full_context",
+    "root_backend": "thesis_fallback",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "max_completion_tokens": 1000,
+    "fallback_backends": [
+      {
+        "label": "active",
+        "model": "openai/gpt-oss-120b"
+      },
+      {
+        "label": "groq-2",
+        "model": "openai/gpt-oss-120b"
+      },
+      {
+        "label": "groq-3",
+        "model": "openai/gpt-oss-120b"
+      }
+    ],
+    "reasoning_effort": "low",
+    "rlm_max_iterations": 4,
+    "rlm_max_depth": 2,
+    "rlm_max_concurrent_subcalls": 1,
+    "population_size": 3,
+    "aggregation_k": 2,
+    "num_rounds": 1,
+    "aggregation_outputs_per_round": 1,
+    "aggregation_temperature": 0.7,
+    "aggregation_seed": 7,
+    "consensus_guard_min_votes": 2
+  },
+  "summary": {
+    "num_examples": 3,
+    "accuracy": 0.6666666666666666,
+    "failure_rate": 0.3333333333333333,
+    "tokens": {
+      "model_usage_summaries": {
+        "openai/gpt-oss-120b": {
+          "total_calls": 3,
+          "total_input_tokens": 1412,
+          "total_output_tokens": 318
+        },
+        "openai/gpt-oss-120b:direct-subcall": {
+          "total_calls": 2,
+          "total_input_tokens": 291,
+          "total_output_tokens": 43
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "compact_dev_01",
+      "question": "What is it called when people in society rebel against laws they think are unfair?",
+      "answer": "Civil disobedience",
+      "prediction": "Civil disobedience",
+      "extracted_answer": "Civil disobedience",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "context_words": 585,
+      "source_title": "Civil_disobedience",
+      "source": "SQuAD v1.1 dev",
+      "task_type": "compact_qa",
+      "answer_aliases": [
+        "Civil disobedience"
+      ],
+      "split": "dev",
+      "benchmark_version": "compact-squad-v1",
+      "context_sha256": "97c6c1f70068d83941629a478349fe0476225a76950153186cd5b7a4a89d17f2",
+      "source_qa_id": "57271c235951b619008f860b",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "Civil disobedience",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 15.531000000002678,
+      "rlm_recorded_subcalls": 1,
+      "verification_protocol": "evidence-verified-rlm-v2",
+      "verification_attempts": 1,
+      "rlm_subcalls": 1,
+      "root_verification_used": true,
+      "full_context_fallback": false,
+      "evidence_selection_source": "rlm_selected_passage",
+      "evidence_characters": 18,
+      "selected_passages": [
+        "Civil disobedience"
+      ],
+      "verification_error": null
+    },
+    {
+      "id": "compact_dev_02",
+      "question": "What individual is the school named after?",
+      "answer": "John Harvard",
+      "prediction": "[ERROR: no answer produced]",
+      "extracted_answer": "[ERROR: no answer produced]",
+      "correct": false,
+      "extraction_failed": false,
+      "match_type": "none",
+      "execution_failed": true,
+      "context_words": 541,
+      "source_title": "Harvard_University",
+      "source": "SQuAD v1.1 dev",
+      "task_type": "compact_qa",
+      "answer_aliases": [
+        "John Harvard"
+      ],
+      "split": "dev",
+      "benchmark_version": "compact-squad-v1",
+      "context_sha256": "f6a46e0d9a548ba8d291dd75fff96d287b113e122b7724a1847b4cadb2616d22",
+      "source_qa_id": "5727aa413acd2414000de921",
+      "strict_correct": false,
+      "token_f1": 0.0,
+      "strict_extracted_answer": "",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 0.030999999999039574,
+      "error_type": "UnicodeEncodeError",
+      "error_message": "'charmap' codec can't encode characters in position 356-357: character maps to <undefined>",
+      "verification_protocol": "evidence-verified-rlm-v2",
+      "verification_attempts": 0,
+      "rlm_subcalls": 0,
+      "root_verification_used": false,
+      "full_context_fallback": false,
+      "evidence_selection_source": "rlm_selected_passage",
+      "evidence_characters": 0,
+      "selected_passages": [],
+      "verification_error": null
+    },
+    {
+      "id": "compact_dev_03",
+      "question": "What is the process of constructing a building or infrastructure?",
+      "answer": "Construction",
+      "prediction": "Building construction.",
+      "extracted_answer": "Building construction.",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "contains",
+      "execution_failed": false,
+      "context_words": 479,
+      "source_title": "Construction",
+      "source": "SQuAD v1.1 dev",
+      "task_type": "compact_qa",
+      "answer_aliases": [
+        "Construction"
+      ],
+      "split": "dev",
+      "benchmark_version": "compact-squad-v1",
+      "context_sha256": "4f52ca9c2ab751dbf0252972c349c37ae0e23fe02456c6648f8b05bbf5b5fdbc",
+      "source_qa_id": "57273a465951b619008f86ff",
+      "strict_correct": false,
+      "token_f1": 0.6666666666666666,
+      "strict_extracted_answer": "Building construction.",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 7.577999999997701,
+      "rlm_recorded_subcalls": 1,
+      "verification_protocol": "evidence-verified-rlm-v2",
+      "verification_attempts": 1,
+      "rlm_subcalls": 1,
+      "root_verification_used": true,
+      "full_context_fallback": false,
+      "evidence_selection_source": "rlm_selected_passage",
+      "evidence_characters": 103,
+      "selected_passages": [
+        "Building construction is the process of adding structure to real property or construction of buildings."
+      ],
+      "verification_error": null
+    }
+  ]
+}

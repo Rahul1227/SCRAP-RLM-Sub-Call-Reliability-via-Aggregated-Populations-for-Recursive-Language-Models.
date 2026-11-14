@@ -7,6 +7,8 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+results/graphs/.matplotlib/
+results/graphs/**/.matplotlib/
 .venv/
 venv/
 

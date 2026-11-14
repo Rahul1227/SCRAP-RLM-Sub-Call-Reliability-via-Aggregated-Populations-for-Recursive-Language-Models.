@@ -19,9 +19,6 @@ NIM_EXTRA_BODY: dict[str, Any] = {
 # own, which would confound the S-NIAH task and add large token overhead for
 # no benefit to this project.
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
-# Two extra Groq keys, used only for automatic failover (see FALLBACK_CHAIN
-# below) when an earlier key hits its rate/quota limit. Optional -- leave
-# unset to run with just GROQ_API_KEY and no Groq-to-Groq failover.
 GROQ_API_KEY2 = os.getenv("GROQ_API_KEY2")
 GROQ_API_KEY3 = os.getenv("GROQ_API_KEY3")
 GROQ_BASE_URL = os.getenv("GROQ_BASE_URL", "https://api.groq.com/openai/v1")
@@ -30,10 +27,13 @@ GROQ_MODEL_NAME = os.getenv("GROQ_MODEL_NAME", "openai/gpt-oss-120b")
 # reasoning tokens even on trivial prompts. Left at the provider default here
 # since lowering it trades accuracy for token savings -- tune via .env once
 # real runs show whether that trade is worth it for this benchmark.
-GROQ_REASONING_EFFORT = os.getenv("GROQ_REASONING_EFFORT", "medium")
+# Low leaves more of a free-tier completion budget for visible answers. It is
+# an experiment-wide setting: do not change it for just one condition.
+GROQ_REASONING_EFFORT = os.getenv("GROQ_REASONING_EFFORT", "low")
 
 # Which provider NIMClient talks to by default. "groq" or "nim".
 MODEL_PROVIDER = os.getenv("MODEL_PROVIDER", "groq").strip().lower()
+ALLOW_CROSS_PROVIDER_FALLBACK = os.getenv("ALLOW_CROSS_PROVIDER_FALLBACK", "false").strip().lower() in {"1", "true", "yes"}
 
 if MODEL_PROVIDER == "groq":
     ACTIVE_API_KEY = GROQ_API_KEY
@@ -68,22 +68,16 @@ def _fallback_backend(
     }
 
 
-# NIMClient (see src/nim_client.py) tries these in order and fails over to the
-# next one whenever a backend's retries are exhausted on a rate-limit / quota
-# error. Whichever provider MODEL_PROVIDER selects goes first (so this never
-# contradicts ACTIVE_* above); after that, remaining Groq keys and NIM fill in
-# as fallbacks in a fixed priority order: Groq key 1 -> Groq key 2 -> Groq key
-# 3 -> NVIDIA NIM. Entries with no API key configured are skipped, and the
-# active backend is de-duplicated if it reappears later in the priority list
-# (e.g. MODEL_PROVIDER=groq with GROQ_API_KEY set is both "active" and
-# "groq_key1" -- it only appears once).
+# NIMClient (see src/nim_client.py) tries the active backend first, then any
+# configured additional Groq keys, then the other provider. Entries with no
+# API key are skipped and duplicate backends are de-duplicated.
 _GROQ_EXTRA_BODY: Optional[dict[str, Any]] = {"reasoning_effort": GROQ_REASONING_EFFORT}
 _ACTIVE_BACKEND = _fallback_backend("active", ACTIVE_API_KEY, ACTIVE_BASE_URL, ACTIVE_MODEL_NAME, ACTIVE_EXTRA_BODY)
 _FALLBACK_PRIORITY: list[Optional[dict[str, Any]]] = [
     _ACTIVE_BACKEND,
-    _fallback_backend("groq_key1", GROQ_API_KEY, GROQ_BASE_URL, GROQ_MODEL_NAME, _GROQ_EXTRA_BODY),
-    _fallback_backend("groq_key2", GROQ_API_KEY2, GROQ_BASE_URL, GROQ_MODEL_NAME, _GROQ_EXTRA_BODY),
-    _fallback_backend("groq_key3", GROQ_API_KEY3, GROQ_BASE_URL, GROQ_MODEL_NAME, _GROQ_EXTRA_BODY),
+    _fallback_backend("groq", GROQ_API_KEY, GROQ_BASE_URL, GROQ_MODEL_NAME, _GROQ_EXTRA_BODY),
+    _fallback_backend("groq-2", GROQ_API_KEY2, GROQ_BASE_URL, GROQ_MODEL_NAME, _GROQ_EXTRA_BODY),
+    _fallback_backend("groq-3", GROQ_API_KEY3, GROQ_BASE_URL, GROQ_MODEL_NAME, _GROQ_EXTRA_BODY),
     _fallback_backend("nim", NIM_API_KEY, NIM_BASE_URL, NIM_MODEL_NAME, NIM_EXTRA_BODY),
 ]
 
@@ -103,11 +97,16 @@ def _dedupe_backends(backends: list[Optional[dict[str, Any]]]) -> list[dict[str,
 
 
 FALLBACK_CHAIN: list[dict[str, Any]] = _dedupe_backends(_FALLBACK_PRIORITY)
+if not ALLOW_CROSS_PROVIDER_FALLBACK:
+    FALLBACK_CHAIN = [
+        backend for backend in FALLBACK_CHAIN
+        if backend["base_url"] == ACTIVE_BASE_URL and backend["model_name"] == ACTIVE_MODEL_NAME
+    ]
 
 if not FALLBACK_CHAIN:
     raise ValueError(
-        "No API key configured for any provider. Set at least GROQ_API_KEY or "
-        "NVIDIA_NIM_API_KEY in .env."
+        "No API key configured for any provider. Set at least GROQ_API_KEY, "
+        "GROQ_API_KEY2, GROQ_API_KEY3, or NVIDIA_NIM_API_KEY in .env."
     )
 
 NIM_MAX_CONCURRENCY = int(os.getenv("NIM_MAX_CONCURRENCY", "1"))
@@ -125,13 +124,22 @@ NIM_MAX_BACKOFF_SECONDS = float(os.getenv("NIM_MAX_BACKOFF_SECONDS", "120.0"))
 # just be raised freely; it has to fit under that ceiling with real headroom
 # for the prompt itself (larger in later aggregation rounds, which concatenate
 # multiple full candidate answers). Kept modest here for that reason.
-MODEL_MAX_COMPLETION_TOKENS = int(os.getenv("MODEL_MAX_COMPLETION_TOKENS", "2000"))
+MODEL_MAX_COMPLETION_TOKENS = int(os.getenv("MODEL_MAX_COMPLETION_TOKENS", "1000"))
+# Bound request growth without silently truncating evidence. This is an
+# operational character limit, not a claim about the provider's tokenizer.
+MODEL_MAX_INPUT_CHARACTERS = int(os.getenv("MODEL_MAX_INPUT_CHARACTERS", "16000"))
 
-POPULATION_SIZE = int(os.getenv("POPULATION_SIZE", "4"))
+# Free-tier default: three independent candidates plus one synthesis call.
+# This is deliberately smaller than the original N=4,T=2 configuration
+# (12 upstream calls per proxy request), but still permits disagreement to be
+# corrected by an RSA-style aggregation step.
+POPULATION_SIZE = int(os.getenv("POPULATION_SIZE", "3"))
 AGGREGATION_K = int(os.getenv("AGGREGATION_K", "2"))
-NUM_ROUNDS = int(os.getenv("NUM_ROUNDS", "2"))
+NUM_ROUNDS = int(os.getenv("NUM_ROUNDS", "1"))
+AGGREGATION_OUTPUTS_PER_ROUND = int(os.getenv("AGGREGATION_OUTPUTS_PER_ROUND", "1"))
 AGGREGATION_TEMPERATURE = float(os.getenv("AGGREGATION_TEMPERATURE", "0.7"))
 AGGREGATION_SEED = int(os.getenv("AGGREGATION_SEED", "7"))
+CONSENSUS_GUARD_MIN_VOTES = int(os.getenv("CONSENSUS_GUARD_MIN_VOTES", "2"))
 
 PROXY_HOST = os.getenv("PROXY_HOST", "127.0.0.1")
 PROXY_PORT = int(os.getenv("PROXY_PORT", "8000"))

@@ -1,0 +1,201 @@
+{
+  "condition": "baseline_rsa_long_context",
+  "created_at": "2026-09-11T12:51:34.283502",
+  "run_config": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "reasoning_effort": "low",
+    "population_size": 3,
+    "aggregation_k": 2,
+    "num_rounds": 1,
+    "aggregation_outputs_per_round": 1,
+    "aggregation_temperature": 0.7,
+    "aggregation_seed": 7,
+    "benchmark": "long_context"
+  },
+  "summary": {
+    "num_examples": 7,
+    "accuracy": 0.5714285714285714,
+    "failure_rate": 0.0,
+    "tokens": {
+      "model_usage_summaries": {
+        "aggregator_proxy_accounting_pending": {
+          "total_calls": 16,
+          "total_input_tokens": 44,
+          "total_output_tokens": 44
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "s_niah_real_short_10pct",
+      "question": "When did the Warsaw Uprising begin?",
+      "answer": "August 1944",
+      "prediction": "August\u202f1944.",
+      "extracted_answer": "August\u202f1944.",
+      "correct": true,
+      "extraction_failed": false,
+      "context_words": 916,
+      "needle_depth_fraction": 0.1,
+      "source_title": "Warsaw",
+      "task_type": "long_context",
+      "elapsed_seconds": 393.5779999999995,
+      "num_calls": 4,
+      "initial_candidates": [
+        "August\u202f1944.",
+        "August\u202f1944.",
+        "August\u202f1944."
+      ],
+      "rounds": [
+        [
+          "August\u202f1944."
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "single_shot_answer": "August\u202f1944.",
+      "single_shot_correct": true,
+      "initial_majority_answer": "August\u202f1944.",
+      "initial_majority_correct": true,
+      "match_type": "exact"
+    },
+    {
+      "id": "s_niah_real_short_50pct",
+      "question": "What position does Von Miller play?",
+      "answer": "linebacker",
+      "prediction": "Linebacker.",
+      "extracted_answer": "Linebacker.",
+      "correct": true,
+      "extraction_failed": false,
+      "context_words": 861,
+      "needle_depth_fraction": 0.5,
+      "source_title": "Super_Bowl_50",
+      "task_type": "long_context",
+      "elapsed_seconds": 20.01599999999962,
+      "num_calls": 4,
+      "initial_candidates": [
+        "Linebacker.",
+        "Linebacker.",
+        "Linebacker."
+      ],
+      "rounds": [
+        [
+          "Linebacker"
+        ]
+      ],
+      "selection_source": "initial_majority_guard",
+      "single_shot_answer": "Linebacker.",
+      "single_shot_correct": true,
+      "initial_majority_answer": "Linebacker.",
+      "initial_majority_correct": true,
+      "match_type": "exact"
+    },
+    {
+      "id": "s_niah_real_medium_10pct",
+      "question": "What is the process of turning CO2 into organic molecules called?",
+      "answer": "the Calvin cycle",
+      "prediction": "Calvin cycle.",
+      "extracted_answer": "Calvin cycle.",
+      "correct": true,
+      "extraction_failed": false,
+      "context_words": 3103,
+      "needle_depth_fraction": 0.1,
+      "source_title": "Chloroplast",
+      "task_type": "long_context",
+      "elapsed_seconds": 91.26500000000124,
+      "num_calls": 4,
+      "initial_candidates": [
+        "Calvin cycle.",
+        "Calvin cycle.",
+        "Calvin cycle."
+      ],
+      "rounds": [
+        [
+          "Calvin cycle."
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "single_shot_answer": "Calvin cycle.",
+      "single_shot_correct": true,
+      "initial_majority_answer": "Calvin cycle.",
+      "initial_majority_correct": true,
+      "match_type": "exact"
+    },
+    {
+      "id": "s_niah_real_medium_50pct",
+      "question": "What is considered the epitome of the Rhine romanticism? ",
+      "answer": "Middle Rhine Valley",
+      "prediction": "The Middle Rhine Valley.",
+      "extracted_answer": "The Middle Rhine Valley.",
+      "correct": true,
+      "extraction_failed": false,
+      "context_words": 3072,
+      "needle_depth_fraction": 0.5,
+      "source_title": "Rhine",
+      "task_type": "long_context",
+      "elapsed_seconds": 118.65599999999904,
+      "num_calls": 4,
+      "initial_candidates": [
+        "The Middle Rhine Valley.",
+        "The Middle Rhine Valley.",
+        "The Middle Rhine Valley is regarded as the epitome of Rhine romanticism."
+      ],
+      "rounds": [
+        [
+          "The Middle Rhine Valley."
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "single_shot_answer": "The Middle Rhine Valley.",
+      "single_shot_correct": true,
+      "initial_majority_answer": "The Middle Rhine Valley.",
+      "initial_majority_correct": true,
+      "match_type": "exact"
+    },
+    {
+      "id": "s_niah_real_long_10pct",
+      "question": "When was the Parental Leave directive created?",
+      "answer": "1996",
+      "prediction": "[ERROR: no answer produced]",
+      "extracted_answer": "[ERROR: no answer produced]",
+      "correct": false,
+      "extraction_failed": false,
+      "context_words": 8078,
+      "needle_depth_fraction": 0.1,
+      "source_title": "European_Union_law",
+      "task_type": "long_context",
+      "elapsed_seconds": 10.04700000000048,
+      "match_type": "none"
+    },
+    {
+      "id": "s_niah_real_long_50pct",
+      "question": "What other sources of high oxidative potential can add to a fire?",
+      "answer": "compounds of oxygen",
+      "prediction": "[ERROR: no answer produced]",
+      "extracted_answer": "[ERROR: no answer produced]",
+      "correct": false,
+      "extraction_failed": false,
+      "context_words": 8110,
+      "needle_depth_fraction": 0.5,
+      "source_title": "Oxygen",
+      "task_type": "long_context",
+      "elapsed_seconds": 14.968999999999141,
+      "match_type": "none"
+    },
+    {
+      "id": "s_niah_real_long_25pct",
+      "question": "What percentage was the increase of agricultural products in 2003-04?",
+      "answer": "17%",
+      "prediction": "[ERROR: no answer produced]",
+      "extracted_answer": "[ERROR: no answer produced]",
+      "correct": false,
+      "extraction_failed": false,
+      "context_words": 8087,
+      "needle_depth_fraction": 0.25,
+      "source_title": "Victoria_(Australia)",
+      "task_type": "long_context",
+      "elapsed_seconds": 15.0,
+      "match_type": "none"
+    }
+  ]
+}

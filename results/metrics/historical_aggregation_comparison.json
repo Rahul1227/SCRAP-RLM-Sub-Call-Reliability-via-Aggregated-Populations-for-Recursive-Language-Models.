@@ -1,0 +1,46 @@
+{
+  "condition": "baseline_rsa_long_context",
+  "run_config": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "reasoning_effort": "low",
+    "population_size": 3,
+    "aggregation_k": 2,
+    "num_rounds": 1,
+    "aggregation_outputs_per_round": 1,
+    "aggregation_temperature": 0.7,
+    "aggregation_seed": 7,
+    "benchmark": "long_context"
+  },
+  "num_examples": 11,
+  "examples_without_completed_trace": 5,
+  "metrics": {
+    "single_shot": {
+      "strict_exact_match": 0.36363636363636365,
+      "token_f1": 0.4303030303030303
+    },
+    "initial_majority": {
+      "strict_exact_match": 0.45454545454545453,
+      "token_f1": 0.49090909090909096
+    },
+    "final": {
+      "strict_exact_match": 0.45454545454545453,
+      "token_f1": 0.49090909090909096
+    }
+  },
+  "final_vs_single_shot": {
+    "wins": 1,
+    "losses": 0,
+    "ties": 10,
+    "accuracy_delta": 0.09090909090909091,
+    "paired_exact_p_value_two_sided": 1.0
+  },
+  "final_vs_initial_majority": {
+    "wins": 0,
+    "losses": 0,
+    "ties": 11,
+    "accuracy_delta": 0.0,
+    "paired_exact_p_value_two_sided": 1.0
+  },
+  "interpretation": "Paired controls share the initial candidate population. Missing failed traces count as failures for every method; these cannot measure a standalone one-shot service. Strict EM and token F1 are separate; substring containment is not correctness. This does not establish superiority over RLM or on other tasks."
+}

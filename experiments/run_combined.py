@@ -1,9 +1,12 @@
+import hashlib
 import json
 import sys
 import time
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Optional
+
+import requests
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
@@ -18,11 +21,12 @@ def main() -> None:
     require_rlm_runtime()
     add_rlm_to_path()
 
-    from rlm import RLM
     from rlm.logger import RLMLogger
+    from src.verification_protocol import VerificationProtocol, VerifiedRLM
 
     examples = load_long_context_examples()
     confirm_or_exit_rlm_run("combined", len(examples))
+    reset_proxy_metrics()
 
     logger = RLMLogger(log_dir=config.RESULTS_LOG_DIR, file_name="combined_rlm_proxy")
     predictions: list[str] = []
@@ -33,30 +37,55 @@ def main() -> None:
 
     for i, example in enumerate(examples, start=1):
         print(f"\nExample {i}/{len(examples)}: {example['id']}")
-        rlm = RLM(
-            backend="openai",
+        protocol = VerificationProtocol(example["question"], example["context"])
+        rlm = VerifiedRLM(
+            protocol=protocol,
+            backend="thesis_fallback",
             backend_kwargs=root_backend_kwargs(),
             other_backends=["openai"],
             other_backend_kwargs=[proxy_backend_kwargs()],
-            environment="local",
             max_depth=config.RLM_MAX_DEPTH,
             max_iterations=config.RLM_MAX_ITERATIONS,
             max_concurrent_subcalls=config.RLM_MAX_CONCURRENT_SUBCALLS,
+            sub_sampling_args=subcall_sampling_args(),
+            custom_system_prompt=verification_system_prompt(),
+            orchestrator=False,
             logger=logger,
             verbose=True,
         )
 
         started = time.monotonic()
         try:
-            result = rlm.completion(build_prompt(example))
+            result = rlm.completion(build_prompt(example), root_prompt=build_root_prompt(example))
             predictions.append(result.response)
             usages.append(result.usage_summary.to_dict())
-            extra_fields.append({"elapsed_seconds": time.monotonic() - started})
+            extra_fields.append(
+                {
+                    "elapsed_seconds": time.monotonic() - started,
+                    "rlm_recorded_subcalls": count_recorded_subcalls(result.metadata),
+                    **protocol.audit(),
+                    **proxy_metrics(),
+                }
+            )
         except Exception as exc:
-            print(f"  FAILED: {exc}")
+            print(f"  FAILED: {type(exc).__name__}: {exc}")
             predictions.append(ERROR_PLACEHOLDER)
             usages.append({"model_usage_summaries": {}})
-            extra_fields.append({"elapsed_seconds": time.monotonic() - started})
+            extra_fields.append(
+                {
+                    "elapsed_seconds": time.monotonic() - started,
+                    # Persisted, not just printed -- a crash message that only
+                    # goes to stdout is lost the moment the terminal scrolls or
+                    # the run is unattended. This is exactly what happened on
+                    # the 2026-09-11 12:55 combined run: every example failed
+                    # with proxy_requests staying at 0, and there was no saved
+                    # record of why.
+                    "error_type": type(exc).__name__,
+                    "error_message": str(exc),
+                    **protocol.audit(),
+                    **proxy_metrics(),
+                }
+            )
 
         # Save after every example, not just at the end -- RLM runs are the
         # most expensive per example, so a crash on example N shouldn't cost
@@ -71,25 +100,66 @@ def main() -> None:
 
 def build_rlm_run_config() -> dict[str, Any]:
     return {
+        **benchmark_run_metadata(),
+        "method_version": "evidence-verified-rlm-v2",
+        "verification_protocol": "evidence-verified-rlm-v2",
+        "evidence_max_characters": 8000,
+        "verification_fallback": "budget_checked_full_context",
+        "evidence_policy": "full_context_when_budget_fits",
+        "root_temperature": 0.0,
+        "compact_root_action": "verify_context_without_initial_exploration",
+        "root_backend": "thesis_fallback",
         "provider": config.MODEL_PROVIDER,
         "model": config.ACTIVE_MODEL_NAME,
+        "max_completion_tokens": config.MODEL_MAX_COMPLETION_TOKENS,
+        "max_input_characters": config.MODEL_MAX_INPUT_CHARACTERS,
+        "allow_cross_provider_fallback": config.ALLOW_CROSS_PROVIDER_FALLBACK,
+        "fallback_backends": [
+            {"label": backend["label"], "model": backend["model_name"]}
+            for backend in config.FALLBACK_CHAIN
+        ],
         "reasoning_effort": config.ACTIVE_EXTRA_BODY.get("reasoning_effort")
         if config.ACTIVE_EXTRA_BODY
         else None,
         "rlm_max_iterations": config.RLM_MAX_ITERATIONS,
         "rlm_max_depth": config.RLM_MAX_DEPTH,
         "rlm_max_concurrent_subcalls": config.RLM_MAX_CONCURRENT_SUBCALLS,
+        "population_size": config.POPULATION_SIZE,
+        "aggregation_k": config.AGGREGATION_K,
+        "num_rounds": config.NUM_ROUNDS,
+        "aggregation_outputs_per_round": config.AGGREGATION_OUTPUTS_PER_ROUND,
+        "aggregation_temperature": config.AGGREGATION_TEMPERATURE,
+        "aggregation_seed": config.AGGREGATION_SEED,
+        "consensus_guard_min_votes": config.CONSENSUS_GUARD_MIN_VOTES,
+    }
+
+
+def benchmark_run_metadata() -> dict[str, Any]:
+    from src.qa_metrics import SCORING_VERSION
+
+    return {
+        "benchmark_path": config.SNIAH_BENCHMARK_PATH,
+        "benchmark_sha256": hashlib.sha256(Path(config.SNIAH_BENCHMARK_PATH).read_bytes()).hexdigest(),
+        "scoring_version": SCORING_VERSION,
+        "max_input_characters": config.MODEL_MAX_INPUT_CHARACTERS,
+        "allow_cross_provider_fallback": config.ALLOW_CROSS_PROVIDER_FALLBACK,
     }
 
 
 def require_rlm_runtime() -> None:
     if sys.version_info < (3, 11):
         raise RuntimeError("RLM requires Python 3.11 or newer in this cloned version.")
+    # Support Rich's Unicode output when Windows redirects stdout as cp1252.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
 
 
 def add_rlm_to_path() -> None:
     rlm_path = Path(__file__).resolve().parents[1] / "rlm"
     sys.path.insert(0, str(rlm_path))
+    from src.rlm_client import register_fallback_backend
+
+    register_fallback_backend()
 
 
 def load_long_context_examples() -> list[dict[str, Any]]:
@@ -124,11 +194,21 @@ def confirm_or_exit_rlm_run(condition: str, num_examples: int) -> None:
     """RLM's own recursive sub-calls make the exact call count unknowable ahead of
     time, so this only gives a conservative lower bound (root call + at least one
     sub-call per example) and asks for explicit opt-in past the PLAN.md threshold."""
-    lower_bound_estimate = num_examples * 2
+    # The protocol requires one depth-1 verification call. In the combined
+    # condition that one proxy request expands to N + outputs_per_round*T
+    # upstream calls; in the direct-RLM baseline it remains one call.
+    if condition == "combined":
+        verification_calls = config.POPULATION_SIZE + (
+            config.AGGREGATION_OUTPUTS_PER_ROUND * config.NUM_ROUNDS
+        )
+    else:
+        verification_calls = 1
+    lower_bound_estimate = num_examples * (1 + verification_calls)
     print(
         f"[{condition}] Running RLM over {num_examples} example(s). "
-        f"At least ~{lower_bound_estimate} {config.MODEL_PROVIDER} calls expected; RLM's own "
-        "recursion may add more depending on how many sub-calls it issues per example."
+        f"At least ~{lower_bound_estimate} {config.MODEL_PROVIDER} calls expected under "
+        f"the required verification protocol (1 root + {verification_calls} verification calls per "
+        "example); extra RLM iterations may add more."
     )
     _enforce_confirmation(condition, lower_bound_estimate)
 
@@ -136,7 +216,9 @@ def confirm_or_exit_rlm_run(condition: str, num_examples: int) -> None:
 def confirm_or_exit_aggregator_run(condition: str, num_examples: int) -> None:
     """The aggregator's call count is deterministic: N initial candidates plus
     N calls per aggregation round, times T rounds, per example."""
-    calls_per_example = config.POPULATION_SIZE * (1 + config.NUM_ROUNDS)
+    calls_per_example = config.POPULATION_SIZE + (
+        config.AGGREGATION_OUTPUTS_PER_ROUND * config.NUM_ROUNDS
+    )
     estimate = calls_per_example * num_examples
     print(
         f"[{condition}] Running the aggregator over {num_examples} example(s) at "
@@ -158,13 +240,10 @@ def _enforce_confirmation(condition: str, estimate: int) -> None:
 
 
 def root_backend_kwargs() -> dict[str, Any]:
-    """Kwargs for RLM's root call, which always goes straight to the active
-    provider (Groq by default, or NIM if MODEL_PROVIDER=nim in .env)."""
+    """Route root and mirrored baseline sub-calls through the same failover chain."""
     return {
-        "base_url": config.ACTIVE_BASE_URL,
-        "api_key": config.ACTIVE_API_KEY,
         "model_name": config.ACTIVE_MODEL_NAME,
-        "sampling_args": {"extra_body": config.ACTIVE_EXTRA_BODY},
+        "sampling_args": {"max_completion_tokens": config.MODEL_MAX_COMPLETION_TOKENS, "temperature": 0.0},
     }
 
 
@@ -172,6 +251,7 @@ def proxy_backend_kwargs() -> dict[str, Any]:
     return {
         "base_url": config.PROXY_BASE_URL,
         "api_key": config.PROXY_API_KEY,
+        "max_retries": 0,
         # Distinct from the root model name so RLM's own usage tracking
         # separates direct root-model calls from proxy-aggregated sub-calls in
         # result.usage_summary -- purely a label for that purpose. The proxy
@@ -181,13 +261,118 @@ def proxy_backend_kwargs() -> dict[str, Any]:
     }
 
 
+def direct_subcall_backend_kwargs() -> dict[str, Any]:
+    """Keep root and direct sub-call usage distinct in RLM's dictionary merge."""
+    return {
+        **root_backend_kwargs(),
+        "model_name": f"{config.ACTIVE_MODEL_NAME}-direct-subcall",
+        "usage_namespace": ":direct-subcall",
+    }
+
+
+def subcall_sampling_args() -> dict[str, float]:
+    """Match direct-RLM sub-call sampling to RSA candidate sampling."""
+    return {"temperature": config.AGGREGATION_TEMPERATURE}
+
+
+def verification_system_prompt() -> str:
+    """Use the same enforceable retrieval protocol for both RLM conditions."""
+    return (
+        "You are a retrieval orchestrator working in a Python REPL. The variable context "
+        "contains the complete source text. The user question is supplied explicitly in "
+        "the root prompt. Answer that question; never ask the user to provide it again.\n"
+        "The context variable is already available directly. If len(context) <= 8000, "
+        "no initial printing, inspection or exploration is needed. Your first action "
+        "for that compact context must be exactly this executable block:\n"
+        "```repl\nverify(context)\n```\n"
+        "Return executable Python only, inside ```repl blocks. Locate relevant evidence "
+        "with Python string searches or regular expressions. Avoid printing the entire "
+        "context; print only concise relevant snippets if needed.\n"
+        "Prefer verify(context) whenever the complete context fits the 8000-character "
+        "evidence budget. Preserve the full source's relationships and qualifiers; reduce "
+        "evidence only when needed to fit that budget. For longer contexts, call "
+        "verify(passage) with a complete relevant paragraph copied verbatim, or "
+        "verify([passage1, passage2]) for multiple complete paragraphs. Never provide "
+        "an isolated answer word or phrase as evidence. The tool injects the original "
+        "question and returns the final answer. Evidence must total at most 8000 "
+        "characters. "
+        "The environment completes immediately after successful verification. Do not use "
+        "llm_query, llm_query_batched or rlm_query; verification is the only sub-call route. "
+        "Do not invent passages, answer from memory, or rewrite the verifier's answer."
+    )
+
+
 def build_prompt(example: dict[str, str]) -> str:
-    """For long-context (S-NIAH) examples: context plus question."""
+    """Keep the source context separate from the always-visible question."""
+    return example["context"]
+
+
+def build_root_prompt(example: dict[str, str]) -> str:
+    return (
+        f"Question: {example['question']}\n"
+        "The complete context is already in the REPL variable context. If len(context) "
+        "<= 8000, your first action is ```repl\nverify(context)\n``` without initial "
+        "printing or exploration. "
+        "Find the evidence in the REPL context and call verify(passage). "
+        "Prefer verify(context) if len(context) <= 8000; reduce the source only when "
+        "necessary for that evidence budget, preserving complete relevant paragraphs. "
+        "Never pass an isolated answer span. Use only source evidence and preserve "
+        "the requested specificity, date or quantity."
+    )
+
+
+def build_direct_long_context_prompt(example: dict[str, str]) -> str:
+    """Task text shared with the non-RLM RSA-alone condition."""
     return (
         "Use the context to answer the question. Return only the final answer.\n\n"
         f"Context:\n{example['context']}\n\n"
         f"Question:\n{example['question']}"
     )
+
+
+def proxy_metrics() -> dict[str, Any]:
+    """Read proxy-only work counters after a sequential combined example."""
+    try:
+        response = requests.get(f"{proxy_control_base_url()}/metrics", timeout=5)
+        response.raise_for_status()
+        return {f"proxy_{key}": value for key, value in response.json().items()}
+    except requests.RequestException as exc:
+        # The RLM call has already completed. Preserve that result but make a
+        # missing audit trail explicit instead of inventing proxy usage.
+        return {"proxy_metrics_error": str(exc)}
+
+
+def reset_proxy_metrics() -> None:
+    try:
+        response = requests.post(f"{proxy_control_base_url()}/metrics/reset", timeout=5)
+        response.raise_for_status()
+    except requests.RequestException as exc:
+        raise RuntimeError(
+            f"Combined evaluation needs a running aggregation proxy at {config.PROXY_BASE_URL}. "
+            "Start it with `python -m src.proxy_server` before running this script."
+        ) from exc
+
+
+def proxy_control_base_url() -> str:
+    """Control routes live at the proxy root, not beneath OpenAI's /v1 path."""
+    return config.PROXY_BASE_URL.rstrip("/").removesuffix("/v1")
+
+
+def count_recorded_subcalls(metadata: Optional[dict[str, Any]]) -> int:
+    """Count RLM's recorded llm_query/rlm_query calls from its trajectory."""
+    if not metadata:
+        return 0
+
+    def count_calls(value: Any) -> int:
+        if isinstance(value, dict):
+            nested = sum(count_calls(item) for item in value.values())
+            calls = value.get("rlm_calls")
+            return nested + (len(calls) if isinstance(calls, list) else 0)
+        if isinstance(value, list):
+            return sum(count_calls(item) for item in value)
+        return 0
+
+    return count_calls(metadata.get("iterations", []))
 
 
 def build_prompt_flat(example: dict[str, str]) -> str:
@@ -217,6 +402,12 @@ def build_run_output(
         "source_title",
         "source",
         "task_type",
+        "answer_aliases",
+        "dataset_split",
+        "split",
+        "benchmark_version",
+        "context_sha256",
+        "source_qa_id",
     )
 
     per_example = []
@@ -226,22 +417,31 @@ def build_run_output(
     for idx, (example, prediction) in enumerate(zip(examples, predictions)):
         score = score_answer(prediction, example["answer"])
         correct_count += int(score["correct"])
-        failed_count += int(score["extraction_failed"])
+        execution_failed = prediction == ERROR_PLACEHOLDER or bool(
+            extra_fields and idx < len(extra_fields) and extra_fields[idx].get("error_type")
+        )
+        failed_count += int(score["extraction_failed"] or execution_failed)
         record = {
             "id": example["id"],
             "question": example["question"],
             "answer": example["answer"],
             "prediction": prediction,
             **score,
+            "execution_failed": execution_failed,
         }
         for key in PASSTHROUGH_FIELDS:
             if key in example:
                 record[key] = example[key]
+        if example.get("answer_aliases"):
+            from src.qa_metrics import score_strict_qa
+
+            record.update(score_strict_qa(prediction, example["answer_aliases"]))
         if extra_fields and idx < len(extra_fields) and extra_fields[idx]:
             record.update(extra_fields[idx])
         per_example.append(record)
 
     num_examples = len(examples)
+    proxy_summary = _proxy_summary(extra_fields)
     return {
         "condition": condition,
         "created_at": datetime.now().isoformat(),
@@ -251,9 +451,26 @@ def build_run_output(
             "accuracy": (correct_count / num_examples) if num_examples else 0.0,
             "failure_rate": (failed_count / num_examples) if num_examples else 0.0,
             "tokens": merge_usages(usages),
+            **proxy_summary,
         },
         "examples": per_example,
     }
+
+
+def _proxy_summary(extra_fields: Optional[list[dict[str, Any]]]) -> dict[str, Any]:
+    """Proxy counters are cumulative, so the final successful snapshot is exact."""
+    if not extra_fields:
+        return {}
+    for fields in reversed(extra_fields):
+        if "proxy_requests" in fields:
+            return {
+                "proxy": {
+                    key.removeprefix("proxy_"): value
+                    for key, value in fields.items()
+                    if key.startswith("proxy_")
+                }
+            }
+    return {}
 
 
 def merge_usages(usages: list[dict[str, Any]]) -> dict[str, Any]:

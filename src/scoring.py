@@ -12,21 +12,40 @@ def score_answer(prediction: str, ground_truth: str) -> dict[str, Any]:
             "extracted_answer": prediction.strip(),
             "correct": True,
             "extraction_failed": False,
+            "match_type": "exact",
         }
 
     extracted = extract_answer(prediction, ground_truth)
     actual = normalize_answer(extracted)
 
+    match_type = "none"
     correct = bool(actual) and actual == expected
+    if correct:
+        match_type = "exact"
     if not correct:
         correct = numbers_match(actual, expected)
+        if correct:
+            match_type = "numeric"
     if not correct:
         correct = rsa_math_match(extracted, ground_truth)
+        if correct:
+            match_type = "math_equivalent"
+    if not correct and contains_as_phrase(actual, expected):
+        # Credits an answer that states the gold phrase exactly but wraps it
+        # in extra, still-correct words -- e.g. "1 August 1944" against a gold
+        # answer of "August 1944", or "outside linebacker" against
+        # "linebacker". Plain SQuAD exact-match has no way to credit this; the
+        # official SQuAD metric pairs EM with token-F1 for exactly this reason.
+        # This does not change what counts as extraction failure -- only
+        # whether a successfully extracted, verbose-but-correct answer counts.
+        correct = True
+        match_type = "contains"
 
     return {
         "extracted_answer": extracted,
         "correct": correct,
         "extraction_failed": not bool(actual),
+        "match_type": match_type,
     }
 
 
@@ -114,6 +133,16 @@ def normalize_answer(text: str) -> str:
     text = "".join(ch for ch in text if ch not in punctuation_to_strip)
     text = text.rstrip(".")
     return " ".join(text.split())
+
+
+def contains_as_phrase(haystack: str, needle: str) -> bool:
+    """Word-boundary substring check, both sides already normalize_answer()'d.
+    Guarded against spurious matches: skipped for gold answers under 3
+    characters or purely numeric (where accidental containment is likely and
+    numbers_match already handles the numeric case exactly)."""
+    if not needle or len(needle) < 3 or is_single_number(needle):
+        return False
+    return re.search(rf"(?<!\w){re.escape(needle)}(?!\w)", haystack) is not None
 
 
 def numbers_match(prediction: str, ground_truth: str) -> bool:

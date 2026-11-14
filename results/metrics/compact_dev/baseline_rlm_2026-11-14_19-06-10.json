@@ -1,0 +1,184 @@
+{
+  "condition": "baseline_rlm",
+  "created_at": "2026-11-14T19:06:54.771198",
+  "run_config": {
+    "benchmark_path": "data/compact_qa_dev.json",
+    "benchmark_sha256": "c8adf7d0c62ba402b2ea03a319a5c2da3f8e2d57acee6358d5863b85e0847da3",
+    "scoring_version": "qa-alias-exact-f1-v1",
+    "max_input_characters": 16000,
+    "allow_cross_provider_fallback": false,
+    "method_version": "evidence-verified-rlm-v2",
+    "verification_protocol": "evidence-verified-rlm-v2",
+    "evidence_max_characters": 8000,
+    "verification_fallback": "budget_checked_full_context",
+    "evidence_policy": "full_context_when_budget_fits",
+    "root_backend": "thesis_fallback",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "max_completion_tokens": 1000,
+    "fallback_backends": [
+      {
+        "label": "active",
+        "model": "openai/gpt-oss-120b"
+      },
+      {
+        "label": "groq-2",
+        "model": "openai/gpt-oss-120b"
+      },
+      {
+        "label": "groq-3",
+        "model": "openai/gpt-oss-120b"
+      }
+    ],
+    "reasoning_effort": "low",
+    "rlm_max_iterations": 4,
+    "rlm_max_depth": 2,
+    "rlm_max_concurrent_subcalls": 1,
+    "population_size": 3,
+    "aggregation_k": 2,
+    "num_rounds": 1,
+    "aggregation_outputs_per_round": 1,
+    "aggregation_temperature": 0.7,
+    "aggregation_seed": 7,
+    "consensus_guard_min_votes": 2
+  },
+  "summary": {
+    "num_examples": 3,
+    "accuracy": 0.3333333333333333,
+    "failure_rate": 0.6666666666666666,
+    "tokens": {
+      "model_usage_summaries": {
+        "openai/gpt-oss-120b": {
+          "total_calls": 3,
+          "total_input_tokens": 1859,
+          "total_output_tokens": 183
+        },
+        "openai/gpt-oss-120b:direct-subcall": {
+          "total_calls": 1,
+          "total_input_tokens": 707,
+          "total_output_tokens": 17
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "compact_dev_01",
+      "question": "What is it called when people in society rebel against laws they think are unfair?",
+      "answer": "Civil disobedience",
+      "prediction": "[ERROR: no answer produced]",
+      "extracted_answer": "[ERROR: no answer produced]",
+      "correct": false,
+      "extraction_failed": false,
+      "match_type": "none",
+      "execution_failed": true,
+      "context_words": 585,
+      "source_title": "Civil_disobedience",
+      "source": "SQuAD v1.1 dev",
+      "task_type": "compact_qa",
+      "answer_aliases": [
+        "Civil disobedience"
+      ],
+      "split": "dev",
+      "benchmark_version": "compact-squad-v1",
+      "context_sha256": "97c6c1f70068d83941629a478349fe0476225a76950153186cd5b7a4a89d17f2",
+      "source_qa_id": "57271c235951b619008f860b",
+      "strict_correct": false,
+      "token_f1": 0.0,
+      "strict_extracted_answer": "",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 2.7809999999990396,
+      "error_type": "BadRequestError",
+      "error_message": "Error code: 400 - {'error': {'message': 'Tool choice is none, but model called a tool', 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': '{\"name\": \"repo_browser.open_file\", \"arguments\": {\"path\": \"\", \"line_start\": 1, \"line_end\": 200}}'}}",
+      "verification_protocol": "evidence-verified-rlm-v2",
+      "verification_attempts": 0,
+      "rlm_subcalls": 0,
+      "root_verification_used": false,
+      "full_context_fallback": false,
+      "selected_full_context": false,
+      "evidence_selection_source": "rlm_selected_passage",
+      "evidence_characters": 0,
+      "selected_passages": [],
+      "verification_error": null
+    },
+    {
+      "id": "compact_dev_02",
+      "question": "What individual is the school named after?",
+      "answer": "John Harvard",
+      "prediction": "[ERROR: no answer produced]",
+      "extracted_answer": "[ERROR: no answer produced]",
+      "correct": false,
+      "extraction_failed": false,
+      "match_type": "none",
+      "execution_failed": true,
+      "context_words": 541,
+      "source_title": "Harvard_University",
+      "source": "SQuAD v1.1 dev",
+      "task_type": "compact_qa",
+      "answer_aliases": [
+        "John Harvard"
+      ],
+      "split": "dev",
+      "benchmark_version": "compact-squad-v1",
+      "context_sha256": "f6a46e0d9a548ba8d291dd75fff96d287b113e122b7724a1847b4cadb2616d22",
+      "source_qa_id": "5727aa413acd2414000de921",
+      "strict_correct": false,
+      "token_f1": 0.0,
+      "strict_extracted_answer": "",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 20.75,
+      "error_type": "BadRequestError",
+      "error_message": "Error code: 400 - {'error': {'message': 'Tool choice is none, but model called a tool', 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': '{\"name\": \"repo_browser.open_file\", \"arguments\": {\"path\": \"\", \"line_start\": 1, \"line_end\": 200}}'}}",
+      "verification_protocol": "evidence-verified-rlm-v2",
+      "verification_attempts": 0,
+      "rlm_subcalls": 0,
+      "root_verification_used": false,
+      "full_context_fallback": false,
+      "selected_full_context": false,
+      "evidence_selection_source": "rlm_selected_passage",
+      "evidence_characters": 0,
+      "selected_passages": [],
+      "verification_error": null
+    },
+    {
+      "id": "compact_dev_03",
+      "question": "What is the process of constructing a building or infrastructure?",
+      "answer": "Construction",
+      "prediction": "Construction",
+      "extracted_answer": "Construction",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "context_words": 479,
+      "source_title": "Construction",
+      "source": "SQuAD v1.1 dev",
+      "task_type": "compact_qa",
+      "answer_aliases": [
+        "Construction"
+      ],
+      "split": "dev",
+      "benchmark_version": "compact-squad-v1",
+      "context_sha256": "4f52ca9c2ab751dbf0252972c349c37ae0e23fe02456c6648f8b05bbf5b5fdbc",
+      "source_qa_id": "57273a465951b619008f86ff",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "Construction",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 21.0470000000023,
+      "rlm_recorded_subcalls": 1,
+      "verification_protocol": "evidence-verified-rlm-v2",
+      "verification_attempts": 1,
+      "rlm_subcalls": 1,
+      "root_verification_used": true,
+      "full_context_fallback": false,
+      "selected_full_context": true,
+      "evidence_selection_source": "rlm_selected_passage",
+      "evidence_characters": 3443,
+      "selected_passages": [
+        "Building construction is the process of adding structure to real property or construction of buildings. The majority of building construction jobs are small renovations, such as addition of a room, or renovation of a bathroom. Often, the owner of the property acts as laborer, paymaster, and design team for the entire project. Although building construction projects typically include various common elements, such as design, financial, estimating and legal considerations, many projects of varying sizes reach undesirable end results, such as structural collapse, cost overruns, and/or litigation. For this reason, those with experience in the field make detailed plans and maintain careful oversight during the project to ensure a positive outcome.\n\nLarge-scale construction requires collaboration across multiple disciplines. An architect normally manages the job, and a construction manager, design engineer, construction engineer or project manager supervises it. For the successful execution of a project, effective planning is essential. Those involved with the design and execution of the infrastructure in question must consider zoning requirements, the environmental impact of the job, the successful scheduling, budgeting, construction-site safety, availability and transportation of building materials, logistics, inconvenience to the public caused by construction delays and bidding, etc. The largest construction projects are referred to as megaprojects.\n\nMortgage bankers, accountants, and cost engineers are likely participants in creating an overall plan for the financial management of the building construction project. The presence of the mortgage banker is highly likely, even in relatively small projects since the owner's equity in the property is the most obvious source of funding for a building project. Accountants act to study the expected monetary flow over the life of the project and to monitor the payouts throughout the process. Cost engineers and estimators apply expertise to relate the work and materials involved to a proper valuation. Cost overruns with government projects have occurred when the contractor identified change orders or project changes that increased costs, which are not subject to competition from other firms as they have already been eliminated from consideration after the initial bid.\n\nIn general, there are three sectors of construction: buildings, infrastructure and industrial. Building construction is usually further divided into residential and non-residential (commercial/institutional). Infrastructure is often called heavy/highway, heavy civil or heavy engineering. It includes large public works, dams, bridges, highways, water/wastewater and utility distribution. Industrial includes refineries, process chemical, power generation, mills and manufacturing plants. There are other ways to break the industry into sectors or markets.\n\nConstruction is the process of constructing a building or infrastructure. Construction differs from manufacturing in that manufacturing typically involves mass production of similar items without a designated purchaser, while construction typically takes place on location for a known client. Construction as an industry comprises six to nine percent of the gross domestic product of developed countries. Construction starts with planning,[citation needed] design, and financing and continues until the project is built and ready for use."
+      ],
+      "verification_error": null
+    }
+  ]
+}

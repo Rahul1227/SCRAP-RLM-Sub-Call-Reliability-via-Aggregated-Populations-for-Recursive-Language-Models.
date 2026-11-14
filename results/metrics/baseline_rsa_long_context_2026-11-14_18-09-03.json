@@ -1,0 +1,340 @@
+{
+  "condition": "baseline_rsa_long_context",
+  "created_at": "2026-11-14T18:17:55.126416",
+  "run_config": {
+    "aggregation_method_version": "evidence-consensus-v2",
+    "max_completion_tokens": 1000,
+    "fallback_backends": [
+      {
+        "label": "active",
+        "model": "openai/gpt-oss-120b"
+      },
+      {
+        "label": "groq-2",
+        "model": "openai/gpt-oss-120b"
+      },
+      {
+        "label": "groq-3",
+        "model": "openai/gpt-oss-120b"
+      },
+      {
+        "label": "nim",
+        "model": "minimaxai/minimax-m3"
+      }
+    ],
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "reasoning_effort": "low",
+    "population_size": 3,
+    "aggregation_k": 2,
+    "num_rounds": 1,
+    "aggregation_outputs_per_round": 1,
+    "aggregation_temperature": 0.7,
+    "aggregation_seed": 7,
+    "benchmark": "long_context"
+  },
+  "summary": {
+    "num_examples": 11,
+    "accuracy": 0.45454545454545453,
+    "failure_rate": 0.45454545454545453,
+    "tokens": {
+      "model_usage_summaries": {
+        "aggregator_proxy_accounting_pending": {
+          "total_calls": 24,
+          "total_input_tokens": 63,
+          "total_output_tokens": 63
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "s_niah_real_short_10pct",
+      "question": "When did the Warsaw Uprising begin?",
+      "answer": "August 1944",
+      "prediction": "August\u202f1944.",
+      "extracted_answer": "August\u202f1944.",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "context_words": 916,
+      "needle_depth_fraction": 0.1,
+      "source_title": "Warsaw",
+      "task_type": "long_context",
+      "elapsed_seconds": 17.20299999999952,
+      "num_calls": 4,
+      "initial_candidates": [
+        "August\u202f1944.",
+        "August\u202f1944.",
+        "August\u202f1944."
+      ],
+      "rounds": [
+        [
+          "August\u202f1944."
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "single_shot_answer": "August\u202f1944.",
+      "single_shot_correct": true,
+      "initial_majority_answer": "August\u202f1944.",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "s_niah_real_short_50pct",
+      "question": "What position does Von Miller play?",
+      "answer": "linebacker",
+      "prediction": "Linebacker",
+      "extracted_answer": "Linebacker",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "context_words": 861,
+      "needle_depth_fraction": 0.5,
+      "source_title": "Super_Bowl_50",
+      "task_type": "long_context",
+      "elapsed_seconds": 19.92200000000048,
+      "num_calls": 4,
+      "initial_candidates": [
+        "Linebacker.",
+        "Linebacker.",
+        "Linebacker."
+      ],
+      "rounds": [
+        [
+          "Linebacker"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "single_shot_answer": "Linebacker.",
+      "single_shot_correct": true,
+      "initial_majority_answer": "Linebacker.",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "s_niah_real_short_90pct",
+      "question": "What city is near a major statue of Genghis Khan?",
+      "answer": "Ulaanbaatar",
+      "prediction": "Ulaanbaatar",
+      "extracted_answer": "Ulaanbaatar",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "context_words": 883,
+      "needle_depth_fraction": 0.9,
+      "source_title": "Genghis_Khan",
+      "task_type": "long_context",
+      "elapsed_seconds": 30.09399999999914,
+      "num_calls": 4,
+      "initial_candidates": [
+        "Ulaanbaatar.",
+        "Ulaanbaatar.",
+        "Ulaanbaatar, the capital of Mongolia."
+      ],
+      "rounds": [
+        [
+          "Ulaanbaatar"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "single_shot_answer": "Ulaanbaatar.",
+      "single_shot_correct": true,
+      "initial_majority_answer": "Ulaanbaatar.",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "s_niah_real_medium_10pct",
+      "question": "What is the process of turning CO2 into organic molecules called?",
+      "answer": "the Calvin cycle",
+      "prediction": "Calvin cycle.",
+      "extracted_answer": "Calvin cycle.",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "context_words": 3103,
+      "needle_depth_fraction": 0.1,
+      "source_title": "Chloroplast",
+      "task_type": "long_context",
+      "elapsed_seconds": 123.375,
+      "num_calls": 4,
+      "initial_candidates": [
+        "Calvin cycle.",
+        "Calvin cycle.",
+        "Calvin cycle."
+      ],
+      "rounds": [
+        [
+          "Calvin cycle."
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "single_shot_answer": "Calvin cycle.",
+      "single_shot_correct": true,
+      "initial_majority_answer": "Calvin cycle.",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "s_niah_real_medium_50pct",
+      "question": "What is considered the epitome of the Rhine romanticism? ",
+      "answer": "Middle Rhine Valley",
+      "prediction": "The Middle Rhine Valley.",
+      "extracted_answer": "The Middle Rhine Valley.",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "context_words": 3072,
+      "needle_depth_fraction": 0.5,
+      "source_title": "Rhine",
+      "task_type": "long_context",
+      "elapsed_seconds": 118.01500000000124,
+      "num_calls": 4,
+      "initial_candidates": [
+        "The Middle Rhine Valley.",
+        "The Middle Rhine Valley.",
+        "The Middle Rhine Valley is considered the epitome of Rhine romanticism."
+      ],
+      "rounds": [
+        [
+          "The Middle Rhine Valley."
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "single_shot_answer": "The Middle Rhine Valley.",
+      "single_shot_correct": true,
+      "initial_majority_answer": "The Middle Rhine Valley.",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "s_niah_real_medium_90pct",
+      "question": "Within the 30 days how many digiboxes had been sold?",
+      "answer": "100,000",
+      "prediction": "100,000 digiboxes had been sold.",
+      "extracted_answer": "100,000 digiboxes had been sold.",
+      "correct": false,
+      "extraction_failed": false,
+      "match_type": "none",
+      "execution_failed": false,
+      "context_words": 3078,
+      "needle_depth_fraction": 0.9,
+      "source_title": "Sky_(United_Kingdom)",
+      "task_type": "long_context",
+      "elapsed_seconds": 120.29699999999866,
+      "num_calls": 4,
+      "initial_candidates": [
+        "100,000 digiboxes had been sold.",
+        "100,000 digiboxes had been sold.",
+        "100,000"
+      ],
+      "rounds": [
+        [
+          "100,000"
+        ]
+      ],
+      "selection_source": "initial_majority_guard",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "single_shot_answer": "100,000 digiboxes had been sold.",
+      "single_shot_correct": false,
+      "initial_majority_answer": "100,000 digiboxes had been sold.",
+      "initial_majority_correct": false
+    },
+    {
+      "id": "s_niah_real_long_10pct",
+      "question": "When was the Parental Leave directive created?",
+      "answer": "1996",
+      "prediction": "[ERROR: no answer produced]",
+      "extracted_answer": "[ERROR: no answer produced]",
+      "correct": false,
+      "extraction_failed": false,
+      "match_type": "none",
+      "execution_failed": true,
+      "context_words": 8078,
+      "needle_depth_fraction": 0.1,
+      "source_title": "European_Union_law",
+      "task_type": "long_context",
+      "elapsed_seconds": 42.53099999999904,
+      "error_type": "APIStatusError",
+      "error_message": "Error code: 410 - {'type': 'about:blank', 'title': 'Gone', 'status': 410, 'detail': \"The model 'minimaxai/minimax-m3' has reached its end of life on 2026-09-09T09:00:00Z and is no longer available.\"}"
+    },
+    {
+      "id": "s_niah_real_long_50pct",
+      "question": "What other sources of high oxidative potential can add to a fire?",
+      "answer": "compounds of oxygen",
+      "prediction": "[ERROR: no answer produced]",
+      "extracted_answer": "[ERROR: no answer produced]",
+      "correct": false,
+      "extraction_failed": false,
+      "match_type": "none",
+      "execution_failed": true,
+      "context_words": 8110,
+      "needle_depth_fraction": 0.5,
+      "source_title": "Oxygen",
+      "task_type": "long_context",
+      "elapsed_seconds": 15.0,
+      "error_type": "APIStatusError",
+      "error_message": "Error code: 410 - {'type': 'about:blank', 'title': 'Gone', 'status': 410, 'detail': \"The model 'minimaxai/minimax-m3' has reached its end of life on 2026-09-09T09:00:00Z and is no longer available.\"}"
+    },
+    {
+      "id": "s_niah_real_long_90pct",
+      "question": "Which district in Fresno is known as the center for the heavy metal community?",
+      "answer": "Tower District",
+      "prediction": "[ERROR: no answer produced]",
+      "extracted_answer": "[ERROR: no answer produced]",
+      "correct": false,
+      "extraction_failed": false,
+      "match_type": "none",
+      "execution_failed": true,
+      "context_words": 8074,
+      "needle_depth_fraction": 0.9,
+      "source_title": "Fresno,_California",
+      "task_type": "long_context",
+      "elapsed_seconds": 15.0,
+      "error_type": "APIStatusError",
+      "error_message": "Error code: 410 - {'type': 'about:blank', 'title': 'Gone', 'status': 410, 'detail': \"The model 'minimaxai/minimax-m3' has reached its end of life on 2026-09-09T09:00:00Z and is no longer available.\"}"
+    },
+    {
+      "id": "s_niah_real_long_25pct",
+      "question": "What percentage was the increase of agricultural products in 2003-04?",
+      "answer": "17%",
+      "prediction": "[ERROR: no answer produced]",
+      "extracted_answer": "[ERROR: no answer produced]",
+      "correct": false,
+      "extraction_failed": false,
+      "match_type": "none",
+      "execution_failed": true,
+      "context_words": 8087,
+      "needle_depth_fraction": 0.25,
+      "source_title": "Victoria_(Australia)",
+      "task_type": "long_context",
+      "elapsed_seconds": 14.984000000002197,
+      "error_type": "APIStatusError",
+      "error_message": "Error code: 410 - {'type': 'about:blank', 'title': 'Gone', 'status': 410, 'detail': \"The model 'minimaxai/minimax-m3' has reached its end of life on 2026-09-09T09:00:00Z and is no longer available.\"}"
+    },
+    {
+      "id": "s_niah_real_long_75pct",
+      "question": "In what year was Wisconsin v. Yoder decided at the Supreme Court?",
+      "answer": "1972",
+      "prediction": "[ERROR: no answer produced]",
+      "extracted_answer": "[ERROR: no answer produced]",
+      "correct": false,
+      "extraction_failed": false,
+      "match_type": "none",
+      "execution_failed": true,
+      "context_words": 8070,
+      "needle_depth_fraction": 0.75,
+      "source_title": "Private_school",
+      "task_type": "long_context",
+      "elapsed_seconds": 14.967999999997119,
+      "error_type": "APIStatusError",
+      "error_message": "Error code: 410 - {'type': 'about:blank', 'title': 'Gone', 'status': 410, 'detail': \"The model 'minimaxai/minimax-m3' has reached its end of life on 2026-09-09T09:00:00Z and is no longer available.\"}"
+    }
+  ]
+}

@@ -1,0 +1,1607 @@
+{
+  "condition": "baseline_rsa_long_context",
+  "created_at": "2026-11-14T19:20:20.555586",
+  "run_config": {
+    "benchmark_path": "data/compact_qa_eval.json",
+    "benchmark_sha256": "dfcb89431a9e219be8922b62ce6a8b7bc700aa6940d09e73c9af0784ff2a9cfd",
+    "scoring_version": "qa-alias-exact-f1-v1",
+    "max_input_characters": 16000,
+    "allow_cross_provider_fallback": false,
+    "aggregation_method_version": "evidence-consensus-v2",
+    "max_completion_tokens": 1000,
+    "fallback_backends": [
+      {
+        "label": "active",
+        "model": "openai/gpt-oss-120b"
+      },
+      {
+        "label": "groq-2",
+        "model": "openai/gpt-oss-120b"
+      },
+      {
+        "label": "groq-3",
+        "model": "openai/gpt-oss-120b"
+      }
+    ],
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "reasoning_effort": "low",
+    "population_size": 3,
+    "aggregation_k": 2,
+    "num_rounds": 1,
+    "aggregation_outputs_per_round": 1,
+    "aggregation_temperature": 0.7,
+    "aggregation_seed": 7,
+    "benchmark": "long_context"
+  },
+  "summary": {
+    "num_examples": 12,
+    "accuracy": 0.75,
+    "failure_rate": 0.0,
+    "tokens": {
+      "model_usage_summaries": {
+        "openai/gpt-oss-120b": {
+          "total_calls": 48,
+          "total_input_tokens": 40243,
+          "total_output_tokens": 1722
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "compact_eval_01",
+      "question": "How many Americans are richer than more than half of all citizens?",
+      "answer": "400",
+      "prediction": "400 Americans.",
+      "extracted_answer": "400",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "context_words": 661,
+      "source_title": "Economic_inequality",
+      "source": "SQuAD v1.1 dev",
+      "task_type": "compact_qa",
+      "answer_aliases": [
+        "400"
+      ],
+      "split": "eval",
+      "benchmark_version": "compact-squad-v1",
+      "context_sha256": "a936603e4e6ff614d3537db3c2a9548b3e194a35a842922c5711d9ab0234732e",
+      "source_qa_id": "5727e8424b864d1900163fc0",
+      "strict_correct": false,
+      "token_f1": 0.6666666666666666,
+      "strict_extracted_answer": "400 Americans.",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 20.639999999999418,
+      "num_calls": 4,
+      "initial_candidates": [
+        "400 Americans.",
+        "400 Americans.",
+        "400 Americans."
+      ],
+      "rounds": [
+        [
+          "400 Americans."
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 892,
+          "completion_tokens": 92,
+          "total_tokens": 984,
+          "success": true,
+          "physical_attempts": 2,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": false,
+              "error_type": "RateLimitError",
+              "status_code": 429,
+              "error_code": "rate_limit_exceeded"
+            },
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 892,
+              "completion_tokens": 92,
+              "total_tokens": 984
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 892,
+          "completion_tokens": 64,
+          "total_tokens": 956,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 892,
+              "completion_tokens": 64,
+              "total_tokens": 956
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 892,
+          "completion_tokens": 67,
+          "total_tokens": 959,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 892,
+              "completion_tokens": 67,
+              "total_tokens": 959
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 1047,
+          "completion_tokens": 93,
+          "total_tokens": 1140,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 1047,
+              "completion_tokens": 93,
+              "total_tokens": 1140
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "400 Americans.",
+      "single_shot_correct": true,
+      "initial_majority_answer": "400 Americans.",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "compact_eval_02",
+      "question": "What are Ctenophora commonly known as?",
+      "answer": "comb jellies",
+      "prediction": "Comb jellies.",
+      "extracted_answer": "Comb jellies.",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "context_words": 598,
+      "source_title": "Ctenophora",
+      "source": "SQuAD v1.1 dev",
+      "task_type": "compact_qa",
+      "answer_aliases": [
+        "comb jellies"
+      ],
+      "split": "eval",
+      "benchmark_version": "compact-squad-v1",
+      "context_sha256": "f263eeaed3f7370a36a0aa8572defcb19c7d54f09e0b5d52439179bba1bcecb0",
+      "source_qa_id": "5725b9db38643c19005acbe1",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "Comb jellies.",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 19.85900000000038,
+      "num_calls": 4,
+      "initial_candidates": [
+        "Comb jellies.",
+        "Comb jellies.",
+        "Comb jellies."
+      ],
+      "rounds": [
+        [
+          "Comb jellies."
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 1004,
+          "completion_tokens": 25,
+          "total_tokens": 1029,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 1004,
+              "completion_tokens": 25,
+              "total_tokens": 1029
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 1004,
+          "completion_tokens": 25,
+          "total_tokens": 1029,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 1004,
+              "completion_tokens": 25,
+              "total_tokens": 1029
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 1004,
+          "completion_tokens": 25,
+          "total_tokens": 1029,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 1004,
+              "completion_tokens": 25,
+              "total_tokens": 1029
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 1165,
+          "completion_tokens": 26,
+          "total_tokens": 1191,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 1165,
+              "completion_tokens": 26,
+              "total_tokens": 1191
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "Comb jellies.",
+      "single_shot_correct": true,
+      "initial_majority_answer": "Comb jellies.",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "compact_eval_03",
+      "question": "In what year did Nikola Tesla emigrate to the United States?",
+      "answer": "1884",
+      "prediction": "1884",
+      "extracted_answer": "1884",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "context_words": 428,
+      "source_title": "Nikola_Tesla",
+      "source": "SQuAD v1.1 dev",
+      "task_type": "compact_qa",
+      "answer_aliases": [
+        "1884"
+      ],
+      "split": "eval",
+      "benchmark_version": "compact-squad-v1",
+      "context_sha256": "ba811412671fae9fe566b056730cb7bea6e90dfef0c921479b9ebb0193b8f41b",
+      "source_qa_id": "56df9ee138dc421700152108",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "1884",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 20.09400000000096,
+      "num_calls": 4,
+      "initial_candidates": [
+        "1884",
+        "1884",
+        "1884"
+      ],
+      "rounds": [
+        [
+          "1884"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 649,
+          "completion_tokens": 19,
+          "total_tokens": 668,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 649,
+              "completion_tokens": 19,
+              "total_tokens": 668
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 649,
+          "completion_tokens": 19,
+          "total_tokens": 668,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 649,
+              "completion_tokens": 19,
+              "total_tokens": 668
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 649,
+          "completion_tokens": 19,
+          "total_tokens": 668,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 649,
+              "completion_tokens": 19,
+              "total_tokens": 668
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 804,
+          "completion_tokens": 45,
+          "total_tokens": 849,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 804,
+              "completion_tokens": 45,
+              "total_tokens": 849
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "1884",
+      "single_shot_correct": true,
+      "initial_majority_answer": "1884",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "compact_eval_04",
+      "question": "Where was France's Huguenot population largely centered?",
+      "answer": "the southern and central parts of France",
+      "prediction": "Southern and central parts of France.",
+      "extracted_answer": "Southern and central parts of France.",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "context_words": 527,
+      "source_title": "Huguenot",
+      "source": "SQuAD v1.1 dev",
+      "task_type": "compact_qa",
+      "answer_aliases": [
+        "the southern and central parts of France",
+        "southern and central parts of France,",
+        "about one-eighth"
+      ],
+      "split": "eval",
+      "benchmark_version": "compact-squad-v1",
+      "context_sha256": "90be3519756501ca8c8ca586b3a3c57eb5da5dc8c6fd1d4ed602f37a640aa9f7",
+      "source_qa_id": "57105da9a58dae1900cd699e",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "Southern and central parts of France.",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 19.90599999999904,
+      "num_calls": 4,
+      "initial_candidates": [
+        "Southern and central France.",
+        "Southern and central parts of France.",
+        "In the southern and central regions of France."
+      ],
+      "rounds": [
+        [
+          "Southern and central parts of France."
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 807,
+          "completion_tokens": 24,
+          "total_tokens": 831,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 807,
+              "completion_tokens": 24,
+              "total_tokens": 831
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 807,
+          "completion_tokens": 26,
+          "total_tokens": 833,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 807,
+              "completion_tokens": 26,
+              "total_tokens": 833
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 807,
+          "completion_tokens": 29,
+          "total_tokens": 836,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 807,
+              "completion_tokens": 29,
+              "total_tokens": 836
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 974,
+          "completion_tokens": 35,
+          "total_tokens": 1009,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 974,
+              "completion_tokens": 35,
+              "total_tokens": 1009
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "Southern and central France.",
+      "single_shot_correct": false,
+      "initial_majority_answer": "Southern and central France.",
+      "initial_majority_correct": false
+    },
+    {
+      "id": "compact_eval_05",
+      "question": "What is Southern California often abbreviated as?",
+      "answer": "SoCal",
+      "prediction": "SoCal",
+      "extracted_answer": "SoCal",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "context_words": 470,
+      "source_title": "Southern_California",
+      "source": "SQuAD v1.1 dev",
+      "task_type": "compact_qa",
+      "answer_aliases": [
+        "SoCal"
+      ],
+      "split": "eval",
+      "benchmark_version": "compact-squad-v1",
+      "context_sha256": "64d36bbdb9da9f0fa2b3aed4c6e6a7f53a4887d7b01bc93b5986c5ecbd801fa9",
+      "source_qa_id": "5705e26d75f01819005e76d4",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "SoCal",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 20.15599999999904,
+      "num_calls": 4,
+      "initial_candidates": [
+        "SoCal",
+        "SoCal",
+        "SoCal"
+      ],
+      "rounds": [
+        [
+          "SoCal"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 702,
+          "completion_tokens": 18,
+          "total_tokens": 720,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 702,
+              "completion_tokens": 18,
+              "total_tokens": 720
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 702,
+          "completion_tokens": 17,
+          "total_tokens": 719,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 702,
+              "completion_tokens": 17,
+              "total_tokens": 719
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 702,
+          "completion_tokens": 17,
+          "total_tokens": 719,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 702,
+              "completion_tokens": 17,
+              "total_tokens": 719
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 857,
+          "completion_tokens": 34,
+          "total_tokens": 891,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 857,
+              "completion_tokens": 34,
+              "total_tokens": 891
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "SoCal",
+      "single_shot_correct": true,
+      "initial_majority_answer": "SoCal",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "compact_eval_06",
+      "question": "What organization is the IPCC a part of?",
+      "answer": "the United Nations",
+      "prediction": "United Nations.",
+      "extracted_answer": "United Nations.",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "context_words": 562,
+      "source_title": "Intergovernmental_Panel_on_Climate_Change",
+      "source": "SQuAD v1.1 dev",
+      "task_type": "compact_qa",
+      "answer_aliases": [
+        "the United Nations"
+      ],
+      "split": "eval",
+      "benchmark_version": "compact-squad-v1",
+      "context_sha256": "d0dbfd50231b7c836b798f8a280602b99914de5543368a4cd2a4d68fac3da687",
+      "source_qa_id": "57293b843f37b31900478133",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "United Nations.",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 20.03200000000288,
+      "num_calls": 4,
+      "initial_candidates": [
+        "United Nations.",
+        "The IPCC is a scientific intergovernmental body under the auspices of the United Nations.",
+        "The Intergovernmental Panel on Climate Change (IPCC) is a scientific intergovernmental body under the auspices of the United Nations."
+      ],
+      "rounds": [
+        [
+          "United Nations."
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 857,
+          "completion_tokens": 32,
+          "total_tokens": 889,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 857,
+              "completion_tokens": 32,
+              "total_tokens": 889
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 857,
+          "completion_tokens": 54,
+          "total_tokens": 911,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 857,
+              "completion_tokens": 54,
+              "total_tokens": 911
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 857,
+          "completion_tokens": 57,
+          "total_tokens": 914,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 857,
+              "completion_tokens": 57,
+              "total_tokens": 914
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 1053,
+          "completion_tokens": 77,
+          "total_tokens": 1130,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 1053,
+              "completion_tokens": 77,
+              "total_tokens": 1130
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "United Nations.",
+      "single_shot_correct": true,
+      "initial_majority_answer": "United Nations.",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "compact_eval_07",
+      "question": "What project put the first Americans into space?",
+      "answer": "Project Mercury",
+      "prediction": "Project Mercury.",
+      "extracted_answer": "Project Mercury.",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "context_words": 577,
+      "source_title": "Apollo_program",
+      "source": "SQuAD v1.1 dev",
+      "task_type": "compact_qa",
+      "answer_aliases": [
+        "Project Mercury",
+        "spacecraft",
+        "Apollo",
+        "Project Apollo"
+      ],
+      "split": "eval",
+      "benchmark_version": "compact-squad-v1",
+      "context_sha256": "ca9fe1796ba2ae0e1899dda49007dd55c87428feee0f2696c0ce8cc5d25d0cff",
+      "source_qa_id": "5725b41838643c19005acb7f",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "Project Mercury.",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 20.31199999999808,
+      "num_calls": 4,
+      "initial_candidates": [
+        "Project Mercury.",
+        "Project Mercury.",
+        "Project Mercury."
+      ],
+      "rounds": [
+        [
+          "Project Mercury."
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 821,
+          "completion_tokens": 19,
+          "total_tokens": 840,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 821,
+              "completion_tokens": 19,
+              "total_tokens": 840
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 821,
+          "completion_tokens": 19,
+          "total_tokens": 840,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 821,
+              "completion_tokens": 19,
+              "total_tokens": 840
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 821,
+          "completion_tokens": 20,
+          "total_tokens": 841,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 821,
+              "completion_tokens": 20,
+              "total_tokens": 841
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 976,
+          "completion_tokens": 39,
+          "total_tokens": 1015,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 976,
+              "completion_tokens": 39,
+              "total_tokens": 1015
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "Project Mercury.",
+      "single_shot_correct": true,
+      "initial_majority_answer": "Project Mercury.",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "compact_eval_08",
+      "question": "where is the Victoria and Albert Museum located?",
+      "answer": "The V&A is located in the Brompton district of the Royal Borough of Kensington and Chelsea",
+      "prediction": "The Victoria and Albert Museum is located in the Brompton district of the Royal Borough of Kensington and Chelsea, London.",
+      "extracted_answer": "The Victoria and Albert Museum is located in the Brompton district of the Royal Borough of Kensington and Chelsea, London.",
+      "correct": false,
+      "extraction_failed": false,
+      "match_type": "none",
+      "execution_failed": false,
+      "context_words": 658,
+      "source_title": "Victoria_and_Albert_Museum",
+      "source": "SQuAD v1.1 dev",
+      "task_type": "compact_qa",
+      "answer_aliases": [
+        "The V&A is located in the Brompton district of the Royal Borough of Kensington and Chelsea",
+        "London",
+        "in the Brompton district of the Royal Borough of Kensington and Chelsea"
+      ],
+      "split": "eval",
+      "benchmark_version": "compact-squad-v1",
+      "context_sha256": "c80b3228f7df44179336515aebe240b0fe32f58d3e46e5274b526938c459d7f1",
+      "source_qa_id": "5726710b708984140094c61d",
+      "strict_correct": false,
+      "token_f1": 0.8,
+      "strict_extracted_answer": "The Victoria and Albert Museum is located in the Brompton district of the Royal Borough of Kensington and Chelsea, London.",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 19.57800000000134,
+      "num_calls": 4,
+      "initial_candidates": [
+        "The Victoria and Albert Museum is located in the Brompton district of the Royal Borough of Kensington and Chelsea in London.",
+        "The Victoria and Albert Museum is in the Brompton district of the Royal Borough of Kensington and Chelsea, London.",
+        "The Victoria and Albert Museum is situated in the Brompton district of the Royal Borough of Kensington and Chelsea in London."
+      ],
+      "rounds": [
+        [
+          "The Victoria and Albert Museum is located in the Brompton district of the Royal Borough of Kensington and Chelsea, London."
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 928,
+          "completion_tokens": 50,
+          "total_tokens": 978,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 928,
+              "completion_tokens": 50,
+              "total_tokens": 978
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 928,
+          "completion_tokens": 49,
+          "total_tokens": 977,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 928,
+              "completion_tokens": 49,
+              "total_tokens": 977
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 928,
+          "completion_tokens": 50,
+          "total_tokens": 978,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 928,
+              "completion_tokens": 50,
+              "total_tokens": 978
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 1142,
+          "completion_tokens": 41,
+          "total_tokens": 1183,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 1142,
+              "completion_tokens": 41,
+              "total_tokens": 1183
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "The Victoria and Albert Museum is located in the Brompton district of the Royal Borough of Kensington and Chelsea in London.",
+      "single_shot_correct": false,
+      "initial_majority_answer": "The Victoria and Albert Museum is located in the Brompton district of the Royal Borough of Kensington and Chelsea in London.",
+      "initial_majority_correct": false
+    },
+    {
+      "id": "compact_eval_09",
+      "question": "Which name is also used to describe the Amazon rainforest in English?",
+      "answer": "also known in English as Amazonia or the Amazon Jungle,",
+      "prediction": "Amazonia",
+      "extracted_answer": "Amazonia",
+      "correct": false,
+      "extraction_failed": false,
+      "match_type": "none",
+      "execution_failed": false,
+      "context_words": 557,
+      "source_title": "Amazon_rainforest",
+      "source": "SQuAD v1.1 dev",
+      "task_type": "compact_qa",
+      "answer_aliases": [
+        "also known in English as Amazonia or the Amazon Jungle,",
+        "Amazonia or the Amazon Jungle",
+        "Amazonia"
+      ],
+      "split": "eval",
+      "benchmark_version": "compact-squad-v1",
+      "context_sha256": "1cfe851549f37264608e2c477b160fc9c9c77c8ab61b58726a351e2f74c9d695",
+      "source_qa_id": "5725b81b271a42140099d097",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "Amazonia",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 25.07800000000134,
+      "num_calls": 4,
+      "initial_candidates": [
+        "Amazonia.",
+        "Amazonia",
+        "Amazonia."
+      ],
+      "rounds": [
+        [
+          "Amazonia"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 858,
+          "completion_tokens": 68,
+          "total_tokens": 926,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 858,
+              "completion_tokens": 68,
+              "total_tokens": 926
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 858,
+          "completion_tokens": 18,
+          "total_tokens": 876,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 858,
+              "completion_tokens": 18,
+              "total_tokens": 876
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 858,
+          "completion_tokens": 68,
+          "total_tokens": 926,
+          "success": true,
+          "physical_attempts": 2,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": false,
+              "error_type": "RateLimitError",
+              "status_code": 429,
+              "error_code": "rate_limit_exceeded"
+            },
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 858,
+              "completion_tokens": 68,
+              "total_tokens": 926
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 1013,
+          "completion_tokens": 24,
+          "total_tokens": 1037,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 1013,
+              "completion_tokens": 24,
+              "total_tokens": 1037
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "Amazonia.",
+      "single_shot_correct": false,
+      "initial_majority_answer": "Amazonia",
+      "initial_majority_correct": false
+    },
+    {
+      "id": "compact_eval_10",
+      "question": "What branch of theoretical computer science deals with broadly classifying computational problems by difficulty and class of relationship?",
+      "answer": "Computational complexity theory",
+      "prediction": "Computational complexity theory.",
+      "extracted_answer": "Computational complexity theory.",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "context_words": 520,
+      "source_title": "Computational_complexity_theory",
+      "source": "SQuAD v1.1 dev",
+      "task_type": "compact_qa",
+      "answer_aliases": [
+        "Computational complexity theory"
+      ],
+      "split": "eval",
+      "benchmark_version": "compact-squad-v1",
+      "context_sha256": "58678fb13ec74286747e5981e52ce19446a6a01b9bb5fe611462a089e137e29a",
+      "source_qa_id": "56e16182e3433e1400422e28",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "Computational complexity theory.",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 25.65599999999904,
+      "num_calls": 4,
+      "initial_candidates": [
+        "Computational complexity theory.",
+        "Computational complexity theory.",
+        "Computational complexity theory."
+      ],
+      "rounds": [
+        [
+          "Computational complexity theory."
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 724,
+          "completion_tokens": 22,
+          "total_tokens": 746,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 724,
+              "completion_tokens": 22,
+              "total_tokens": 746
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 724,
+          "completion_tokens": 22,
+          "total_tokens": 746,
+          "success": true,
+          "physical_attempts": 2,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": false,
+              "error_type": "RateLimitError",
+              "status_code": 429,
+              "error_code": "rate_limit_exceeded"
+            },
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 724,
+              "completion_tokens": 22,
+              "total_tokens": 746
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 724,
+          "completion_tokens": 23,
+          "total_tokens": 747,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 724,
+              "completion_tokens": 23,
+              "total_tokens": 747
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 885,
+          "completion_tokens": 24,
+          "total_tokens": 909,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 885,
+              "completion_tokens": 24,
+              "total_tokens": 909
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "Computational complexity theory.",
+      "single_shot_correct": true,
+      "initial_majority_answer": "Computational complexity theory.",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "compact_eval_11",
+      "question": "When was the French and Indian War?",
+      "answer": "1754\u20131763",
+      "prediction": "The French and Indian War lasted from\u202f1754\u202fto\u202f1763.",
+      "extracted_answer": "The French and Indian War lasted from\u202f1754\u202fto\u202f1763.",
+      "correct": false,
+      "extraction_failed": false,
+      "match_type": "none",
+      "execution_failed": false,
+      "context_words": 572,
+      "source_title": "French_and_Indian_War",
+      "source": "SQuAD v1.1 dev",
+      "task_type": "compact_qa",
+      "answer_aliases": [
+        "1754\u20131763"
+      ],
+      "split": "eval",
+      "benchmark_version": "compact-squad-v1",
+      "context_sha256": "2d8077d8974656a94f3ba8c6eac9fbf88211935484c781e7158c15032c9d7422",
+      "source_qa_id": "5733cf61d058e614000b62e9",
+      "strict_correct": false,
+      "token_f1": 0.0,
+      "strict_extracted_answer": "The French and Indian War lasted from\u202f1754\u202fto\u202f1763.",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 24.28099999999904,
+      "num_calls": 4,
+      "initial_candidates": [
+        "The French and Indian War lasted from\u202f1754\u202fto\u202f1763.",
+        "The French and Indian War lasted from\u202f1754\u202fto\u202f1763.",
+        "The French and Indian War lasted from\u202f1754\u202fto\u202f1763."
+      ],
+      "rounds": [
+        [
+          "1754\u202f\u2013\u202f1763"
+        ]
+      ],
+      "selection_source": "initial_majority_guard",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 810,
+          "completion_tokens": 36,
+          "total_tokens": 846,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 810,
+              "completion_tokens": 36,
+              "total_tokens": 846
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 810,
+          "completion_tokens": 36,
+          "total_tokens": 846,
+          "success": true,
+          "physical_attempts": 2,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": false,
+              "error_type": "RateLimitError",
+              "status_code": 429,
+              "error_code": "rate_limit_exceeded"
+            },
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 810,
+              "completion_tokens": 36,
+              "total_tokens": 846
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 810,
+          "completion_tokens": 36,
+          "total_tokens": 846,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 810,
+              "completion_tokens": 36,
+              "total_tokens": 846
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 1004,
+          "completion_tokens": 25,
+          "total_tokens": 1029,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 1004,
+              "completion_tokens": 25,
+              "total_tokens": 1029
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "The French and Indian War lasted from\u202f1754\u202fto\u202f1763.",
+      "single_shot_correct": false,
+      "initial_majority_answer": "The French and Indian War lasted from\u202f1754\u202fto\u202f1763.",
+      "initial_majority_correct": false
+    },
+    {
+      "id": "compact_eval_12",
+      "question": "What is a course of study called?",
+      "answer": "the curriculum.",
+      "prediction": "Curriculum.",
+      "extracted_answer": "Curriculum.",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "context_words": 351,
+      "source_title": "Teacher",
+      "source": "SQuAD v1.1 dev",
+      "task_type": "compact_qa",
+      "answer_aliases": [
+        "the curriculum.",
+        "curriculum"
+      ],
+      "split": "eval",
+      "benchmark_version": "compact-squad-v1",
+      "context_sha256": "17b72f8540b8c66c65f6bc24fe8ba8ce9b7a670370b77ea0eba90d7d8828de29",
+      "source_qa_id": "56e7477700c9c71400d76f23",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "Curriculum.",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 20.187999999998283,
+      "num_calls": 4,
+      "initial_candidates": [
+        "Curriculum.",
+        "Curriculum.",
+        "Curriculum."
+      ],
+      "rounds": [
+        [
+          "Curriculum."
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 503,
+          "completion_tokens": 18,
+          "total_tokens": 521,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 503,
+              "completion_tokens": 18,
+              "total_tokens": 521
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 503,
+          "completion_tokens": 18,
+          "total_tokens": 521,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 503,
+              "completion_tokens": 18,
+              "total_tokens": 521
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 503,
+          "completion_tokens": 20,
+          "total_tokens": 523,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 503,
+              "completion_tokens": 20,
+              "total_tokens": 523
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 658,
+          "completion_tokens": 38,
+          "total_tokens": 696,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 658,
+              "completion_tokens": 38,
+              "total_tokens": 696
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "Curriculum.",
+      "single_shot_correct": true,
+      "initial_majority_answer": "Curriculum.",
+      "initial_majority_correct": true
+    }
+  ]
+}

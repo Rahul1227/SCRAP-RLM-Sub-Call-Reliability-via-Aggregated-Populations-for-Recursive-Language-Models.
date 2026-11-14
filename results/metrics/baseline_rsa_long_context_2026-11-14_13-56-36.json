@@ -1,0 +1,64 @@
+{
+  "condition": "baseline_rsa_long_context",
+  "created_at": "2026-11-14T13:56:52.300426",
+  "run_config": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "reasoning_effort": "low",
+    "population_size": 3,
+    "aggregation_k": 2,
+    "num_rounds": 1,
+    "aggregation_outputs_per_round": 1,
+    "aggregation_temperature": 0.7,
+    "aggregation_seed": 7,
+    "benchmark": "long_context"
+  },
+  "summary": {
+    "num_examples": 1,
+    "accuracy": 1.0,
+    "failure_rate": 0.0,
+    "tokens": {
+      "model_usage_summaries": {
+        "aggregator_proxy_accounting_pending": {
+          "total_calls": 4,
+          "total_input_tokens": 8,
+          "total_output_tokens": 8
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "s_niah_real_short_10pct",
+      "question": "When did the Warsaw Uprising begin?",
+      "answer": "August 1944",
+      "prediction": "August\u202f1944.",
+      "extracted_answer": "August\u202f1944.",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "context_words": 916,
+      "needle_depth_fraction": 0.1,
+      "source_title": "Warsaw",
+      "task_type": "long_context",
+      "elapsed_seconds": 15.719000000000051,
+      "num_calls": 4,
+      "initial_candidates": [
+        "August\u202f1944.",
+        "August\u202f1944.",
+        "August\u202f1944."
+      ],
+      "rounds": [
+        [
+          "August\u202f1944."
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "single_shot_answer": "August\u202f1944.",
+      "single_shot_correct": true,
+      "initial_majority_answer": "August\u202f1944.",
+      "initial_majority_correct": true
+    }
+  ]
+}

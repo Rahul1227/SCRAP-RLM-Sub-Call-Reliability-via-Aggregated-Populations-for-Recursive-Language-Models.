@@ -1,0 +1,1 @@
+{"type": "metadata", "timestamp": "2026-11-14T18:00:20.195646", "root_model": "openai/gpt-oss-120b", "max_depth": 2, "max_iterations": 6, "backend": "thesis_fallback", "backend_kwargs": {"model_name": "openai/gpt-oss-120b", "sampling_args": {"max_completion_tokens": 1000}}, "environment_type": "local", "environment_kwargs": {}, "other_backends": ["thesis_fallback"]}

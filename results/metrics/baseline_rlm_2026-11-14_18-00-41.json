@@ -1,0 +1,249 @@
+{
+  "condition": "baseline_rlm",
+  "created_at": "2026-11-14T18:07:52.280283",
+  "run_config": {
+    "method_version": "2026-11-fallback-evidence-aggregation-v1",
+    "root_backend": "thesis_fallback",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "max_completion_tokens": 1000,
+    "fallback_backends": [
+      {
+        "label": "active",
+        "model": "openai/gpt-oss-120b"
+      },
+      {
+        "label": "groq-2",
+        "model": "openai/gpt-oss-120b"
+      },
+      {
+        "label": "groq-3",
+        "model": "openai/gpt-oss-120b"
+      },
+      {
+        "label": "nim",
+        "model": "minimaxai/minimax-m3"
+      }
+    ],
+    "reasoning_effort": "low",
+    "rlm_max_iterations": 6,
+    "rlm_max_depth": 2,
+    "rlm_max_concurrent_subcalls": 1,
+    "population_size": 3,
+    "aggregation_k": 2,
+    "num_rounds": 1,
+    "aggregation_outputs_per_round": 1,
+    "aggregation_temperature": 0.7,
+    "aggregation_seed": 7,
+    "consensus_guard_min_votes": 2
+  },
+  "summary": {
+    "num_examples": 11,
+    "accuracy": 0.36363636363636365,
+    "failure_rate": 0.09090909090909091,
+    "tokens": {
+      "model_usage_summaries": {
+        "openai/gpt-oss-120b": {
+          "total_calls": 41,
+          "total_input_tokens": 56555,
+          "total_output_tokens": 7877
+        },
+        "openai/gpt-oss-120b:direct-subcall": {
+          "total_calls": 10,
+          "total_input_tokens": 1842,
+          "total_output_tokens": 452
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "s_niah_real_short_10pct",
+      "question": "When did the Warsaw Uprising begin?",
+      "answer": "August 1944",
+      "prediction": "August\u202f1944",
+      "extracted_answer": "August\u202f1944",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "context_words": 916,
+      "needle_depth_fraction": 0.1,
+      "source_title": "Warsaw",
+      "task_type": "long_context",
+      "elapsed_seconds": 54.40600000000086,
+      "rlm_subcalls": 1
+    },
+    {
+      "id": "s_niah_real_short_50pct",
+      "question": "What position does Von Miller play?",
+      "answer": "linebacker",
+      "prediction": "Linebacker.",
+      "extracted_answer": "Linebacker.",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "context_words": 861,
+      "needle_depth_fraction": 0.5,
+      "source_title": "Super_Bowl_50",
+      "task_type": "long_context",
+      "elapsed_seconds": 44.39099999999962,
+      "rlm_subcalls": 1
+    },
+    {
+      "id": "s_niah_real_short_90pct",
+      "question": "What city is near a major statue of Genghis Khan?",
+      "answer": "Ulaanbaatar",
+      "prediction": "Ulaanbaatar, the capital of Mongolia.",
+      "extracted_answer": "Ulaanbaatar, the capital of Mongolia.",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "contains",
+      "execution_failed": false,
+      "context_words": 883,
+      "needle_depth_fraction": 0.9,
+      "source_title": "Genghis_Khan",
+      "task_type": "long_context",
+      "elapsed_seconds": 44.25,
+      "rlm_subcalls": 1
+    },
+    {
+      "id": "s_niah_real_medium_10pct",
+      "question": "What is the process of turning CO2 into organic molecules called?",
+      "answer": "the Calvin cycle",
+      "prediction": "Carbon fixation",
+      "extracted_answer": "Carbon fixation",
+      "correct": false,
+      "extraction_failed": false,
+      "match_type": "none",
+      "execution_failed": false,
+      "context_words": 3103,
+      "needle_depth_fraction": 0.1,
+      "source_title": "Chloroplast",
+      "task_type": "long_context",
+      "elapsed_seconds": 32.51599999999962,
+      "rlm_subcalls": 1
+    },
+    {
+      "id": "s_niah_real_medium_50pct",
+      "question": "What is considered the epitome of the Rhine romanticism? ",
+      "answer": "Middle Rhine Valley",
+      "prediction": "The passage states that the epitome of Rhine romanticism is the **Middle Rhine Valley**.",
+      "extracted_answer": "The passage states that the epitome of Rhine romanticism is the **Middle Rhine Valley**.",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "contains",
+      "execution_failed": false,
+      "context_words": 3072,
+      "needle_depth_fraction": 0.5,
+      "source_title": "Rhine",
+      "task_type": "long_context",
+      "elapsed_seconds": 76.875,
+      "rlm_subcalls": 1
+    },
+    {
+      "id": "s_niah_real_medium_90pct",
+      "question": "Within the 30 days how many digiboxes had been sold?",
+      "answer": "100,000",
+      "prediction": "The provided context does not contain any information about digibox sales, so the number cannot be determined.",
+      "extracted_answer": "The provided context does not contain any information about digibox sales, so the number cannot be determined.",
+      "correct": false,
+      "extraction_failed": false,
+      "match_type": "none",
+      "execution_failed": false,
+      "context_words": 3078,
+      "needle_depth_fraction": 0.9,
+      "source_title": "Sky_(United_Kingdom)",
+      "task_type": "long_context",
+      "elapsed_seconds": 76.4369999999999,
+      "rlm_subcalls": 2
+    },
+    {
+      "id": "s_niah_real_long_10pct",
+      "question": "When was the Parental Leave directive created?",
+      "answer": "1996",
+      "prediction": "2019",
+      "extracted_answer": "2019",
+      "correct": false,
+      "extraction_failed": false,
+      "match_type": "none",
+      "execution_failed": false,
+      "context_words": 8078,
+      "needle_depth_fraction": 0.1,
+      "source_title": "European_Union_law",
+      "task_type": "long_context",
+      "elapsed_seconds": 11.734000000000378,
+      "rlm_subcalls": 1
+    },
+    {
+      "id": "s_niah_real_long_50pct",
+      "question": "What other sources of high oxidative potential can add to a fire?",
+      "answer": "compounds of oxygen",
+      "prediction": "- Peroxides  \n- Chlorates  \n- Nitrates  \n- Perchlorates  \n- Dichromates",
+      "extracted_answer": "- Peroxides  \n- Chlorates  \n- Nitrates  \n- Perchlorates  \n- Dichromates",
+      "correct": false,
+      "extraction_failed": false,
+      "match_type": "none",
+      "execution_failed": false,
+      "context_words": 8110,
+      "needle_depth_fraction": 0.5,
+      "source_title": "Oxygen",
+      "task_type": "long_context",
+      "elapsed_seconds": 32.84400000000096,
+      "rlm_subcalls": 1
+    },
+    {
+      "id": "s_niah_real_long_90pct",
+      "question": "Which district in Fresno is known as the center for the heavy metal community?",
+      "answer": "Tower District",
+      "prediction": "[ERROR: no answer produced]",
+      "extracted_answer": "[ERROR: no answer produced]",
+      "correct": false,
+      "extraction_failed": false,
+      "match_type": "none",
+      "execution_failed": true,
+      "context_words": 8074,
+      "needle_depth_fraction": 0.9,
+      "source_title": "Fresno,_California",
+      "task_type": "long_context",
+      "elapsed_seconds": 6.109999999998763,
+      "error_type": "BadRequestError",
+      "error_message": "Error code: 400 - {'error': {'message': 'Tool choice is none, but model called a tool', 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': '{\"name\": \"repo_browser.open_file\", \"arguments\": {\"path\": \"\", \"line_start\": 1, \"line_end\": 20}\\n}'}}"
+    },
+    {
+      "id": "s_niah_real_long_25pct",
+      "question": "What percentage was the increase of agricultural products in 2003-04?",
+      "answer": "17%",
+      "prediction": "I cannot provide a final answer because no specific question was supplied. Please provide the question you would like answered from the context.",
+      "extracted_answer": "I cannot provide a final answer because no specific question was supplied. Please provide the question you would like answered from the context.",
+      "correct": false,
+      "extraction_failed": false,
+      "match_type": "none",
+      "execution_failed": false,
+      "context_words": 8087,
+      "needle_depth_fraction": 0.25,
+      "source_title": "Victoria_(Australia)",
+      "task_type": "long_context",
+      "elapsed_seconds": 41.15699999999924,
+      "rlm_subcalls": 0
+    },
+    {
+      "id": "s_niah_real_long_75pct",
+      "question": "In what year was Wisconsin v. Yoder decided at the Supreme Court?",
+      "answer": "1972",
+      "prediction": "The passage indicates that the context contains **53,356 characters**.",
+      "extracted_answer": "356",
+      "correct": false,
+      "extraction_failed": false,
+      "match_type": "none",
+      "execution_failed": false,
+      "context_words": 8070,
+      "needle_depth_fraction": 0.75,
+      "source_title": "Private_school",
+      "task_type": "long_context",
+      "elapsed_seconds": 9.03099999999904,
+      "rlm_subcalls": 1
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "source_changes_after_evaluation": [
+    "experiments/plot_results.py"
+  ],
+  "verified_at": "2026-11-14T19:40:42.2892128+05:30",
+  "inference_and_scoring_match_frozen_manifest": true,
+  "note": "All source hashes matched immediately after evaluation. Only chart captions and legend placement changed afterward; predictions and scoring were preserved."
+}

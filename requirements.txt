@@ -3,3 +3,4 @@ python-dotenv
 fastapi
 uvicorn
 requests
+matplotlib>=3.8,<4

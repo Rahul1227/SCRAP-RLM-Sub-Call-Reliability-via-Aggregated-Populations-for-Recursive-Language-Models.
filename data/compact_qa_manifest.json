@@ -1,0 +1,121 @@
+{
+  "benchmark_version": "compact-squad-v1",
+  "seed": 20261114,
+  "source_url": "https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json",
+  "license": "CC BY-SA 4.0; source Wikipedia/SQuAD attribution retained in rows",
+  "selection_rule": "Exclude previously evaluated titles; first eligible paragraph/QA per article; seeded article shuffle; first dev_count articles for development, next eval_count for evaluation.",
+  "distractor_rule": "Up to four complete same-article paragraphs ranked by question-token overlap then original paragraph index, admitted only while within context budget; seeded paragraph shuffle.",
+  "max_context_words": 700,
+  "max_context_utf8_bytes": 4200,
+  "estimated_context_tokens_max": 1390,
+  "token_budget_note": "Context token counts are heuristic. Full request includes instructions, completion allowance and synthesis candidates; preflight the same model/limits for every condition.",
+  "excluded_prior_titles": [
+    "Chloroplast",
+    "European_Union_law",
+    "Fresno,_California",
+    "Genghis_Khan",
+    "Oxygen",
+    "Private_school",
+    "Rhine",
+    "Sky_(United_Kingdom)",
+    "Super_Bowl_50",
+    "Victoria_(Australia)",
+    "Warsaw"
+  ],
+  "development": [
+    {
+      "id": "compact_dev_01",
+      "source_title": "Civil_disobedience",
+      "source_qa_id": "57271c235951b619008f860b",
+      "context_sha256": "97c6c1f70068d83941629a478349fe0476225a76950153186cd5b7a4a89d17f2"
+    },
+    {
+      "id": "compact_dev_02",
+      "source_title": "Harvard_University",
+      "source_qa_id": "5727aa413acd2414000de921",
+      "context_sha256": "f6a46e0d9a548ba8d291dd75fff96d287b113e122b7724a1847b4cadb2616d22"
+    },
+    {
+      "id": "compact_dev_03",
+      "source_title": "Construction",
+      "source_qa_id": "57273a465951b619008f86ff",
+      "context_sha256": "4f52ca9c2ab751dbf0252972c349c37ae0e23fe02456c6648f8b05bbf5b5fdbc"
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "compact_eval_01",
+      "source_title": "Economic_inequality",
+      "source_qa_id": "5727e8424b864d1900163fc0",
+      "context_sha256": "a936603e4e6ff614d3537db3c2a9548b3e194a35a842922c5711d9ab0234732e"
+    },
+    {
+      "id": "compact_eval_02",
+      "source_title": "Ctenophora",
+      "source_qa_id": "5725b9db38643c19005acbe1",
+      "context_sha256": "f263eeaed3f7370a36a0aa8572defcb19c7d54f09e0b5d52439179bba1bcecb0"
+    },
+    {
+      "id": "compact_eval_03",
+      "source_title": "Nikola_Tesla",
+      "source_qa_id": "56df9ee138dc421700152108",
+      "context_sha256": "ba811412671fae9fe566b056730cb7bea6e90dfef0c921479b9ebb0193b8f41b"
+    },
+    {
+      "id": "compact_eval_04",
+      "source_title": "Huguenot",
+      "source_qa_id": "57105da9a58dae1900cd699e",
+      "context_sha256": "90be3519756501ca8c8ca586b3a3c57eb5da5dc8c6fd1d4ed602f37a640aa9f7"
+    },
+    {
+      "id": "compact_eval_05",
+      "source_title": "Southern_California",
+      "source_qa_id": "5705e26d75f01819005e76d4",
+      "context_sha256": "64d36bbdb9da9f0fa2b3aed4c6e6a7f53a4887d7b01bc93b5986c5ecbd801fa9"
+    },
+    {
+      "id": "compact_eval_06",
+      "source_title": "Intergovernmental_Panel_on_Climate_Change",
+      "source_qa_id": "57293b843f37b31900478133",
+      "context_sha256": "d0dbfd50231b7c836b798f8a280602b99914de5543368a4cd2a4d68fac3da687"
+    },
+    {
+      "id": "compact_eval_07",
+      "source_title": "Apollo_program",
+      "source_qa_id": "5725b41838643c19005acb7f",
+      "context_sha256": "ca9fe1796ba2ae0e1899dda49007dd55c87428feee0f2696c0ce8cc5d25d0cff"
+    },
+    {
+      "id": "compact_eval_08",
+      "source_title": "Victoria_and_Albert_Museum",
+      "source_qa_id": "5726710b708984140094c61d",
+      "context_sha256": "c80b3228f7df44179336515aebe240b0fe32f58d3e46e5274b526938c459d7f1"
+    },
+    {
+      "id": "compact_eval_09",
+      "source_title": "Amazon_rainforest",
+      "source_qa_id": "5725b81b271a42140099d097",
+      "context_sha256": "1cfe851549f37264608e2c477b160fc9c9c77c8ab61b58726a351e2f74c9d695"
+    },
+    {
+      "id": "compact_eval_10",
+      "source_title": "Computational_complexity_theory",
+      "source_qa_id": "56e16182e3433e1400422e28",
+      "context_sha256": "58678fb13ec74286747e5981e52ce19446a6a01b9bb5fe611462a089e137e29a"
+    },
+    {
+      "id": "compact_eval_11",
+      "source_title": "French_and_Indian_War",
+      "source_qa_id": "5733cf61d058e614000b62e9",
+      "context_sha256": "2d8077d8974656a94f3ba8c6eac9fbf88211935484c781e7158c15032c9d7422"
+    },
+    {
+      "id": "compact_eval_12",
+      "source_title": "Teacher",
+      "source_qa_id": "56e7477700c9c71400d76f23",
+      "context_sha256": "17b72f8540b8c66c65f6bc24fe8ba8ce9b7a670370b77ea0eba90d7d8828de29"
+    }
+  ],
+  "evaluation_policy": "Freeze this manifest before any model runs. Develop using development only; report every evaluation example, including failures. No output-based selection or resampling. Article-disjoint development/evaluation and all prior eleven article titles excluded; public SQuAD may exist in model pretraining.",
+  "source_sha256": "95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9"
+}

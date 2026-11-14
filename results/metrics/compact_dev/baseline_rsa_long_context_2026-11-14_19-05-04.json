@@ -1,0 +1,431 @@
+{
+  "condition": "baseline_rsa_long_context",
+  "created_at": "2026-11-14T19:05:59.416679",
+  "run_config": {
+    "benchmark_path": "data/compact_qa_dev.json",
+    "benchmark_sha256": "c8adf7d0c62ba402b2ea03a319a5c2da3f8e2d57acee6358d5863b85e0847da3",
+    "scoring_version": "qa-alias-exact-f1-v1",
+    "max_input_characters": 16000,
+    "allow_cross_provider_fallback": false,
+    "aggregation_method_version": "evidence-consensus-v2",
+    "max_completion_tokens": 1000,
+    "fallback_backends": [
+      {
+        "label": "active",
+        "model": "openai/gpt-oss-120b"
+      },
+      {
+        "label": "groq-2",
+        "model": "openai/gpt-oss-120b"
+      },
+      {
+        "label": "groq-3",
+        "model": "openai/gpt-oss-120b"
+      }
+    ],
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "reasoning_effort": "low",
+    "population_size": 3,
+    "aggregation_k": 2,
+    "num_rounds": 1,
+    "aggregation_outputs_per_round": 1,
+    "aggregation_temperature": 0.7,
+    "aggregation_seed": 7,
+    "benchmark": "long_context"
+  },
+  "summary": {
+    "num_examples": 3,
+    "accuracy": 1.0,
+    "failure_rate": 0.0,
+    "tokens": {
+      "model_usage_summaries": {
+        "openai/gpt-oss-120b": {
+          "total_calls": 12,
+          "total_input_tokens": 9888,
+          "total_output_tokens": 312
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "compact_dev_01",
+      "question": "What is it called when people in society rebel against laws they think are unfair?",
+      "answer": "Civil disobedience",
+      "prediction": "Civil disobedience.",
+      "extracted_answer": "Civil disobedience.",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "context_words": 585,
+      "source_title": "Civil_disobedience",
+      "source": "SQuAD v1.1 dev",
+      "task_type": "compact_qa",
+      "answer_aliases": [
+        "Civil disobedience"
+      ],
+      "split": "dev",
+      "benchmark_version": "compact-squad-v1",
+      "context_sha256": "97c6c1f70068d83941629a478349fe0476225a76950153186cd5b7a4a89d17f2",
+      "source_qa_id": "57271c235951b619008f860b",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "Civil disobedience.",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 15.65599999999904,
+      "num_calls": 4,
+      "initial_candidates": [
+        "Civil disobedience.",
+        "Civil disobedience.",
+        "Civil disobedience."
+      ],
+      "rounds": [
+        [
+          "Civil disobedience."
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 874,
+          "completion_tokens": 23,
+          "total_tokens": 897,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 874,
+              "completion_tokens": 23,
+              "total_tokens": 897
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 874,
+          "completion_tokens": 23,
+          "total_tokens": 897,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 874,
+              "completion_tokens": 23,
+              "total_tokens": 897
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 874,
+          "completion_tokens": 23,
+          "total_tokens": 897,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 874,
+              "completion_tokens": 23,
+              "total_tokens": 897
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 1035,
+          "completion_tokens": 60,
+          "total_tokens": 1095,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 1035,
+              "completion_tokens": 60,
+              "total_tokens": 1095
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "Civil disobedience.",
+      "single_shot_correct": true,
+      "initial_majority_answer": "Civil disobedience.",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "compact_dev_02",
+      "question": "What individual is the school named after?",
+      "answer": "John Harvard",
+      "prediction": "John Harvard",
+      "extracted_answer": "John Harvard",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "context_words": 541,
+      "source_title": "Harvard_University",
+      "source": "SQuAD v1.1 dev",
+      "task_type": "compact_qa",
+      "answer_aliases": [
+        "John Harvard"
+      ],
+      "split": "dev",
+      "benchmark_version": "compact-squad-v1",
+      "context_sha256": "f6a46e0d9a548ba8d291dd75fff96d287b113e122b7724a1847b4cadb2616d22",
+      "source_qa_id": "5727aa413acd2414000de921",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "John Harvard",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 19.75,
+      "num_calls": 4,
+      "initial_candidates": [
+        "John Harvard",
+        "John Harvard.",
+        "John Harvard"
+      ],
+      "rounds": [
+        [
+          "John Harvard"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 807,
+          "completion_tokens": 19,
+          "total_tokens": 826,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 807,
+              "completion_tokens": 19,
+              "total_tokens": 826
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 807,
+          "completion_tokens": 20,
+          "total_tokens": 827,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 807,
+              "completion_tokens": 20,
+              "total_tokens": 827
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 807,
+          "completion_tokens": 19,
+          "total_tokens": 826,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 807,
+              "completion_tokens": 19,
+              "total_tokens": 826
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 962,
+          "completion_tokens": 20,
+          "total_tokens": 982,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 962,
+              "completion_tokens": 20,
+              "total_tokens": 982
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "John Harvard",
+      "single_shot_correct": true,
+      "initial_majority_answer": "John Harvard",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "compact_dev_03",
+      "question": "What is the process of constructing a building or infrastructure?",
+      "answer": "Construction",
+      "prediction": "Construction.",
+      "extracted_answer": "Construction.",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "context_words": 479,
+      "source_title": "Construction",
+      "source": "SQuAD v1.1 dev",
+      "task_type": "compact_qa",
+      "answer_aliases": [
+        "Construction"
+      ],
+      "split": "dev",
+      "benchmark_version": "compact-squad-v1",
+      "context_sha256": "4f52ca9c2ab751dbf0252972c349c37ae0e23fe02456c6648f8b05bbf5b5fdbc",
+      "source_qa_id": "57273a465951b619008f86ff",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "Construction.",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 20.0,
+      "num_calls": 4,
+      "initial_candidates": [
+        "Construction.",
+        "Construction.",
+        "Construction."
+      ],
+      "rounds": [
+        [
+          "Construction."
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 674,
+          "completion_tokens": 17,
+          "total_tokens": 691,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 674,
+              "completion_tokens": 17,
+              "total_tokens": 691
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 674,
+          "completion_tokens": 17,
+          "total_tokens": 691,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 674,
+              "completion_tokens": 17,
+              "total_tokens": 691
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 674,
+          "completion_tokens": 17,
+          "total_tokens": 691,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 674,
+              "completion_tokens": 17,
+              "total_tokens": 691
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 826,
+          "completion_tokens": 54,
+          "total_tokens": 880,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 826,
+              "completion_tokens": 54,
+              "total_tokens": 880
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "Construction.",
+      "single_shot_correct": true,
+      "initial_majority_answer": "Construction.",
+      "initial_majority_correct": true
+    }
+  ]
+}

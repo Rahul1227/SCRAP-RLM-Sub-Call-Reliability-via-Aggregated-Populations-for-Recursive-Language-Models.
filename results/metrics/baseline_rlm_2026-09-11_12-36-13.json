@@ -1,0 +1,140 @@
+{
+  "condition": "baseline_rlm",
+  "created_at": "2026-09-11T12:40:25.837773",
+  "run_config": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "reasoning_effort": "low",
+    "rlm_max_iterations": 6,
+    "rlm_max_depth": 2,
+    "rlm_max_concurrent_subcalls": 1
+  },
+  "summary": {
+    "num_examples": 7,
+    "accuracy": 0.5714285714285714,
+    "failure_rate": 0.0,
+    "tokens": {
+      "model_usage_summaries": {
+        "openai/gpt-oss-120b": {
+          "total_calls": 19,
+          "total_input_tokens": 19730,
+          "total_output_tokens": 1940
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "s_niah_real_short_10pct",
+      "question": "When did the Warsaw Uprising begin?",
+      "answer": "August 1944",
+      "prediction": "```repl\n# Use exactly one llm_query with the question and the supporting passage\nquestion = \"When did the Warsaw Uprising begin?\"\nsupport = context[idx: idx+200]  # passage containing the answer\nprompt = f\"Answer the following question based only on the given passage. Provide only the answer.\\n\\nQuestion: {question}\\nPassage: {support}\"\nresponse = llm_query(prompt)\n# Set the final answer\nanswer[\"content\"] = response.strip()\nanswer[\"ready\"] = True\nprint(\"Submitted answer:\", answer[\"content\"])\n```",
+      "extracted_answer": "\", answer[\"content\"])",
+      "correct": false,
+      "extraction_failed": false,
+      "context_words": 916,
+      "needle_depth_fraction": 0.1,
+      "source_title": "Warsaw",
+      "task_type": "long_context",
+      "elapsed_seconds": 10.796999999998661,
+      "rlm_subcalls": 0,
+      "match_type": "none"
+    },
+    {
+      "id": "s_niah_real_short_50pct",
+      "question": "What position does Von Miller play?",
+      "answer": "linebacker",
+      "prediction": "Linebacker.",
+      "extracted_answer": "Linebacker.",
+      "correct": true,
+      "extraction_failed": false,
+      "context_words": 861,
+      "needle_depth_fraction": 0.5,
+      "source_title": "Super_Bowl_50",
+      "task_type": "long_context",
+      "elapsed_seconds": 45.76499999999942,
+      "rlm_subcalls": 1,
+      "match_type": "exact"
+    },
+    {
+      "id": "s_niah_real_medium_10pct",
+      "question": "What is the process of turning CO2 into organic molecules called?",
+      "answer": "the Calvin cycle",
+      "prediction": "Calvin cycle",
+      "extracted_answer": "Calvin cycle",
+      "correct": true,
+      "extraction_failed": false,
+      "context_words": 3103,
+      "needle_depth_fraction": 0.1,
+      "source_title": "Chloroplast",
+      "task_type": "long_context",
+      "elapsed_seconds": 48.65600000000086,
+      "rlm_subcalls": 1,
+      "match_type": "exact"
+    },
+    {
+      "id": "s_niah_real_medium_50pct",
+      "question": "What is considered the epitome of the Rhine romanticism? ",
+      "answer": "Middle Rhine Valley",
+      "prediction": "The Lorelei rock on the Rhine River is considered the epitome of Rhine romanticism.",
+      "extracted_answer": "The Lorelei rock on the Rhine River is considered the epitome of Rhine romanticism.",
+      "correct": false,
+      "extraction_failed": false,
+      "context_words": 3072,
+      "needle_depth_fraction": 0.5,
+      "source_title": "Rhine",
+      "task_type": "long_context",
+      "elapsed_seconds": 26.89100000000144,
+      "rlm_subcalls": 1,
+      "match_type": "none"
+    },
+    {
+      "id": "s_niah_real_long_10pct",
+      "question": "When was the Parental Leave directive created?",
+      "answer": "1996",
+      "prediction": "1996",
+      "extracted_answer": "1996",
+      "correct": true,
+      "extraction_failed": false,
+      "context_words": 8078,
+      "needle_depth_fraction": 0.1,
+      "source_title": "European_Union_law",
+      "task_type": "long_context",
+      "elapsed_seconds": 40.15600000000086,
+      "rlm_subcalls": 1,
+      "match_type": "exact"
+    },
+    {
+      "id": "s_niah_real_long_50pct",
+      "question": "What other sources of high oxidative potential can add to a fire?",
+      "answer": "compounds of oxygen",
+      "prediction": "I\u2019m unable to locate a specific question within the provided context, so I can\u2019t generate an answer. If you share the exact question you\u2019d like answered, I\u2019ll be happy to help.",
+      "extracted_answer": "I\u2019m unable to locate a specific question within the provided context, so I can\u2019t generate an answer. If you share the exact question you\u2019d like answered, I\u2019ll be happy to help.",
+      "correct": false,
+      "extraction_failed": false,
+      "context_words": 8110,
+      "needle_depth_fraction": 0.5,
+      "source_title": "Oxygen",
+      "task_type": "long_context",
+      "elapsed_seconds": 48.78100000000086,
+      "rlm_subcalls": 0,
+      "match_type": "none"
+    },
+    {
+      "id": "s_niah_real_long_25pct",
+      "question": "What percentage was the increase of agricultural products in 2003-04?",
+      "answer": "17%",
+      "prediction": "17%",
+      "extracted_answer": "17%",
+      "correct": true,
+      "extraction_failed": false,
+      "context_words": 8087,
+      "needle_depth_fraction": 0.25,
+      "source_title": "Victoria_(Australia)",
+      "task_type": "long_context",
+      "elapsed_seconds": 30.67200000000048,
+      "rlm_subcalls": 1,
+      "match_type": "exact"
+    }
+  ]
+}

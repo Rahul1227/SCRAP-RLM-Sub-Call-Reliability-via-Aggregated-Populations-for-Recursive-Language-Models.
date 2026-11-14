@@ -1,0 +1,296 @@
+{
+  "source_comparison": "C:\\Users\\KIIT01\\Desktop\\Thesis\\results\\metrics\\three_way_comparison.json",
+  "source_metrics": [
+    "C:\\Users\\KIIT01\\Desktop\\Thesis\\results\\metrics\\baseline_rlm_2026-11-14_18-00-41.json",
+    "C:\\Users\\KIIT01\\Desktop\\Thesis\\results\\metrics\\baseline_rsa_long_context_2026-11-14_18-09-03.json",
+    "C:\\Users\\KIIT01\\Desktop\\Thesis\\results\\metrics\\combined_2026-11-14_18-20-24.json"
+  ],
+  "charts": [
+    "01_accuracy_and_f1.png",
+    "02_latency.png",
+    "03_correctness_heatmap.png",
+    "04_reliability_and_verification.png",
+    "05_context_tiers.png",
+    "06_paired_comparisons.png",
+    "07_proxy_accounting.png",
+    "08_provider_http_statuses.png"
+  ],
+  "data": {
+    "num_examples": 11,
+    "methods": {
+      "baseline_rlm": {
+        "correct_strict": 2,
+        "num_examples": 11,
+        "strict_exact_match": 0.18181818181818182,
+        "token_f1": 0.2571428571428571,
+        "legacy_accuracy": 0.36363636363636365,
+        "failures": 1,
+        "mean_elapsed_seconds": 39.06827272727258,
+        "proxy": null,
+        "full_context_verification_fallbacks": 0,
+        "root_selected_full_context": 0,
+        "usage": {
+          "model_usage_summaries": {
+            "openai/gpt-oss-120b": {
+              "total_calls": 41,
+              "total_input_tokens": 56555,
+              "total_output_tokens": 7877
+            },
+            "openai/gpt-oss-120b:direct-subcall": {
+              "total_calls": 10,
+              "total_input_tokens": 1842,
+              "total_output_tokens": 452
+            }
+          }
+        },
+        "correct": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "latencies": [
+          54.40600000000086,
+          44.39099999999962,
+          44.25,
+          32.51599999999962,
+          76.875,
+          76.4369999999999,
+          11.734000000000378,
+          32.84400000000096,
+          6.109999999998763,
+          41.15699999999924,
+          9.03099999999904
+        ],
+        "outcomes": {
+          "Strict correct": 2,
+          "Other incorrect answer": 8,
+          "Recorded execution error": 1
+        },
+        "verification": {
+          "Exactly one": 8,
+          "Multiple": 1,
+          "None recorded": 2
+        },
+        "tiers": {
+          "short": {
+            "correct": 2,
+            "count": 3
+          },
+          "medium": {
+            "correct": 0,
+            "count": 3
+          },
+          "long": {
+            "correct": 0,
+            "count": 5
+          }
+        }
+      },
+      "baseline_rsa_long_context": {
+        "correct_strict": 5,
+        "num_examples": 11,
+        "strict_exact_match": 0.45454545454545453,
+        "token_f1": 0.4848484848484848,
+        "legacy_accuracy": 0.45454545454545453,
+        "failures": 5,
+        "mean_elapsed_seconds": 48.30809090909067,
+        "proxy": null,
+        "full_context_verification_fallbacks": 0,
+        "root_selected_full_context": 0,
+        "usage": {
+          "model_usage_summaries": {
+            "aggregator_proxy_accounting_pending": {
+              "total_calls": 24,
+              "total_input_tokens": 63,
+              "total_output_tokens": 63
+            }
+          }
+        },
+        "correct": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "latencies": [
+          17.20299999999952,
+          19.92200000000048,
+          30.09399999999914,
+          123.375,
+          118.01500000000124,
+          120.29699999999866,
+          42.53099999999904,
+          15.0,
+          15.0,
+          14.984000000002197,
+          14.967999999997119
+        ],
+        "outcomes": {
+          "Strict correct": 5,
+          "Other incorrect answer": 1,
+          "Recorded execution error": 5
+        },
+        "verification": {
+          "None recorded": 11
+        },
+        "tiers": {
+          "short": {
+            "correct": 3,
+            "count": 3
+          },
+          "medium": {
+            "correct": 2,
+            "count": 3
+          },
+          "long": {
+            "correct": 0,
+            "count": 5
+          }
+        }
+      },
+      "combined": {
+        "correct_strict": 3,
+        "num_examples": 11,
+        "strict_exact_match": 0.2727272727272727,
+        "token_f1": 0.27652495056921617,
+        "legacy_accuracy": 0.2727272727272727,
+        "failures": 1,
+        "mean_elapsed_seconds": 50.906181818181885,
+        "proxy": {
+          "requests": 9,
+          "upstream_calls": 24,
+          "failures": 3,
+          "elapsed_seconds": 148.31
+        },
+        "full_context_verification_fallbacks": 0,
+        "root_selected_full_context": 0,
+        "usage": {
+          "model_usage_summaries": {
+            "openai/gpt-oss-120b": {
+              "total_calls": 57,
+              "total_input_tokens": 79731,
+              "total_output_tokens": 8280
+            },
+            "openai/gpt-oss-120b-via-aggregator": {
+              "total_calls": 6,
+              "total_input_tokens": 298,
+              "total_output_tokens": 165
+            }
+          }
+        },
+        "correct": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "latencies": [
+          32.2029999999977,
+          46.56300000000192,
+          33.17099999999846,
+          32.42199999999866,
+          31.45300000000134,
+          78.78099999999904,
+          46.57900000000154,
+          65.18700000000172,
+          62.15599999999904,
+          27.28200000000288,
+          104.17099999999846
+        ],
+        "outcomes": {
+          "Empty / code / error output": 5,
+          "Strict correct": 3,
+          "Other incorrect answer": 3
+        },
+        "verification": {
+          "None recorded": 5,
+          "Exactly one": 6
+        },
+        "tiers": {
+          "short": {
+            "correct": 2,
+            "count": 3
+          },
+          "medium": {
+            "correct": 1,
+            "count": 3
+          },
+          "long": {
+            "correct": 0,
+            "count": 5
+          }
+        }
+      }
+    },
+    "paired": {
+      "baseline_rlm": {
+        "wins": 2,
+        "losses": 1,
+        "ties": 8,
+        "accuracy_delta": 0.09090909090909091,
+        "paired_exact_p_value_two_sided": 1.0
+      },
+      "baseline_rsa_long_context": {
+        "wins": 1,
+        "losses": 3,
+        "ties": 7,
+        "accuracy_delta": -0.18181818181818182,
+        "paired_exact_p_value_two_sided": 0.625
+      }
+    },
+    "example_labels": [
+      "short_10pct",
+      "short_50pct",
+      "short_90pct",
+      "medium_10pct",
+      "medium_50pct",
+      "medium_90pct",
+      "long_10pct",
+      "long_50pct",
+      "long_90pct",
+      "long_25pct",
+      "long_75pct"
+    ],
+    "provider_http_statuses": {
+      "Groq": {
+        "200": 24,
+        "429": 1,
+        "413": 2
+      },
+      "NVIDIA NIM": {
+        "410": 9
+      }
+    },
+    "proxy_log_events": {
+      "Retry warnings": 0,
+      "Fallback switches": 3
+    },
+    "proxy_log_window": {
+      "window_start": "2026-11-14T18:20:24",
+      "window_end": "2026-11-14T18:29:44.871813"
+    }
+  },
+  "note": "No API calls. No billed-cost claim; source predictions are unchanged."
+}
