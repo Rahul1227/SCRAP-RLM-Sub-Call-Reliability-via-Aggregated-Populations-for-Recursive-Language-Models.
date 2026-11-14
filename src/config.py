@@ -156,19 +156,19 @@ BENCHMARK_PATH = os.getenv("BENCHMARK_PATH", "data/benchmark_subset.json")
 # task category. This replaced the synthetic templated-needle version
 # (niah_generator.py) after testing showed RLM solves a templated needle with
 # a single zero-cost regex inside its own REPL sandbox regardless of haystack
-# size -- see Progress.md. Generate with: python -m src.real_niah_generator
+# size -- see README.md. Generate with: python -m src.real_niah_generator
 SNIAH_BENCHMARK_PATH = os.getenv("SNIAH_BENCHMARK_PATH", "data/s_niah_real_subset.json")
 
 # Flat reasoning benchmark (RSA's own AIME-25 task) -- used by run_baseline_rsa.py
 # and run_ablation.py, since these test the aggregator alone with no long context.
 AIME_BENCHMARK_PATH = os.getenv("AIME_BENCHMARK_PATH", "data/aime_2025_subset.json")
 
-# Safety cap per PLAN.md section 7: test on a handful of examples before
+# Keep a safety cap for testing a handful of examples before
 # burning rate-limit budget on the full set. 0 means no cap (use every example
 # in the selected benchmark file).
 MAX_EXAMPLES_PER_RUN = int(os.getenv("MAX_EXAMPLES_PER_RUN", "3"))
 
-# Per PLAN.md section 6: confirm before any run expected to cost more than
+# Confirm before any run expected to cost more than
 # ~10 API calls. Scripts print an estimate and refuse to proceed past this
 # threshold unless the person explicitly opts in.
 CONFIRM_LARGE_RUN = os.getenv("CONFIRM_LARGE_RUN", "").strip().lower() in {"1", "true", "yes"}

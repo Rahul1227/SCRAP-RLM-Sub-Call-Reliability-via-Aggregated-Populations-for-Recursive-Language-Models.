@@ -108,7 +108,7 @@ def confirm_or_exit_ablation_run(num_examples: int) -> None:
         return
     print(
         f"[ablation] This exceeds the project's {config.LARGE_RUN_CALL_THRESHOLD}-call "
-        "confirmation threshold (see PLAN.md section 6). Set CONFIRM_LARGE_RUN=yes in "
+        "confirmation threshold (see README.md configuration reference). Set CONFIRM_LARGE_RUN=yes in "
         ".env to proceed, or lower MAX_EXAMPLES_PER_RUN / ABLATION_POPULATION_SIZES / NUM_ROUNDS first."
     )
     sys.exit(1)

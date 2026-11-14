@@ -8,7 +8,7 @@ filler sentences.
 NOTE: this synthetic version was superseded by real_niah_generator.py once
 testing showed RLM can solve a templated "the code is N" needle with a single
 zero-cost Python regex inside its own REPL sandbox, regardless of haystack
-size or hop count -- see Progress.md for the full explanation. Kept for
+size or hop count -- see README.md for the development history. Kept for
 reference / comparison; not the active long-context benchmark.
 
 Run once to (re)generate data/s_niah_subset.json:

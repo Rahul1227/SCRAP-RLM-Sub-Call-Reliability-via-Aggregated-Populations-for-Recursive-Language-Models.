@@ -193,7 +193,7 @@ def _load_examples(path: str) -> list[dict[str, Any]]:
 def confirm_or_exit_rlm_run(condition: str, num_examples: int) -> None:
     """RLM's own recursive sub-calls make the exact call count unknowable ahead of
     time, so this only gives a conservative lower bound (root call + at least one
-    sub-call per example) and asks for explicit opt-in past the PLAN.md threshold."""
+    sub-call per example) and asks for explicit opt-in past the configured threshold."""
     # The protocol requires one depth-1 verification call. In the combined
     # condition that one proxy request expands to N + outputs_per_round*T
     # upstream calls; in the direct-RLM baseline it remains one call.
@@ -233,7 +233,7 @@ def _enforce_confirmation(condition: str, estimate: int) -> None:
         return
     print(
         f"[{condition}] This exceeds the project's {config.LARGE_RUN_CALL_THRESHOLD}-call "
-        "confirmation threshold (see PLAN.md section 6). Set CONFIRM_LARGE_RUN=yes in "
+        "confirmation threshold (see README.md configuration reference). Set CONFIRM_LARGE_RUN=yes in "
         ".env to proceed, or lower MAX_EXAMPLES_PER_RUN / POPULATION_SIZE / NUM_ROUNDS first."
     )
     sys.exit(1)
