@@ -1,0 +1,110 @@
+[
+  {
+    "id": "single_needle_dev_w240_d10_r000",
+    "benchmark_version": "compact-retrieval-v1",
+    "task_type": "single_needle",
+    "dataset_family": "single_needle",
+    "split": "dev",
+    "context": "Parcel K415564 has seal V214166 and a clear inspection record.\nParcel K259837 has seal V468310 and a clear inspection record.\nParcel K416575 has seal V286002 and a clear inspection record.\nParcel K317130 has seal V162636 and a clear inspection record.\nParcel K245449 has seal V375292 and a clear inspection record.\nParcel K258295 has seal V395566 and a clear inspection record.\nParcel K190012 has seal V220077 and a clear inspection record.\nParcel K322126 has seal V466874 and a clear inspection record.\nParcel K306367 has seal V192367 and a clear inspection record.\nParcel K390808 has seal V242656 and a clear inspection record.\nParcel K403994 has seal V189973 and a clear inspection record.\nParcel K370207 has seal V310252 and a clear inspection record.\nParcel K260962 has seal V152346 and a clear inspection record.\nParcel K438754 has seal V421705 and a clear inspection record.\nParcel K480371 has seal V134746 and a clear inspection record.\nParcel K169145 has seal V262840 and a clear inspection record.\nParcel K115316 has seal V436399 and a clear inspection record.\nParcel K217251 has seal V261426 and a clear inspection record.\nParcel K495263 has seal V230219 and a clear inspection record.\nParcel K418839 has seal V469369 and a clear inspection record.\nParcel K103812 has seal V134981 and a clear inspection record.\nParcel K415680 has seal V369928 and a clear inspection record.\nParcel K452579 has seal V270538 and a clear inspection record.\nParcel K339754 has seal V321342 and a clear inspection record.",
+    "question": "What is the seal of parcel K416575? Return only the seal identifier.",
+    "answer": "V286002",
+    "answer_aliases": [
+      "V286002"
+    ],
+    "context_words": 240,
+    "context_utf8_bytes": 1511,
+    "depth_fraction": 0.1,
+    "nominal_context_words": 240,
+    "measured_depth_fraction": 0.08333333333333333,
+    "support_depth_fractions": [
+      0.08333333333333333
+    ],
+    "difficulty": "single-key retrieval",
+    "source": "https://github.com/gkamradt/needle-in-a-haystack",
+    "source_note": "Locally generated compact adaptation; not official benchmark instances or scores.",
+    "generation_seed": 20261115,
+    "example_seed": 18210812537236897274,
+    "replicate": 0,
+    "queried_keys": [
+      "K416575"
+    ],
+    "needle_record_indices": [
+      2
+    ],
+    "record_count": 24,
+    "context_sha256": "f28a4151ab4c9e8525c1f54958234038568ece4c5628a54845e1757d8f30e7a4",
+    "suite_version": "compact-multibench-v1"
+  },
+  {
+    "id": "single_needle_dev_w240_d50_r000",
+    "benchmark_version": "compact-retrieval-v1",
+    "task_type": "single_needle",
+    "dataset_family": "single_needle",
+    "split": "dev",
+    "context": "Parcel K206664 has seal V383061 and a clear inspection record.\nParcel K458443 has seal V268723 and a clear inspection record.\nParcel K457241 has seal V273224 and a clear inspection record.\nParcel K154076 has seal V187692 and a clear inspection record.\nParcel K175351 has seal V197978 and a clear inspection record.\nParcel K127319 has seal V392379 and a clear inspection record.\nParcel K417447 has seal V230411 and a clear inspection record.\nParcel K350982 has seal V425411 and a clear inspection record.\nParcel K402165 has seal V275170 and a clear inspection record.\nParcel K139901 has seal V456814 and a clear inspection record.\nParcel K459581 has seal V452004 and a clear inspection record.\nParcel K142550 has seal V489402 and a clear inspection record.\nParcel K148792 has seal V196138 and a clear inspection record.\nParcel K281764 has seal V447097 and a clear inspection record.\nParcel K157237 has seal V115088 and a clear inspection record.\nParcel K212016 has seal V305105 and a clear inspection record.\nParcel K384475 has seal V114563 and a clear inspection record.\nParcel K468492 has seal V302541 and a clear inspection record.\nParcel K468073 has seal V127269 and a clear inspection record.\nParcel K296990 has seal V108651 and a clear inspection record.\nParcel K147754 has seal V494428 and a clear inspection record.\nParcel K320055 has seal V408183 and a clear inspection record.\nParcel K125880 has seal V353823 and a clear inspection record.\nParcel K333058 has seal V150131 and a clear inspection record.",
+    "question": "What is the seal of parcel K148792? Return only the seal identifier.",
+    "answer": "V196138",
+    "answer_aliases": [
+      "V196138"
+    ],
+    "context_words": 240,
+    "context_utf8_bytes": 1511,
+    "depth_fraction": 0.5,
+    "nominal_context_words": 240,
+    "measured_depth_fraction": 0.5,
+    "support_depth_fractions": [
+      0.5
+    ],
+    "difficulty": "single-key retrieval",
+    "source": "https://github.com/gkamradt/needle-in-a-haystack",
+    "source_note": "Locally generated compact adaptation; not official benchmark instances or scores.",
+    "generation_seed": 20261115,
+    "example_seed": 15579694479283560224,
+    "replicate": 0,
+    "queried_keys": [
+      "K148792"
+    ],
+    "needle_record_indices": [
+      12
+    ],
+    "record_count": 24,
+    "context_sha256": "651e3dd6193512b073dc29798bb1f60832f7d9832896fa3cc5987b6a9f445433",
+    "suite_version": "compact-multibench-v1"
+  },
+  {
+    "id": "single_needle_dev_w240_d90_r000",
+    "benchmark_version": "compact-retrieval-v1",
+    "task_type": "single_needle",
+    "dataset_family": "single_needle",
+    "split": "dev",
+    "context": "Parcel K378462 has seal V112205 and a clear inspection record.\nParcel K354823 has seal V103399 and a clear inspection record.\nParcel K143791 has seal V481936 and a clear inspection record.\nParcel K156533 has seal V364318 and a clear inspection record.\nParcel K496396 has seal V349724 and a clear inspection record.\nParcel K330292 has seal V151974 and a clear inspection record.\nParcel K119326 has seal V339659 and a clear inspection record.\nParcel K398990 has seal V111550 and a clear inspection record.\nParcel K238045 has seal V133739 and a clear inspection record.\nParcel K318890 has seal V242641 and a clear inspection record.\nParcel K293315 has seal V468924 and a clear inspection record.\nParcel K469316 has seal V139227 and a clear inspection record.\nParcel K381840 has seal V422200 and a clear inspection record.\nParcel K177407 has seal V122312 and a clear inspection record.\nParcel K341091 has seal V294823 and a clear inspection record.\nParcel K489762 has seal V376099 and a clear inspection record.\nParcel K319779 has seal V368356 and a clear inspection record.\nParcel K173663 has seal V254828 and a clear inspection record.\nParcel K231514 has seal V261225 and a clear inspection record.\nParcel K165085 has seal V422954 and a clear inspection record.\nParcel K469689 has seal V273580 and a clear inspection record.\nParcel K485220 has seal V404002 and a clear inspection record.\nParcel K433288 has seal V398877 and a clear inspection record.\nParcel K296586 has seal V274387 and a clear inspection record.",
+    "question": "What is the seal of parcel K433288? Return only the seal identifier.",
+    "answer": "V398877",
+    "answer_aliases": [
+      "V398877"
+    ],
+    "context_words": 240,
+    "context_utf8_bytes": 1511,
+    "depth_fraction": 0.9,
+    "nominal_context_words": 240,
+    "measured_depth_fraction": 0.9166666666666666,
+    "support_depth_fractions": [
+      0.9166666666666666
+    ],
+    "difficulty": "single-key retrieval",
+    "source": "https://github.com/gkamradt/needle-in-a-haystack",
+    "source_note": "Locally generated compact adaptation; not official benchmark instances or scores.",
+    "generation_seed": 20261115,
+    "example_seed": 17972163882248057901,
+    "replicate": 0,
+    "queried_keys": [
+      "K433288"
+    ],
+    "needle_record_indices": [
+      22
+    ],
+    "record_count": 24,
+    "context_sha256": "380840712544f22ad7406fb785ad61729710a8c87f4fc4fce7d85a3013b07af9",
+    "suite_version": "compact-multibench-v1"
+  }
+]

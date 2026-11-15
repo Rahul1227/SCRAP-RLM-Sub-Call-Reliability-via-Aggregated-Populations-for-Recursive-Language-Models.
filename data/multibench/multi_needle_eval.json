@@ -1,0 +1,254 @@
+[
+  {
+    "id": "multi_needle_eval_w160_d10_r000",
+    "benchmark_version": "compact-retrieval-v1",
+    "task_type": "multi_needle",
+    "dataset_family": "multi_needle",
+    "split": "eval",
+    "context": "Parcel K541102 has seal V553661 and a clear inspection record.\nParcel K724753 has seal V840662 and a clear inspection record.\nParcel K896716 has seal V677145 and a clear inspection record.\nParcel K752000 has seal V833482 and a clear inspection record.\nParcel K894895 has seal V836015 and a clear inspection record.\nParcel K872251 has seal V801001 and a clear inspection record.\nParcel K859679 has seal V565159 and a clear inspection record.\nParcel K629129 has seal V719250 and a clear inspection record.\nParcel K677148 has seal V805001 and a clear inspection record.\nParcel K810833 has seal V544886 and a clear inspection record.\nParcel K881711 has seal V889066 and a clear inspection record.\nParcel K676881 has seal V788985 and a clear inspection record.\nParcel K553788 has seal V726567 and a clear inspection record.\nParcel K837612 has seal V565047 and a clear inspection record.\nParcel K626527 has seal V674136 and a clear inspection record.\nParcel K559661 has seal V840268 and a clear inspection record.",
+    "question": "What are the seals of parcels K896716, K629129, K553788, in exactly that order? Return only the three seal identifiers separated by commas.",
+    "answer": "V677145, V719250, V726567",
+    "answer_aliases": [
+      "V677145, V719250, V726567"
+    ],
+    "context_words": 160,
+    "context_utf8_bytes": 1007,
+    "depth_fraction": 0.1,
+    "nominal_context_words": 160,
+    "measured_depth_fraction": 0.125,
+    "support_depth_fractions": [
+      0.125,
+      0.4375,
+      0.75
+    ],
+    "difficulty": "three-key ordered retrieval",
+    "source": "https://github.com/NVIDIA/RULER",
+    "source_note": "Locally generated compact adaptation; not official benchmark instances or scores.",
+    "generation_seed": 20261115,
+    "example_seed": 8695252507352250725,
+    "replicate": 0,
+    "queried_keys": [
+      "K896716",
+      "K629129",
+      "K553788"
+    ],
+    "needle_record_indices": [
+      2,
+      7,
+      12
+    ],
+    "record_count": 16,
+    "context_sha256": "3c1d14fa2c91a352fb31feb7d5116652f6ab8c2590d0be1e55900f3517d27dac",
+    "suite_version": "compact-multibench-v1"
+  },
+  {
+    "id": "multi_needle_eval_w160_d50_r000",
+    "benchmark_version": "compact-retrieval-v1",
+    "task_type": "multi_needle",
+    "dataset_family": "multi_needle",
+    "split": "eval",
+    "context": "Parcel K807946 has seal V663960 and a clear inspection record.\nParcel K789051 has seal V601111 and a clear inspection record.\nParcel K848514 has seal V885363 and a clear inspection record.\nParcel K743679 has seal V679595 and a clear inspection record.\nParcel K589713 has seal V891800 and a clear inspection record.\nParcel K723368 has seal V581424 and a clear inspection record.\nParcel K701687 has seal V679336 and a clear inspection record.\nParcel K689899 has seal V723881 and a clear inspection record.\nParcel K796520 has seal V754312 and a clear inspection record.\nParcel K893456 has seal V787935 and a clear inspection record.\nParcel K769923 has seal V642962 and a clear inspection record.\nParcel K537723 has seal V563986 and a clear inspection record.\nParcel K877047 has seal V877421 and a clear inspection record.\nParcel K562158 has seal V566655 and a clear inspection record.\nParcel K601086 has seal V664434 and a clear inspection record.\nParcel K892826 has seal V757516 and a clear inspection record.",
+    "question": "What are the seals of parcels K562158, K796520, K848514, in exactly that order? Return only the three seal identifiers separated by commas.",
+    "answer": "V566655, V754312, V885363",
+    "answer_aliases": [
+      "V566655, V754312, V885363"
+    ],
+    "context_words": 160,
+    "context_utf8_bytes": 1007,
+    "depth_fraction": 0.5,
+    "nominal_context_words": 160,
+    "measured_depth_fraction": 0.5,
+    "support_depth_fractions": [
+      0.8125,
+      0.5,
+      0.125
+    ],
+    "difficulty": "three-key ordered retrieval",
+    "source": "https://github.com/NVIDIA/RULER",
+    "source_note": "Locally generated compact adaptation; not official benchmark instances or scores.",
+    "generation_seed": 20261115,
+    "example_seed": 3186758499486627902,
+    "replicate": 0,
+    "queried_keys": [
+      "K562158",
+      "K796520",
+      "K848514"
+    ],
+    "needle_record_indices": [
+      13,
+      8,
+      2
+    ],
+    "record_count": 16,
+    "context_sha256": "6fa0885bdaaf6f1e001fa040ac89e92bef5b1a6a20380922669f74451c9c0afe",
+    "suite_version": "compact-multibench-v1"
+  },
+  {
+    "id": "multi_needle_eval_w160_d90_r000",
+    "benchmark_version": "compact-retrieval-v1",
+    "task_type": "multi_needle",
+    "dataset_family": "multi_needle",
+    "split": "eval",
+    "context": "Parcel K783058 has seal V587616 and a clear inspection record.\nParcel K772006 has seal V672652 and a clear inspection record.\nParcel K551034 has seal V587575 and a clear inspection record.\nParcel K583580 has seal V879037 and a clear inspection record.\nParcel K693364 has seal V783389 and a clear inspection record.\nParcel K800320 has seal V662652 and a clear inspection record.\nParcel K732058 has seal V566467 and a clear inspection record.\nParcel K759142 has seal V621974 and a clear inspection record.\nParcel K649574 has seal V638589 and a clear inspection record.\nParcel K561329 has seal V541118 and a clear inspection record.\nParcel K787035 has seal V553121 and a clear inspection record.\nParcel K832184 has seal V592002 and a clear inspection record.\nParcel K501586 has seal V682890 and a clear inspection record.\nParcel K842979 has seal V808924 and a clear inspection record.\nParcel K678535 has seal V860423 and a clear inspection record.\nParcel K678271 has seal V779954 and a clear inspection record.",
+    "question": "What are the seals of parcels K583580, K649574, K678535, in exactly that order? Return only the three seal identifiers separated by commas.",
+    "answer": "V879037, V638589, V860423",
+    "answer_aliases": [
+      "V879037, V638589, V860423"
+    ],
+    "context_words": 160,
+    "context_utf8_bytes": 1007,
+    "depth_fraction": 0.9,
+    "nominal_context_words": 160,
+    "measured_depth_fraction": 0.875,
+    "support_depth_fractions": [
+      0.1875,
+      0.5,
+      0.875
+    ],
+    "difficulty": "three-key ordered retrieval",
+    "source": "https://github.com/NVIDIA/RULER",
+    "source_note": "Locally generated compact adaptation; not official benchmark instances or scores.",
+    "generation_seed": 20261115,
+    "example_seed": 17689732051382861660,
+    "replicate": 0,
+    "queried_keys": [
+      "K583580",
+      "K649574",
+      "K678535"
+    ],
+    "needle_record_indices": [
+      3,
+      8,
+      14
+    ],
+    "record_count": 16,
+    "context_sha256": "3dd19187c402ab8ecbe0629b948b29f5c344b5ac2146733b0de9e5662aa9c421",
+    "suite_version": "compact-multibench-v1"
+  },
+  {
+    "id": "multi_needle_eval_w360_d10_r000",
+    "benchmark_version": "compact-retrieval-v1",
+    "task_type": "multi_needle",
+    "dataset_family": "multi_needle",
+    "split": "eval",
+    "context": "Parcel K531719 has seal V869870 and a clear inspection record.\nParcel K661720 has seal V838227 and a clear inspection record.\nParcel K819368 has seal V767805 and a clear inspection record.\nParcel K843372 has seal V678848 and a clear inspection record.\nParcel K846337 has seal V578494 and a clear inspection record.\nParcel K854123 has seal V585078 and a clear inspection record.\nParcel K713217 has seal V809212 and a clear inspection record.\nParcel K850891 has seal V687736 and a clear inspection record.\nParcel K841009 has seal V753942 and a clear inspection record.\nParcel K528291 has seal V782053 and a clear inspection record.\nParcel K824210 has seal V855049 and a clear inspection record.\nParcel K682265 has seal V576090 and a clear inspection record.\nParcel K636538 has seal V751903 and a clear inspection record.\nParcel K806656 has seal V521065 and a clear inspection record.\nParcel K602539 has seal V697568 and a clear inspection record.\nParcel K581793 has seal V778083 and a clear inspection record.\nParcel K632725 has seal V749410 and a clear inspection record.\nParcel K793048 has seal V709637 and a clear inspection record.\nParcel K713254 has seal V541277 and a clear inspection record.\nParcel K775362 has seal V727580 and a clear inspection record.\nParcel K532595 has seal V800153 and a clear inspection record.\nParcel K615275 has seal V812540 and a clear inspection record.\nParcel K764675 has seal V708531 and a clear inspection record.\nParcel K525147 has seal V750782 and a clear inspection record.\nParcel K577770 has seal V674865 and a clear inspection record.\nParcel K655243 has seal V717840 and a clear inspection record.\nParcel K516680 has seal V513944 and a clear inspection record.\nParcel K636117 has seal V654761 and a clear inspection record.\nParcel K768105 has seal V751982 and a clear inspection record.\nParcel K687027 has seal V869362 and a clear inspection record.\nParcel K533079 has seal V568109 and a clear inspection record.\nParcel K534126 has seal V586353 and a clear inspection record.\nParcel K717426 has seal V889298 and a clear inspection record.\nParcel K621275 has seal V742808 and a clear inspection record.\nParcel K799823 has seal V666162 and a clear inspection record.\nParcel K745974 has seal V551774 and a clear inspection record.",
+    "question": "What are the seals of parcels K768105, K846337, K632725, in exactly that order? Return only the three seal identifiers separated by commas.",
+    "answer": "V751982, V578494, V749410",
+    "answer_aliases": [
+      "V751982, V578494, V749410"
+    ],
+    "context_words": 360,
+    "context_utf8_bytes": 2267,
+    "depth_fraction": 0.1,
+    "nominal_context_words": 360,
+    "measured_depth_fraction": 0.1111111111111111,
+    "support_depth_fractions": [
+      0.7777777777777778,
+      0.1111111111111111,
+      0.4444444444444444
+    ],
+    "difficulty": "three-key ordered retrieval",
+    "source": "https://github.com/NVIDIA/RULER",
+    "source_note": "Locally generated compact adaptation; not official benchmark instances or scores.",
+    "generation_seed": 20261115,
+    "example_seed": 12162412348650204796,
+    "replicate": 0,
+    "queried_keys": [
+      "K768105",
+      "K846337",
+      "K632725"
+    ],
+    "needle_record_indices": [
+      28,
+      4,
+      16
+    ],
+    "record_count": 36,
+    "context_sha256": "9eb3288604494aec573e1311e0c8f0a8a7b87ddf3683fb92f4a2df8c6fa082fb",
+    "suite_version": "compact-multibench-v1"
+  },
+  {
+    "id": "multi_needle_eval_w360_d50_r000",
+    "benchmark_version": "compact-retrieval-v1",
+    "task_type": "multi_needle",
+    "dataset_family": "multi_needle",
+    "split": "eval",
+    "context": "Parcel K544360 has seal V855622 and a clear inspection record.\nParcel K526528 has seal V881457 and a clear inspection record.\nParcel K889910 has seal V879850 and a clear inspection record.\nParcel K703232 has seal V521662 and a clear inspection record.\nParcel K538269 has seal V764105 and a clear inspection record.\nParcel K863554 has seal V870808 and a clear inspection record.\nParcel K570974 has seal V640807 and a clear inspection record.\nParcel K854485 has seal V640116 and a clear inspection record.\nParcel K759671 has seal V804014 and a clear inspection record.\nParcel K677447 has seal V564245 and a clear inspection record.\nParcel K782890 has seal V805614 and a clear inspection record.\nParcel K850560 has seal V649783 and a clear inspection record.\nParcel K898882 has seal V549365 and a clear inspection record.\nParcel K743246 has seal V675362 and a clear inspection record.\nParcel K595602 has seal V547528 and a clear inspection record.\nParcel K813613 has seal V809715 and a clear inspection record.\nParcel K790977 has seal V816595 and a clear inspection record.\nParcel K510478 has seal V535806 and a clear inspection record.\nParcel K769741 has seal V645136 and a clear inspection record.\nParcel K838510 has seal V737374 and a clear inspection record.\nParcel K783887 has seal V710045 and a clear inspection record.\nParcel K893523 has seal V736805 and a clear inspection record.\nParcel K758111 has seal V778051 and a clear inspection record.\nParcel K821585 has seal V882030 and a clear inspection record.\nParcel K501120 has seal V616821 and a clear inspection record.\nParcel K725442 has seal V735952 and a clear inspection record.\nParcel K808314 has seal V567931 and a clear inspection record.\nParcel K518085 has seal V582734 and a clear inspection record.\nParcel K860956 has seal V531025 and a clear inspection record.\nParcel K597853 has seal V708246 and a clear inspection record.\nParcel K785583 has seal V655793 and a clear inspection record.\nParcel K821945 has seal V697873 and a clear inspection record.\nParcel K584616 has seal V870778 and a clear inspection record.\nParcel K832585 has seal V814359 and a clear inspection record.\nParcel K802991 has seal V657216 and a clear inspection record.\nParcel K881167 has seal V626599 and a clear inspection record.",
+    "question": "What are the seals of parcels K769741, K785583, K570974, in exactly that order? Return only the three seal identifiers separated by commas.",
+    "answer": "V645136, V655793, V640807",
+    "answer_aliases": [
+      "V645136, V655793, V640807"
+    ],
+    "context_words": 360,
+    "context_utf8_bytes": 2267,
+    "depth_fraction": 0.5,
+    "nominal_context_words": 360,
+    "measured_depth_fraction": 0.5,
+    "support_depth_fractions": [
+      0.5,
+      0.8333333333333334,
+      0.16666666666666666
+    ],
+    "difficulty": "three-key ordered retrieval",
+    "source": "https://github.com/NVIDIA/RULER",
+    "source_note": "Locally generated compact adaptation; not official benchmark instances or scores.",
+    "generation_seed": 20261115,
+    "example_seed": 9425937051435235266,
+    "replicate": 0,
+    "queried_keys": [
+      "K769741",
+      "K785583",
+      "K570974"
+    ],
+    "needle_record_indices": [
+      18,
+      30,
+      6
+    ],
+    "record_count": 36,
+    "context_sha256": "9c12276cf91df78759ebaf6c371f726f722deff66e5b13fc5681992e86f5a8bb",
+    "suite_version": "compact-multibench-v1"
+  },
+  {
+    "id": "multi_needle_eval_w360_d90_r000",
+    "benchmark_version": "compact-retrieval-v1",
+    "task_type": "multi_needle",
+    "dataset_family": "multi_needle",
+    "split": "eval",
+    "context": "Parcel K527469 has seal V584786 and a clear inspection record.\nParcel K693081 has seal V714847 and a clear inspection record.\nParcel K674517 has seal V757081 and a clear inspection record.\nParcel K627977 has seal V590363 and a clear inspection record.\nParcel K584320 has seal V717270 and a clear inspection record.\nParcel K828107 has seal V574066 and a clear inspection record.\nParcel K558632 has seal V750095 and a clear inspection record.\nParcel K545397 has seal V751389 and a clear inspection record.\nParcel K609573 has seal V518805 and a clear inspection record.\nParcel K756148 has seal V583136 and a clear inspection record.\nParcel K870119 has seal V824943 and a clear inspection record.\nParcel K867088 has seal V597832 and a clear inspection record.\nParcel K605111 has seal V781852 and a clear inspection record.\nParcel K618451 has seal V710203 and a clear inspection record.\nParcel K656077 has seal V749735 and a clear inspection record.\nParcel K506168 has seal V539834 and a clear inspection record.\nParcel K570867 has seal V725482 and a clear inspection record.\nParcel K531149 has seal V787873 and a clear inspection record.\nParcel K512457 has seal V762536 and a clear inspection record.\nParcel K504268 has seal V891585 and a clear inspection record.\nParcel K816307 has seal V702595 and a clear inspection record.\nParcel K558729 has seal V590336 and a clear inspection record.\nParcel K538564 has seal V670362 and a clear inspection record.\nParcel K681241 has seal V665622 and a clear inspection record.\nParcel K619224 has seal V664473 and a clear inspection record.\nParcel K614911 has seal V846384 and a clear inspection record.\nParcel K799817 has seal V726626 and a clear inspection record.\nParcel K805491 has seal V673445 and a clear inspection record.\nParcel K695941 has seal V743333 and a clear inspection record.\nParcel K767530 has seal V666129 and a clear inspection record.\nParcel K749216 has seal V796906 and a clear inspection record.\nParcel K599126 has seal V832321 and a clear inspection record.\nParcel K886565 has seal V513492 and a clear inspection record.\nParcel K813057 has seal V719434 and a clear inspection record.\nParcel K685817 has seal V883960 and a clear inspection record.\nParcel K626966 has seal V726115 and a clear inspection record.",
+    "question": "What are the seals of parcels K816307, K886565, K609573, in exactly that order? Return only the three seal identifiers separated by commas.",
+    "answer": "V702595, V513492, V518805",
+    "answer_aliases": [
+      "V702595, V513492, V518805"
+    ],
+    "context_words": 360,
+    "context_utf8_bytes": 2267,
+    "depth_fraction": 0.9,
+    "nominal_context_words": 360,
+    "measured_depth_fraction": 0.8888888888888888,
+    "support_depth_fractions": [
+      0.5555555555555556,
+      0.8888888888888888,
+      0.2222222222222222
+    ],
+    "difficulty": "three-key ordered retrieval",
+    "source": "https://github.com/NVIDIA/RULER",
+    "source_note": "Locally generated compact adaptation; not official benchmark instances or scores.",
+    "generation_seed": 20261115,
+    "example_seed": 5032669623483082304,
+    "replicate": 0,
+    "queried_keys": [
+      "K816307",
+      "K886565",
+      "K609573"
+    ],
+    "needle_record_indices": [
+      20,
+      32,
+      8
+    ],
+    "record_count": 36,
+    "context_sha256": "12b469c2c2b7467f9e7f60d39e0c473a50e8ec6826a69a148ca81dd246545fb0",
+    "suite_version": "compact-multibench-v1"
+  }
+]

@@ -1,0 +1,13 @@
+[baseline_rsa_long_context] Running the aggregator over 5 example(s) at N=3, T=1: exactly 20 groq calls.
+
+Example 1/5: aggregation_dev_0001
+  1/4 calls done (1.7s)  2/4 calls done (8.8s)  3/4 calls done (16.8s)  4/4 calls done (25.1s)
+
+Example 2/5: multi_needle_dev_w240_d50_r000
+  1/4 calls done (7.3s)  2/4 calls done (15.4s)  3/4 calls done (23.5s)  4/4 calls done (31.9s)
+
+Example 3/5: real_qa_dev_w240_d50_r000
+  1/4 calls done (7.7s)  2/4 calls done (15.5s)  3/4 calls done (23.6s)  4/4 calls done (31.6s)
+
+Example 4/5: single_needle_dev_w240_d50_r000
+  1/4 calls done (8.0s)  2/4 calls done (16.0s)  3/4 calls done (24.0s)

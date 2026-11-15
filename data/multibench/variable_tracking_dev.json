@@ -1,0 +1,119 @@
+[
+  {
+    "id": "variable_tracking_dev_0000",
+    "task_type": "long_context",
+    "dataset_family": "variable_tracking",
+    "split": "dev",
+    "context": "Old maps show the main road past the stone wall. Each shelf has room for books and a few blank forms.\nEach equality below is static and independent of statement order.\nVD000x equals tag_tvywqjwmn.\nVD000y equals tag_wvjzmeejc.\nVD000b equals VD000c.\nVD000a equals VD000b.\nVD000z equals tag_uuywtrbpn.\nVD000c equals tag_bkakqzmhe.\nEach shelf has room for books and a few blank forms. The staff sort each box and log its place daily. The staff sort each box and log its place daily. Each shelf has room for books and a few blank forms. Each shelf has room for books and a few blank forms. The staff sort each box and log its place daily. Old maps show the main road past the stone wall. The staff sort each box and log its place daily. The west wing has a plain desk near each door. Each shelf has room for books and a few blank forms. The staff sort each box and log its place daily. A small group checks the gate at the close of day. The west wing has a plain desk near each door. The staff sort each box and log its place daily. Old maps show the main road past the stone wall. Old maps show the main road past the stone wall. The west wing has a plain desk near each door. Old maps show the main road past the stone wall. The west wing has a plain",
+    "question": "Following the static equalities, what terminal tag does VD000a equal? Return only that tag.",
+    "answer": "tag_bkakqzmhe",
+    "answer_aliases": [
+      "tag_bkakqzmhe"
+    ],
+    "context_words": 240,
+    "context_utf8_bytes": 1247,
+    "depth_fraction": 0.1,
+    "nominal_context_words": 240,
+    "actual_depth_fraction": 0.0875,
+    "depth_definition": "Requested block placement among available filler words; actual_depth_fraction measures the first block word in the complete context.",
+    "difficulty": "2_hops",
+    "source": "https://github.com/NVIDIA/RULER",
+    "benchmark_adaptation": "compact-reasoning-v1",
+    "generation_seed": 20261115,
+    "tracking_start": "VD000a",
+    "tracking_hops": 2,
+    "tracking_variables": [
+      "VD000a",
+      "VD000b",
+      "VD000c"
+    ],
+    "support_statements": [
+      "VD000b equals VD000c.",
+      "VD000a equals VD000b.",
+      "VD000c equals tag_bkakqzmhe."
+    ],
+    "oracle_type": "parse_static_equalities",
+    "suite_version": "compact-multibench-v1",
+    "context_sha256": "eed613050ca999da942ff629f8bac39f24bd417d33c9f4f9e10f522e087d47d6"
+  },
+  {
+    "id": "variable_tracking_dev_0001",
+    "task_type": "long_context",
+    "dataset_family": "variable_tracking",
+    "split": "dev",
+    "context": "A small group checks the gate at the close of day. A small group checks the gate at the close of day. A small group checks the gate at the close of day. The west wing has a plain desk near each door. The staff sort each box and log its place daily. The staff sort each box and log its place daily. The staff sort each box and log its place daily. The staff sort each box and log its place daily. The west wing has a plain desk near each door. Each shelf has room for books and a few blank forms.\nEach equality below is static and independent of statement order.\nVD001d equals tag_jzbymupqh.\nVD001c equals VD001d.\nVD001z equals tag_sxszysnah.\nVD001b equals VD001c.\nVD001y equals tag_ujsapehkw.\nVD001a equals VD001b.\nVD001x equals tag_quqwwvpnc.\nThe west wing has a plain desk near each door. The staff sort each box and log its place daily. Old maps show the main road past the stone wall. Old maps show the main road past the stone wall. Each shelf has room for books and a few blank forms. Old maps show the main road past the stone wall. Each shelf has room for books and a few blank forms. Each shelf has room for books and a few blank forms. The west wing has a plain desk near each door. The west wing has a plain desk near each door. The staff",
+    "question": "Following the static equalities, what terminal tag does VD001a equal? Return only that tag.",
+    "answer": "tag_jzbymupqh",
+    "answer_aliases": [
+      "tag_jzbymupqh"
+    ],
+    "context_words": 240,
+    "context_utf8_bytes": 1249,
+    "depth_fraction": 0.5,
+    "nominal_context_words": 240,
+    "actual_depth_fraction": 0.43333333333333335,
+    "depth_definition": "Requested block placement among available filler words; actual_depth_fraction measures the first block word in the complete context.",
+    "difficulty": "3_hops",
+    "source": "https://github.com/NVIDIA/RULER",
+    "benchmark_adaptation": "compact-reasoning-v1",
+    "generation_seed": 20261115,
+    "tracking_start": "VD001a",
+    "tracking_hops": 3,
+    "tracking_variables": [
+      "VD001a",
+      "VD001b",
+      "VD001c",
+      "VD001d"
+    ],
+    "support_statements": [
+      "VD001d equals tag_jzbymupqh.",
+      "VD001c equals VD001d.",
+      "VD001b equals VD001c.",
+      "VD001a equals VD001b."
+    ],
+    "oracle_type": "parse_static_equalities",
+    "suite_version": "compact-multibench-v1",
+    "context_sha256": "ee98c6e35d38ffdc96f39ff6a9bf916c003baf9bcd199b5944865bec75abad6a"
+  },
+  {
+    "id": "variable_tracking_dev_0002",
+    "task_type": "long_context",
+    "dataset_family": "variable_tracking",
+    "split": "dev",
+    "context": "A small group checks the gate at the close of day. The west wing has a plain desk near each door. The west wing has a plain desk near each door. A small group checks the gate at the close of day. Old maps show the main road past the stone wall. Each shelf has room for books and a few blank forms. The staff sort each box and log its place daily. The west wing has a plain desk near each door. The staff sort each box and log its place daily. Old maps show the main road past the stone wall. Each shelf has room for books and a few blank forms. The staff sort each box and log its place daily. A small group checks the gate at the close of day. A small group checks the gate at the close of day. The staff sort each box and log its place daily. The west wing has a plain desk near each door. The staff sort each box and log its place daily. The west wing has a plain desk near each\nEach equality below is static and independent of statement order.\nVD002y equals tag_ngzmmxaub.\nVD002b equals VD002c.\nVD002d equals VD002e.\nVD002a equals VD002b.\nVD002c equals VD002d.\nVD002e equals tag_rrvfgraju.\nVD002z equals tag_rrwnefvff.\nVD002x equals tag_snpkucvpa.\ndoor. Each shelf has room for books and a few blank forms. Each shelf has room for books and a few",
+    "question": "Following the static equalities, what terminal tag does VD002a equal? Return only that tag.",
+    "answer": "tag_rrvfgraju",
+    "answer_aliases": [
+      "tag_rrvfgraju"
+    ],
+    "context_words": 240,
+    "context_utf8_bytes": 1250,
+    "depth_fraction": 0.9,
+    "nominal_context_words": 240,
+    "actual_depth_fraction": 0.7708333333333334,
+    "depth_definition": "Requested block placement among available filler words; actual_depth_fraction measures the first block word in the complete context.",
+    "difficulty": "4_hops",
+    "source": "https://github.com/NVIDIA/RULER",
+    "benchmark_adaptation": "compact-reasoning-v1",
+    "generation_seed": 20261115,
+    "tracking_start": "VD002a",
+    "tracking_hops": 4,
+    "tracking_variables": [
+      "VD002a",
+      "VD002b",
+      "VD002c",
+      "VD002d",
+      "VD002e"
+    ],
+    "support_statements": [
+      "VD002b equals VD002c.",
+      "VD002d equals VD002e.",
+      "VD002a equals VD002b.",
+      "VD002c equals VD002d.",
+      "VD002e equals tag_rrvfgraju."
+    ],
+    "oracle_type": "parse_static_equalities",
+    "suite_version": "compact-multibench-v1",
+    "context_sha256": "09b2417d7f102e1367a792e59db782b57770753582ad6d1dd9b472fc9a92b17a"
+  }
+]

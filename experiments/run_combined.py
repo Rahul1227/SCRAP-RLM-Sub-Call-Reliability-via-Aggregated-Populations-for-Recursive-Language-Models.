@@ -113,6 +113,7 @@ def build_rlm_run_config() -> dict[str, Any]:
         "model": config.ACTIVE_MODEL_NAME,
         "max_completion_tokens": config.MODEL_MAX_COMPLETION_TOKENS,
         "max_input_characters": config.MODEL_MAX_INPUT_CHARACTERS,
+        "max_request_token_bound": config.MODEL_MAX_REQUEST_TOKEN_BOUND,
         "allow_cross_provider_fallback": config.ALLOW_CROSS_PROVIDER_FALLBACK,
         "fallback_backends": [
             {"label": backend["label"], "model": backend["model_name"]}
@@ -142,6 +143,7 @@ def benchmark_run_metadata() -> dict[str, Any]:
         "benchmark_sha256": hashlib.sha256(Path(config.SNIAH_BENCHMARK_PATH).read_bytes()).hexdigest(),
         "scoring_version": SCORING_VERSION,
         "max_input_characters": config.MODEL_MAX_INPUT_CHARACTERS,
+        "max_request_token_bound": config.MODEL_MAX_REQUEST_TOKEN_BOUND,
         "allow_cross_provider_fallback": config.ALLOW_CROSS_PROVIDER_FALLBACK,
     }
 
@@ -163,7 +165,7 @@ def add_rlm_to_path() -> None:
 
 
 def load_long_context_examples() -> list[dict[str, Any]]:
-    """S-NIAH examples: the only dataset that actually forces RLM to recurse."""
+    """Load the shared context/question benchmark, including compact suites."""
     return _load_examples(config.SNIAH_BENCHMARK_PATH)
 
 
@@ -398,6 +400,12 @@ def build_run_output(
     # AIME-II ("source"). Harmless no-op for datasets that don't have a field.
     PASSTHROUGH_FIELDS = (
         "context_words",
+        "context_utf8_bytes",
+        "dataset_family",
+        "depth_fraction",
+        "actual_depth_fraction",
+        "nominal_context_words",
+        "difficulty",
         "needle_depth_fraction",
         "source_title",
         "source",
@@ -428,6 +436,7 @@ def build_run_output(
             "prediction": prediction,
             **score,
             "execution_failed": execution_failed,
+            "usage": usages[idx] if idx < len(usages) else {},
         }
         for key in PASSTHROUGH_FIELDS:
             if key in example:

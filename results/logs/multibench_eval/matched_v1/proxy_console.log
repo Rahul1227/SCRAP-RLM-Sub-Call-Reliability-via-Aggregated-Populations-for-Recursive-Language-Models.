@@ -1,0 +1,258 @@
+C:\Users\KIIT01\Desktop\Thesis\src\proxy_server.py:136: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+INFO:     Started server process [13448]
+INFO:     Waiting for application startup.
+2026-11-15 11:21:19,486 INFO proxy_server Proxy server started.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:63137 (Press CTRL+C to quit)
+INFO:     127.0.0.1:56112 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56116 - "POST /metrics/reset HTTP/1.1" 200 OK
+2026-11-15 11:21:30,265 INFO proxy_server Proxy request chatcmpl-9f6903187db14df5b462f6f9623fee49 received with 1 messages.
+2026-11-15 11:21:32,125 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:21:38,366 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-15 11:21:38,366 WARNING src.nim_client Backend 'active' is unavailable (RateLimitError); switching immediately to 'groq-2'.
+2026-11-15 11:21:47,137 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:21:55,034 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:22:02,790 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:22:02,790 INFO proxy_server Proxy request chatcmpl-9f6903187db14df5b462f6f9623fee49 completed.
+INFO:     127.0.0.1:60098 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65087 - "GET /metrics HTTP/1.1" 200 OK
+2026-11-15 11:22:11,679 INFO proxy_server Proxy request chatcmpl-005bb37c3a6c42f69de2e4c7cdecbc23 received with 1 messages.
+2026-11-15 11:22:12,102 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:22:19,985 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:22:28,208 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:22:36,228 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:22:36,228 INFO proxy_server Proxy request chatcmpl-005bb37c3a6c42f69de2e4c7cdecbc23 completed.
+INFO:     127.0.0.1:65098 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49691 - "GET /metrics HTTP/1.1" 200 OK
+2026-11-15 11:22:45,354 INFO proxy_server Proxy request chatcmpl-3a123afa7a28497595ed6cb3abc03540 received with 1 messages.
+2026-11-15 11:22:45,950 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:22:53,968 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:23:01,662 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:23:09,969 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:23:09,969 INFO proxy_server Proxy request chatcmpl-3a123afa7a28497595ed6cb3abc03540 completed.
+INFO:     127.0.0.1:54564 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61372 - "GET /metrics HTTP/1.1" 200 OK
+2026-11-15 11:23:18,698 INFO proxy_server Proxy request chatcmpl-a87722996a8e42a3b1f221da3a051132 received with 1 messages.
+2026-11-15 11:23:19,232 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:23:27,117 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:23:35,248 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:23:43,828 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:23:43,828 INFO proxy_server Proxy request chatcmpl-a87722996a8e42a3b1f221da3a051132 completed.
+INFO:     127.0.0.1:53186 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54115 - "GET /metrics HTTP/1.1" 200 OK
+2026-11-15 11:23:52,732 INFO proxy_server Proxy request chatcmpl-11630d900c114ffdb9fb8333f0972548 received with 1 messages.
+2026-11-15 11:23:53,328 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:24:01,297 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:24:09,068 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:24:17,306 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:24:17,306 INFO proxy_server Proxy request chatcmpl-11630d900c114ffdb9fb8333f0972548 completed.
+INFO:     127.0.0.1:54122 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54136 - "GET /metrics HTTP/1.1" 200 OK
+2026-11-15 11:24:26,352 INFO proxy_server Proxy request chatcmpl-0af0eed423ab457b923bbd4c54142969 received with 1 messages.
+2026-11-15 11:24:26,827 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:24:34,660 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:24:42,904 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:24:50,723 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:24:50,724 INFO proxy_server Proxy request chatcmpl-0af0eed423ab457b923bbd4c54142969 completed.
+INFO:     127.0.0.1:54143 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53044 - "GET /metrics HTTP/1.1" 200 OK
+2026-11-15 11:24:59,806 INFO proxy_server Proxy request chatcmpl-c8ded43eb77049ad9b16a24fcf694496 received with 1 messages.
+2026-11-15 11:25:00,437 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:25:08,372 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:25:16,230 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:25:24,386 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:25:24,386 INFO proxy_server Proxy request chatcmpl-c8ded43eb77049ad9b16a24fcf694496 completed.
+INFO:     127.0.0.1:53769 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56668 - "GET /metrics HTTP/1.1" 200 OK
+2026-11-15 11:25:33,254 INFO proxy_server Proxy request chatcmpl-915e9baafe1b4687a504fc20c4d48a8c received with 1 messages.
+2026-11-15 11:25:33,910 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:25:41,922 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:25:49,872 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:25:57,760 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:25:57,762 INFO proxy_server Proxy request chatcmpl-915e9baafe1b4687a504fc20c4d48a8c completed.
+INFO:     127.0.0.1:65424 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59093 - "GET /metrics HTTP/1.1" 200 OK
+2026-11-15 11:26:06,436 INFO proxy_server Proxy request chatcmpl-a7994cf8c50e4673a9627f15c523cb8a received with 1 messages.
+2026-11-15 11:26:06,904 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:26:14,968 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:26:23,142 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:26:31,172 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:26:31,172 INFO proxy_server Proxy request chatcmpl-a7994cf8c50e4673a9627f15c523cb8a completed.
+INFO:     127.0.0.1:59103 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59120 - "GET /metrics HTTP/1.1" 200 OK
+2026-11-15 11:26:32,045 INFO proxy_server Proxy request chatcmpl-51eac76f04fc43fe9aea1da53ecd534e received with 1 messages.
+2026-11-15 11:26:38,865 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:26:47,587 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:26:54,893 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:27:04,426 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:27:04,426 INFO proxy_server Proxy request chatcmpl-51eac76f04fc43fe9aea1da53ecd534e completed.
+INFO:     127.0.0.1:59124 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59147 - "GET /metrics HTTP/1.1" 200 OK
+2026-11-15 11:27:13,475 INFO proxy_server Proxy request chatcmpl-da592f4ab844411d8511b1ebef549edb received with 1 messages.
+2026-11-15 11:27:14,137 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:27:22,203 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:27:40,531 WARNING src.nim_client APIConnectionError; retrying in 2.00 seconds after attempt 1 on backend 'groq-2'.
+2026-11-15 11:27:43,622 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:27:51,082 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:27:51,082 INFO proxy_server Proxy request chatcmpl-da592f4ab844411d8511b1ebef549edb completed.
+INFO:     127.0.0.1:63197 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61425 - "GET /metrics HTTP/1.1" 200 OK
+2026-11-15 11:27:52,304 INFO proxy_server Proxy request chatcmpl-50c7f385eb4343f0a5cb1597aff5b056 received with 1 messages.
+2026-11-15 11:27:59,371 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:28:07,501 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:28:15,222 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:28:23,102 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:28:23,103 INFO proxy_server Proxy request chatcmpl-50c7f385eb4343f0a5cb1597aff5b056 completed.
+INFO:     127.0.0.1:61429 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61456 - "GET /metrics HTTP/1.1" 200 OK
+2026-11-15 11:28:32,467 INFO proxy_server Proxy request chatcmpl-e9d632c5a9ef444c845f74a1092f5ffb received with 1 messages.
+2026-11-15 11:28:33,064 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:28:41,022 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:28:49,187 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:28:57,046 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:28:57,046 INFO proxy_server Proxy request chatcmpl-e9d632c5a9ef444c845f74a1092f5ffb completed.
+INFO:     127.0.0.1:61464 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61471 - "GET /metrics HTTP/1.1" 200 OK
+2026-11-15 11:29:07,863 INFO proxy_server Proxy request chatcmpl-8bfc7769418c4a5598bdabe6ec6a6815 received with 1 messages.
+2026-11-15 11:29:08,757 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:29:16,447 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:29:24,630 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:29:32,539 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:29:32,539 INFO proxy_server Proxy request chatcmpl-8bfc7769418c4a5598bdabe6ec6a6815 completed.
+INFO:     127.0.0.1:61477 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61489 - "GET /metrics HTTP/1.1" 200 OK
+2026-11-15 11:29:41,547 INFO proxy_server Proxy request chatcmpl-b10704f96785448dbc955fe37ae3b7c9 received with 1 messages.
+2026-11-15 11:29:42,127 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:29:50,169 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:29:57,933 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:30:07,210 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:30:07,211 INFO proxy_server Proxy request chatcmpl-b10704f96785448dbc955fe37ae3b7c9 completed.
+INFO:     127.0.0.1:61494 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61510 - "GET /metrics HTTP/1.1" 200 OK
+2026-11-15 11:30:16,310 INFO proxy_server Proxy request chatcmpl-026282155e3244d584db451a8e1aaa49 received with 1 messages.
+2026-11-15 11:30:16,740 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:30:24,981 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:30:33,011 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:30:41,630 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:30:41,630 INFO proxy_server Proxy request chatcmpl-026282155e3244d584db451a8e1aaa49 completed.
+INFO:     127.0.0.1:61529 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61759 - "GET /metrics HTTP/1.1" 200 OK
+2026-11-15 11:30:50,976 INFO proxy_server Proxy request chatcmpl-3d2886c852f14144a9c940fe3ba3d37e received with 1 messages.
+2026-11-15 11:30:51,913 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:30:59,795 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:31:07,579 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:31:15,439 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:31:15,441 INFO proxy_server Proxy request chatcmpl-3d2886c852f14144a9c940fe3ba3d37e completed.
+INFO:     127.0.0.1:62766 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62068 - "GET /metrics HTTP/1.1" 200 OK
+2026-11-15 11:31:24,226 INFO proxy_server Proxy request chatcmpl-c652ce25715542459943133267a40456 received with 1 messages.
+2026-11-15 11:31:24,824 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:31:32,663 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:31:40,844 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:31:48,808 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:31:48,808 INFO proxy_server Proxy request chatcmpl-c652ce25715542459943133267a40456 completed.
+INFO:     127.0.0.1:62085 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50541 - "GET /metrics HTTP/1.1" 200 OK
+2026-11-15 11:31:57,617 INFO proxy_server Proxy request chatcmpl-10ff17e65bee411c8ee6353679e7ad43 received with 1 messages.
+2026-11-15 11:31:58,278 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:32:06,309 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:32:14,179 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:32:21,994 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:32:21,994 INFO proxy_server Proxy request chatcmpl-10ff17e65bee411c8ee6353679e7ad43 completed.
+INFO:     127.0.0.1:50547 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50591 - "GET /metrics HTTP/1.1" 200 OK
+2026-11-15 11:32:30,663 INFO proxy_server Proxy request chatcmpl-ef2abd6f97434badbec36997b6f45c14 received with 1 messages.
+2026-11-15 11:32:31,419 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:32:39,667 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:32:47,413 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:32:55,578 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:32:55,579 INFO proxy_server Proxy request chatcmpl-ef2abd6f97434badbec36997b6f45c14 completed.
+INFO:     127.0.0.1:50602 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50633 - "GET /metrics HTTP/1.1" 200 OK
+2026-11-15 11:33:04,481 INFO proxy_server Proxy request chatcmpl-f7bf25b5267740ffb090332d55e59280 received with 1 messages.
+2026-11-15 11:33:05,145 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:33:12,910 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:33:20,933 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:33:29,140 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:33:29,140 INFO proxy_server Proxy request chatcmpl-f7bf25b5267740ffb090332d55e59280 completed.
+INFO:     127.0.0.1:50642 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50702 - "GET /metrics HTTP/1.1" 200 OK
+2026-11-15 11:33:38,091 INFO proxy_server Proxy request chatcmpl-d8efd91e993d46069b5fb1d4f274e082 received with 1 messages.
+2026-11-15 11:33:38,525 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:33:47,613 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:33:54,831 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:34:02,875 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:34:02,875 INFO proxy_server Proxy request chatcmpl-d8efd91e993d46069b5fb1d4f274e082 completed.
+INFO:     127.0.0.1:50732 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56204 - "GET /metrics HTTP/1.1" 200 OK
+2026-11-15 11:34:11,741 INFO proxy_server Proxy request chatcmpl-4981fa38f4eb419084814ea955e6ca64 received with 1 messages.
+2026-11-15 11:34:12,428 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:34:21,467 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:34:28,499 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:34:36,465 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:34:36,465 INFO proxy_server Proxy request chatcmpl-4981fa38f4eb419084814ea955e6ca64 completed.
+INFO:     127.0.0.1:56968 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55772 - "GET /metrics HTTP/1.1" 200 OK
+2026-11-15 11:34:45,469 INFO proxy_server Proxy request chatcmpl-e5198fce6bdb46a69393b20a8d1e970d received with 1 messages.
+2026-11-15 11:34:45,999 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:34:54,274 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:35:02,104 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:35:09,976 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:35:09,976 INFO proxy_server Proxy request chatcmpl-e5198fce6bdb46a69393b20a8d1e970d completed.
+INFO:     127.0.0.1:57924 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49685 - "GET /metrics HTTP/1.1" 200 OK
+2026-11-15 11:35:10,986 INFO proxy_server Proxy request chatcmpl-48ea1c5feaac4e079634e9e1b5b8c4d4 received with 1 messages.
+2026-11-15 11:35:28,578 WARNING src.nim_client APIConnectionError; retrying in 2.00 seconds after attempt 1 on backend 'groq-2'.
+2026-11-15 11:35:30,948 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:35:39,125 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:35:47,157 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:35:54,958 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:35:54,958 INFO proxy_server Proxy request chatcmpl-48ea1c5feaac4e079634e9e1b5b8c4d4 completed.
+INFO:     127.0.0.1:49690 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60886 - "GET /metrics HTTP/1.1" 200 OK
+2026-11-15 11:35:56,185 INFO proxy_server Proxy request chatcmpl-5384e0d5a85547e79b570cce70821667 received with 1 messages.
+2026-11-15 11:36:03,082 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:36:10,862 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:36:18,878 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:36:27,081 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:36:27,083 INFO proxy_server Proxy request chatcmpl-5384e0d5a85547e79b570cce70821667 completed.
+INFO:     127.0.0.1:60892 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57502 - "GET /metrics HTTP/1.1" 200 OK
+2026-11-15 11:36:36,023 INFO proxy_server Proxy request chatcmpl-7aa7339a8295450597a56247f3d5a95c received with 1 messages.
+2026-11-15 11:36:36,625 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:36:44,612 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:36:52,656 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:37:00,962 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:37:00,964 INFO proxy_server Proxy request chatcmpl-7aa7339a8295450597a56247f3d5a95c completed.
+INFO:     127.0.0.1:60787 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63799 - "GET /metrics HTTP/1.1" 200 OK
+2026-11-15 11:37:09,705 INFO proxy_server Proxy request chatcmpl-ae42c50c45fa410895817e33677fea5d received with 1 messages.
+2026-11-15 11:37:10,244 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:37:18,384 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:37:26,150 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:37:34,236 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:37:34,237 INFO proxy_server Proxy request chatcmpl-ae42c50c45fa410895817e33677fea5d completed.
+INFO:     127.0.0.1:63809 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51800 - "GET /metrics HTTP/1.1" 200 OK
+2026-11-15 11:37:42,939 INFO proxy_server Proxy request chatcmpl-a2e524720d4d4ba5b4ddf2cf58f76d3e received with 1 messages.
+2026-11-15 11:37:43,374 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:37:51,547 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:37:59,510 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:38:08,572 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:38:08,573 INFO proxy_server Proxy request chatcmpl-a2e524720d4d4ba5b4ddf2cf58f76d3e completed.
+INFO:     127.0.0.1:51810 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53530 - "GET /metrics HTTP/1.1" 200 OK
+2026-11-15 11:38:17,371 INFO proxy_server Proxy request chatcmpl-b336bcb311af49e19462146939d8fa76 received with 1 messages.
+2026-11-15 11:38:17,981 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:38:26,221 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:38:33,877 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:38:41,976 INFO httpx2 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-15 11:38:41,978 INFO proxy_server Proxy request chatcmpl-b336bcb311af49e19462146939d8fa76 completed.
+INFO:     127.0.0.1:59438 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62546 - "GET /metrics HTTP/1.1" 200 OK

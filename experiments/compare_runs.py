@@ -23,7 +23,7 @@ def compare_runs(runs: list[dict]) -> dict:
     shared = ("provider", "model", "reasoning_effort", "max_completion_tokens",
               "population_size", "aggregation_k", "num_rounds",
               "aggregation_outputs_per_round", "aggregation_temperature", "aggregation_seed",
-              "benchmark_sha256", "scoring_version", "max_input_characters", "allow_cross_provider_fallback")
+              "benchmark_sha256", "scoring_version", "max_input_characters", "max_request_token_bound", "allow_cross_provider_fallback")
     for key in shared:
         if len({json.dumps(run.get("run_config", {}).get(key), sort_keys=True) for run in runs}) != 1:
             raise ValueError(f"Run configuration differs: {key}")

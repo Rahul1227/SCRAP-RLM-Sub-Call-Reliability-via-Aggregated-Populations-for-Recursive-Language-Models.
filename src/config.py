@@ -128,6 +128,10 @@ MODEL_MAX_COMPLETION_TOKENS = int(os.getenv("MODEL_MAX_COMPLETION_TOKENS", "1000
 # Bound request growth without silently truncating evidence. This is an
 # operational character limit, not a claim about the provider's tokenizer.
 MODEL_MAX_INPUT_CHARACTERS = int(os.getenv("MODEL_MAX_INPUT_CHARACTERS", "16000"))
+# Optional conservative bound for byte-level tokenizers: UTF-8 content bytes,
+# 64 framing tokens per message, and the full reserved completion allowance.
+# Zero preserves historical profiles. The multibench profile uses 7600 < 8000.
+MODEL_MAX_REQUEST_TOKEN_BOUND = int(os.getenv("MODEL_MAX_REQUEST_TOKEN_BOUND", "0"))
 
 # Free-tier default: three independent candidates plus one synthesis call.
 # This is deliberately smaller than the original N=4,T=2 configuration

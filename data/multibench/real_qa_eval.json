@@ -1,0 +1,366 @@
+[
+  {
+    "id": "real_qa_eval_w160_d10_r000",
+    "task_type": "real_qa",
+    "dataset_family": "real_qa",
+    "split": "eval",
+    "benchmark_version": "compact-real-qa-v1",
+    "context": "With modern insights into quantum mechanics and technology that can accelerate particles close to the speed of light, particle physics has devised a Standard Model to describe forces between particles smaller than atoms. The Standard Model predicts that exchanged particles called gauge bosons are the fundamental means by which forces are emitted and absorbed. Only four main interactions are known: in order of decreasing strength, they are: strong, electromagnetic, weak, and gravitational.:2–10:79 High-energy particle physics observations made during the 1970s and 1980s confirmed that the weak and electromagnetic forces are expressions of a more fundamental electroweak interaction.\n\nThe notion \"force\" keeps its meaning in quantum mechanics, though one is now dealing with operators instead of classical variables and though the physics is now described by the Schrödinger equation instead of Newtonian equations. This has the consequence that the results of a measurement are now sometimes \"quantized\", i.e. they appear in discrete portions. This is, of course, difficult to imagine in the context of \"forces\". However, the potentials V(x,y,z) or fields, from which the forces generally can be derived, are treated similar to classical position variables, i.e., .",
+    "question": "What has partical physics made to describe sub-atomic forces?",
+    "answer": "Standard Model",
+    "answer_aliases": [
+      "Standard Model",
+      "a Standard Model"
+    ],
+    "context_words": 187,
+    "context_utf8_bytes": 1275,
+    "depth_fraction": 0.1,
+    "nominal_context_words": 160,
+    "measured_depth_fraction": 0.0,
+    "support_depth_fractions": [
+      0.0
+    ],
+    "depth_note": "Support start at nearest complete-paragraph boundary; requested and measured depths can differ.",
+    "difficulty": "extractive reading comprehension with same-article distractors",
+    "source": "https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json",
+    "source_title": "Force",
+    "source_qa_id": "57373a9fc3c5551400e51e7b",
+    "license": "CC BY-SA 4.0; SQuAD v1.1 and source Wikipedia article attribution.",
+    "source_note": "Locally constructed compact adaptation, not official SQuAD benchmark scores.",
+    "source_article_url": "https://en.wikipedia.org/wiki/Force",
+    "generation_seed": 20261115,
+    "example_seed": 16634857962215981138,
+    "replicate": 0,
+    "source_paragraph_indices": [
+      1,
+      18
+    ],
+    "supporting_source_paragraph_index": 1,
+    "supporting_passage": "With modern insights into quantum mechanics and technology that can accelerate particles close to the speed of light, particle physics has devised a Standard Model to describe forces between particles smaller than atoms. The Standard Model predicts that exchanged particles called gauge bosons are the fundamental means by which forces are emitted and absorbed. Only four main interactions are known: in order of decreasing strength, they are: strong, electromagnetic, weak, and gravitational.:2–10:79 High-energy particle physics observations made during the 1970s and 1980s confirmed that the weak and electromagnetic forces are expressions of a more fundamental electroweak interaction.",
+    "supporting_context_sha256": "2c2d88b5bd133e6e920c44bd056b4ce93bc633f042a94955803d584d4313073c",
+    "context_sha256": "a6798c9f7884c19dfc8d31d42266650cc5257ffb5773898c06aa348b04e1f386",
+    "source_answer_annotations": [
+      {
+        "answer_start": 149,
+        "text": "Standard Model"
+      },
+      {
+        "answer_start": 149,
+        "text": "Standard Model"
+      },
+      {
+        "answer_start": 149,
+        "text": "Standard Model"
+      },
+      {
+        "answer_start": 149,
+        "text": "Standard Model"
+      },
+      {
+        "answer_start": 147,
+        "text": "a Standard Model"
+      },
+      {
+        "answer_start": 147,
+        "text": "a Standard Model"
+      }
+    ],
+    "suite_version": "compact-multibench-v1"
+  },
+  {
+    "id": "real_qa_eval_w160_d50_r000",
+    "task_type": "real_qa",
+    "dataset_family": "real_qa",
+    "split": "eval",
+    "benchmark_version": "compact-real-qa-v1",
+    "context": "Packet mode communication may be implemented with or without intermediate forwarding nodes (packet switches or routers). Packets are normally forwarded by intermediate network nodes asynchronously using first-in, first-out buffering, but may be forwarded according to some scheduling discipline for fair queuing, traffic shaping, or for differentiated or guaranteed quality of service, such as weighted fair queuing or leaky bucket. In case of a shared physical medium (such as radio or 10BASE5), the packets may be delivered according to a multiple access scheme.\n\nPacket switching contrasts with another principal networking paradigm, circuit switching, a method which pre-allocates dedicated network bandwidth specifically for each communication session, each having a constant bit rate and latency between nodes. In cases of billable services, such as cellular communication services, circuit switching is characterized by a fee per unit of connection time, even when no data is transferred, while packet switching may be characterized by a fee per unit of information transmitted, such as characters, packets, or messages.",
+    "question": "Packet Switching contrast with what other principal",
+    "answer": "circuit switching",
+    "answer_aliases": [
+      "circuit switching"
+    ],
+    "context_words": 162,
+    "context_utf8_bytes": 1127,
+    "depth_fraction": 0.5,
+    "nominal_context_words": 160,
+    "measured_depth_fraction": 0.5061728395061729,
+    "support_depth_fractions": [
+      0.5061728395061729
+    ],
+    "depth_note": "Support start at nearest complete-paragraph boundary; requested and measured depths can differ.",
+    "difficulty": "extractive reading comprehension with same-article distractors",
+    "source": "https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json",
+    "source_title": "Packet_switching",
+    "source_qa_id": "5725d52f89a1e219009abf78",
+    "license": "CC BY-SA 4.0; SQuAD v1.1 and source Wikipedia article attribution.",
+    "source_note": "Locally constructed compact adaptation, not official SQuAD benchmark scores.",
+    "source_article_url": "https://en.wikipedia.org/wiki/Packet_switching",
+    "generation_seed": 20261115,
+    "example_seed": 2941793769869729878,
+    "replicate": 0,
+    "source_paragraph_indices": [
+      2,
+      1
+    ],
+    "supporting_source_paragraph_index": 1,
+    "supporting_passage": "Packet switching contrasts with another principal networking paradigm, circuit switching, a method which pre-allocates dedicated network bandwidth specifically for each communication session, each having a constant bit rate and latency between nodes. In cases of billable services, such as cellular communication services, circuit switching is characterized by a fee per unit of connection time, even when no data is transferred, while packet switching may be characterized by a fee per unit of information transmitted, such as characters, packets, or messages.",
+    "supporting_context_sha256": "9ef6e305a45e267b0ca488bc0108dedf4d653b1ec1d52109c09fadd0cce50299",
+    "context_sha256": "47201e3faa4d58fdcb766620d4a19e85984c9b758662f4a1114a5cce0744d11f",
+    "source_answer_annotations": [
+      {
+        "answer_start": 71,
+        "text": "circuit switching"
+      },
+      {
+        "answer_start": 71,
+        "text": "circuit switching"
+      },
+      {
+        "answer_start": 71,
+        "text": "circuit switching"
+      }
+    ],
+    "suite_version": "compact-multibench-v1"
+  },
+  {
+    "id": "real_qa_eval_w160_d90_r000",
+    "task_type": "real_qa",
+    "dataset_family": "real_qa",
+    "split": "eval",
+    "benchmark_version": "compact-real-qa-v1",
+    "context": "The Royal Geographical Society of London and other geographical societies in Europe had great influence and were able to fund travelers who would come back with tales of their discoveries. These societies also served as a space for travellers to share these stories.Political geographers such as Friedrich Ratzel of Germany and Halford Mackinder of Britain also supported imperialism. Ratzel believed expansion was necessary for a state’s survival while Mackinder supported Britain’s imperial expansion; these two arguments dominated the discipline for decades.\n\nImperialism is defined as \"A policy of extending a country’s power and influence through diplomacy or military force.\" Imperialism is particularly focused on the control that one group, often a state power, has on another group of people. This is often through various forms of \"othering\" (see other) based on racial, religious, or cultural stereotypes. There are \"formal\" or \"informal\" imperialisms. \"Formal imperialism\" is defined as \"physical control or full-fledged colonial rule\". \"Informal imperialism\" is less direct; however, it is still a powerful form of dominance.",
+    "question": "Imperialism extends a country's power and what?",
+    "answer": "influence",
+    "answer_aliases": [
+      "influence"
+    ],
+    "context_words": 167,
+    "context_utf8_bytes": 1144,
+    "depth_fraction": 0.9,
+    "nominal_context_words": 160,
+    "measured_depth_fraction": 0.48502994011976047,
+    "support_depth_fractions": [
+      0.48502994011976047
+    ],
+    "depth_note": "Support start at nearest complete-paragraph boundary; requested and measured depths can differ.",
+    "difficulty": "extractive reading comprehension with same-article distractors",
+    "source": "https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json",
+    "source_title": "Imperialism",
+    "source_qa_id": "573062662461fd1900a9cdf7",
+    "license": "CC BY-SA 4.0; SQuAD v1.1 and source Wikipedia article attribution.",
+    "source_note": "Locally constructed compact adaptation, not official SQuAD benchmark scores.",
+    "source_article_url": "https://en.wikipedia.org/wiki/Imperialism",
+    "generation_seed": 20261115,
+    "example_seed": 4206700402258457852,
+    "replicate": 0,
+    "source_paragraph_indices": [
+      7,
+      1
+    ],
+    "supporting_source_paragraph_index": 1,
+    "supporting_passage": "Imperialism is defined as \"A policy of extending a country’s power and influence through diplomacy or military force.\" Imperialism is particularly focused on the control that one group, often a state power, has on another group of people. This is often through various forms of \"othering\" (see other) based on racial, religious, or cultural stereotypes. There are \"formal\" or \"informal\" imperialisms. \"Formal imperialism\" is defined as \"physical control or full-fledged colonial rule\". \"Informal imperialism\" is less direct; however, it is still a powerful form of dominance.",
+    "supporting_context_sha256": "95d3b7479d4d43d7873edd7611bb743b131da7e7a4a5448aa98742e182b2ddf8",
+    "context_sha256": "2ab76b0a07c59b0f7b9e0fd410665dc1f73e05c7b66209b395966a3d256706fe",
+    "source_answer_annotations": [
+      {
+        "answer_start": 71,
+        "text": "influence"
+      },
+      {
+        "answer_start": 71,
+        "text": "influence"
+      },
+      {
+        "answer_start": 71,
+        "text": "influence"
+      },
+      {
+        "answer_start": 71,
+        "text": "influence"
+      },
+      {
+        "answer_start": 71,
+        "text": "influence"
+      }
+    ],
+    "suite_version": "compact-multibench-v1"
+  },
+  {
+    "id": "real_qa_eval_w360_d10_r000",
+    "task_type": "real_qa",
+    "dataset_family": "real_qa",
+    "split": "eval",
+    "benchmark_version": "compact-real-qa-v1",
+    "context": "Doctor Who is a British science-fiction television programme produced by the BBC since 1963. The programme depicts the adventures of the Doctor, a Time Lord—a space and time-travelling humanoid alien. He explores the universe in his TARDIS, a sentient time-travelling space ship. Its exterior appears as a blue British police box, which was a common sight in Britain in 1963 when the series first aired. Accompanied by companions, the Doctor combats a variety of foes, while working to save civilisations and help people in need.\n\nDoctor Who follows the adventures of the primary character, a rogue Time Lord from the planet Gallifrey, who simply goes by the name \"The Doctor\". He fled from Gallifrey in a stolen Mark I Type 40 TARDIS – \"Time and Relative Dimension in Space\" – time machine which allows him to travel across time and space. The TARDIS has a \"chameleon circuit\" which normally allows the machine to take on the appearance of local objects as a disguise. However, the Doctor's TARDIS remains fixed as a blue British Police box due to a malfunction in the chameleon circuit.\n\nDoctor Who finally returned with the episode \"Rose\" on BBC One on 26 March 2005. There have since been nine further series in 2006–2008 and 2010–2015, and Christmas Day specials every year since 2005. No full series was filmed in 2009, although four additional specials starring David Tennant were made. In 2010, Steven Moffat replaced Davies as head writer and executive producer. In January 2016, Moffat announced that he would step down after the 2017 finale, to be replaced by Chris Chibnall in 2018. In addition, Series 10 will debut in Spring 2017, with a Christmas special broadcast in 2016.\n\nThe BBC drama department's serials division produced the programme for 26 seasons, broadcast on BBC 1. Falling viewing numbers, a decline in the public perception of the show and a less-prominent transmission slot saw production suspended in 1989 by Jonathan Powell, controller of BBC 1. Although (as series co-star Sophie Aldred reported in the documentary Doctor Who: More Than 30 Years in the TARDIS) it was effectively, if not formally, cancelled with the decision not to commission a planned 27th series of the show for transmission in 1990, the BBC repeatedly affirmed that the series would return.",
+    "question": "Who is the producer of Doctor Who?",
+    "answer": "BBC",
+    "answer_aliases": [
+      "BBC"
+    ],
+    "context_words": 380,
+    "context_utf8_bytes": 2304,
+    "depth_fraction": 0.1,
+    "nominal_context_words": 360,
+    "measured_depth_fraction": 0.0,
+    "support_depth_fractions": [
+      0.0
+    ],
+    "depth_note": "Support start at nearest complete-paragraph boundary; requested and measured depths can differ.",
+    "difficulty": "extractive reading comprehension with same-article distractors",
+    "source": "https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json",
+    "source_title": "Doctor_Who",
+    "source_qa_id": "5727efabff5b5019007d98e2",
+    "license": "CC BY-SA 4.0; SQuAD v1.1 and source Wikipedia article attribution.",
+    "source_note": "Locally constructed compact adaptation, not official SQuAD benchmark scores.",
+    "source_article_url": "https://en.wikipedia.org/wiki/Doctor_Who",
+    "generation_seed": 20261115,
+    "example_seed": 16705310438013833563,
+    "replicate": 0,
+    "source_paragraph_indices": [
+      0,
+      3,
+      8,
+      6
+    ],
+    "supporting_source_paragraph_index": 0,
+    "supporting_passage": "Doctor Who is a British science-fiction television programme produced by the BBC since 1963. The programme depicts the adventures of the Doctor, a Time Lord—a space and time-travelling humanoid alien. He explores the universe in his TARDIS, a sentient time-travelling space ship. Its exterior appears as a blue British police box, which was a common sight in Britain in 1963 when the series first aired. Accompanied by companions, the Doctor combats a variety of foes, while working to save civilisations and help people in need.",
+    "supporting_context_sha256": "e21097d2cb525c6343e0c695a9387f9ebd151970b2614f9c4d830e572e3ec24b",
+    "context_sha256": "05ca8ff814c45f834f3fb9801c30d4d4abb931a057beeb075ea0a69b56ab2f29",
+    "source_answer_annotations": [
+      {
+        "answer_start": 77,
+        "text": "BBC"
+      },
+      {
+        "answer_start": 77,
+        "text": "BBC"
+      },
+      {
+        "answer_start": 77,
+        "text": "BBC"
+      }
+    ],
+    "suite_version": "compact-multibench-v1"
+  },
+  {
+    "id": "real_qa_eval_w360_d50_r000",
+    "task_type": "real_qa",
+    "dataset_family": "real_qa",
+    "split": "eval",
+    "benchmark_version": "compact-real-qa-v1",
+    "context": "Reciprocating piston type steam engines remained the dominant source of power until the early 20th century, when advances in the design of electric motors and internal combustion engines gradually resulted in the replacement of reciprocating (piston) steam engines in commercial usage, and the ascendancy of steam turbines in power generation. Considering that the great majority of worldwide electric generation is produced by turbine type steam engines, the \"steam age\" is continuing with energy levels far beyond those of the turn of the 19th century.\n\nThe heat required for boiling the water and supplying the steam can be derived from various sources, most commonly from burning combustible materials with an appropriate supply of air in a closed space (called variously combustion chamber, firebox). In some cases the heat source is a nuclear reactor, geothermal energy, solar energy or waste heat from an internal combustion engine or industrial process. In the case of model or toy steam engines, the heat source can be an electric heating element.\n\nSteam engines are external combustion engines, where the working fluid is separate from the combustion products. Non-combustion heat sources such as solar power, nuclear power or geothermal energy may be used. The ideal thermodynamic cycle used to analyze this process is called the Rankine cycle. In the cycle, water is heated and transforms into steam within a boiler operating at a high pressure. When expanded through pistons or turbines, mechanical work is done. The reduced-pressure steam is then condensed and pumped back into the boiler.\n\nThe working fluid in a Rankine cycle can operate as a closed loop system, where the working fluid is recycled continuously, or may be an \"open loop\" system, where the exhaust steam is directly released to the atmosphere, and a separate source of water feeding the boiler is supplied. Normally water is the fluid of choice due to its favourable properties, such as non-toxic and unreactive chemistry, abundance, low cost, and its thermodynamic properties. Mercury is the working fluid in the mercury vapor turbine. Low boiling hydrocarbons can be used in a binary cycle.",
+    "question": "Along with geothermal and nuclear, what is a notable non-combustion heat source?",
+    "answer": "solar",
+    "answer_aliases": [
+      "solar",
+      "solar power",
+      "solar power, nuclear power or geothermal energy"
+    ],
+    "context_words": 344,
+    "context_utf8_bytes": 2174,
+    "depth_fraction": 0.5,
+    "nominal_context_words": 360,
+    "measured_depth_fraction": 0.4796511627906977,
+    "support_depth_fractions": [
+      0.4796511627906977
+    ],
+    "depth_note": "Support start at nearest complete-paragraph boundary; requested and measured depths can differ.",
+    "difficulty": "extractive reading comprehension with same-article distractors",
+    "source": "https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json",
+    "source_title": "Steam_engine",
+    "source_qa_id": "57112686b654c5140001fbd3",
+    "license": "CC BY-SA 4.0; SQuAD v1.1 and source Wikipedia article attribution.",
+    "source_note": "Locally constructed compact adaptation, not official SQuAD benchmark scores.",
+    "source_article_url": "https://en.wikipedia.org/wiki/Steam_engine",
+    "generation_seed": 20261115,
+    "example_seed": 9570727974214769402,
+    "replicate": 0,
+    "source_paragraph_indices": [
+      25,
+      11,
+      0,
+      17
+    ],
+    "supporting_source_paragraph_index": 0,
+    "supporting_passage": "Steam engines are external combustion engines, where the working fluid is separate from the combustion products. Non-combustion heat sources such as solar power, nuclear power or geothermal energy may be used. The ideal thermodynamic cycle used to analyze this process is called the Rankine cycle. In the cycle, water is heated and transforms into steam within a boiler operating at a high pressure. When expanded through pistons or turbines, mechanical work is done. The reduced-pressure steam is then condensed and pumped back into the boiler.",
+    "supporting_context_sha256": "43d98e0a6026101ae60c61b15713fa0e50a69eebbbe6afa3fabf9e4d3146d377",
+    "context_sha256": "71833178b84400450ddcd6574d00dbf002fa7b2bef3f94d8753f447a7a4e52cb",
+    "source_answer_annotations": [
+      {
+        "answer_start": 149,
+        "text": "solar"
+      },
+      {
+        "answer_start": 149,
+        "text": "solar power"
+      },
+      {
+        "answer_start": 149,
+        "text": "solar power, nuclear power or geothermal energy"
+      },
+      {
+        "answer_start": 149,
+        "text": "solar"
+      }
+    ],
+    "suite_version": "compact-multibench-v1"
+  },
+  {
+    "id": "real_qa_eval_w360_d90_r000",
+    "task_type": "real_qa",
+    "dataset_family": "real_qa",
+    "split": "eval",
+    "benchmark_version": "compact-real-qa-v1",
+    "context": "In the 1930s, radio in the United States was dominated by three companies: the Columbia Broadcasting System (CBS), the Mutual Broadcasting System and the National Broadcasting Company (NBC). The last was owned by electronics manufacturer Radio Corporation of America (RCA), which owned two radio networks that each ran different varieties of programming, NBC Blue and NBC Red. The NBC Blue Network was created in 1927 for the primary purpose of testing new programs on markets of lesser importance than those served by NBC Red, which served the major cities, and to test drama series.\n\nBetween May and September 2005, rumors circulated that Disney–ABC was considering a sale of ABC Radio, with Clear Channel Communications and Westwood One (which had earlier purchased NBC's radio division, as well as the distribution rights to CBS's, and the Mutual Broadcasting System during the 1990s) as potential buyers. On October 19, 2005, ABC announced the restructuring of the group into six divisions: Entertainment Communications, Communications Resources, Kids Communications, News Communications, Corporate Communications, and International Communications.\n\nThe idea was to create a network of wholly and partially owned channels, and affiliates to rebroadcast the network's programs. In 1959, this rerun activity was completed with program syndication, with ABC Films selling programs to networks not owned by ABC. The arrival of satellite television ended the need for ABC to hold interests in other countries; many governments also wanted to increase their independence and strengthen legislation to limit foreign ownership of broadcasting properties. As a result, ABC was forced to sell all of its interests in international networks, mainly in Japan and Latin America, in the 1970s.\n\nThe American Broadcasting Company (ABC) (stylized in its logo as abc since 1957) is an American commercial broadcast television network that is owned by the Disney–ABC Television Group, a subsidiary of Disney Media Networks division of The Walt Disney Company. The network is part of the Big Three television networks. The network is headquartered on Columbus Avenue and West 66th Street in Manhattan, with additional major offices and production facilities in New York City, Los Angeles and Burbank, California.",
+    "question": "What company owns the American Broadcasting Company?",
+    "answer": "The Walt Disney Company",
+    "answer_aliases": [
+      "The Walt Disney Company",
+      "Disney–ABC Television Group"
+    ],
+    "context_words": 348,
+    "context_utf8_bytes": 2302,
+    "depth_fraction": 0.9,
+    "nominal_context_words": 360,
+    "measured_depth_fraction": 0.7729885057471264,
+    "support_depth_fractions": [
+      0.7729885057471264
+    ],
+    "depth_note": "Support start at nearest complete-paragraph boundary; requested and measured depths can differ.",
+    "difficulty": "extractive reading comprehension with same-article distractors",
+    "source": "https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json",
+    "source_title": "American_Broadcasting_Company",
+    "source_qa_id": "57267b755951b619008f7433",
+    "license": "CC BY-SA 4.0; SQuAD v1.1 and source Wikipedia article attribution.",
+    "source_note": "Locally constructed compact adaptation, not official SQuAD benchmark scores.",
+    "source_article_url": "https://en.wikipedia.org/wiki/American_Broadcasting_Company",
+    "generation_seed": 20261115,
+    "example_seed": 10220865004028347696,
+    "replicate": 0,
+    "source_paragraph_indices": [
+      3,
+      28,
+      9,
+      0
+    ],
+    "supporting_source_paragraph_index": 0,
+    "supporting_passage": "The American Broadcasting Company (ABC) (stylized in its logo as abc since 1957) is an American commercial broadcast television network that is owned by the Disney–ABC Television Group, a subsidiary of Disney Media Networks division of The Walt Disney Company. The network is part of the Big Three television networks. The network is headquartered on Columbus Avenue and West 66th Street in Manhattan, with additional major offices and production facilities in New York City, Los Angeles and Burbank, California.",
+    "supporting_context_sha256": "044cb1de94a6647a8be5b323bcdfe854aa1abbb2cabfbe6f916f91ce2dbc1305",
+    "context_sha256": "2b13001eb1ad046e240b6043f165b20dac678d91ce731a7b563440633ac585c5",
+    "source_answer_annotations": [
+      {
+        "answer_start": 236,
+        "text": "The Walt Disney Company"
+      },
+      {
+        "answer_start": 157,
+        "text": "Disney–ABC Television Group"
+      },
+      {
+        "answer_start": 157,
+        "text": "Disney–ABC Television Group"
+      }
+    ],
+    "suite_version": "compact-multibench-v1"
+  }
+]

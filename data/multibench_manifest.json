@@ -1,0 +1,101 @@
+{
+  "version": "compact-multibench-v1",
+  "seed": 20261115,
+  "repeats": 1,
+  "family_counts": {
+    "single_needle": {
+      "dev": 3,
+      "eval": 6
+    },
+    "multi_needle": {
+      "dev": 3,
+      "eval": 6
+    },
+    "variable_tracking": {
+      "dev": 3,
+      "eval": 6
+    },
+    "aggregation": {
+      "dev": 3,
+      "eval": 6
+    },
+    "real_qa": {
+      "dev": 3,
+      "eval": 6
+    }
+  },
+  "max_context_utf8_bytes": 2304,
+  "excluded_prior_squad_titles": [
+    "Amazon_rainforest",
+    "Apollo_program",
+    "Chloroplast",
+    "Civil_disobedience",
+    "Computational_complexity_theory",
+    "Construction",
+    "Ctenophora",
+    "Economic_inequality",
+    "European_Union_law",
+    "French_and_Indian_War",
+    "Fresno,_California",
+    "Genghis_Khan",
+    "Harvard_University",
+    "Huguenot",
+    "Intergovernmental_Panel_on_Climate_Change",
+    "Nikola_Tesla",
+    "Oxygen",
+    "Private_school",
+    "Rhine",
+    "Sky_(United_Kingdom)",
+    "Southern_California",
+    "Super_Bowl_50",
+    "Teacher",
+    "Victoria_(Australia)",
+    "Victoria_and_Albert_Museum",
+    "Warsaw"
+  ],
+  "evaluation_design": "Five families; each has two nominal lengths (160/360 words) x three nominal evidence depths (10/50/90 percent) x independently generated repeats. Natural paragraphs remain complete, so actual lengths/depths differ. Aggregation and multi-needle evidence spans multiple positions.",
+  "evaluation_policy": "Freeze before evaluation; use development for engineering only. Retain every evaluation item and failure. No output-based item selection, prompt tuning or result replacement. A single stochastic matched run is exploratory; official benchmark or long-context performance is not claimed.",
+  "token_policy": "3000-byte context cap; every actual upstream request checked using UTF-8 content bytes +64 framing per message +1000 reserved output <=7600. This is a conservative bound, not an exact tokenizer count. No truncation. Serial requests, 8-second client pacing, provider retry-after and existing same-model account fallback. Organization limits are shared; account limits may differ.",
+  "published_groq_free_limits": {
+    "source": "https://console.groq.com/docs/rate-limits",
+    "checked_on": "2026-11-15",
+    "rpm": 30,
+    "rpd": 1000,
+    "tpm": 8000,
+    "tpd": 200000
+  },
+  "planned_minimum_calls_evaluation": 330,
+  "profile": {
+    "MODEL_PROVIDER": "groq",
+    "GROQ_MODEL_NAME": "openai/gpt-oss-120b",
+    "GROQ_REASONING_EFFORT": "low",
+    "ALLOW_CROSS_PROVIDER_FALLBACK": "false",
+    "MODEL_MAX_COMPLETION_TOKENS": "1000",
+    "MODEL_MAX_INPUT_CHARACTERS": "16000",
+    "MODEL_MAX_REQUEST_TOKEN_BOUND": "7600",
+    "POPULATION_SIZE": "3",
+    "AGGREGATION_K": "2",
+    "NUM_ROUNDS": "1",
+    "AGGREGATION_OUTPUTS_PER_ROUND": "1",
+    "AGGREGATION_TEMPERATURE": "0.7",
+    "AGGREGATION_SEED": "7",
+    "CONSENSUS_GUARD_MIN_VOTES": "2",
+    "NIM_MAX_CONCURRENCY": "1",
+    "NIM_MIN_REQUEST_INTERVAL_SECONDS": "8",
+    "NIM_MAX_RETRIES": "3",
+    "RLM_MAX_ITERATIONS": "6",
+    "RLM_MAX_DEPTH": "2",
+    "RLM_MAX_CONCURRENT_SUBCALLS": "1",
+    "CONFIRM_LARGE_RUN": "yes",
+    "MAX_EXAMPLES_PER_RUN": "0"
+  },
+  "sources": [
+    "https://github.com/gkamradt/needle-in-a-haystack",
+    "https://github.com/NVIDIA/RULER",
+    "https://rajpurkar.github.io/SQuAD-explorer/"
+  ],
+  "source_sha256": "95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9",
+  "dev_sha256": "f96a63f371e9c747331f9cf1d0555fe9f1486fc750192f2fb4cc32d32fbb1a1e",
+  "eval_sha256": "6f0640af324cc975494ccce6b89199aa92567623244515a849e03712ec65a811",
+  "smoke_sha256": "95ce98009979112f5569ca7f45fabb064babd006ce1fb7245fb59aa1b4bf8f7d"
+}

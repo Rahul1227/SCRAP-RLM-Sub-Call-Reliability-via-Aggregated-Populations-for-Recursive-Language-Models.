@@ -1,0 +1,310 @@
+[
+  {
+    "id": "aggregation_dev_0001",
+    "task_type": "long_context",
+    "dataset_family": "aggregation",
+    "split": "dev",
+    "context": "Each shelf has room for books and a few blank forms. The staff sort each box and log its place daily. Each shelf has room for books and a few blank forms. Each shelf has room for books and a few blank forms. The west wing has a plain desk near each door. The staff sort each box and log its place daily. The staff sort each box and log its place daily. The staff sort each box and log its place daily. A\nThe table columns are record, zone, state, units.\nRD00101 east open 9\nRD00114 north closed 7\nRD00107 east closed 5\nRD00111 south open 7\nRD00109 east open 19\nRD00115 west open 3\nRD00103 west open 12\nRD00102 west closed 5\nRD00106 west closed 7\nRD00108 east closed 6\nRD00105 east open 17\nRD00112 east closed 18\nRD00100 east closed 3\nRD00110 north closed 9\nRD00113 east open 14\nRD00104 east closed 13\nsmall group checks the gate at the close of day. A small group checks the gate at the close of day. Each shelf has room for books and a few blank forms. A small group checks the gate at the close of day. A small group checks the gate at the close of day. Old maps show the main road past the stone wall. The staff sort each box and log its place daily. The staff sort each box and log its place daily.",
+    "question": "What is the total units for table records with zone east AND state closed? Return only the integer total.",
+    "answer": "45",
+    "answer_aliases": [
+      "45"
+    ],
+    "context_words": 240,
+    "context_utf8_bytes": 1202,
+    "depth_fraction": 0.5,
+    "nominal_context_words": 240,
+    "actual_depth_fraction": 0.35,
+    "depth_definition": "Requested block placement among available filler words; actual_depth_fraction measures the first block word in the complete context.",
+    "difficulty": "sum_16_records",
+    "source": "https://github.com/NVIDIA/RULER",
+    "benchmark_adaptation": "compact-reasoning-v1",
+    "generation_seed": 20261115,
+    "aggregation_operation": "sum",
+    "query_zone": "east",
+    "query_state": "closed",
+    "records": [
+      {
+        "record_id": "RD00101",
+        "zone": "east",
+        "state": "open",
+        "units": 9
+      },
+      {
+        "record_id": "RD00114",
+        "zone": "north",
+        "state": "closed",
+        "units": 7
+      },
+      {
+        "record_id": "RD00107",
+        "zone": "east",
+        "state": "closed",
+        "units": 5
+      },
+      {
+        "record_id": "RD00111",
+        "zone": "south",
+        "state": "open",
+        "units": 7
+      },
+      {
+        "record_id": "RD00109",
+        "zone": "east",
+        "state": "open",
+        "units": 19
+      },
+      {
+        "record_id": "RD00115",
+        "zone": "west",
+        "state": "open",
+        "units": 3
+      },
+      {
+        "record_id": "RD00103",
+        "zone": "west",
+        "state": "open",
+        "units": 12
+      },
+      {
+        "record_id": "RD00102",
+        "zone": "west",
+        "state": "closed",
+        "units": 5
+      },
+      {
+        "record_id": "RD00106",
+        "zone": "west",
+        "state": "closed",
+        "units": 7
+      },
+      {
+        "record_id": "RD00108",
+        "zone": "east",
+        "state": "closed",
+        "units": 6
+      },
+      {
+        "record_id": "RD00105",
+        "zone": "east",
+        "state": "open",
+        "units": 17
+      },
+      {
+        "record_id": "RD00112",
+        "zone": "east",
+        "state": "closed",
+        "units": 18
+      },
+      {
+        "record_id": "RD00100",
+        "zone": "east",
+        "state": "closed",
+        "units": 3
+      },
+      {
+        "record_id": "RD00110",
+        "zone": "north",
+        "state": "closed",
+        "units": 9
+      },
+      {
+        "record_id": "RD00113",
+        "zone": "east",
+        "state": "open",
+        "units": 14
+      },
+      {
+        "record_id": "RD00104",
+        "zone": "east",
+        "state": "closed",
+        "units": 13
+      }
+    ],
+    "matching_record_ids": [
+      "RD00107",
+      "RD00108",
+      "RD00112",
+      "RD00100",
+      "RD00104"
+    ],
+    "evidence_extent_words": 72,
+    "oracle_type": "parse_filtered_table",
+    "suite_version": "compact-multibench-v1",
+    "context_sha256": "f6d4e6bde7abfc4a3c8fee9e60be7780415c4dd17732acfb0874a06a10dba273"
+  },
+  {
+    "id": "multi_needle_dev_w240_d50_r000",
+    "benchmark_version": "compact-retrieval-v1",
+    "task_type": "multi_needle",
+    "dataset_family": "multi_needle",
+    "split": "dev",
+    "context": "Parcel K437730 has seal V214814 and a clear inspection record.\nParcel K276346 has seal V418385 and a clear inspection record.\nParcel K427312 has seal V336128 and a clear inspection record.\nParcel K467974 has seal V310510 and a clear inspection record.\nParcel K343864 has seal V294815 and a clear inspection record.\nParcel K418904 has seal V136899 and a clear inspection record.\nParcel K121816 has seal V288160 and a clear inspection record.\nParcel K232597 has seal V337196 and a clear inspection record.\nParcel K322613 has seal V466541 and a clear inspection record.\nParcel K266317 has seal V134377 and a clear inspection record.\nParcel K293751 has seal V183994 and a clear inspection record.\nParcel K220545 has seal V499194 and a clear inspection record.\nParcel K312684 has seal V319141 and a clear inspection record.\nParcel K216384 has seal V438032 and a clear inspection record.\nParcel K442297 has seal V155874 and a clear inspection record.\nParcel K267746 has seal V318341 and a clear inspection record.\nParcel K375521 has seal V443712 and a clear inspection record.\nParcel K428508 has seal V312055 and a clear inspection record.\nParcel K403403 has seal V101739 and a clear inspection record.\nParcel K343258 has seal V367310 and a clear inspection record.\nParcel K283546 has seal V195937 and a clear inspection record.\nParcel K288583 has seal V112927 and a clear inspection record.\nParcel K239938 has seal V461950 and a clear inspection record.\nParcel K276868 has seal V127576 and a clear inspection record.",
+    "question": "What are the seals of parcels K312684, K343864, K283546, in exactly that order? Return only the three seal identifiers separated by commas.",
+    "answer": "V319141, V294815, V195937",
+    "answer_aliases": [
+      "V319141, V294815, V195937"
+    ],
+    "context_words": 240,
+    "context_utf8_bytes": 1511,
+    "depth_fraction": 0.5,
+    "nominal_context_words": 240,
+    "measured_depth_fraction": 0.5,
+    "support_depth_fractions": [
+      0.5,
+      0.16666666666666666,
+      0.8333333333333334
+    ],
+    "difficulty": "three-key ordered retrieval",
+    "source": "https://github.com/NVIDIA/RULER",
+    "source_note": "Locally generated compact adaptation; not official benchmark instances or scores.",
+    "generation_seed": 20261115,
+    "example_seed": 12552174051967110574,
+    "replicate": 0,
+    "queried_keys": [
+      "K312684",
+      "K343864",
+      "K283546"
+    ],
+    "needle_record_indices": [
+      12,
+      4,
+      20
+    ],
+    "record_count": 24,
+    "context_sha256": "cd43452dc613edcb50fbd38e7aaf697af4c156e0c31b618dde4a57cb61a5caf7",
+    "suite_version": "compact-multibench-v1"
+  },
+  {
+    "id": "real_qa_dev_w240_d50_r000",
+    "task_type": "real_qa",
+    "dataset_family": "real_qa",
+    "split": "dev",
+    "benchmark_version": "compact-real-qa-v1",
+    "context": "The principle of inclusions and components states that, with sedimentary rocks, if inclusions (or clasts) are found in a formation, then the inclusions must be older than the formation that contains them. For example, in sedimentary rocks, it is common for gravel from an older formation to be ripped up and included in a newer layer. A similar situation with igneous rocks occurs when xenoliths are found. These foreign bodies are picked up as magma or lava flows, and are incorporated, later to cool in the matrix. As a result, xenoliths are older than the rock which contains them.\n\nThe principle of cross-cutting relationships pertains to the formation of faults and the age of the sequences through which they cut. Faults are younger than the rocks they cut; accordingly, if a fault is found that penetrates some formations but not those on top of it, then the formations that were cut are older than the fault, and the ones that are not cut must be younger than the fault. Finding the key bed in these situations may help determine whether the fault is a normal fault or a thrust fault.\n\nPetrologists can also use fluid inclusion data and perform high temperature and pressure physical experiments to understand the temperatures and pressures at which different mineral phases appear, and how they change through igneous and metamorphic processes. This research can be extrapolated to the field to understand metamorphic processes and the conditions of crystallization of igneous rocks. This work can also help to explain processes that occur within the Earth, such as subduction and magma chamber evolution.",
+    "question": "What principle relates to the formation of faults and the age of the sequences through which they cut?",
+    "answer": "The principle of cross-cutting relationships",
+    "answer_aliases": [
+      "The principle of cross-cutting relationships",
+      "cross-cutting relationships"
+    ],
+    "context_words": 266,
+    "context_utf8_bytes": 1614,
+    "depth_fraction": 0.5,
+    "nominal_context_words": 240,
+    "measured_depth_fraction": 0.37218045112781956,
+    "support_depth_fractions": [
+      0.37218045112781956
+    ],
+    "depth_note": "Support start at nearest complete-paragraph boundary; requested and measured depths can differ.",
+    "difficulty": "extractive reading comprehension with same-article distractors",
+    "source": "https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json",
+    "source_title": "Geology",
+    "source_qa_id": "572665ff708984140094c4c3",
+    "license": "CC BY-SA 4.0; SQuAD v1.1 and source Wikipedia article attribution.",
+    "source_note": "Locally constructed compact adaptation, not official SQuAD benchmark scores.",
+    "source_article_url": "https://en.wikipedia.org/wiki/Geology",
+    "generation_seed": 20261115,
+    "example_seed": 18394891306134020092,
+    "replicate": 0,
+    "source_paragraph_indices": [
+      6,
+      5,
+      16
+    ],
+    "supporting_source_paragraph_index": 5,
+    "supporting_passage": "The principle of cross-cutting relationships pertains to the formation of faults and the age of the sequences through which they cut. Faults are younger than the rocks they cut; accordingly, if a fault is found that penetrates some formations but not those on top of it, then the formations that were cut are older than the fault, and the ones that are not cut must be younger than the fault. Finding the key bed in these situations may help determine whether the fault is a normal fault or a thrust fault.",
+    "supporting_context_sha256": "e71eab6fb81f391a6f9f6f7ddf6a435221f7159360e4d7a0549e3b969d010395",
+    "context_sha256": "c954473e240ef7e3828628f980717a78acea1fc931e97ce0b2612f1538c1fbdf",
+    "source_answer_annotations": [
+      {
+        "answer_start": 0,
+        "text": "The principle of cross-cutting relationships"
+      },
+      {
+        "answer_start": 17,
+        "text": "cross-cutting relationships"
+      },
+      {
+        "answer_start": 17,
+        "text": "cross-cutting relationships"
+      }
+    ],
+    "suite_version": "compact-multibench-v1"
+  },
+  {
+    "id": "single_needle_dev_w240_d50_r000",
+    "benchmark_version": "compact-retrieval-v1",
+    "task_type": "single_needle",
+    "dataset_family": "single_needle",
+    "split": "dev",
+    "context": "Parcel K206664 has seal V383061 and a clear inspection record.\nParcel K458443 has seal V268723 and a clear inspection record.\nParcel K457241 has seal V273224 and a clear inspection record.\nParcel K154076 has seal V187692 and a clear inspection record.\nParcel K175351 has seal V197978 and a clear inspection record.\nParcel K127319 has seal V392379 and a clear inspection record.\nParcel K417447 has seal V230411 and a clear inspection record.\nParcel K350982 has seal V425411 and a clear inspection record.\nParcel K402165 has seal V275170 and a clear inspection record.\nParcel K139901 has seal V456814 and a clear inspection record.\nParcel K459581 has seal V452004 and a clear inspection record.\nParcel K142550 has seal V489402 and a clear inspection record.\nParcel K148792 has seal V196138 and a clear inspection record.\nParcel K281764 has seal V447097 and a clear inspection record.\nParcel K157237 has seal V115088 and a clear inspection record.\nParcel K212016 has seal V305105 and a clear inspection record.\nParcel K384475 has seal V114563 and a clear inspection record.\nParcel K468492 has seal V302541 and a clear inspection record.\nParcel K468073 has seal V127269 and a clear inspection record.\nParcel K296990 has seal V108651 and a clear inspection record.\nParcel K147754 has seal V494428 and a clear inspection record.\nParcel K320055 has seal V408183 and a clear inspection record.\nParcel K125880 has seal V353823 and a clear inspection record.\nParcel K333058 has seal V150131 and a clear inspection record.",
+    "question": "What is the seal of parcel K148792? Return only the seal identifier.",
+    "answer": "V196138",
+    "answer_aliases": [
+      "V196138"
+    ],
+    "context_words": 240,
+    "context_utf8_bytes": 1511,
+    "depth_fraction": 0.5,
+    "nominal_context_words": 240,
+    "measured_depth_fraction": 0.5,
+    "support_depth_fractions": [
+      0.5
+    ],
+    "difficulty": "single-key retrieval",
+    "source": "https://github.com/gkamradt/needle-in-a-haystack",
+    "source_note": "Locally generated compact adaptation; not official benchmark instances or scores.",
+    "generation_seed": 20261115,
+    "example_seed": 15579694479283560224,
+    "replicate": 0,
+    "queried_keys": [
+      "K148792"
+    ],
+    "needle_record_indices": [
+      12
+    ],
+    "record_count": 24,
+    "context_sha256": "651e3dd6193512b073dc29798bb1f60832f7d9832896fa3cc5987b6a9f445433",
+    "suite_version": "compact-multibench-v1"
+  },
+  {
+    "id": "variable_tracking_dev_0001",
+    "task_type": "long_context",
+    "dataset_family": "variable_tracking",
+    "split": "dev",
+    "context": "A small group checks the gate at the close of day. A small group checks the gate at the close of day. A small group checks the gate at the close of day. The west wing has a plain desk near each door. The staff sort each box and log its place daily. The staff sort each box and log its place daily. The staff sort each box and log its place daily. The staff sort each box and log its place daily. The west wing has a plain desk near each door. Each shelf has room for books and a few blank forms.\nEach equality below is static and independent of statement order.\nVD001d equals tag_jzbymupqh.\nVD001c equals VD001d.\nVD001z equals tag_sxszysnah.\nVD001b equals VD001c.\nVD001y equals tag_ujsapehkw.\nVD001a equals VD001b.\nVD001x equals tag_quqwwvpnc.\nThe west wing has a plain desk near each door. The staff sort each box and log its place daily. Old maps show the main road past the stone wall. Old maps show the main road past the stone wall. Each shelf has room for books and a few blank forms. Old maps show the main road past the stone wall. Each shelf has room for books and a few blank forms. Each shelf has room for books and a few blank forms. The west wing has a plain desk near each door. The west wing has a plain desk near each door. The staff",
+    "question": "Following the static equalities, what terminal tag does VD001a equal? Return only that tag.",
+    "answer": "tag_jzbymupqh",
+    "answer_aliases": [
+      "tag_jzbymupqh"
+    ],
+    "context_words": 240,
+    "context_utf8_bytes": 1249,
+    "depth_fraction": 0.5,
+    "nominal_context_words": 240,
+    "actual_depth_fraction": 0.43333333333333335,
+    "depth_definition": "Requested block placement among available filler words; actual_depth_fraction measures the first block word in the complete context.",
+    "difficulty": "3_hops",
+    "source": "https://github.com/NVIDIA/RULER",
+    "benchmark_adaptation": "compact-reasoning-v1",
+    "generation_seed": 20261115,
+    "tracking_start": "VD001a",
+    "tracking_hops": 3,
+    "tracking_variables": [
+      "VD001a",
+      "VD001b",
+      "VD001c",
+      "VD001d"
+    ],
+    "support_statements": [
+      "VD001d equals tag_jzbymupqh.",
+      "VD001c equals VD001d.",
+      "VD001b equals VD001c.",
+      "VD001a equals VD001b."
+    ],
+    "oracle_type": "parse_static_equalities",
+    "suite_version": "compact-multibench-v1",
+    "context_sha256": "ee98c6e35d38ffdc96f39ff6a9bf916c003baf9bcd199b5944865bec75abad6a"
+  }
+]

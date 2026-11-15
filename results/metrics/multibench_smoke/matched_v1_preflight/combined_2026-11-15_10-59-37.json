@@ -1,0 +1,425 @@
+{
+  "condition": "combined",
+  "created_at": "2026-11-15T11:02:12.106430",
+  "run_config": {
+    "benchmark_path": "C:\\Users\\KIIT01\\Desktop\\Thesis\\results\\metrics\\multibench_smoke\\matched_v1_preflight\\dataset.json",
+    "benchmark_sha256": "95ce98009979112f5569ca7f45fabb064babd006ce1fb7245fb59aa1b4bf8f7d",
+    "scoring_version": "qa-alias-exact-f1-v1",
+    "max_input_characters": 16000,
+    "max_request_token_bound": 7600,
+    "allow_cross_provider_fallback": false,
+    "method_version": "evidence-verified-rlm-v2",
+    "verification_protocol": "evidence-verified-rlm-v2",
+    "evidence_max_characters": 8000,
+    "verification_fallback": "budget_checked_full_context",
+    "evidence_policy": "full_context_when_budget_fits",
+    "root_temperature": 0.0,
+    "compact_root_action": "verify_context_without_initial_exploration",
+    "root_backend": "thesis_fallback",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "max_completion_tokens": 1000,
+    "fallback_backends": [
+      {
+        "label": "active",
+        "model": "openai/gpt-oss-120b"
+      },
+      {
+        "label": "groq-2",
+        "model": "openai/gpt-oss-120b"
+      },
+      {
+        "label": "groq-3",
+        "model": "openai/gpt-oss-120b"
+      }
+    ],
+    "reasoning_effort": "low",
+    "rlm_max_iterations": 6,
+    "rlm_max_depth": 2,
+    "rlm_max_concurrent_subcalls": 1,
+    "population_size": 3,
+    "aggregation_k": 2,
+    "num_rounds": 1,
+    "aggregation_outputs_per_round": 1,
+    "aggregation_temperature": 0.7,
+    "aggregation_seed": 7,
+    "consensus_guard_min_votes": 2
+  },
+  "summary": {
+    "num_examples": 5,
+    "accuracy": 0.8,
+    "failure_rate": 0.0,
+    "tokens": {
+      "model_usage_summaries": {
+        "openai/gpt-oss-120b": {
+          "total_calls": 5,
+          "total_input_tokens": 2789,
+          "total_output_tokens": 200
+        },
+        "openai/gpt-oss-120b-via-aggregator": {
+          "total_calls": 5,
+          "total_input_tokens": 10393,
+          "total_output_tokens": 1240
+        }
+      }
+    },
+    "proxy": {
+      "requests": 5,
+      "upstream_calls": 20,
+      "failures": 0,
+      "elapsed_seconds": 149.703,
+      "physical_attempts": 20,
+      "logical_calls_including_failed": 20,
+      "reported_prompt_tokens": 10393,
+      "reported_completion_tokens": 1240,
+      "backend_calls": {
+        "active:openai/gpt-oss-120b": 20
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "aggregation_dev_0001",
+      "question": "What is the total units for table records with zone east AND state closed? Return only the integer total.",
+      "answer": "45",
+      "prediction": "45",
+      "extracted_answer": "45",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 1,
+            "total_input_tokens": 557,
+            "total_output_tokens": 40
+          },
+          "openai/gpt-oss-120b-via-aggregator": {
+            "total_calls": 1,
+            "total_input_tokens": 2024,
+            "total_output_tokens": 449
+          }
+        }
+      },
+      "context_words": 240,
+      "context_utf8_bytes": 1202,
+      "dataset_family": "aggregation",
+      "depth_fraction": 0.5,
+      "actual_depth_fraction": 0.35,
+      "nominal_context_words": 240,
+      "difficulty": "sum_16_records",
+      "source": "https://github.com/NVIDIA/RULER",
+      "task_type": "long_context",
+      "answer_aliases": [
+        "45"
+      ],
+      "split": "dev",
+      "context_sha256": "f6d4e6bde7abfc4a3c8fee9e60be7780415c4dd17732acfb0874a06a10dba273",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "45",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 26.53099999999995,
+      "rlm_recorded_subcalls": 1,
+      "verification_protocol": "evidence-verified-rlm-v2",
+      "verification_attempts": 1,
+      "rlm_subcalls": 1,
+      "root_verification_used": true,
+      "full_context_fallback": false,
+      "selected_full_context": true,
+      "evidence_selection_source": "rlm_selected_passage",
+      "evidence_characters": 1202,
+      "selected_passages": [
+        "Each shelf has room for books and a few blank forms. The staff sort each box and log its place daily. Each shelf has room for books and a few blank forms. Each shelf has room for books and a few blank forms. The west wing has a plain desk near each door. The staff sort each box and log its place daily. The staff sort each box and log its place daily. The staff sort each box and log its place daily. A\nThe table columns are record, zone, state, units.\nRD00101 east open 9\nRD00114 north closed 7\nRD00107 east closed 5\nRD00111 south open 7\nRD00109 east open 19\nRD00115 west open 3\nRD00103 west open 12\nRD00102 west closed 5\nRD00106 west closed 7\nRD00108 east closed 6\nRD00105 east open 17\nRD00112 east closed 18\nRD00100 east closed 3\nRD00110 north closed 9\nRD00113 east open 14\nRD00104 east closed 13\nsmall group checks the gate at the close of day. A small group checks the gate at the close of day. Each shelf has room for books and a few blank forms. A small group checks the gate at the close of day. A small group checks the gate at the close of day. Old maps show the main road past the stone wall. The staff sort each box and log its place daily. The staff sort each box and log its place daily."
+      ],
+      "verification_error": null,
+      "proxy_requests": 1,
+      "proxy_upstream_calls": 4,
+      "proxy_failures": 0,
+      "proxy_elapsed_seconds": 24.578,
+      "proxy_physical_attempts": 4,
+      "proxy_logical_calls_including_failed": 4,
+      "proxy_reported_prompt_tokens": 2024,
+      "proxy_reported_completion_tokens": 449,
+      "proxy_backend_calls": {
+        "active:openai/gpt-oss-120b": 4
+      }
+    },
+    {
+      "id": "multi_needle_dev_w240_d50_r000",
+      "question": "What are the seals of parcels K312684, K343864, K283546, in exactly that order? Return only the three seal identifiers separated by commas.",
+      "answer": "V319141, V294815, V195937",
+      "prediction": "V319141, V294815, V195937",
+      "extracted_answer": "V319141, V294815, V195937",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 1,
+            "total_input_tokens": 569,
+            "total_output_tokens": 40
+          },
+          "openai/gpt-oss-120b-via-aggregator": {
+            "total_calls": 1,
+            "total_input_tokens": 2242,
+            "total_output_tokens": 297
+          }
+        }
+      },
+      "context_words": 240,
+      "context_utf8_bytes": 1511,
+      "dataset_family": "multi_needle",
+      "depth_fraction": 0.5,
+      "nominal_context_words": 240,
+      "difficulty": "three-key ordered retrieval",
+      "source": "https://github.com/NVIDIA/RULER",
+      "task_type": "multi_needle",
+      "answer_aliases": [
+        "V319141, V294815, V195937"
+      ],
+      "split": "dev",
+      "benchmark_version": "compact-retrieval-v1",
+      "context_sha256": "cd43452dc613edcb50fbd38e7aaf697af4c156e0c31b618dde4a57cb61a5caf7",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "V319141, V294815, V195937",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 31.952999999999975,
+      "rlm_recorded_subcalls": 1,
+      "verification_protocol": "evidence-verified-rlm-v2",
+      "verification_attempts": 1,
+      "rlm_subcalls": 1,
+      "root_verification_used": true,
+      "full_context_fallback": false,
+      "selected_full_context": true,
+      "evidence_selection_source": "rlm_selected_passage",
+      "evidence_characters": 1511,
+      "selected_passages": [
+        "Parcel K437730 has seal V214814 and a clear inspection record.\nParcel K276346 has seal V418385 and a clear inspection record.\nParcel K427312 has seal V336128 and a clear inspection record.\nParcel K467974 has seal V310510 and a clear inspection record.\nParcel K343864 has seal V294815 and a clear inspection record.\nParcel K418904 has seal V136899 and a clear inspection record.\nParcel K121816 has seal V288160 and a clear inspection record.\nParcel K232597 has seal V337196 and a clear inspection record.\nParcel K322613 has seal V466541 and a clear inspection record.\nParcel K266317 has seal V134377 and a clear inspection record.\nParcel K293751 has seal V183994 and a clear inspection record.\nParcel K220545 has seal V499194 and a clear inspection record.\nParcel K312684 has seal V319141 and a clear inspection record.\nParcel K216384 has seal V438032 and a clear inspection record.\nParcel K442297 has seal V155874 and a clear inspection record.\nParcel K267746 has seal V318341 and a clear inspection record.\nParcel K375521 has seal V443712 and a clear inspection record.\nParcel K428508 has seal V312055 and a clear inspection record.\nParcel K403403 has seal V101739 and a clear inspection record.\nParcel K343258 has seal V367310 and a clear inspection record.\nParcel K283546 has seal V195937 and a clear inspection record.\nParcel K288583 has seal V112927 and a clear inspection record.\nParcel K239938 has seal V461950 and a clear inspection record.\nParcel K276868 has seal V127576 and a clear inspection record."
+      ],
+      "verification_error": null,
+      "proxy_requests": 2,
+      "proxy_upstream_calls": 8,
+      "proxy_failures": 0,
+      "proxy_elapsed_seconds": 55.828,
+      "proxy_physical_attempts": 8,
+      "proxy_logical_calls_including_failed": 8,
+      "proxy_reported_prompt_tokens": 4266,
+      "proxy_reported_completion_tokens": 746,
+      "proxy_backend_calls": {
+        "active:openai/gpt-oss-120b": 8
+      }
+    },
+    {
+      "id": "real_qa_dev_w240_d50_r000",
+      "question": "What principle relates to the formation of faults and the age of the sequences through which they cut?",
+      "answer": "The principle of cross-cutting relationships",
+      "prediction": "cross\u2011cutting relationships",
+      "extracted_answer": "cross\u2011cutting relationships",
+      "correct": false,
+      "extraction_failed": false,
+      "match_type": "none",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 1,
+            "total_input_tokens": 555,
+            "total_output_tokens": 40
+          },
+          "openai/gpt-oss-120b-via-aggregator": {
+            "total_calls": 1,
+            "total_input_tokens": 2010,
+            "total_output_tokens": 125
+          }
+        }
+      },
+      "context_words": 266,
+      "context_utf8_bytes": 1614,
+      "dataset_family": "real_qa",
+      "depth_fraction": 0.5,
+      "nominal_context_words": 240,
+      "difficulty": "extractive reading comprehension with same-article distractors",
+      "source_title": "Geology",
+      "source": "https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json",
+      "task_type": "real_qa",
+      "answer_aliases": [
+        "The principle of cross-cutting relationships",
+        "cross-cutting relationships"
+      ],
+      "split": "dev",
+      "benchmark_version": "compact-real-qa-v1",
+      "context_sha256": "c954473e240ef7e3828628f980717a78acea1fc931e97ce0b2612f1538c1fbdf",
+      "source_qa_id": "572665ff708984140094c4c3",
+      "strict_correct": false,
+      "token_f1": 0.5,
+      "strict_extracted_answer": "cross\u2011cutting relationships",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 32.202999999999975,
+      "rlm_recorded_subcalls": 1,
+      "verification_protocol": "evidence-verified-rlm-v2",
+      "verification_attempts": 1,
+      "rlm_subcalls": 1,
+      "root_verification_used": true,
+      "full_context_fallback": false,
+      "selected_full_context": true,
+      "evidence_selection_source": "rlm_selected_passage",
+      "evidence_characters": 1614,
+      "selected_passages": [
+        "The principle of inclusions and components states that, with sedimentary rocks, if inclusions (or clasts) are found in a formation, then the inclusions must be older than the formation that contains them. For example, in sedimentary rocks, it is common for gravel from an older formation to be ripped up and included in a newer layer. A similar situation with igneous rocks occurs when xenoliths are found. These foreign bodies are picked up as magma or lava flows, and are incorporated, later to cool in the matrix. As a result, xenoliths are older than the rock which contains them.\n\nThe principle of cross-cutting relationships pertains to the formation of faults and the age of the sequences through which they cut. Faults are younger than the rocks they cut; accordingly, if a fault is found that penetrates some formations but not those on top of it, then the formations that were cut are older than the fault, and the ones that are not cut must be younger than the fault. Finding the key bed in these situations may help determine whether the fault is a normal fault or a thrust fault.\n\nPetrologists can also use fluid inclusion data and perform high temperature and pressure physical experiments to understand the temperatures and pressures at which different mineral phases appear, and how they change through igneous and metamorphic processes. This research can be extrapolated to the field to understand metamorphic processes and the conditions of crystallization of igneous rocks. This work can also help to explain processes that occur within the Earth, such as subduction and magma chamber evolution."
+      ],
+      "verification_error": null,
+      "proxy_requests": 3,
+      "proxy_upstream_calls": 12,
+      "proxy_failures": 0,
+      "proxy_elapsed_seconds": 87.422,
+      "proxy_physical_attempts": 12,
+      "proxy_logical_calls_including_failed": 12,
+      "proxy_reported_prompt_tokens": 6276,
+      "proxy_reported_completion_tokens": 871,
+      "proxy_backend_calls": {
+        "active:openai/gpt-oss-120b": 12
+      }
+    },
+    {
+      "id": "single_needle_dev_w240_d50_r000",
+      "question": "What is the seal of parcel K148792? Return only the seal identifier.",
+      "answer": "V196138",
+      "prediction": "V196138",
+      "extracted_answer": "V196138",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 1,
+            "total_input_tokens": 552,
+            "total_output_tokens": 40
+          },
+          "openai/gpt-oss-120b-via-aggregator": {
+            "total_calls": 1,
+            "total_input_tokens": 2150,
+            "total_output_tokens": 120
+          }
+        }
+      },
+      "context_words": 240,
+      "context_utf8_bytes": 1511,
+      "dataset_family": "single_needle",
+      "depth_fraction": 0.5,
+      "nominal_context_words": 240,
+      "difficulty": "single-key retrieval",
+      "source": "https://github.com/gkamradt/needle-in-a-haystack",
+      "task_type": "single_needle",
+      "answer_aliases": [
+        "V196138"
+      ],
+      "split": "dev",
+      "benchmark_version": "compact-retrieval-v1",
+      "context_sha256": "651e3dd6193512b073dc29798bb1f60832f7d9832896fa3cc5987b6a9f445433",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "V196138",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 32.016000000000076,
+      "rlm_recorded_subcalls": 1,
+      "verification_protocol": "evidence-verified-rlm-v2",
+      "verification_attempts": 1,
+      "rlm_subcalls": 1,
+      "root_verification_used": true,
+      "full_context_fallback": false,
+      "selected_full_context": true,
+      "evidence_selection_source": "rlm_selected_passage",
+      "evidence_characters": 1511,
+      "selected_passages": [
+        "Parcel K206664 has seal V383061 and a clear inspection record.\nParcel K458443 has seal V268723 and a clear inspection record.\nParcel K457241 has seal V273224 and a clear inspection record.\nParcel K154076 has seal V187692 and a clear inspection record.\nParcel K175351 has seal V197978 and a clear inspection record.\nParcel K127319 has seal V392379 and a clear inspection record.\nParcel K417447 has seal V230411 and a clear inspection record.\nParcel K350982 has seal V425411 and a clear inspection record.\nParcel K402165 has seal V275170 and a clear inspection record.\nParcel K139901 has seal V456814 and a clear inspection record.\nParcel K459581 has seal V452004 and a clear inspection record.\nParcel K142550 has seal V489402 and a clear inspection record.\nParcel K148792 has seal V196138 and a clear inspection record.\nParcel K281764 has seal V447097 and a clear inspection record.\nParcel K157237 has seal V115088 and a clear inspection record.\nParcel K212016 has seal V305105 and a clear inspection record.\nParcel K384475 has seal V114563 and a clear inspection record.\nParcel K468492 has seal V302541 and a clear inspection record.\nParcel K468073 has seal V127269 and a clear inspection record.\nParcel K296990 has seal V108651 and a clear inspection record.\nParcel K147754 has seal V494428 and a clear inspection record.\nParcel K320055 has seal V408183 and a clear inspection record.\nParcel K125880 has seal V353823 and a clear inspection record.\nParcel K333058 has seal V150131 and a clear inspection record."
+      ],
+      "verification_error": null,
+      "proxy_requests": 4,
+      "proxy_upstream_calls": 16,
+      "proxy_failures": 0,
+      "proxy_elapsed_seconds": 118.484,
+      "proxy_physical_attempts": 16,
+      "proxy_logical_calls_including_failed": 16,
+      "proxy_reported_prompt_tokens": 8426,
+      "proxy_reported_completion_tokens": 991,
+      "proxy_backend_calls": {
+        "active:openai/gpt-oss-120b": 16
+      }
+    },
+    {
+      "id": "variable_tracking_dev_0001",
+      "question": "Following the static equalities, what terminal tag does VD001a equal? Return only that tag.",
+      "answer": "tag_jzbymupqh",
+      "prediction": "tag_jzbymupqh",
+      "extracted_answer": "tag_jzbymupqh",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 1,
+            "total_input_tokens": 556,
+            "total_output_tokens": 40
+          },
+          "openai/gpt-oss-120b-via-aggregator": {
+            "total_calls": 1,
+            "total_input_tokens": 1967,
+            "total_output_tokens": 249
+          }
+        }
+      },
+      "context_words": 240,
+      "context_utf8_bytes": 1249,
+      "dataset_family": "variable_tracking",
+      "depth_fraction": 0.5,
+      "actual_depth_fraction": 0.43333333333333335,
+      "nominal_context_words": 240,
+      "difficulty": "3_hops",
+      "source": "https://github.com/NVIDIA/RULER",
+      "task_type": "long_context",
+      "answer_aliases": [
+        "tag_jzbymupqh"
+      ],
+      "split": "dev",
+      "context_sha256": "ee98c6e35d38ffdc96f39ff6a9bf916c003baf9bcd199b5944865bec75abad6a",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "tag_jzbymupqh",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 32.016000000000076,
+      "rlm_recorded_subcalls": 1,
+      "verification_protocol": "evidence-verified-rlm-v2",
+      "verification_attempts": 1,
+      "rlm_subcalls": 1,
+      "root_verification_used": true,
+      "full_context_fallback": false,
+      "selected_full_context": true,
+      "evidence_selection_source": "rlm_selected_passage",
+      "evidence_characters": 1249,
+      "selected_passages": [
+        "A small group checks the gate at the close of day. A small group checks the gate at the close of day. A small group checks the gate at the close of day. The west wing has a plain desk near each door. The staff sort each box and log its place daily. The staff sort each box and log its place daily. The staff sort each box and log its place daily. The staff sort each box and log its place daily. The west wing has a plain desk near each door. Each shelf has room for books and a few blank forms.\nEach equality below is static and independent of statement order.\nVD001d equals tag_jzbymupqh.\nVD001c equals VD001d.\nVD001z equals tag_sxszysnah.\nVD001b equals VD001c.\nVD001y equals tag_ujsapehkw.\nVD001a equals VD001b.\nVD001x equals tag_quqwwvpnc.\nThe west wing has a plain desk near each door. The staff sort each box and log its place daily. Old maps show the main road past the stone wall. Old maps show the main road past the stone wall. Each shelf has room for books and a few blank forms. Old maps show the main road past the stone wall. Each shelf has room for books and a few blank forms. Each shelf has room for books and a few blank forms. The west wing has a plain desk near each door. The west wing has a plain desk near each door. The staff"
+      ],
+      "verification_error": null,
+      "proxy_requests": 5,
+      "proxy_upstream_calls": 20,
+      "proxy_failures": 0,
+      "proxy_elapsed_seconds": 149.703,
+      "proxy_physical_attempts": 20,
+      "proxy_logical_calls_including_failed": 20,
+      "proxy_reported_prompt_tokens": 10393,
+      "proxy_reported_completion_tokens": 1240,
+      "proxy_backend_calls": {
+        "active:openai/gpt-oss-120b": 20
+      }
+    }
+  ]
+}

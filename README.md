@@ -8,15 +8,49 @@ The project runs three methods on the same questions, saves their predictions an
 API measurements, compares the results, and produces PNG charts. It uses hosted
 model APIs, so a local GPU is not required.
 
-The current main experiment is compact reading-comprehension QA with Groq
+The experiments use Groq
 `openai/gpt-oss-120b`. The original large-context experiments are retained as
 historical evidence. This README is the main project guide; the earlier root
 planning and progress documents have been consolidated here and remain available
 in Git history.
 
+The new [five-family compact benchmark guide](data/multibench.md) adds single-
+and multiple-needle retrieval, variable tracking, filtered aggregation, and
+previously unused SQuAD QA. It provides frozen development/evaluation splits,
+isolated matched runs, conservative request budgets, and multidimensional PNG
+figures with paired statistics. These are compact task adaptations, rather than
+official long-context benchmark scores. The earlier results below are preserved.
+The numbered sections retain the earlier compact-QA experiment and its supported
+configuration; use the linked guide for the five-family suite.
+
+The completed 30-item evaluation produced primary exact match of **96.7%
+combined, 93.3% RLM, and 86.7% RSA**, with zero execution failures. A disclosed
+ordered-list diagnostic corrects a comma-spacing artifact and puts RLM and
+combined level at **96.7%**; no paired comparison is statistically significant.
+See the [complete five-family report](results/MultiBenchmarkEvaluation-2026-11-15.md),
+[eight PNG figures](results/graphs/multibench_eval/matched_v1/index.md), and
+[138-test validation record](results/MultiBenchmarkValidation-2026-11-15.md).
+
+Run a fresh comparison (five development checks, then all 30 evaluation items):
+
+```powershell
+python -m experiments.run_multibench --split eval --preflight-smoke --run-id my_run
+```
+
+Then generate the report from that run's exact inputs and file selection:
+
+```powershell
+python -m experiments.analyze_multibench --dataset results/metrics/multibench_eval/my_run/dataset.json --run-manifest results/metrics/multibench_eval/my_run/run_manifest.json --output-dir results/graphs/multibench_eval/my_run
+```
+
+The runner passes its settings to child processes without editing `.env` and
+saves predictions after every item. It requires Groq network access. The complete
+evaluation requires at least 330 upstream calls; retries can add more. Pacing and
+provider quota handling remain necessary even though each input is small.
+
 ## Contents
 
-- [1. Current result and what it means](#1-current-result-and-what-it-means)
+- [1. Earlier compact QA result and what it means](#1-earlier-compact-qa-result-and-what-it-means)
 - [2. How the project works](#2-how-the-project-works)
 - [3. Repository layout](#3-repository-layout)
 - [4. Requirements](#4-requirements)
@@ -38,7 +72,7 @@ in Git history.
 - [20. Development history and remaining work](#20-development-history-and-remaining-work)
 - [21. References and data attribution](#21-references-and-data-attribution)
 
-## 1. Current result and what it means
+## 1. Earlier compact QA result and what it means
 
 The frozen evaluation contains **12 questions**, separate from the three
 development questions. All three methods used the same evaluation items and

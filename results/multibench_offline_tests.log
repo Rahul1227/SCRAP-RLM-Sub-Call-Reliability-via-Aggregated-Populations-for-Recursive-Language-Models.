@@ -1,0 +1,205 @@
+test_answer_wrappers_and_case_do_not_split_votes (test_aggregation.AggregationTests.test_answer_wrappers_and_case_do_not_split_votes) ... ok
+test_dates_with_same_year_are_distinct (test_aggregation.AggregationTests.test_dates_with_same_year_are_distinct) ... ok
+test_empty_outputs_cannot_win_a_vote (test_aggregation.AggregationTests.test_empty_outputs_cannot_win_a_vote) ... ok
+test_explicit_answers_ignore_reasoning_numbers (test_aggregation.AggregationTests.test_explicit_answers_ignore_reasoning_numbers) ... ok
+test_failed_aggregation_keeps_partial_completion_accounting (test_aggregation.AggregationTests.test_failed_aggregation_keeps_partial_completion_accounting) ... ok
+test_final_synthesis_sees_every_candidate_without_extra_calls (test_aggregation.AggregationTests.test_final_synthesis_sees_every_candidate_without_extra_calls) ... ok
+test_multiple_rounds_keep_configured_call_budget (test_aggregation.AggregationTests.test_multiple_rounds_keep_configured_call_budget) ... ok
+test_plurality_does_not_override_synthesis (test_aggregation.AggregationTests.test_plurality_does_not_override_synthesis) ... ok
+test_prompt_supports_reasoning_and_original_output_format (test_aggregation.AggregationTests.test_prompt_supports_reasoning_and_original_output_format) ... ok
+test_strict_initial_majority_guards_against_synthesis_regression (test_aggregation.AggregationTests.test_strict_initial_majority_guards_against_synthesis_regression) ... ok
+test_synthesis_preserves_system_and_conversation_without_duplicate_context (test_aggregation.AggregationTests.test_synthesis_preserves_system_and_conversation_without_duplicate_context) ... ok
+test_tied_half_population_does_not_override_synthesis (test_aggregation.AggregationTests.test_tied_half_population_does_not_override_synthesis) ... ok
+test_trace_preserves_usage_and_actual_backend_without_credentials (test_aggregation.AggregationTests.test_trace_preserves_usage_and_actual_backend_without_credentials) ... ok
+test_units_sign_and_percent_remain_distinct (test_aggregation.AggregationTests.test_units_sign_and_percent_remain_distinct) ... ok
+test_bad_annotation_not_selected (test_compact_benchmark.CompactBenchmarkTests.test_bad_annotation_not_selected) ... ok
+test_budget_preserves_complete_support_and_aliases (test_compact_benchmark.CompactBenchmarkTests.test_budget_preserves_complete_support_and_aliases) ... ok
+test_context_construction_does_not_depend_on_answer_label (test_compact_benchmark.CompactBenchmarkTests.test_context_construction_does_not_depend_on_answer_label) ... ok
+test_historical_titles_are_read_without_importing_config (test_compact_benchmark.CompactBenchmarkTests.test_historical_titles_are_read_without_importing_config) ... ok
+test_insufficient_distinct_sources_rejected (test_compact_benchmark.CompactBenchmarkTests.test_insufficient_distinct_sources_rejected) ... ok
+test_split_is_deterministic_complete_and_article_disjoint (test_compact_benchmark.CompactBenchmarkTests.test_split_is_deterministic_complete_and_article_disjoint) ... ok
+test_alias_scoring_and_matching_are_explicit (test_compare_runs.CompareRunsTests.test_alias_scoring_and_matching_are_explicit) ... ok
+test_legacy_match_does_not_establish_strict_superiority (test_compare_runs.CompareRunsTests.test_legacy_match_does_not_establish_strict_superiority) ... ok
+test_missing_delegation_is_reported (test_compare_runs.CompareRunsTests.test_missing_delegation_is_reported) ... ok
+test_rejects_unmatched_examples_and_settings (test_compare_runs.CompareRunsTests.test_rejects_unmatched_examples_and_settings) ... ok
+test_incomplete_traces_are_reported (test_comparison.ComparisonTests.test_incomplete_traces_are_reported) ... ok
+test_paired_disagreement (test_comparison.ComparisonTests.test_paired_disagreement) ... ok
+test_unanimous_discordance_detects_direction (test_comparison.ComparisonTests.test_unanimous_discordance_detects_direction) ... ok
+test_verbose_or_negative_answer_is_not_exact (test_comparison.ComparisonTests.test_verbose_or_negative_answer_is_not_exact) ... ok
+test_empty_split_rejected (test_multibench.MultiBenchTests.test_empty_split_rejected) ... ok
+test_gold_and_oracle_metadata_never_enter_model_prompts (test_multibench.MultiBenchTests.test_gold_and_oracle_metadata_never_enter_model_prompts) ... ok
+test_independent_repeats_expand_all_evaluation_families (test_multibench.MultiBenchTests.test_independent_repeats_expand_all_evaluation_families) ... ok
+test_invalid_or_leaking_splits_are_rejected (test_multibench.MultiBenchTests.test_invalid_or_leaking_splits_are_rejected) ... ok
+test_run_output_preserves_dimensions_item_usage_and_failure (test_multibench.MultiBenchTests.test_run_output_preserves_dimensions_item_usage_and_failure) ... ok
+test_suite_complete_deterministic_and_manifest_matches (test_multibench.MultiBenchTests.test_suite_complete_deterministic_and_manifest_matches) ... ok
+test_cli_exports_public_manifest_and_current_analysis_hash (test_multibench_analysis.MultiBenchmarkAnalysisTests.test_cli_exports_public_manifest_and_current_analysis_hash) ... ok
+test_every_failure_flag_overrides_stale_saved_scores_in_paired_tests (test_multibench_analysis.MultiBenchmarkAnalysisTests.test_every_failure_flag_overrides_stale_saved_scores_in_paired_tests) ... ok
+test_exports_pngs_and_machine_readable_artifacts (test_multibench_analysis.MultiBenchmarkAnalysisTests.test_exports_pngs_and_machine_readable_artifacts) ... ok
+test_failed_execution_stays_in_denominator_and_cannot_be_correct (test_multibench_analysis.MultiBenchmarkAnalysisTests.test_failed_execution_stays_in_denominator_and_cannot_be_correct) ... ok
+test_holm_handles_unsorted_ties_and_monotonicity (test_multibench_analysis.MultiBenchmarkAnalysisTests.test_holm_handles_unsorted_ties_and_monotonicity) ... ok
+test_measured_depth_preserves_zero_prefers_actual_and_never_uses_assigned_target (test_multibench_analysis.MultiBenchmarkAnalysisTests.test_measured_depth_preserves_zero_prefers_actual_and_never_uses_assigned_target) ... ok
+test_paired_stats_and_all_cells_are_observed (test_multibench_analysis.MultiBenchmarkAnalysisTests.test_paired_stats_and_all_cells_are_observed) ... ok
+test_posthoc_diagnostic_does_not_replace_primary_stats_and_retains_failures (test_multibench_analysis.MultiBenchmarkAnalysisTests.test_posthoc_diagnostic_does_not_replace_primary_stats_and_retains_failures) ... ok
+test_posthoc_diagnostic_exports_separate_eighth_figure_and_table (test_multibench_analysis.MultiBenchmarkAnalysisTests.test_posthoc_diagnostic_exports_separate_eighth_figure_and_table) ... ok
+test_posthoc_order_metric_does_not_use_bag_of_words_f1 (test_multibench_analysis.MultiBenchmarkAnalysisTests.test_posthoc_order_metric_does_not_use_bag_of_words_f1) ... ok
+test_posthoc_ordered_lists_reject_wrong_order_digits_counts_prose_and_negation (test_multibench_analysis.MultiBenchmarkAnalysisTests.test_posthoc_ordered_lists_reject_wrong_order_digits_counts_prose_and_negation) ... ok
+test_posthoc_ordered_lists_tolerate_spacing_and_case_with_blind_wrappers (test_multibench_analysis.MultiBenchmarkAnalysisTests.test_posthoc_ordered_lists_tolerate_spacing_and_case_with_blind_wrappers) ... ok
+test_rejects_mismatched_partial_stale_and_missing_fingerprints (test_multibench_analysis.MultiBenchmarkAnalysisTests.test_rejects_mismatched_partial_stale_and_missing_fingerprints) ... ok
+test_resource_accounting_replaces_proxy_calls_without_double_tokens (test_multibench_analysis.MultiBenchmarkAnalysisTests.test_resource_accounting_replaces_proxy_calls_without_double_tokens) ... ok
+test_selection_requires_exact_files_or_manifest (test_multibench_analysis.MultiBenchmarkAnalysisTests.test_selection_requires_exact_files_or_manifest) ... ok
+test_wilson_known_interval_and_invalid_counts (test_multibench_analysis.MultiBenchmarkAnalysisTests.test_wilson_known_interval_and_invalid_counts) ... ok
+test_all_backends_exhausted_raises (test_nim_client.FallbackTests.test_all_backends_exhausted_raises) ... RuntimeError; retrying in 1.00 seconds after attempt 1 on backend 'one'.
+Backend 'one' exhausted after 2 attempts (RuntimeError); switching to backend 'two'.
+RuntimeError; retrying in 1.00 seconds after attempt 1 on backend 'two'.
+Backend 'two' exhausted after 2 attempts (RuntimeError); switching to backend 'three'.
+RuntimeError; retrying in 1.00 seconds after attempt 1 on backend 'three'.
+ok
+test_backend_is_selected_after_waiting_for_slot (test_nim_client.FallbackTests.test_backend_is_selected_after_waiting_for_slot) ... ok
+test_bad_request_does_not_rotate_keys (test_nim_client.FallbackTests.test_bad_request_does_not_rotate_keys) ... ok
+test_blank_response_retried (test_nim_client.FallbackTests.test_blank_response_retried) ... EmptyResponseError; retrying in 1.00 seconds after attempt 1 on backend 'one'.
+ok
+test_concurrent_failures_advance_once (test_nim_client.FallbackTests.test_concurrent_failures_advance_once) ... Backend 'one' is unavailable (RuntimeError); switching immediately to 'two'.
+Backend 'one' is unavailable (RuntimeError); switching immediately to 'two'.
+ok
+test_duration_text_and_millisecond_headers (test_nim_client.FallbackTests.test_duration_text_and_millisecond_headers) ... ok
+test_empty_backend_chain_rejected (test_nim_client.FallbackTests.test_empty_backend_chain_rejected) ... ok
+test_hallucinated_tool_generation_exhaustion_does_not_rotate_keys (test_nim_client.FallbackTests.test_hallucinated_tool_generation_exhaustion_does_not_rotate_keys) ... RuntimeError; retrying in 1.00 seconds after attempt 1 on backend 'one'.
+RuntimeError; retrying in 2.00 seconds after attempt 2 on backend 'one'.
+ok
+test_hallucinated_tool_generation_retries_same_backend (test_nim_client.FallbackTests.test_hallucinated_tool_generation_retries_same_backend) ... RuntimeError; retrying in 1.00 seconds after attempt 1 on backend 'one'.
+ok
+test_input_budget_fails_before_spending_api_calls (test_nim_client.FallbackTests.test_input_budget_fails_before_spending_api_calls) ... ok
+test_invalid_key_fails_over_without_wait (test_nim_client.FallbackTests.test_invalid_key_fails_over_without_wait) ... Backend 'one' is unavailable (RuntimeError); switching immediately to 'two'.
+ok
+test_long_retry_wait_at_last_backend_raises_original (test_nim_client.FallbackTests.test_long_retry_wait_at_last_backend_raises_original) ... ok
+test_long_retry_wait_uses_next_backend_without_early_retry (test_nim_client.FallbackTests.test_long_retry_wait_uses_next_backend_without_early_retry) ... Backend 'one' requires a wait above the retry budget; switching backend.
+ok
+test_oversized_request_does_not_strand_next_compact_request (test_nim_client.FallbackTests.test_oversized_request_does_not_strand_next_compact_request) ... Backend 'one' is unavailable (RuntimeError); switching immediately to 'two'.
+Backend 'two' is unavailable (RuntimeError); switching immediately to 'three'.
+ok
+test_quota_code_without_429_fails_over (test_nim_client.FallbackTests.test_quota_code_without_429_fails_over) ... Backend 'one' is unavailable (RuntimeError); switching immediately to 'two'.
+ok
+test_request_too_large_tries_different_account_without_retry (test_nim_client.FallbackTests.test_request_too_large_tries_different_account_without_retry) ... Backend 'one' is unavailable (RuntimeError); switching immediately to 'two'.
+ok
+test_retry_after_header_takes_priority (test_nim_client.FallbackTests.test_retry_after_header_takes_priority) ... RuntimeError; retrying in 4.50 seconds after attempt 1 on backend 'one'.
+ok
+test_sdk_builtin_retries_disabled (test_nim_client.FallbackTests.test_sdk_builtin_retries_disabled) ... ok
+test_sdk_requests_rotate_actual_authorization_and_preserve_options (test_nim_client.FallbackTests.test_sdk_requests_rotate_actual_authorization_and_preserve_options) ... Backend 'one' is unavailable (AuthenticationError); switching immediately to 'two'.
+Backend 'two' is unavailable (AuthenticationError); switching immediately to 'three'.
+ok
+test_server_capacity_and_connection_errors_retry (test_nim_client.FallbackTests.test_server_capacity_and_connection_errors_retry) ... RuntimeError; retrying in 1.00 seconds after attempt 1 on backend 'one'.
+RuntimeError; retrying in 1.00 seconds after attempt 1 on backend 'one'.
+APIConnectionError; retrying in 1.00 seconds after attempt 1 on backend 'one'.
+ok
+test_structured_tool_generation_error_is_recognized (test_nim_client.FallbackTests.test_structured_tool_generation_error_is_recognized) ... RuntimeError; retrying in 1.00 seconds after attempt 1 on backend 'one'.
+RuntimeError; retrying in 1.00 seconds after attempt 1 on backend 'one'.
+RuntimeError; retrying in 1.00 seconds after attempt 1 on backend 'one'.
+ok
+test_three_key_order_on_quota_and_billing (test_nim_client.FallbackTests.test_three_key_order_on_quota_and_billing) ... Backend 'one' is unavailable (RuntimeError); switching immediately to 'two'.
+Backend 'two' is unavailable (RuntimeError); switching immediately to 'three'.
+ok
+test_tool_error_text_alone_does_not_reclassify_malformed_request (test_nim_client.FallbackTests.test_tool_error_text_alone_does_not_reclassify_malformed_request) ... ok
+test_transient_retry_then_fallback (test_nim_client.FallbackTests.test_transient_retry_then_fallback) ... RuntimeError; retrying in 1.00 seconds after attempt 1 on backend 'one'.
+Backend 'one' exhausted after 2 attempts (RuntimeError); switching to backend 'two'.
+ok
+test_generation_writes_png_only_and_removes_old_svg (test_plot_results.PlotResultsTests.test_generation_writes_png_only_and_removes_old_svg) ... ok
+test_load_validates_matching_sources_and_latency (test_plot_results.PlotResultsTests.test_load_validates_matching_sources_and_latency) ... ok
+test_log_counts_exclude_history_and_traceback_duplicates (test_plot_results.PlotResultsTests.test_log_counts_exclude_history_and_traceback_duplicates) ... ok
+test_metrics_keep_failed_items_in_tier_denominators (test_plot_results.PlotResultsTests.test_metrics_keep_failed_items_in_tier_denominators) ... ok
+test_output_errors_are_visible_without_execution_flags (test_plot_results.PlotResultsTests.test_output_errors_are_visible_without_execution_flags) ... ok
+test_provider_usage_and_backend_attempts_are_separate_from_logical_calls (test_proxy_accounting.ProxyAccountingTests.test_provider_usage_and_backend_attempts_are_separate_from_logical_calls) ... ok
+test_upstream_failure_is_explicit_and_partial_work_is_retained (test_proxy_accounting.ProxyAccountingTests.test_upstream_failure_is_explicit_and_partial_work_is_retained) ... Proxy request chatcmpl-cd911e0af6f94784b0ed5a952dbbb44d failed.
+Traceback (most recent call last):
+  File "C:\Users\KIIT01\Desktop\Thesis\src\proxy_server.py", line 169, in chat_completions
+    answer, trace = aggregator.aggregate_with_trace(request.messages)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIIT01\Desktop\Thesis\tests\test_proxy_accounting.py", line 42, in fail
+    raise exc
+RuntimeError: upstream unavailable
+ok
+test_does_not_extract_an_incidental_number (test_qa_metrics.QAMetricsTests.test_does_not_extract_an_incidental_number) ... ok
+test_invalid_or_unexecuted_output_is_a_failure (test_qa_metrics.QAMetricsTests.test_invalid_or_unexecuted_output_is_a_failure) ... ok
+test_official_aliases_are_symmetric (test_qa_metrics.QAMetricsTests.test_official_aliases_are_symmetric) ... ok
+test_wrong_negation_does_not_get_exact_credit (test_qa_metrics.QAMetricsTests.test_wrong_negation_does_not_get_exact_credit) ... ok
+test_budget_and_measured_depth (test_real_qa_benchmark.RealQABenchmarkTests.test_budget_and_measured_depth) ... ok
+test_complete_source_passages_and_gold_offsets (test_real_qa_benchmark.RealQABenchmarkTests.test_complete_source_passages_and_gold_offsets) ... ok
+test_context_selection_independent_of_gold_labels (test_real_qa_benchmark.RealQABenchmarkTests.test_context_selection_independent_of_gold_labels) ... ok
+test_grid_and_article_disjoint_exclusion (test_real_qa_benchmark.RealQABenchmarkTests.test_grid_and_article_disjoint_exclusion) ... ok
+test_invalid_annotations_skipped_and_insufficient_sources_rejected (test_real_qa_benchmark.RealQABenchmarkTests.test_invalid_annotations_skipped_and_insufficient_sources_rejected) ... ok
+test_budget_metadata_and_placement_are_exact (test_reasoning_benchmarks.ReasoningBenchmarkTests.test_budget_metadata_and_placement_are_exact) ... ok
+test_determinism_seed_sensitivity_and_matrix (test_reasoning_benchmarks.ReasoningBenchmarkTests.test_determinism_seed_sensitivity_and_matrix) ... ok
+test_independent_oracles_match_every_gold (test_reasoning_benchmarks.ReasoningBenchmarkTests.test_independent_oracles_match_every_gold) ... ok
+test_repeats_invalid_arguments (test_reasoning_benchmarks.ReasoningBenchmarkTests.test_repeats_invalid_arguments) ... ok
+test_split_entities_and_replicas_are_disjoint (test_reasoning_benchmarks.ReasoningBenchmarkTests.test_split_entities_and_replicas_are_disjoint) ... ok
+test_structural_difficulty_is_matched_across_lengths (test_reasoning_benchmarks.ReasoningBenchmarkTests.test_structural_difficulty_is_matched_across_lengths) ... ok
+test_disabled_bound_preserves_existing_character_limit (test_request_budget.RequestBudgetTests.test_disabled_bound_preserves_existing_character_limit) ... ok
+test_exact_boundary_sends_original_evidence_without_truncation (test_request_budget.RequestBudgetTests.test_exact_boundary_sends_original_evidence_without_truncation) ... ok
+test_increasing_reserved_output_can_make_same_prompt_invalid (test_request_budget.RequestBudgetTests.test_increasing_reserved_output_can_make_same_prompt_invalid) ... ok
+test_negative_bound_and_nonpositive_output_reservation_rejected (test_request_budget.RequestBudgetTests.test_negative_bound_and_nonpositive_output_reservation_rejected) ... ok
+test_one_byte_over_budget_rejected_before_sender_or_retry (test_request_budget.RequestBudgetTests.test_one_byte_over_budget_rejected_before_sender_or_retry) ... ok
+test_rejected_request_clears_previous_success_metadata (test_request_budget.RequestBudgetTests.test_rejected_request_clears_previous_success_metadata) ... ok
+test_unicode_bytes_can_exceed_bound_with_few_characters (test_request_budget.RequestBudgetTests.test_unicode_bytes_can_exceed_bound_with_few_characters) ... ok
+test_utf8_bound_includes_every_message_and_reserved_completion (test_request_budget.RequestBudgetTests.test_utf8_bound_includes_every_message_and_reserved_completion) ... ok
+test_complete_context_budget_and_measured_depth (test_retrieval_benchmarks.RetrievalBenchmarkTests.test_complete_context_budget_and_measured_depth) ... ok
+test_deterministic_grid_and_independent_replicates (test_retrieval_benchmarks.RetrievalBenchmarkTests.test_deterministic_grid_and_independent_replicates) ... ok
+test_gold_is_independently_recovered_from_unique_records (test_retrieval_benchmarks.RetrievalBenchmarkTests.test_gold_is_independently_recovered_from_unique_records) ... ok
+test_invalid_repeats_rejected (test_retrieval_benchmarks.RetrievalBenchmarkTests.test_invalid_repeats_rejected) ... ok
+test_split_separation_and_no_gold_annotations_in_prompt (test_retrieval_benchmarks.RetrievalBenchmarkTests.test_split_separation_and_no_gold_annotations_in_prompt) ... ok
+test_adapter_preserves_sampling_and_tracks_actual_model_usage (test_rlm_integration.RLMIntegrationTests.test_adapter_preserves_sampling_and_tracks_actual_model_usage) ... ok
+test_async_adapter_tracks_usage (test_rlm_integration.RLMIntegrationTests.test_async_adapter_tracks_usage) ... ok
+test_baseline_mirrors_fallback_for_subcalls (test_rlm_integration.RLMIntegrationTests.test_baseline_mirrors_fallback_for_subcalls) ... ok
+test_failures_include_execution_errors_and_empty_answers (test_rlm_integration.RLMIntegrationTests.test_failures_include_execution_errors_and_empty_answers) ... ok
+test_registration_is_idempotent_and_delegates_other_backends (test_rlm_integration.RLMIntegrationTests.test_registration_is_idempotent_and_delegates_other_backends) ... ok
+test_rlm_completion_calls_fallback_for_root_and_verification (test_rlm_integration.RLMIntegrationTests.test_rlm_completion_calls_fallback_for_root_and_verification) ... C:\Users\KIIT01\Desktop\Thesis\rlm\rlm\core\lm_handler.py:222: ResourceWarning: unclosed <socket.socket fd=4684, family=2, type=1, proto=0, laddr=('127.0.0.1', 50653)>
+  self._server = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_dry_run_checks_frozen_data_without_launching_or_writing (test_run_multibench.RunMultibenchTests.test_dry_run_checks_frozen_data_without_launching_or_writing) ... ok
+test_dry_run_rejects_dataset_modified_after_freezing (test_run_multibench.RunMultibenchTests.test_dry_run_rejects_dataset_modified_after_freezing) ... ok
+test_each_condition_reads_frozen_snapshot_despite_original_dataset_change (test_run_multibench.RunMultibenchTests.test_each_condition_reads_frozen_snapshot_despite_original_dataset_change) ... ok
+test_environment_overrides_conflicting_profile_without_mutating_parent (test_run_multibench.RunMultibenchTests.test_environment_overrides_conflicting_profile_without_mutating_parent) ... ok
+test_source_hashes_cover_project_python_and_change_with_bytes (test_run_multibench.RunMultibenchTests.test_source_hashes_cover_project_python_and_change_with_bytes) ... ok
+test_source_hashes_include_nested_vendor_runtime_and_rsa_rewards (test_run_multibench.RunMultibenchTests.test_source_hashes_include_nested_vendor_runtime_and_rsa_rewards) ... ok
+test_verify_accepts_complete_matched_run_and_preserves_failures (test_run_multibench.RunMultibenchTests.test_verify_accepts_complete_matched_run_and_preserves_failures) ... ok
+test_verify_rejects_changed_dataset_fingerprint (test_run_multibench.RunMultibenchTests.test_verify_rejects_changed_dataset_fingerprint) ... ok
+test_verify_rejects_changed_references_despite_matching_ids_and_hash (test_run_multibench.RunMultibenchTests.test_verify_rejects_changed_references_despite_matching_ids_and_hash) ... ok
+test_verify_rejects_model_provider_budget_and_population_profile_drift (test_run_multibench.RunMultibenchTests.test_verify_rejects_model_provider_budget_and_population_profile_drift) ... ok
+test_verify_rejects_partial_wrong_condition_order_and_identity (test_run_multibench.RunMultibenchTests.test_verify_rejects_partial_wrong_condition_order_and_identity) ... ok
+test_actual_depth_one_call_has_question_and_verbatim_evidence_without_gold (test_verification_protocol.VerificationProtocolTests.test_actual_depth_one_call_has_question_and_verbatim_evidence_without_gold) ... C:\Users\KIIT01\Desktop\Thesis\rlm\rlm\core\lm_handler.py:222: ResourceWarning: unclosed <socket.socket fd=4748, family=2, type=1, proto=0, laddr=('127.0.0.1', 50663)>
+  self._server = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_arbitrary_final_answer_cannot_bypass_verifier (test_verification_protocol.VerificationProtocolTests.test_arbitrary_final_answer_cannot_bypass_verifier) ... C:\Users\KIIT01\Desktop\Thesis\rlm\rlm\core\lm_handler.py:222: ResourceWarning: unclosed <socket.socket fd=4708, family=2, type=1, proto=0, laddr=('127.0.0.1', 50665)>
+  self._server = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_compact_context_policy_preserves_information_without_gold (test_verification_protocol.VerificationProtocolTests.test_compact_context_policy_preserves_information_without_gold) ... ok
+test_error_code_and_empty_answers_fail_validation (test_verification_protocol.VerificationProtocolTests.test_error_code_and_empty_answers_fail_validation) ... ok
+test_failure_cannot_be_relabelled_as_an_answer (test_verification_protocol.VerificationProtocolTests.test_failure_cannot_be_relabelled_as_an_answer) ... C:\Users\KIIT01\Desktop\Thesis\rlm\rlm\core\lm_handler.py:222: ResourceWarning: unclosed <socket.socket fd=4716, family=2, type=1, proto=0, laddr=('127.0.0.1', 50669)>
+  self._server = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_full_context_audit_is_distinct_from_fallback (test_verification_protocol.VerificationProtocolTests.test_full_context_audit_is_distinct_from_fallback) ... ok
+test_invalid_evidence_and_raw_query_rejected_before_any_paid_call (test_verification_protocol.VerificationProtocolTests.test_invalid_evidence_and_raw_query_rejected_before_any_paid_call) ... C:\Users\KIIT01\Desktop\Thesis\rlm\rlm\core\lm_handler.py:222: ResourceWarning: unclosed <socket.socket fd=4716, family=2, type=1, proto=0, laddr=('127.0.0.1', 50672)>
+  self._server = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\KIIT01\Desktop\Thesis\rlm\rlm\core\lm_handler.py:222: ResourceWarning: unclosed <socket.socket fd=4664, family=2, type=1, proto=0, laddr=('127.0.0.1', 50677)>
+  self._server = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_iteration_limit_uses_one_audited_full_context_verification (test_verification_protocol.VerificationProtocolTests.test_iteration_limit_uses_one_audited_full_context_verification) ... C:\Users\KIIT01\Desktop\Thesis\rlm\rlm\core\lm_handler.py:222: ResourceWarning: unclosed <socket.socket fd=4688, family=2, type=1, proto=0, laddr=('127.0.0.1', 50679)>
+  self._server = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_oversized_fallback_never_sends_a_request (test_verification_protocol.VerificationProtocolTests.test_oversized_fallback_never_sends_a_request) ... ok
+test_repeated_tool_calls_and_rewrites_do_not_add_calls_or_change_answer (test_verification_protocol.VerificationProtocolTests.test_repeated_tool_calls_and_rewrites_do_not_add_calls_or_change_answer) ... C:\Users\KIIT01\Desktop\Thesis\rlm\rlm\core\lm_handler.py:222: ResourceWarning: unclosed <socket.socket fd=4788, family=2, type=1, proto=0, laddr=('127.0.0.1', 50682)>
+  self._server = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_shared_root_temperature_and_compact_first_action (test_verification_protocol.VerificationProtocolTests.test_shared_root_temperature_and_compact_first_action) ... ok
+test_unicode_context_uses_memory_and_preserves_versioned_aliases (test_verification_protocol.VerificationProtocolTests.test_unicode_context_uses_memory_and_preserves_versioned_aliases) ... ok
+
+----------------------------------------------------------------------
+Ran 138 tests in 23.089s
+
+OK

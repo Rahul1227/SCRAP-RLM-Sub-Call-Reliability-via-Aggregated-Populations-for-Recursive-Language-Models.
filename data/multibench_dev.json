@@ -1,0 +1,934 @@
+[
+  {
+    "id": "single_needle_dev_w240_d10_r000",
+    "benchmark_version": "compact-retrieval-v1",
+    "task_type": "single_needle",
+    "dataset_family": "single_needle",
+    "split": "dev",
+    "context": "Parcel K415564 has seal V214166 and a clear inspection record.\nParcel K259837 has seal V468310 and a clear inspection record.\nParcel K416575 has seal V286002 and a clear inspection record.\nParcel K317130 has seal V162636 and a clear inspection record.\nParcel K245449 has seal V375292 and a clear inspection record.\nParcel K258295 has seal V395566 and a clear inspection record.\nParcel K190012 has seal V220077 and a clear inspection record.\nParcel K322126 has seal V466874 and a clear inspection record.\nParcel K306367 has seal V192367 and a clear inspection record.\nParcel K390808 has seal V242656 and a clear inspection record.\nParcel K403994 has seal V189973 and a clear inspection record.\nParcel K370207 has seal V310252 and a clear inspection record.\nParcel K260962 has seal V152346 and a clear inspection record.\nParcel K438754 has seal V421705 and a clear inspection record.\nParcel K480371 has seal V134746 and a clear inspection record.\nParcel K169145 has seal V262840 and a clear inspection record.\nParcel K115316 has seal V436399 and a clear inspection record.\nParcel K217251 has seal V261426 and a clear inspection record.\nParcel K495263 has seal V230219 and a clear inspection record.\nParcel K418839 has seal V469369 and a clear inspection record.\nParcel K103812 has seal V134981 and a clear inspection record.\nParcel K415680 has seal V369928 and a clear inspection record.\nParcel K452579 has seal V270538 and a clear inspection record.\nParcel K339754 has seal V321342 and a clear inspection record.",
+    "question": "What is the seal of parcel K416575? Return only the seal identifier.",
+    "answer": "V286002",
+    "answer_aliases": [
+      "V286002"
+    ],
+    "context_words": 240,
+    "context_utf8_bytes": 1511,
+    "depth_fraction": 0.1,
+    "nominal_context_words": 240,
+    "measured_depth_fraction": 0.08333333333333333,
+    "support_depth_fractions": [
+      0.08333333333333333
+    ],
+    "difficulty": "single-key retrieval",
+    "source": "https://github.com/gkamradt/needle-in-a-haystack",
+    "source_note": "Locally generated compact adaptation; not official benchmark instances or scores.",
+    "generation_seed": 20261115,
+    "example_seed": 18210812537236897274,
+    "replicate": 0,
+    "queried_keys": [
+      "K416575"
+    ],
+    "needle_record_indices": [
+      2
+    ],
+    "record_count": 24,
+    "context_sha256": "f28a4151ab4c9e8525c1f54958234038568ece4c5628a54845e1757d8f30e7a4",
+    "suite_version": "compact-multibench-v1"
+  },
+  {
+    "id": "single_needle_dev_w240_d50_r000",
+    "benchmark_version": "compact-retrieval-v1",
+    "task_type": "single_needle",
+    "dataset_family": "single_needle",
+    "split": "dev",
+    "context": "Parcel K206664 has seal V383061 and a clear inspection record.\nParcel K458443 has seal V268723 and a clear inspection record.\nParcel K457241 has seal V273224 and a clear inspection record.\nParcel K154076 has seal V187692 and a clear inspection record.\nParcel K175351 has seal V197978 and a clear inspection record.\nParcel K127319 has seal V392379 and a clear inspection record.\nParcel K417447 has seal V230411 and a clear inspection record.\nParcel K350982 has seal V425411 and a clear inspection record.\nParcel K402165 has seal V275170 and a clear inspection record.\nParcel K139901 has seal V456814 and a clear inspection record.\nParcel K459581 has seal V452004 and a clear inspection record.\nParcel K142550 has seal V489402 and a clear inspection record.\nParcel K148792 has seal V196138 and a clear inspection record.\nParcel K281764 has seal V447097 and a clear inspection record.\nParcel K157237 has seal V115088 and a clear inspection record.\nParcel K212016 has seal V305105 and a clear inspection record.\nParcel K384475 has seal V114563 and a clear inspection record.\nParcel K468492 has seal V302541 and a clear inspection record.\nParcel K468073 has seal V127269 and a clear inspection record.\nParcel K296990 has seal V108651 and a clear inspection record.\nParcel K147754 has seal V494428 and a clear inspection record.\nParcel K320055 has seal V408183 and a clear inspection record.\nParcel K125880 has seal V353823 and a clear inspection record.\nParcel K333058 has seal V150131 and a clear inspection record.",
+    "question": "What is the seal of parcel K148792? Return only the seal identifier.",
+    "answer": "V196138",
+    "answer_aliases": [
+      "V196138"
+    ],
+    "context_words": 240,
+    "context_utf8_bytes": 1511,
+    "depth_fraction": 0.5,
+    "nominal_context_words": 240,
+    "measured_depth_fraction": 0.5,
+    "support_depth_fractions": [
+      0.5
+    ],
+    "difficulty": "single-key retrieval",
+    "source": "https://github.com/gkamradt/needle-in-a-haystack",
+    "source_note": "Locally generated compact adaptation; not official benchmark instances or scores.",
+    "generation_seed": 20261115,
+    "example_seed": 15579694479283560224,
+    "replicate": 0,
+    "queried_keys": [
+      "K148792"
+    ],
+    "needle_record_indices": [
+      12
+    ],
+    "record_count": 24,
+    "context_sha256": "651e3dd6193512b073dc29798bb1f60832f7d9832896fa3cc5987b6a9f445433",
+    "suite_version": "compact-multibench-v1"
+  },
+  {
+    "id": "single_needle_dev_w240_d90_r000",
+    "benchmark_version": "compact-retrieval-v1",
+    "task_type": "single_needle",
+    "dataset_family": "single_needle",
+    "split": "dev",
+    "context": "Parcel K378462 has seal V112205 and a clear inspection record.\nParcel K354823 has seal V103399 and a clear inspection record.\nParcel K143791 has seal V481936 and a clear inspection record.\nParcel K156533 has seal V364318 and a clear inspection record.\nParcel K496396 has seal V349724 and a clear inspection record.\nParcel K330292 has seal V151974 and a clear inspection record.\nParcel K119326 has seal V339659 and a clear inspection record.\nParcel K398990 has seal V111550 and a clear inspection record.\nParcel K238045 has seal V133739 and a clear inspection record.\nParcel K318890 has seal V242641 and a clear inspection record.\nParcel K293315 has seal V468924 and a clear inspection record.\nParcel K469316 has seal V139227 and a clear inspection record.\nParcel K381840 has seal V422200 and a clear inspection record.\nParcel K177407 has seal V122312 and a clear inspection record.\nParcel K341091 has seal V294823 and a clear inspection record.\nParcel K489762 has seal V376099 and a clear inspection record.\nParcel K319779 has seal V368356 and a clear inspection record.\nParcel K173663 has seal V254828 and a clear inspection record.\nParcel K231514 has seal V261225 and a clear inspection record.\nParcel K165085 has seal V422954 and a clear inspection record.\nParcel K469689 has seal V273580 and a clear inspection record.\nParcel K485220 has seal V404002 and a clear inspection record.\nParcel K433288 has seal V398877 and a clear inspection record.\nParcel K296586 has seal V274387 and a clear inspection record.",
+    "question": "What is the seal of parcel K433288? Return only the seal identifier.",
+    "answer": "V398877",
+    "answer_aliases": [
+      "V398877"
+    ],
+    "context_words": 240,
+    "context_utf8_bytes": 1511,
+    "depth_fraction": 0.9,
+    "nominal_context_words": 240,
+    "measured_depth_fraction": 0.9166666666666666,
+    "support_depth_fractions": [
+      0.9166666666666666
+    ],
+    "difficulty": "single-key retrieval",
+    "source": "https://github.com/gkamradt/needle-in-a-haystack",
+    "source_note": "Locally generated compact adaptation; not official benchmark instances or scores.",
+    "generation_seed": 20261115,
+    "example_seed": 17972163882248057901,
+    "replicate": 0,
+    "queried_keys": [
+      "K433288"
+    ],
+    "needle_record_indices": [
+      22
+    ],
+    "record_count": 24,
+    "context_sha256": "380840712544f22ad7406fb785ad61729710a8c87f4fc4fce7d85a3013b07af9",
+    "suite_version": "compact-multibench-v1"
+  },
+  {
+    "id": "multi_needle_dev_w240_d10_r000",
+    "benchmark_version": "compact-retrieval-v1",
+    "task_type": "multi_needle",
+    "dataset_family": "multi_needle",
+    "split": "dev",
+    "context": "Parcel K487246 has seal V321059 and a clear inspection record.\nParcel K439637 has seal V268632 and a clear inspection record.\nParcel K221876 has seal V226255 and a clear inspection record.\nParcel K173901 has seal V295672 and a clear inspection record.\nParcel K244377 has seal V404827 and a clear inspection record.\nParcel K270858 has seal V299979 and a clear inspection record.\nParcel K485838 has seal V120554 and a clear inspection record.\nParcel K326238 has seal V449473 and a clear inspection record.\nParcel K445297 has seal V435129 and a clear inspection record.\nParcel K175399 has seal V349190 and a clear inspection record.\nParcel K147461 has seal V225695 and a clear inspection record.\nParcel K408370 has seal V279730 and a clear inspection record.\nParcel K165506 has seal V366568 and a clear inspection record.\nParcel K208942 has seal V326265 and a clear inspection record.\nParcel K159178 has seal V391384 and a clear inspection record.\nParcel K425613 has seal V452669 and a clear inspection record.\nParcel K381906 has seal V427128 and a clear inspection record.\nParcel K330267 has seal V438808 and a clear inspection record.\nParcel K311390 has seal V472359 and a clear inspection record.\nParcel K170991 has seal V388699 and a clear inspection record.\nParcel K270650 has seal V106811 and a clear inspection record.\nParcel K115542 has seal V254706 and a clear inspection record.\nParcel K165585 has seal V493356 and a clear inspection record.\nParcel K393585 has seal V101831 and a clear inspection record.",
+    "question": "What are the seals of parcels K311390, K147461, K221876, in exactly that order? Return only the three seal identifiers separated by commas.",
+    "answer": "V472359, V225695, V226255",
+    "answer_aliases": [
+      "V472359, V225695, V226255"
+    ],
+    "context_words": 240,
+    "context_utf8_bytes": 1511,
+    "depth_fraction": 0.1,
+    "nominal_context_words": 240,
+    "measured_depth_fraction": 0.08333333333333333,
+    "support_depth_fractions": [
+      0.75,
+      0.4166666666666667,
+      0.08333333333333333
+    ],
+    "difficulty": "three-key ordered retrieval",
+    "source": "https://github.com/NVIDIA/RULER",
+    "source_note": "Locally generated compact adaptation; not official benchmark instances or scores.",
+    "generation_seed": 20261115,
+    "example_seed": 11490869421835980490,
+    "replicate": 0,
+    "queried_keys": [
+      "K311390",
+      "K147461",
+      "K221876"
+    ],
+    "needle_record_indices": [
+      18,
+      10,
+      2
+    ],
+    "record_count": 24,
+    "context_sha256": "f1ed8ed8a4bf36e08a5349a79ca06f8535423687c0548b9bbb7389290bdede02",
+    "suite_version": "compact-multibench-v1"
+  },
+  {
+    "id": "multi_needle_dev_w240_d50_r000",
+    "benchmark_version": "compact-retrieval-v1",
+    "task_type": "multi_needle",
+    "dataset_family": "multi_needle",
+    "split": "dev",
+    "context": "Parcel K437730 has seal V214814 and a clear inspection record.\nParcel K276346 has seal V418385 and a clear inspection record.\nParcel K427312 has seal V336128 and a clear inspection record.\nParcel K467974 has seal V310510 and a clear inspection record.\nParcel K343864 has seal V294815 and a clear inspection record.\nParcel K418904 has seal V136899 and a clear inspection record.\nParcel K121816 has seal V288160 and a clear inspection record.\nParcel K232597 has seal V337196 and a clear inspection record.\nParcel K322613 has seal V466541 and a clear inspection record.\nParcel K266317 has seal V134377 and a clear inspection record.\nParcel K293751 has seal V183994 and a clear inspection record.\nParcel K220545 has seal V499194 and a clear inspection record.\nParcel K312684 has seal V319141 and a clear inspection record.\nParcel K216384 has seal V438032 and a clear inspection record.\nParcel K442297 has seal V155874 and a clear inspection record.\nParcel K267746 has seal V318341 and a clear inspection record.\nParcel K375521 has seal V443712 and a clear inspection record.\nParcel K428508 has seal V312055 and a clear inspection record.\nParcel K403403 has seal V101739 and a clear inspection record.\nParcel K343258 has seal V367310 and a clear inspection record.\nParcel K283546 has seal V195937 and a clear inspection record.\nParcel K288583 has seal V112927 and a clear inspection record.\nParcel K239938 has seal V461950 and a clear inspection record.\nParcel K276868 has seal V127576 and a clear inspection record.",
+    "question": "What are the seals of parcels K312684, K343864, K283546, in exactly that order? Return only the three seal identifiers separated by commas.",
+    "answer": "V319141, V294815, V195937",
+    "answer_aliases": [
+      "V319141, V294815, V195937"
+    ],
+    "context_words": 240,
+    "context_utf8_bytes": 1511,
+    "depth_fraction": 0.5,
+    "nominal_context_words": 240,
+    "measured_depth_fraction": 0.5,
+    "support_depth_fractions": [
+      0.5,
+      0.16666666666666666,
+      0.8333333333333334
+    ],
+    "difficulty": "three-key ordered retrieval",
+    "source": "https://github.com/NVIDIA/RULER",
+    "source_note": "Locally generated compact adaptation; not official benchmark instances or scores.",
+    "generation_seed": 20261115,
+    "example_seed": 12552174051967110574,
+    "replicate": 0,
+    "queried_keys": [
+      "K312684",
+      "K343864",
+      "K283546"
+    ],
+    "needle_record_indices": [
+      12,
+      4,
+      20
+    ],
+    "record_count": 24,
+    "context_sha256": "cd43452dc613edcb50fbd38e7aaf697af4c156e0c31b618dde4a57cb61a5caf7",
+    "suite_version": "compact-multibench-v1"
+  },
+  {
+    "id": "multi_needle_dev_w240_d90_r000",
+    "benchmark_version": "compact-retrieval-v1",
+    "task_type": "multi_needle",
+    "dataset_family": "multi_needle",
+    "split": "dev",
+    "context": "Parcel K403667 has seal V341546 and a clear inspection record.\nParcel K176572 has seal V182010 and a clear inspection record.\nParcel K257055 has seal V459180 and a clear inspection record.\nParcel K188231 has seal V336831 and a clear inspection record.\nParcel K164692 has seal V474847 and a clear inspection record.\nParcel K153381 has seal V337773 and a clear inspection record.\nParcel K480528 has seal V210659 and a clear inspection record.\nParcel K130321 has seal V314012 and a clear inspection record.\nParcel K238663 has seal V441664 and a clear inspection record.\nParcel K370434 has seal V379924 and a clear inspection record.\nParcel K424420 has seal V191536 and a clear inspection record.\nParcel K203900 has seal V158244 and a clear inspection record.\nParcel K325279 has seal V125451 and a clear inspection record.\nParcel K225826 has seal V113138 and a clear inspection record.\nParcel K174105 has seal V284456 and a clear inspection record.\nParcel K254403 has seal V220458 and a clear inspection record.\nParcel K327196 has seal V485869 and a clear inspection record.\nParcel K182652 has seal V176460 and a clear inspection record.\nParcel K413018 has seal V398062 and a clear inspection record.\nParcel K487458 has seal V334304 and a clear inspection record.\nParcel K180192 has seal V370912 and a clear inspection record.\nParcel K123513 has seal V360703 and a clear inspection record.\nParcel K190368 has seal V417700 and a clear inspection record.\nParcel K485523 has seal V404833 and a clear inspection record.",
+    "question": "What are the seals of parcels K174105, K190368, K480528, in exactly that order? Return only the three seal identifiers separated by commas.",
+    "answer": "V284456, V417700, V210659",
+    "answer_aliases": [
+      "V284456, V417700, V210659"
+    ],
+    "context_words": 240,
+    "context_utf8_bytes": 1511,
+    "depth_fraction": 0.9,
+    "nominal_context_words": 240,
+    "measured_depth_fraction": 0.9166666666666666,
+    "support_depth_fractions": [
+      0.5833333333333334,
+      0.9166666666666666,
+      0.25
+    ],
+    "difficulty": "three-key ordered retrieval",
+    "source": "https://github.com/NVIDIA/RULER",
+    "source_note": "Locally generated compact adaptation; not official benchmark instances or scores.",
+    "generation_seed": 20261115,
+    "example_seed": 15941809203177654006,
+    "replicate": 0,
+    "queried_keys": [
+      "K174105",
+      "K190368",
+      "K480528"
+    ],
+    "needle_record_indices": [
+      14,
+      22,
+      6
+    ],
+    "record_count": 24,
+    "context_sha256": "3ff7628b568ead232280acf53a8c82083524e2b035ac601ee0b65c817dab474d",
+    "suite_version": "compact-multibench-v1"
+  },
+  {
+    "id": "variable_tracking_dev_0000",
+    "task_type": "long_context",
+    "dataset_family": "variable_tracking",
+    "split": "dev",
+    "context": "Old maps show the main road past the stone wall. Each shelf has room for books and a few blank forms.\nEach equality below is static and independent of statement order.\nVD000x equals tag_tvywqjwmn.\nVD000y equals tag_wvjzmeejc.\nVD000b equals VD000c.\nVD000a equals VD000b.\nVD000z equals tag_uuywtrbpn.\nVD000c equals tag_bkakqzmhe.\nEach shelf has room for books and a few blank forms. The staff sort each box and log its place daily. The staff sort each box and log its place daily. Each shelf has room for books and a few blank forms. Each shelf has room for books and a few blank forms. The staff sort each box and log its place daily. Old maps show the main road past the stone wall. The staff sort each box and log its place daily. The west wing has a plain desk near each door. Each shelf has room for books and a few blank forms. The staff sort each box and log its place daily. A small group checks the gate at the close of day. The west wing has a plain desk near each door. The staff sort each box and log its place daily. Old maps show the main road past the stone wall. Old maps show the main road past the stone wall. The west wing has a plain desk near each door. Old maps show the main road past the stone wall. The west wing has a plain",
+    "question": "Following the static equalities, what terminal tag does VD000a equal? Return only that tag.",
+    "answer": "tag_bkakqzmhe",
+    "answer_aliases": [
+      "tag_bkakqzmhe"
+    ],
+    "context_words": 240,
+    "context_utf8_bytes": 1247,
+    "depth_fraction": 0.1,
+    "nominal_context_words": 240,
+    "actual_depth_fraction": 0.0875,
+    "depth_definition": "Requested block placement among available filler words; actual_depth_fraction measures the first block word in the complete context.",
+    "difficulty": "2_hops",
+    "source": "https://github.com/NVIDIA/RULER",
+    "benchmark_adaptation": "compact-reasoning-v1",
+    "generation_seed": 20261115,
+    "tracking_start": "VD000a",
+    "tracking_hops": 2,
+    "tracking_variables": [
+      "VD000a",
+      "VD000b",
+      "VD000c"
+    ],
+    "support_statements": [
+      "VD000b equals VD000c.",
+      "VD000a equals VD000b.",
+      "VD000c equals tag_bkakqzmhe."
+    ],
+    "oracle_type": "parse_static_equalities",
+    "suite_version": "compact-multibench-v1",
+    "context_sha256": "eed613050ca999da942ff629f8bac39f24bd417d33c9f4f9e10f522e087d47d6"
+  },
+  {
+    "id": "variable_tracking_dev_0001",
+    "task_type": "long_context",
+    "dataset_family": "variable_tracking",
+    "split": "dev",
+    "context": "A small group checks the gate at the close of day. A small group checks the gate at the close of day. A small group checks the gate at the close of day. The west wing has a plain desk near each door. The staff sort each box and log its place daily. The staff sort each box and log its place daily. The staff sort each box and log its place daily. The staff sort each box and log its place daily. The west wing has a plain desk near each door. Each shelf has room for books and a few blank forms.\nEach equality below is static and independent of statement order.\nVD001d equals tag_jzbymupqh.\nVD001c equals VD001d.\nVD001z equals tag_sxszysnah.\nVD001b equals VD001c.\nVD001y equals tag_ujsapehkw.\nVD001a equals VD001b.\nVD001x equals tag_quqwwvpnc.\nThe west wing has a plain desk near each door. The staff sort each box and log its place daily. Old maps show the main road past the stone wall. Old maps show the main road past the stone wall. Each shelf has room for books and a few blank forms. Old maps show the main road past the stone wall. Each shelf has room for books and a few blank forms. Each shelf has room for books and a few blank forms. The west wing has a plain desk near each door. The west wing has a plain desk near each door. The staff",
+    "question": "Following the static equalities, what terminal tag does VD001a equal? Return only that tag.",
+    "answer": "tag_jzbymupqh",
+    "answer_aliases": [
+      "tag_jzbymupqh"
+    ],
+    "context_words": 240,
+    "context_utf8_bytes": 1249,
+    "depth_fraction": 0.5,
+    "nominal_context_words": 240,
+    "actual_depth_fraction": 0.43333333333333335,
+    "depth_definition": "Requested block placement among available filler words; actual_depth_fraction measures the first block word in the complete context.",
+    "difficulty": "3_hops",
+    "source": "https://github.com/NVIDIA/RULER",
+    "benchmark_adaptation": "compact-reasoning-v1",
+    "generation_seed": 20261115,
+    "tracking_start": "VD001a",
+    "tracking_hops": 3,
+    "tracking_variables": [
+      "VD001a",
+      "VD001b",
+      "VD001c",
+      "VD001d"
+    ],
+    "support_statements": [
+      "VD001d equals tag_jzbymupqh.",
+      "VD001c equals VD001d.",
+      "VD001b equals VD001c.",
+      "VD001a equals VD001b."
+    ],
+    "oracle_type": "parse_static_equalities",
+    "suite_version": "compact-multibench-v1",
+    "context_sha256": "ee98c6e35d38ffdc96f39ff6a9bf916c003baf9bcd199b5944865bec75abad6a"
+  },
+  {
+    "id": "variable_tracking_dev_0002",
+    "task_type": "long_context",
+    "dataset_family": "variable_tracking",
+    "split": "dev",
+    "context": "A small group checks the gate at the close of day. The west wing has a plain desk near each door. The west wing has a plain desk near each door. A small group checks the gate at the close of day. Old maps show the main road past the stone wall. Each shelf has room for books and a few blank forms. The staff sort each box and log its place daily. The west wing has a plain desk near each door. The staff sort each box and log its place daily. Old maps show the main road past the stone wall. Each shelf has room for books and a few blank forms. The staff sort each box and log its place daily. A small group checks the gate at the close of day. A small group checks the gate at the close of day. The staff sort each box and log its place daily. The west wing has a plain desk near each door. The staff sort each box and log its place daily. The west wing has a plain desk near each\nEach equality below is static and independent of statement order.\nVD002y equals tag_ngzmmxaub.\nVD002b equals VD002c.\nVD002d equals VD002e.\nVD002a equals VD002b.\nVD002c equals VD002d.\nVD002e equals tag_rrvfgraju.\nVD002z equals tag_rrwnefvff.\nVD002x equals tag_snpkucvpa.\ndoor. Each shelf has room for books and a few blank forms. Each shelf has room for books and a few",
+    "question": "Following the static equalities, what terminal tag does VD002a equal? Return only that tag.",
+    "answer": "tag_rrvfgraju",
+    "answer_aliases": [
+      "tag_rrvfgraju"
+    ],
+    "context_words": 240,
+    "context_utf8_bytes": 1250,
+    "depth_fraction": 0.9,
+    "nominal_context_words": 240,
+    "actual_depth_fraction": 0.7708333333333334,
+    "depth_definition": "Requested block placement among available filler words; actual_depth_fraction measures the first block word in the complete context.",
+    "difficulty": "4_hops",
+    "source": "https://github.com/NVIDIA/RULER",
+    "benchmark_adaptation": "compact-reasoning-v1",
+    "generation_seed": 20261115,
+    "tracking_start": "VD002a",
+    "tracking_hops": 4,
+    "tracking_variables": [
+      "VD002a",
+      "VD002b",
+      "VD002c",
+      "VD002d",
+      "VD002e"
+    ],
+    "support_statements": [
+      "VD002b equals VD002c.",
+      "VD002d equals VD002e.",
+      "VD002a equals VD002b.",
+      "VD002c equals VD002d.",
+      "VD002e equals tag_rrvfgraju."
+    ],
+    "oracle_type": "parse_static_equalities",
+    "suite_version": "compact-multibench-v1",
+    "context_sha256": "09b2417d7f102e1367a792e59db782b57770753582ad6d1dd9b472fc9a92b17a"
+  },
+  {
+    "id": "aggregation_dev_0000",
+    "task_type": "long_context",
+    "dataset_family": "aggregation",
+    "split": "dev",
+    "context": "A small group checks the gate at the close of day. The west wing has a plain\nThe table columns are record, zone, state, units.\nRD00014 west open 13\nRD00015 east open 6\nRD00000 south open 12\nRD00006 north open 11\nRD00011 west open 3\nRD00012 south open 13\nRD00009 south closed 4\nRD00004 south open 19\nRD00008 south open 3\nRD00001 south closed 4\nRD00010 north open 16\nRD00007 west closed 5\nRD00005 south closed 2\nRD00002 west open 11\nRD00013 south closed 12\nRD00003 south open 19\ndesk near each door. The staff sort each box and log its place daily. Each shelf has room for books and a few blank forms. Old maps show the main road past the stone wall. A small group checks the gate at the close of day. Old maps show the main road past the stone wall. The west wing has a plain desk near each door. Each shelf has room for books and a few blank forms. The west wing has a plain desk near each door. The staff sort each box and log its place daily. A small group checks the gate at the close of day. A small group checks the gate at the close of day. A small group checks the gate at the close of day. The west wing has a plain desk near each door. The staff sort each box and log its place daily. The",
+    "question": "How many table records have zone south AND state open? Return only the integer count.",
+    "answer": "5",
+    "answer_aliases": [
+      "5"
+    ],
+    "context_words": 240,
+    "context_utf8_bytes": 1197,
+    "depth_fraction": 0.1,
+    "nominal_context_words": 240,
+    "actual_depth_fraction": 0.07083333333333333,
+    "depth_definition": "Requested block placement among available filler words; actual_depth_fraction measures the first block word in the complete context.",
+    "difficulty": "count_16_records",
+    "source": "https://github.com/NVIDIA/RULER",
+    "benchmark_adaptation": "compact-reasoning-v1",
+    "generation_seed": 20261115,
+    "aggregation_operation": "count",
+    "query_zone": "south",
+    "query_state": "open",
+    "records": [
+      {
+        "record_id": "RD00014",
+        "zone": "west",
+        "state": "open",
+        "units": 13
+      },
+      {
+        "record_id": "RD00015",
+        "zone": "east",
+        "state": "open",
+        "units": 6
+      },
+      {
+        "record_id": "RD00000",
+        "zone": "south",
+        "state": "open",
+        "units": 12
+      },
+      {
+        "record_id": "RD00006",
+        "zone": "north",
+        "state": "open",
+        "units": 11
+      },
+      {
+        "record_id": "RD00011",
+        "zone": "west",
+        "state": "open",
+        "units": 3
+      },
+      {
+        "record_id": "RD00012",
+        "zone": "south",
+        "state": "open",
+        "units": 13
+      },
+      {
+        "record_id": "RD00009",
+        "zone": "south",
+        "state": "closed",
+        "units": 4
+      },
+      {
+        "record_id": "RD00004",
+        "zone": "south",
+        "state": "open",
+        "units": 19
+      },
+      {
+        "record_id": "RD00008",
+        "zone": "south",
+        "state": "open",
+        "units": 3
+      },
+      {
+        "record_id": "RD00001",
+        "zone": "south",
+        "state": "closed",
+        "units": 4
+      },
+      {
+        "record_id": "RD00010",
+        "zone": "north",
+        "state": "open",
+        "units": 16
+      },
+      {
+        "record_id": "RD00007",
+        "zone": "west",
+        "state": "closed",
+        "units": 5
+      },
+      {
+        "record_id": "RD00005",
+        "zone": "south",
+        "state": "closed",
+        "units": 2
+      },
+      {
+        "record_id": "RD00002",
+        "zone": "west",
+        "state": "open",
+        "units": 11
+      },
+      {
+        "record_id": "RD00013",
+        "zone": "south",
+        "state": "closed",
+        "units": 12
+      },
+      {
+        "record_id": "RD00003",
+        "zone": "south",
+        "state": "open",
+        "units": 19
+      }
+    ],
+    "matching_record_ids": [
+      "RD00000",
+      "RD00012",
+      "RD00004",
+      "RD00008",
+      "RD00003"
+    ],
+    "evidence_extent_words": 72,
+    "oracle_type": "parse_filtered_table",
+    "suite_version": "compact-multibench-v1",
+    "context_sha256": "907ff3e48e69415302e3f31980894f6cba271adda0192ef6aca7a5048c2af598"
+  },
+  {
+    "id": "aggregation_dev_0001",
+    "task_type": "long_context",
+    "dataset_family": "aggregation",
+    "split": "dev",
+    "context": "Each shelf has room for books and a few blank forms. The staff sort each box and log its place daily. Each shelf has room for books and a few blank forms. Each shelf has room for books and a few blank forms. The west wing has a plain desk near each door. The staff sort each box and log its place daily. The staff sort each box and log its place daily. The staff sort each box and log its place daily. A\nThe table columns are record, zone, state, units.\nRD00101 east open 9\nRD00114 north closed 7\nRD00107 east closed 5\nRD00111 south open 7\nRD00109 east open 19\nRD00115 west open 3\nRD00103 west open 12\nRD00102 west closed 5\nRD00106 west closed 7\nRD00108 east closed 6\nRD00105 east open 17\nRD00112 east closed 18\nRD00100 east closed 3\nRD00110 north closed 9\nRD00113 east open 14\nRD00104 east closed 13\nsmall group checks the gate at the close of day. A small group checks the gate at the close of day. Each shelf has room for books and a few blank forms. A small group checks the gate at the close of day. A small group checks the gate at the close of day. Old maps show the main road past the stone wall. The staff sort each box and log its place daily. The staff sort each box and log its place daily.",
+    "question": "What is the total units for table records with zone east AND state closed? Return only the integer total.",
+    "answer": "45",
+    "answer_aliases": [
+      "45"
+    ],
+    "context_words": 240,
+    "context_utf8_bytes": 1202,
+    "depth_fraction": 0.5,
+    "nominal_context_words": 240,
+    "actual_depth_fraction": 0.35,
+    "depth_definition": "Requested block placement among available filler words; actual_depth_fraction measures the first block word in the complete context.",
+    "difficulty": "sum_16_records",
+    "source": "https://github.com/NVIDIA/RULER",
+    "benchmark_adaptation": "compact-reasoning-v1",
+    "generation_seed": 20261115,
+    "aggregation_operation": "sum",
+    "query_zone": "east",
+    "query_state": "closed",
+    "records": [
+      {
+        "record_id": "RD00101",
+        "zone": "east",
+        "state": "open",
+        "units": 9
+      },
+      {
+        "record_id": "RD00114",
+        "zone": "north",
+        "state": "closed",
+        "units": 7
+      },
+      {
+        "record_id": "RD00107",
+        "zone": "east",
+        "state": "closed",
+        "units": 5
+      },
+      {
+        "record_id": "RD00111",
+        "zone": "south",
+        "state": "open",
+        "units": 7
+      },
+      {
+        "record_id": "RD00109",
+        "zone": "east",
+        "state": "open",
+        "units": 19
+      },
+      {
+        "record_id": "RD00115",
+        "zone": "west",
+        "state": "open",
+        "units": 3
+      },
+      {
+        "record_id": "RD00103",
+        "zone": "west",
+        "state": "open",
+        "units": 12
+      },
+      {
+        "record_id": "RD00102",
+        "zone": "west",
+        "state": "closed",
+        "units": 5
+      },
+      {
+        "record_id": "RD00106",
+        "zone": "west",
+        "state": "closed",
+        "units": 7
+      },
+      {
+        "record_id": "RD00108",
+        "zone": "east",
+        "state": "closed",
+        "units": 6
+      },
+      {
+        "record_id": "RD00105",
+        "zone": "east",
+        "state": "open",
+        "units": 17
+      },
+      {
+        "record_id": "RD00112",
+        "zone": "east",
+        "state": "closed",
+        "units": 18
+      },
+      {
+        "record_id": "RD00100",
+        "zone": "east",
+        "state": "closed",
+        "units": 3
+      },
+      {
+        "record_id": "RD00110",
+        "zone": "north",
+        "state": "closed",
+        "units": 9
+      },
+      {
+        "record_id": "RD00113",
+        "zone": "east",
+        "state": "open",
+        "units": 14
+      },
+      {
+        "record_id": "RD00104",
+        "zone": "east",
+        "state": "closed",
+        "units": 13
+      }
+    ],
+    "matching_record_ids": [
+      "RD00107",
+      "RD00108",
+      "RD00112",
+      "RD00100",
+      "RD00104"
+    ],
+    "evidence_extent_words": 72,
+    "oracle_type": "parse_filtered_table",
+    "suite_version": "compact-multibench-v1",
+    "context_sha256": "f6d4e6bde7abfc4a3c8fee9e60be7780415c4dd17732acfb0874a06a10dba273"
+  },
+  {
+    "id": "aggregation_dev_0002",
+    "task_type": "long_context",
+    "dataset_family": "aggregation",
+    "split": "dev",
+    "context": "Each shelf has room for books and a few blank forms. The staff sort each box and log its place daily. Each shelf has room for books and a few blank forms. Old maps show the main road past the stone wall. Each shelf has room for books and a few blank forms. The staff sort each box and log its place daily. The staff sort each box and log its place daily. Old maps show the main road past the stone wall. Each shelf has room for books and a few blank forms. The staff sort each box and log its place daily. Each shelf has room for books and a few blank forms. Old maps show the main road past the stone wall. Old maps show the main road past the stone wall. Each shelf has room for books and a few blank forms. The staff sort each box\nThe table columns are record, zone, state, units.\nRD00215 east open 6\nRD00202 north closed 12\nRD00211 north closed 9\nRD00206 north closed 17\nRD00201 south open 8\nRD00204 south closed 9\nRD00200 south closed 4\nRD00214 north closed 10\nRD00205 south open 15\nRD00208 south closed 13\nRD00209 south open 15\nRD00207 south closed 16\nRD00213 south open 14\nRD00210 east closed 6\nRD00212 south closed 18\nRD00203 north closed 13\nand log its place daily. Each shelf has room for books and a few blank forms. Old",
+    "question": "How many table records have zone south AND state closed? Return only the integer count.",
+    "answer": "5",
+    "answer_aliases": [
+      "5"
+    ],
+    "context_words": 240,
+    "context_utf8_bytes": 1231,
+    "depth_fraction": 0.9,
+    "nominal_context_words": 240,
+    "actual_depth_fraction": 0.6291666666666667,
+    "depth_definition": "Requested block placement among available filler words; actual_depth_fraction measures the first block word in the complete context.",
+    "difficulty": "count_16_records",
+    "source": "https://github.com/NVIDIA/RULER",
+    "benchmark_adaptation": "compact-reasoning-v1",
+    "generation_seed": 20261115,
+    "aggregation_operation": "count",
+    "query_zone": "south",
+    "query_state": "closed",
+    "records": [
+      {
+        "record_id": "RD00215",
+        "zone": "east",
+        "state": "open",
+        "units": 6
+      },
+      {
+        "record_id": "RD00202",
+        "zone": "north",
+        "state": "closed",
+        "units": 12
+      },
+      {
+        "record_id": "RD00211",
+        "zone": "north",
+        "state": "closed",
+        "units": 9
+      },
+      {
+        "record_id": "RD00206",
+        "zone": "north",
+        "state": "closed",
+        "units": 17
+      },
+      {
+        "record_id": "RD00201",
+        "zone": "south",
+        "state": "open",
+        "units": 8
+      },
+      {
+        "record_id": "RD00204",
+        "zone": "south",
+        "state": "closed",
+        "units": 9
+      },
+      {
+        "record_id": "RD00200",
+        "zone": "south",
+        "state": "closed",
+        "units": 4
+      },
+      {
+        "record_id": "RD00214",
+        "zone": "north",
+        "state": "closed",
+        "units": 10
+      },
+      {
+        "record_id": "RD00205",
+        "zone": "south",
+        "state": "open",
+        "units": 15
+      },
+      {
+        "record_id": "RD00208",
+        "zone": "south",
+        "state": "closed",
+        "units": 13
+      },
+      {
+        "record_id": "RD00209",
+        "zone": "south",
+        "state": "open",
+        "units": 15
+      },
+      {
+        "record_id": "RD00207",
+        "zone": "south",
+        "state": "closed",
+        "units": 16
+      },
+      {
+        "record_id": "RD00213",
+        "zone": "south",
+        "state": "open",
+        "units": 14
+      },
+      {
+        "record_id": "RD00210",
+        "zone": "east",
+        "state": "closed",
+        "units": 6
+      },
+      {
+        "record_id": "RD00212",
+        "zone": "south",
+        "state": "closed",
+        "units": 18
+      },
+      {
+        "record_id": "RD00203",
+        "zone": "north",
+        "state": "closed",
+        "units": 13
+      }
+    ],
+    "matching_record_ids": [
+      "RD00204",
+      "RD00200",
+      "RD00208",
+      "RD00207",
+      "RD00212"
+    ],
+    "evidence_extent_words": 72,
+    "oracle_type": "parse_filtered_table",
+    "suite_version": "compact-multibench-v1",
+    "context_sha256": "a7600fa135ddc70ec27b38ed5ec6297eb29b2ec195f0a983c3c3365a74754a22"
+  },
+  {
+    "id": "real_qa_dev_w240_d10_r000",
+    "task_type": "real_qa",
+    "dataset_family": "real_qa",
+    "split": "dev",
+    "benchmark_version": "compact-real-qa-v1",
+    "context": "During the English Civil War, the North declared for the King. In a bid to gain Newcastle and the Tyne, Cromwell's allies, the Scots, captured the town of Newburn. In 1644 the Scots then captured the reinforced fortification on the Lawe in South Shields following a siege. In 1644 the city was then besieged for many months and was eventually stormed ('with roaring drummes') and sacked by Cromwell's allies. The grateful King bestowed the motto \"Fortiter Defendit Triumphans\" (\"Triumphing by a brave defence\") upon the town. Charles I was imprisoned in Newcastle by the Scots in 1646–7.\n\nNE1fm launched on 8 June 2007, the first full-time community radio station in the area. Newcastle Student Radio is run by students from both of the city's universities, broadcasting from Newcastle University's student's union building during term time. Radio Tyneside has been the voluntary hospital radio service for most hospitals across Newcastle and Gateshead since 1951, broadcasting on Hospedia  and online. The city also has a Radio Lollipop station based at the Great North Children's Hospital in the Newcastle Royal Victoria Infirmary.\n\nThere are several museums and galleries in Newcastle, including the Centre for Life with its Science Village; the Discovery Museum a museum highlighting life on Tyneside, including Tyneside's shipbuilding heritage, and inventions which changed the world; the Great North Museum; in 2009 the Newcastle on Tyne Museum of Antiquities merged with the Great North Museum (Hancock Museum); Seven Stories a museum dedicated to children's books, the Side Gallery historical and contemporary photography from around the world and Northern England and the Newburn Hall Motor Museum.",
+    "question": "Who did the North declare for during the English civil war?",
+    "answer": "the King",
+    "answer_aliases": [
+      "the King",
+      "for the King"
+    ],
+    "context_words": 264,
+    "context_utf8_bytes": 1709,
+    "depth_fraction": 0.1,
+    "nominal_context_words": 240,
+    "measured_depth_fraction": 0.0,
+    "support_depth_fractions": [
+      0.0
+    ],
+    "depth_note": "Support start at nearest complete-paragraph boundary; requested and measured depths can differ.",
+    "difficulty": "extractive reading comprehension with same-article distractors",
+    "source": "https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json",
+    "source_title": "Newcastle_upon_Tyne",
+    "source_qa_id": "57266ab3dd62a815002e8434",
+    "license": "CC BY-SA 4.0; SQuAD v1.1 and source Wikipedia article attribution.",
+    "source_note": "Locally constructed compact adaptation, not official SQuAD benchmark scores.",
+    "source_article_url": "https://en.wikipedia.org/wiki/Newcastle_upon_Tyne",
+    "generation_seed": 20261115,
+    "example_seed": 1558901412180307345,
+    "replicate": 0,
+    "source_paragraph_indices": [
+      6,
+      50,
+      33
+    ],
+    "supporting_source_paragraph_index": 6,
+    "supporting_passage": "During the English Civil War, the North declared for the King. In a bid to gain Newcastle and the Tyne, Cromwell's allies, the Scots, captured the town of Newburn. In 1644 the Scots then captured the reinforced fortification on the Lawe in South Shields following a siege. In 1644 the city was then besieged for many months and was eventually stormed ('with roaring drummes') and sacked by Cromwell's allies. The grateful King bestowed the motto \"Fortiter Defendit Triumphans\" (\"Triumphing by a brave defence\") upon the town. Charles I was imprisoned in Newcastle by the Scots in 1646–7.",
+    "supporting_context_sha256": "0f9c03154ef4f9ef66f2e51201fc0c1f5b36e92f27841a054e7a46301f6d751b",
+    "context_sha256": "1aa401521417cb969381bdd89e724f56292fab511eb33fb456e22cb2c120ca20",
+    "source_answer_annotations": [
+      {
+        "answer_start": 53,
+        "text": "the King"
+      },
+      {
+        "answer_start": 53,
+        "text": "the King"
+      },
+      {
+        "answer_start": 49,
+        "text": "for the King"
+      }
+    ],
+    "suite_version": "compact-multibench-v1"
+  },
+  {
+    "id": "real_qa_dev_w240_d50_r000",
+    "task_type": "real_qa",
+    "dataset_family": "real_qa",
+    "split": "dev",
+    "benchmark_version": "compact-real-qa-v1",
+    "context": "The principle of inclusions and components states that, with sedimentary rocks, if inclusions (or clasts) are found in a formation, then the inclusions must be older than the formation that contains them. For example, in sedimentary rocks, it is common for gravel from an older formation to be ripped up and included in a newer layer. A similar situation with igneous rocks occurs when xenoliths are found. These foreign bodies are picked up as magma or lava flows, and are incorporated, later to cool in the matrix. As a result, xenoliths are older than the rock which contains them.\n\nThe principle of cross-cutting relationships pertains to the formation of faults and the age of the sequences through which they cut. Faults are younger than the rocks they cut; accordingly, if a fault is found that penetrates some formations but not those on top of it, then the formations that were cut are older than the fault, and the ones that are not cut must be younger than the fault. Finding the key bed in these situations may help determine whether the fault is a normal fault or a thrust fault.\n\nPetrologists can also use fluid inclusion data and perform high temperature and pressure physical experiments to understand the temperatures and pressures at which different mineral phases appear, and how they change through igneous and metamorphic processes. This research can be extrapolated to the field to understand metamorphic processes and the conditions of crystallization of igneous rocks. This work can also help to explain processes that occur within the Earth, such as subduction and magma chamber evolution.",
+    "question": "What principle relates to the formation of faults and the age of the sequences through which they cut?",
+    "answer": "The principle of cross-cutting relationships",
+    "answer_aliases": [
+      "The principle of cross-cutting relationships",
+      "cross-cutting relationships"
+    ],
+    "context_words": 266,
+    "context_utf8_bytes": 1614,
+    "depth_fraction": 0.5,
+    "nominal_context_words": 240,
+    "measured_depth_fraction": 0.37218045112781956,
+    "support_depth_fractions": [
+      0.37218045112781956
+    ],
+    "depth_note": "Support start at nearest complete-paragraph boundary; requested and measured depths can differ.",
+    "difficulty": "extractive reading comprehension with same-article distractors",
+    "source": "https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json",
+    "source_title": "Geology",
+    "source_qa_id": "572665ff708984140094c4c3",
+    "license": "CC BY-SA 4.0; SQuAD v1.1 and source Wikipedia article attribution.",
+    "source_note": "Locally constructed compact adaptation, not official SQuAD benchmark scores.",
+    "source_article_url": "https://en.wikipedia.org/wiki/Geology",
+    "generation_seed": 20261115,
+    "example_seed": 18394891306134020092,
+    "replicate": 0,
+    "source_paragraph_indices": [
+      6,
+      5,
+      16
+    ],
+    "supporting_source_paragraph_index": 5,
+    "supporting_passage": "The principle of cross-cutting relationships pertains to the formation of faults and the age of the sequences through which they cut. Faults are younger than the rocks they cut; accordingly, if a fault is found that penetrates some formations but not those on top of it, then the formations that were cut are older than the fault, and the ones that are not cut must be younger than the fault. Finding the key bed in these situations may help determine whether the fault is a normal fault or a thrust fault.",
+    "supporting_context_sha256": "e71eab6fb81f391a6f9f6f7ddf6a435221f7159360e4d7a0549e3b969d010395",
+    "context_sha256": "c954473e240ef7e3828628f980717a78acea1fc931e97ce0b2612f1538c1fbdf",
+    "source_answer_annotations": [
+      {
+        "answer_start": 0,
+        "text": "The principle of cross-cutting relationships"
+      },
+      {
+        "answer_start": 17,
+        "text": "cross-cutting relationships"
+      },
+      {
+        "answer_start": 17,
+        "text": "cross-cutting relationships"
+      }
+    ],
+    "suite_version": "compact-multibench-v1"
+  },
+  {
+    "id": "real_qa_dev_w240_d90_r000",
+    "task_type": "real_qa",
+    "dataset_family": "real_qa",
+    "split": "dev",
+    "benchmark_version": "compact-real-qa-v1",
+    "context": "Prime numbers have influenced many artists and writers. The French composer Olivier Messiaen used prime numbers to create ametrical music through \"natural phenomena\". In works such as La Nativité du Seigneur (1935) and Quatre études de rythme (1949–50), he simultaneously employs motifs with lengths given by different prime numbers to create unpredictable rhythms: the primes 41, 43, 47 and 53 appear in the third étude, \"Neumes rythmiques\". According to Messiaen this way of composing was \"inspired by the movements of nature, movements of free and unequal durations\".\n\nThe zeta function is closely related to prime numbers. For example, the aforementioned fact that there are infinitely many primes can also be seen using the zeta function: if there were only finitely many primes then ζ(1) would have a finite value. However, the harmonic series 1 + 1/2 + 1/3 + 1/4 + ... diverges (i.e., exceeds any given number), so there must be infinitely many primes. Another example of the richness of the zeta function and a glimpse of modern algebraic number theory is the following identity (Basel problem), due to Euler,\n\nThere are infinitely many primes, as demonstrated by Euclid around 300 BC. There is no known simple formula that separates prime numbers from composite numbers. However, the distribution of primes, that is to say, the statistical behaviour of primes in the large, can be modelled. The first result in that direction is the prime number theorem, proven at the end of the 19th century, which says that the probability that a given, randomly chosen number n is prime is inversely proportional to its number of digits, or to the logarithm of n.",
+    "question": "How many prime numbers exist?",
+    "answer": "infinitely many",
+    "answer_aliases": [
+      "infinitely many",
+      "infinitely"
+    ],
+    "context_words": 273,
+    "context_utf8_bytes": 1665,
+    "depth_fraction": 0.9,
+    "nominal_context_words": 240,
+    "measured_depth_fraction": 0.663003663003663,
+    "support_depth_fractions": [
+      0.663003663003663
+    ],
+    "depth_note": "Support start at nearest complete-paragraph boundary; requested and measured depths can differ.",
+    "difficulty": "extractive reading comprehension with same-article distractors",
+    "source": "https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json",
+    "source_title": "Prime_number",
+    "source_qa_id": "572970c11d04691400779463",
+    "license": "CC BY-SA 4.0; SQuAD v1.1 and source Wikipedia article attribution.",
+    "source_note": "Locally constructed compact adaptation, not official SQuAD benchmark scores.",
+    "source_article_url": "https://en.wikipedia.org/wiki/Prime_number",
+    "generation_seed": 20261115,
+    "example_seed": 9475619044412915264,
+    "replicate": 0,
+    "source_paragraph_indices": [
+      30,
+      16,
+      2
+    ],
+    "supporting_source_paragraph_index": 2,
+    "supporting_passage": "There are infinitely many primes, as demonstrated by Euclid around 300 BC. There is no known simple formula that separates prime numbers from composite numbers. However, the distribution of primes, that is to say, the statistical behaviour of primes in the large, can be modelled. The first result in that direction is the prime number theorem, proven at the end of the 19th century, which says that the probability that a given, randomly chosen number n is prime is inversely proportional to its number of digits, or to the logarithm of n.",
+    "supporting_context_sha256": "03ea982f284d948986e37c976fdae843ae60b16e9bc2b2f30c5d51a7c1a4117f",
+    "context_sha256": "cfa4fd6d7dec6fa4354961de1bcdac9511d16b967094942551ce964ddc7ed897",
+    "source_answer_annotations": [
+      {
+        "answer_start": 10,
+        "text": "infinitely many"
+      },
+      {
+        "answer_start": 10,
+        "text": "infinitely"
+      },
+      {
+        "answer_start": 10,
+        "text": "infinitely many"
+      },
+      {
+        "answer_start": 10,
+        "text": "infinitely"
+      },
+      {
+        "answer_start": 10,
+        "text": "infinitely many"
+      }
+    ],
+    "suite_version": "compact-multibench-v1"
+  }
+]

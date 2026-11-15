@@ -1,0 +1,181 @@
+[
+  {
+    "id": "real_qa_dev_w240_d10_r000",
+    "task_type": "real_qa",
+    "dataset_family": "real_qa",
+    "split": "dev",
+    "benchmark_version": "compact-real-qa-v1",
+    "context": "During the English Civil War, the North declared for the King. In a bid to gain Newcastle and the Tyne, Cromwell's allies, the Scots, captured the town of Newburn. In 1644 the Scots then captured the reinforced fortification on the Lawe in South Shields following a siege. In 1644 the city was then besieged for many months and was eventually stormed ('with roaring drummes') and sacked by Cromwell's allies. The grateful King bestowed the motto \"Fortiter Defendit Triumphans\" (\"Triumphing by a brave defence\") upon the town. Charles I was imprisoned in Newcastle by the Scots in 1646–7.\n\nNE1fm launched on 8 June 2007, the first full-time community radio station in the area. Newcastle Student Radio is run by students from both of the city's universities, broadcasting from Newcastle University's student's union building during term time. Radio Tyneside has been the voluntary hospital radio service for most hospitals across Newcastle and Gateshead since 1951, broadcasting on Hospedia  and online. The city also has a Radio Lollipop station based at the Great North Children's Hospital in the Newcastle Royal Victoria Infirmary.\n\nThere are several museums and galleries in Newcastle, including the Centre for Life with its Science Village; the Discovery Museum a museum highlighting life on Tyneside, including Tyneside's shipbuilding heritage, and inventions which changed the world; the Great North Museum; in 2009 the Newcastle on Tyne Museum of Antiquities merged with the Great North Museum (Hancock Museum); Seven Stories a museum dedicated to children's books, the Side Gallery historical and contemporary photography from around the world and Northern England and the Newburn Hall Motor Museum.",
+    "question": "Who did the North declare for during the English civil war?",
+    "answer": "the King",
+    "answer_aliases": [
+      "the King",
+      "for the King"
+    ],
+    "context_words": 264,
+    "context_utf8_bytes": 1709,
+    "depth_fraction": 0.1,
+    "nominal_context_words": 240,
+    "measured_depth_fraction": 0.0,
+    "support_depth_fractions": [
+      0.0
+    ],
+    "depth_note": "Support start at nearest complete-paragraph boundary; requested and measured depths can differ.",
+    "difficulty": "extractive reading comprehension with same-article distractors",
+    "source": "https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json",
+    "source_title": "Newcastle_upon_Tyne",
+    "source_qa_id": "57266ab3dd62a815002e8434",
+    "license": "CC BY-SA 4.0; SQuAD v1.1 and source Wikipedia article attribution.",
+    "source_note": "Locally constructed compact adaptation, not official SQuAD benchmark scores.",
+    "source_article_url": "https://en.wikipedia.org/wiki/Newcastle_upon_Tyne",
+    "generation_seed": 20261115,
+    "example_seed": 1558901412180307345,
+    "replicate": 0,
+    "source_paragraph_indices": [
+      6,
+      50,
+      33
+    ],
+    "supporting_source_paragraph_index": 6,
+    "supporting_passage": "During the English Civil War, the North declared for the King. In a bid to gain Newcastle and the Tyne, Cromwell's allies, the Scots, captured the town of Newburn. In 1644 the Scots then captured the reinforced fortification on the Lawe in South Shields following a siege. In 1644 the city was then besieged for many months and was eventually stormed ('with roaring drummes') and sacked by Cromwell's allies. The grateful King bestowed the motto \"Fortiter Defendit Triumphans\" (\"Triumphing by a brave defence\") upon the town. Charles I was imprisoned in Newcastle by the Scots in 1646–7.",
+    "supporting_context_sha256": "0f9c03154ef4f9ef66f2e51201fc0c1f5b36e92f27841a054e7a46301f6d751b",
+    "context_sha256": "1aa401521417cb969381bdd89e724f56292fab511eb33fb456e22cb2c120ca20",
+    "source_answer_annotations": [
+      {
+        "answer_start": 53,
+        "text": "the King"
+      },
+      {
+        "answer_start": 53,
+        "text": "the King"
+      },
+      {
+        "answer_start": 49,
+        "text": "for the King"
+      }
+    ],
+    "suite_version": "compact-multibench-v1"
+  },
+  {
+    "id": "real_qa_dev_w240_d50_r000",
+    "task_type": "real_qa",
+    "dataset_family": "real_qa",
+    "split": "dev",
+    "benchmark_version": "compact-real-qa-v1",
+    "context": "The principle of inclusions and components states that, with sedimentary rocks, if inclusions (or clasts) are found in a formation, then the inclusions must be older than the formation that contains them. For example, in sedimentary rocks, it is common for gravel from an older formation to be ripped up and included in a newer layer. A similar situation with igneous rocks occurs when xenoliths are found. These foreign bodies are picked up as magma or lava flows, and are incorporated, later to cool in the matrix. As a result, xenoliths are older than the rock which contains them.\n\nThe principle of cross-cutting relationships pertains to the formation of faults and the age of the sequences through which they cut. Faults are younger than the rocks they cut; accordingly, if a fault is found that penetrates some formations but not those on top of it, then the formations that were cut are older than the fault, and the ones that are not cut must be younger than the fault. Finding the key bed in these situations may help determine whether the fault is a normal fault or a thrust fault.\n\nPetrologists can also use fluid inclusion data and perform high temperature and pressure physical experiments to understand the temperatures and pressures at which different mineral phases appear, and how they change through igneous and metamorphic processes. This research can be extrapolated to the field to understand metamorphic processes and the conditions of crystallization of igneous rocks. This work can also help to explain processes that occur within the Earth, such as subduction and magma chamber evolution.",
+    "question": "What principle relates to the formation of faults and the age of the sequences through which they cut?",
+    "answer": "The principle of cross-cutting relationships",
+    "answer_aliases": [
+      "The principle of cross-cutting relationships",
+      "cross-cutting relationships"
+    ],
+    "context_words": 266,
+    "context_utf8_bytes": 1614,
+    "depth_fraction": 0.5,
+    "nominal_context_words": 240,
+    "measured_depth_fraction": 0.37218045112781956,
+    "support_depth_fractions": [
+      0.37218045112781956
+    ],
+    "depth_note": "Support start at nearest complete-paragraph boundary; requested and measured depths can differ.",
+    "difficulty": "extractive reading comprehension with same-article distractors",
+    "source": "https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json",
+    "source_title": "Geology",
+    "source_qa_id": "572665ff708984140094c4c3",
+    "license": "CC BY-SA 4.0; SQuAD v1.1 and source Wikipedia article attribution.",
+    "source_note": "Locally constructed compact adaptation, not official SQuAD benchmark scores.",
+    "source_article_url": "https://en.wikipedia.org/wiki/Geology",
+    "generation_seed": 20261115,
+    "example_seed": 18394891306134020092,
+    "replicate": 0,
+    "source_paragraph_indices": [
+      6,
+      5,
+      16
+    ],
+    "supporting_source_paragraph_index": 5,
+    "supporting_passage": "The principle of cross-cutting relationships pertains to the formation of faults and the age of the sequences through which they cut. Faults are younger than the rocks they cut; accordingly, if a fault is found that penetrates some formations but not those on top of it, then the formations that were cut are older than the fault, and the ones that are not cut must be younger than the fault. Finding the key bed in these situations may help determine whether the fault is a normal fault or a thrust fault.",
+    "supporting_context_sha256": "e71eab6fb81f391a6f9f6f7ddf6a435221f7159360e4d7a0549e3b969d010395",
+    "context_sha256": "c954473e240ef7e3828628f980717a78acea1fc931e97ce0b2612f1538c1fbdf",
+    "source_answer_annotations": [
+      {
+        "answer_start": 0,
+        "text": "The principle of cross-cutting relationships"
+      },
+      {
+        "answer_start": 17,
+        "text": "cross-cutting relationships"
+      },
+      {
+        "answer_start": 17,
+        "text": "cross-cutting relationships"
+      }
+    ],
+    "suite_version": "compact-multibench-v1"
+  },
+  {
+    "id": "real_qa_dev_w240_d90_r000",
+    "task_type": "real_qa",
+    "dataset_family": "real_qa",
+    "split": "dev",
+    "benchmark_version": "compact-real-qa-v1",
+    "context": "Prime numbers have influenced many artists and writers. The French composer Olivier Messiaen used prime numbers to create ametrical music through \"natural phenomena\". In works such as La Nativité du Seigneur (1935) and Quatre études de rythme (1949–50), he simultaneously employs motifs with lengths given by different prime numbers to create unpredictable rhythms: the primes 41, 43, 47 and 53 appear in the third étude, \"Neumes rythmiques\". According to Messiaen this way of composing was \"inspired by the movements of nature, movements of free and unequal durations\".\n\nThe zeta function is closely related to prime numbers. For example, the aforementioned fact that there are infinitely many primes can also be seen using the zeta function: if there were only finitely many primes then ζ(1) would have a finite value. However, the harmonic series 1 + 1/2 + 1/3 + 1/4 + ... diverges (i.e., exceeds any given number), so there must be infinitely many primes. Another example of the richness of the zeta function and a glimpse of modern algebraic number theory is the following identity (Basel problem), due to Euler,\n\nThere are infinitely many primes, as demonstrated by Euclid around 300 BC. There is no known simple formula that separates prime numbers from composite numbers. However, the distribution of primes, that is to say, the statistical behaviour of primes in the large, can be modelled. The first result in that direction is the prime number theorem, proven at the end of the 19th century, which says that the probability that a given, randomly chosen number n is prime is inversely proportional to its number of digits, or to the logarithm of n.",
+    "question": "How many prime numbers exist?",
+    "answer": "infinitely many",
+    "answer_aliases": [
+      "infinitely many",
+      "infinitely"
+    ],
+    "context_words": 273,
+    "context_utf8_bytes": 1665,
+    "depth_fraction": 0.9,
+    "nominal_context_words": 240,
+    "measured_depth_fraction": 0.663003663003663,
+    "support_depth_fractions": [
+      0.663003663003663
+    ],
+    "depth_note": "Support start at nearest complete-paragraph boundary; requested and measured depths can differ.",
+    "difficulty": "extractive reading comprehension with same-article distractors",
+    "source": "https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json",
+    "source_title": "Prime_number",
+    "source_qa_id": "572970c11d04691400779463",
+    "license": "CC BY-SA 4.0; SQuAD v1.1 and source Wikipedia article attribution.",
+    "source_note": "Locally constructed compact adaptation, not official SQuAD benchmark scores.",
+    "source_article_url": "https://en.wikipedia.org/wiki/Prime_number",
+    "generation_seed": 20261115,
+    "example_seed": 9475619044412915264,
+    "replicate": 0,
+    "source_paragraph_indices": [
+      30,
+      16,
+      2
+    ],
+    "supporting_source_paragraph_index": 2,
+    "supporting_passage": "There are infinitely many primes, as demonstrated by Euclid around 300 BC. There is no known simple formula that separates prime numbers from composite numbers. However, the distribution of primes, that is to say, the statistical behaviour of primes in the large, can be modelled. The first result in that direction is the prime number theorem, proven at the end of the 19th century, which says that the probability that a given, randomly chosen number n is prime is inversely proportional to its number of digits, or to the logarithm of n.",
+    "supporting_context_sha256": "03ea982f284d948986e37c976fdae843ae60b16e9bc2b2f30c5d51a7c1a4117f",
+    "context_sha256": "cfa4fd6d7dec6fa4354961de1bcdac9511d16b967094942551ce964ddc7ed897",
+    "source_answer_annotations": [
+      {
+        "answer_start": 10,
+        "text": "infinitely many"
+      },
+      {
+        "answer_start": 10,
+        "text": "infinitely"
+      },
+      {
+        "answer_start": 10,
+        "text": "infinitely many"
+      },
+      {
+        "answer_start": 10,
+        "text": "infinitely"
+      },
+      {
+        "answer_start": 10,
+        "text": "infinitely many"
+      }
+    ],
+    "suite_version": "compact-multibench-v1"
+  }
+]

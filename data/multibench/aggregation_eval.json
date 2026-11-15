@@ -1,0 +1,804 @@
+[
+  {
+    "id": "aggregation_eval_0000",
+    "task_type": "long_context",
+    "dataset_family": "aggregation",
+    "split": "eval",
+    "context": "Old maps show the main road past the stone\nThe table columns are record, zone, state, units.\nRE00012 west open 15\nRE00006 east open 15\nRE00010 east open 16\nRE00011 east closed 10\nRE00003 north open 10\nRE00002 east open 7\nRE00000 west open 6\nRE00004 west open 7\nRE00009 west closed 12\nRE00005 west closed 17\nRE00001 west closed 19\nRE00007 east closed 5\nRE00008 west open 16\nRE00013 west closed 8\nRE00014 east open 16\nRE00015 north closed 5\nwall. The staff sort each box and log its place daily. A small group checks the gate at the close of day. Each shelf has room for books and a few blank forms. The staff sort each box and log its place daily. Each shelf has room for books and a few blank forms. Old maps show the main road past the stone wall. The west wing has a plain desk near each door. A small group checks the",
+    "question": "How many table records have zone west AND state open? Return only the integer count.",
+    "answer": "4",
+    "answer_aliases": [
+      "4"
+    ],
+    "context_words": 160,
+    "context_utf8_bytes": 820,
+    "depth_fraction": 0.1,
+    "nominal_context_words": 160,
+    "actual_depth_fraction": 0.05625,
+    "depth_definition": "Requested block placement among available filler words; actual_depth_fraction measures the first block word in the complete context.",
+    "difficulty": "count_16_records",
+    "source": "https://github.com/NVIDIA/RULER",
+    "benchmark_adaptation": "compact-reasoning-v1",
+    "generation_seed": 20261115,
+    "aggregation_operation": "count",
+    "query_zone": "west",
+    "query_state": "open",
+    "records": [
+      {
+        "record_id": "RE00012",
+        "zone": "west",
+        "state": "open",
+        "units": 15
+      },
+      {
+        "record_id": "RE00006",
+        "zone": "east",
+        "state": "open",
+        "units": 15
+      },
+      {
+        "record_id": "RE00010",
+        "zone": "east",
+        "state": "open",
+        "units": 16
+      },
+      {
+        "record_id": "RE00011",
+        "zone": "east",
+        "state": "closed",
+        "units": 10
+      },
+      {
+        "record_id": "RE00003",
+        "zone": "north",
+        "state": "open",
+        "units": 10
+      },
+      {
+        "record_id": "RE00002",
+        "zone": "east",
+        "state": "open",
+        "units": 7
+      },
+      {
+        "record_id": "RE00000",
+        "zone": "west",
+        "state": "open",
+        "units": 6
+      },
+      {
+        "record_id": "RE00004",
+        "zone": "west",
+        "state": "open",
+        "units": 7
+      },
+      {
+        "record_id": "RE00009",
+        "zone": "west",
+        "state": "closed",
+        "units": 12
+      },
+      {
+        "record_id": "RE00005",
+        "zone": "west",
+        "state": "closed",
+        "units": 17
+      },
+      {
+        "record_id": "RE00001",
+        "zone": "west",
+        "state": "closed",
+        "units": 19
+      },
+      {
+        "record_id": "RE00007",
+        "zone": "east",
+        "state": "closed",
+        "units": 5
+      },
+      {
+        "record_id": "RE00008",
+        "zone": "west",
+        "state": "open",
+        "units": 16
+      },
+      {
+        "record_id": "RE00013",
+        "zone": "west",
+        "state": "closed",
+        "units": 8
+      },
+      {
+        "record_id": "RE00014",
+        "zone": "east",
+        "state": "open",
+        "units": 16
+      },
+      {
+        "record_id": "RE00015",
+        "zone": "north",
+        "state": "closed",
+        "units": 5
+      }
+    ],
+    "matching_record_ids": [
+      "RE00012",
+      "RE00000",
+      "RE00004",
+      "RE00008"
+    ],
+    "evidence_extent_words": 72,
+    "oracle_type": "parse_filtered_table",
+    "suite_version": "compact-multibench-v1",
+    "context_sha256": "d001b57c395b78e1d8c7321023f45c273242c79c1a1da2ca6e01f2f53a5a4295"
+  },
+  {
+    "id": "aggregation_eval_0001",
+    "task_type": "long_context",
+    "dataset_family": "aggregation",
+    "split": "eval",
+    "context": "Old maps show the main road past the stone wall. Old maps show the main road past the stone wall. The west wing has a plain desk near each door. Each shelf has room for books and a few blank forms. Old maps show\nThe table columns are record, zone, state, units.\nRE00106 east open 6\nRE00109 south closed 5\nRE00110 east open 6\nRE00104 south open 17\nRE00105 south closed 7\nRE00107 east closed 2\nRE00103 north open 10\nRE00115 north closed 11\nRE00108 south open 5\nRE00102 west open 10\nRE00101 south closed 11\nRE00111 south open 19\nRE00112 south open 2\nRE00100 south open 5\nRE00114 north open 3\nRE00113 south closed 2\nthe main road past the stone wall. Old maps show the main road past the stone wall. The staff sort each box and log its place daily. Old maps show the main road past the stone wall. The west wing has a plain desk",
+    "question": "What is the total units for table records with zone south AND state open? Return only the integer total.",
+    "answer": "48",
+    "answer_aliases": [
+      "48"
+    ],
+    "context_words": 160,
+    "context_utf8_bytes": 824,
+    "depth_fraction": 0.5,
+    "nominal_context_words": 160,
+    "actual_depth_fraction": 0.275,
+    "depth_definition": "Requested block placement among available filler words; actual_depth_fraction measures the first block word in the complete context.",
+    "difficulty": "sum_16_records",
+    "source": "https://github.com/NVIDIA/RULER",
+    "benchmark_adaptation": "compact-reasoning-v1",
+    "generation_seed": 20261115,
+    "aggregation_operation": "sum",
+    "query_zone": "south",
+    "query_state": "open",
+    "records": [
+      {
+        "record_id": "RE00106",
+        "zone": "east",
+        "state": "open",
+        "units": 6
+      },
+      {
+        "record_id": "RE00109",
+        "zone": "south",
+        "state": "closed",
+        "units": 5
+      },
+      {
+        "record_id": "RE00110",
+        "zone": "east",
+        "state": "open",
+        "units": 6
+      },
+      {
+        "record_id": "RE00104",
+        "zone": "south",
+        "state": "open",
+        "units": 17
+      },
+      {
+        "record_id": "RE00105",
+        "zone": "south",
+        "state": "closed",
+        "units": 7
+      },
+      {
+        "record_id": "RE00107",
+        "zone": "east",
+        "state": "closed",
+        "units": 2
+      },
+      {
+        "record_id": "RE00103",
+        "zone": "north",
+        "state": "open",
+        "units": 10
+      },
+      {
+        "record_id": "RE00115",
+        "zone": "north",
+        "state": "closed",
+        "units": 11
+      },
+      {
+        "record_id": "RE00108",
+        "zone": "south",
+        "state": "open",
+        "units": 5
+      },
+      {
+        "record_id": "RE00102",
+        "zone": "west",
+        "state": "open",
+        "units": 10
+      },
+      {
+        "record_id": "RE00101",
+        "zone": "south",
+        "state": "closed",
+        "units": 11
+      },
+      {
+        "record_id": "RE00111",
+        "zone": "south",
+        "state": "open",
+        "units": 19
+      },
+      {
+        "record_id": "RE00112",
+        "zone": "south",
+        "state": "open",
+        "units": 2
+      },
+      {
+        "record_id": "RE00100",
+        "zone": "south",
+        "state": "open",
+        "units": 5
+      },
+      {
+        "record_id": "RE00114",
+        "zone": "north",
+        "state": "open",
+        "units": 3
+      },
+      {
+        "record_id": "RE00113",
+        "zone": "south",
+        "state": "closed",
+        "units": 2
+      }
+    ],
+    "matching_record_ids": [
+      "RE00104",
+      "RE00108",
+      "RE00111",
+      "RE00112",
+      "RE00100"
+    ],
+    "evidence_extent_words": 72,
+    "oracle_type": "parse_filtered_table",
+    "suite_version": "compact-multibench-v1",
+    "context_sha256": "7b12f132503ea3614ac129026d353ded910ed9f5bf04abb0c68dc320afe02b36"
+  },
+  {
+    "id": "aggregation_eval_0002",
+    "task_type": "long_context",
+    "dataset_family": "aggregation",
+    "split": "eval",
+    "context": "A small group checks the gate at the close of day. The staff sort each box and log its place daily. A small group checks the gate at the close of day. Each shelf has room for books and a few blank forms. Each shelf has room for books and a few blank forms. The west wing has a plain desk near each door. Each shelf has room for books and a few blank forms. Each shelf has room\nThe table columns are record, zone, state, units.\nRE00204 west closed 5\nRE00202 north closed 15\nRE00201 west open 17\nRE00206 south closed 4\nRE00209 west open 2\nRE00210 south closed 4\nRE00203 south open 15\nRE00215 east closed 9\nRE00214 north closed 4\nRE00205 west open 3\nRE00213 west open 6\nRE00208 west closed 6\nRE00207 south open 15\nRE00211 north open 7\nRE00200 west closed 18\nRE00212 west closed 15\nfor books and a few blank forms. Each shelf",
+    "question": "How many table records have zone west AND state closed? Return only the integer count.",
+    "answer": "4",
+    "answer_aliases": [
+      "4"
+    ],
+    "context_words": 160,
+    "context_utf8_bytes": 821,
+    "depth_fraction": 0.9,
+    "nominal_context_words": 160,
+    "actual_depth_fraction": 0.49375,
+    "depth_definition": "Requested block placement among available filler words; actual_depth_fraction measures the first block word in the complete context.",
+    "difficulty": "count_16_records",
+    "source": "https://github.com/NVIDIA/RULER",
+    "benchmark_adaptation": "compact-reasoning-v1",
+    "generation_seed": 20261115,
+    "aggregation_operation": "count",
+    "query_zone": "west",
+    "query_state": "closed",
+    "records": [
+      {
+        "record_id": "RE00204",
+        "zone": "west",
+        "state": "closed",
+        "units": 5
+      },
+      {
+        "record_id": "RE00202",
+        "zone": "north",
+        "state": "closed",
+        "units": 15
+      },
+      {
+        "record_id": "RE00201",
+        "zone": "west",
+        "state": "open",
+        "units": 17
+      },
+      {
+        "record_id": "RE00206",
+        "zone": "south",
+        "state": "closed",
+        "units": 4
+      },
+      {
+        "record_id": "RE00209",
+        "zone": "west",
+        "state": "open",
+        "units": 2
+      },
+      {
+        "record_id": "RE00210",
+        "zone": "south",
+        "state": "closed",
+        "units": 4
+      },
+      {
+        "record_id": "RE00203",
+        "zone": "south",
+        "state": "open",
+        "units": 15
+      },
+      {
+        "record_id": "RE00215",
+        "zone": "east",
+        "state": "closed",
+        "units": 9
+      },
+      {
+        "record_id": "RE00214",
+        "zone": "north",
+        "state": "closed",
+        "units": 4
+      },
+      {
+        "record_id": "RE00205",
+        "zone": "west",
+        "state": "open",
+        "units": 3
+      },
+      {
+        "record_id": "RE00213",
+        "zone": "west",
+        "state": "open",
+        "units": 6
+      },
+      {
+        "record_id": "RE00208",
+        "zone": "west",
+        "state": "closed",
+        "units": 6
+      },
+      {
+        "record_id": "RE00207",
+        "zone": "south",
+        "state": "open",
+        "units": 15
+      },
+      {
+        "record_id": "RE00211",
+        "zone": "north",
+        "state": "open",
+        "units": 7
+      },
+      {
+        "record_id": "RE00200",
+        "zone": "west",
+        "state": "closed",
+        "units": 18
+      },
+      {
+        "record_id": "RE00212",
+        "zone": "west",
+        "state": "closed",
+        "units": 15
+      }
+    ],
+    "matching_record_ids": [
+      "RE00204",
+      "RE00208",
+      "RE00200",
+      "RE00212"
+    ],
+    "evidence_extent_words": 72,
+    "oracle_type": "parse_filtered_table",
+    "suite_version": "compact-multibench-v1",
+    "context_sha256": "de8e596b487161dd279500dbd6795bde1a9f8cb2ddce41d4213eb46bd8e5f637"
+  },
+  {
+    "id": "aggregation_eval_0003",
+    "task_type": "long_context",
+    "dataset_family": "aggregation",
+    "split": "eval",
+    "context": "Old maps show the main road past the stone wall. The staff sort each box and log its place daily. The west wing has a plain desk near each\nThe table columns are record, zone, state, units.\nRE00303 east open 11\nRE00301 east open 10\nRE00302 north closed 8\nRE00304 east closed 17\nRE00310 south closed 17\nRE00307 south open 12\nRE00315 east closed 18\nRE00309 east open 16\nRE00312 east closed 17\nRE00300 east closed 9\nRE00314 north closed 5\nRE00306 west closed 17\nRE00313 east open 11\nRE00311 east closed 19\nRE00305 east open 13\nRE00308 east closed 11\ndoor. Old maps show the main road past the stone wall. A small group checks the gate at the close of day. Each shelf has room for books and a few blank forms. Each shelf has room for books and a few blank forms. The staff sort each box and log its place daily. Old maps show the main road past the stone wall. The west wing has a plain desk near each door. A small group checks the gate at the close of day. Old maps show the main road past the stone wall. Each shelf has room for books and a few blank forms. The staff sort each box and log its place daily. The staff sort each box and log its place daily. Each shelf has room for books and a few blank forms. The west wing has a plain desk near each door. The staff sort each box and log its place daily. The staff sort each box and log its place daily. Each shelf has room for books and a few blank forms. A small group checks the gate at the close of day. A small group checks the gate at the close of day. A small group checks the gate at the close of day. The west wing has a plain desk near each door. The staff sort each box and log its place daily. The west wing has a plain desk near each door. Each shelf has room for books and a few blank forms. A small group checks the gate at",
+    "question": "How many table records have zone east AND state closed? Return only the integer count.",
+    "answer": "6",
+    "answer_aliases": [
+      "6"
+    ],
+    "context_words": 360,
+    "context_utf8_bytes": 1786,
+    "depth_fraction": 0.1,
+    "nominal_context_words": 360,
+    "actual_depth_fraction": 0.08055555555555556,
+    "depth_definition": "Requested block placement among available filler words; actual_depth_fraction measures the first block word in the complete context.",
+    "difficulty": "count_16_records",
+    "source": "https://github.com/NVIDIA/RULER",
+    "benchmark_adaptation": "compact-reasoning-v1",
+    "generation_seed": 20261115,
+    "aggregation_operation": "count",
+    "query_zone": "east",
+    "query_state": "closed",
+    "records": [
+      {
+        "record_id": "RE00303",
+        "zone": "east",
+        "state": "open",
+        "units": 11
+      },
+      {
+        "record_id": "RE00301",
+        "zone": "east",
+        "state": "open",
+        "units": 10
+      },
+      {
+        "record_id": "RE00302",
+        "zone": "north",
+        "state": "closed",
+        "units": 8
+      },
+      {
+        "record_id": "RE00304",
+        "zone": "east",
+        "state": "closed",
+        "units": 17
+      },
+      {
+        "record_id": "RE00310",
+        "zone": "south",
+        "state": "closed",
+        "units": 17
+      },
+      {
+        "record_id": "RE00307",
+        "zone": "south",
+        "state": "open",
+        "units": 12
+      },
+      {
+        "record_id": "RE00315",
+        "zone": "east",
+        "state": "closed",
+        "units": 18
+      },
+      {
+        "record_id": "RE00309",
+        "zone": "east",
+        "state": "open",
+        "units": 16
+      },
+      {
+        "record_id": "RE00312",
+        "zone": "east",
+        "state": "closed",
+        "units": 17
+      },
+      {
+        "record_id": "RE00300",
+        "zone": "east",
+        "state": "closed",
+        "units": 9
+      },
+      {
+        "record_id": "RE00314",
+        "zone": "north",
+        "state": "closed",
+        "units": 5
+      },
+      {
+        "record_id": "RE00306",
+        "zone": "west",
+        "state": "closed",
+        "units": 17
+      },
+      {
+        "record_id": "RE00313",
+        "zone": "east",
+        "state": "open",
+        "units": 11
+      },
+      {
+        "record_id": "RE00311",
+        "zone": "east",
+        "state": "closed",
+        "units": 19
+      },
+      {
+        "record_id": "RE00305",
+        "zone": "east",
+        "state": "open",
+        "units": 13
+      },
+      {
+        "record_id": "RE00308",
+        "zone": "east",
+        "state": "closed",
+        "units": 11
+      }
+    ],
+    "matching_record_ids": [
+      "RE00304",
+      "RE00315",
+      "RE00312",
+      "RE00300",
+      "RE00311",
+      "RE00308"
+    ],
+    "evidence_extent_words": 72,
+    "oracle_type": "parse_filtered_table",
+    "suite_version": "compact-multibench-v1",
+    "context_sha256": "43009005fde94f7dad3218417853e2789fc60c82ce983c3cd9457f5198005e2e"
+  },
+  {
+    "id": "aggregation_eval_0004",
+    "task_type": "long_context",
+    "dataset_family": "aggregation",
+    "split": "eval",
+    "context": "The west wing has a plain desk near each door. Each shelf has room for books and a few blank forms. Each shelf has room for books and a few blank forms. The west wing has a plain desk near each door. A small group checks the gate at the close of day. The staff sort each box and log its place daily. Each shelf has room for books and a few blank forms. Old maps show the main road past the stone wall. Old maps show the main road past the stone wall. The west wing has a plain desk near each door. Each shelf has room for books and a few blank forms. Each shelf has room for books and a few blank forms. Old maps show the main road past the stone wall. Each shelf has room for books and a\nThe table columns are record, zone, state, units.\nRE00404 south closed 12\nRE00413 south open 18\nRE00401 south open 6\nRE00414 west closed 9\nRE00403 north open 4\nRE00412 south closed 13\nRE00402 north closed 18\nRE00400 south closed 10\nRE00405 south open 16\nRE00410 east closed 3\nRE00411 north open 4\nRE00406 north closed 3\nRE00409 south open 6\nRE00415 north open 10\nRE00407 east open 17\nRE00408 south closed 7\nfew blank forms. A small group checks the gate at the close of day. The west wing has a plain desk near each door. The west wing has a plain desk near each door. The west wing has a plain desk near each door. The west wing has a plain desk near each door. Each shelf has room for books and a few blank forms. Old maps show the main road past the stone wall. Each shelf has room for books and a few blank forms. Each shelf has room for books and a few blank forms. The staff sort each box and log its place daily. The west wing has a plain desk near each door. The staff sort each box and log its place daily. The staff sort each box and log its place daily. Each shelf has room for books and",
+    "question": "What is the total units for table records with zone south AND state closed? Return only the integer total.",
+    "answer": "42",
+    "answer_aliases": [
+      "42"
+    ],
+    "context_words": 360,
+    "context_utf8_bytes": 1787,
+    "depth_fraction": 0.5,
+    "nominal_context_words": 360,
+    "actual_depth_fraction": 0.4,
+    "depth_definition": "Requested block placement among available filler words; actual_depth_fraction measures the first block word in the complete context.",
+    "difficulty": "sum_16_records",
+    "source": "https://github.com/NVIDIA/RULER",
+    "benchmark_adaptation": "compact-reasoning-v1",
+    "generation_seed": 20261115,
+    "aggregation_operation": "sum",
+    "query_zone": "south",
+    "query_state": "closed",
+    "records": [
+      {
+        "record_id": "RE00404",
+        "zone": "south",
+        "state": "closed",
+        "units": 12
+      },
+      {
+        "record_id": "RE00413",
+        "zone": "south",
+        "state": "open",
+        "units": 18
+      },
+      {
+        "record_id": "RE00401",
+        "zone": "south",
+        "state": "open",
+        "units": 6
+      },
+      {
+        "record_id": "RE00414",
+        "zone": "west",
+        "state": "closed",
+        "units": 9
+      },
+      {
+        "record_id": "RE00403",
+        "zone": "north",
+        "state": "open",
+        "units": 4
+      },
+      {
+        "record_id": "RE00412",
+        "zone": "south",
+        "state": "closed",
+        "units": 13
+      },
+      {
+        "record_id": "RE00402",
+        "zone": "north",
+        "state": "closed",
+        "units": 18
+      },
+      {
+        "record_id": "RE00400",
+        "zone": "south",
+        "state": "closed",
+        "units": 10
+      },
+      {
+        "record_id": "RE00405",
+        "zone": "south",
+        "state": "open",
+        "units": 16
+      },
+      {
+        "record_id": "RE00410",
+        "zone": "east",
+        "state": "closed",
+        "units": 3
+      },
+      {
+        "record_id": "RE00411",
+        "zone": "north",
+        "state": "open",
+        "units": 4
+      },
+      {
+        "record_id": "RE00406",
+        "zone": "north",
+        "state": "closed",
+        "units": 3
+      },
+      {
+        "record_id": "RE00409",
+        "zone": "south",
+        "state": "open",
+        "units": 6
+      },
+      {
+        "record_id": "RE00415",
+        "zone": "north",
+        "state": "open",
+        "units": 10
+      },
+      {
+        "record_id": "RE00407",
+        "zone": "east",
+        "state": "open",
+        "units": 17
+      },
+      {
+        "record_id": "RE00408",
+        "zone": "south",
+        "state": "closed",
+        "units": 7
+      }
+    ],
+    "matching_record_ids": [
+      "RE00404",
+      "RE00412",
+      "RE00400",
+      "RE00408"
+    ],
+    "evidence_extent_words": 72,
+    "oracle_type": "parse_filtered_table",
+    "suite_version": "compact-multibench-v1",
+    "context_sha256": "090df99daa5b93bb131ae636765d258e5e60700b8ac601dc784dff886f65da31"
+  },
+  {
+    "id": "aggregation_eval_0005",
+    "task_type": "long_context",
+    "dataset_family": "aggregation",
+    "split": "eval",
+    "context": "The west wing has a plain desk near each door. Old maps show the main road past the stone wall. A small group checks the gate at the close of day. Each shelf has room for books and a few blank forms. The staff sort each box and log its place daily. The staff sort each box and log its place daily. The staff sort each box and log its place daily. Each shelf has room for books and a few blank forms. Each shelf has room for books and a few blank forms. Each shelf has room for books and a few blank forms. A small group checks the gate at the close of day. A small group checks the gate at the close of day. A small group checks the gate at the close of day. The staff sort each box and log its place daily. Old maps show the main road past the stone wall. Old maps show the main road past the stone wall. The west wing has a plain desk near each door. The staff sort each box and log its place daily. Old maps show the main road past the stone wall. The west wing has a plain desk near each door. Each shelf has room for books and a few blank forms. The staff sort each box and log its place daily. The west wing has a plain desk near each door. A small group checks the gate at the close of day. Each shelf has room for books and a few\nThe table columns are record, zone, state, units.\nRE00507 east closed 5\nRE00508 north closed 11\nRE00513 north open 7\nRE00501 north open 11\nRE00509 north open 17\nRE00511 north open 7\nRE00506 south closed 10\nRE00510 east closed 10\nRE00515 north closed 6\nRE00514 south closed 18\nRE00500 north closed 12\nRE00512 north closed 2\nRE00505 north open 10\nRE00503 east open 11\nRE00502 west closed 11\nRE00504 north closed 8\nblank forms. A small group checks the gate at the close of day. The staff sort each box and log its place daily. Each shelf has room for books",
+    "question": "How many table records have zone north AND state closed? Return only the integer count.",
+    "answer": "5",
+    "answer_aliases": [
+      "5"
+    ],
+    "context_words": 360,
+    "context_utf8_bytes": 1792,
+    "depth_fraction": 0.9,
+    "nominal_context_words": 360,
+    "actual_depth_fraction": 0.7194444444444444,
+    "depth_definition": "Requested block placement among available filler words; actual_depth_fraction measures the first block word in the complete context.",
+    "difficulty": "count_16_records",
+    "source": "https://github.com/NVIDIA/RULER",
+    "benchmark_adaptation": "compact-reasoning-v1",
+    "generation_seed": 20261115,
+    "aggregation_operation": "count",
+    "query_zone": "north",
+    "query_state": "closed",
+    "records": [
+      {
+        "record_id": "RE00507",
+        "zone": "east",
+        "state": "closed",
+        "units": 5
+      },
+      {
+        "record_id": "RE00508",
+        "zone": "north",
+        "state": "closed",
+        "units": 11
+      },
+      {
+        "record_id": "RE00513",
+        "zone": "north",
+        "state": "open",
+        "units": 7
+      },
+      {
+        "record_id": "RE00501",
+        "zone": "north",
+        "state": "open",
+        "units": 11
+      },
+      {
+        "record_id": "RE00509",
+        "zone": "north",
+        "state": "open",
+        "units": 17
+      },
+      {
+        "record_id": "RE00511",
+        "zone": "north",
+        "state": "open",
+        "units": 7
+      },
+      {
+        "record_id": "RE00506",
+        "zone": "south",
+        "state": "closed",
+        "units": 10
+      },
+      {
+        "record_id": "RE00510",
+        "zone": "east",
+        "state": "closed",
+        "units": 10
+      },
+      {
+        "record_id": "RE00515",
+        "zone": "north",
+        "state": "closed",
+        "units": 6
+      },
+      {
+        "record_id": "RE00514",
+        "zone": "south",
+        "state": "closed",
+        "units": 18
+      },
+      {
+        "record_id": "RE00500",
+        "zone": "north",
+        "state": "closed",
+        "units": 12
+      },
+      {
+        "record_id": "RE00512",
+        "zone": "north",
+        "state": "closed",
+        "units": 2
+      },
+      {
+        "record_id": "RE00505",
+        "zone": "north",
+        "state": "open",
+        "units": 10
+      },
+      {
+        "record_id": "RE00503",
+        "zone": "east",
+        "state": "open",
+        "units": 11
+      },
+      {
+        "record_id": "RE00502",
+        "zone": "west",
+        "state": "closed",
+        "units": 11
+      },
+      {
+        "record_id": "RE00504",
+        "zone": "north",
+        "state": "closed",
+        "units": 8
+      }
+    ],
+    "matching_record_ids": [
+      "RE00508",
+      "RE00515",
+      "RE00500",
+      "RE00512",
+      "RE00504"
+    ],
+    "evidence_extent_words": 72,
+    "oracle_type": "parse_filtered_table",
+    "suite_version": "compact-multibench-v1",
+    "context_sha256": "2072477f99deee61d8312a07177aaf2bfda1c6c03335e9254dae441d0a1deba0"
+  }
+]

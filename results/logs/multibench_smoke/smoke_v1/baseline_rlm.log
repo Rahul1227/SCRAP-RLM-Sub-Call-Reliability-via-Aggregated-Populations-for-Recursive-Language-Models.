@@ -1,0 +1,83 @@
+[baseline_rlm] Running RLM over 5 example(s). At least ~10 groq calls expected under the required verification protocol (1 root + 1 verification calls per example); extra RLM iterations may add more.
+
+Example 1/5: aggregation_dev_0001
+
+┌─ ◆ RLM ━ Recursive Language Model ──────────────────────────────────────────┐
+│                                                                             │
+│    Backend             thesis_fall…    Environment         evidence_loc…    │
+│    Model               openai/gpt-…    Max Iterations      6                │
+│    Sub-models          thesis_fall…    Max Depth           2                │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+APIConnectionError; retrying in 2.00 seconds after attempt 1 on backend 'active'.
+APIConnectionError; retrying in 4.00 seconds after attempt 2 on backend 'active'.
+APIConnectionError; retrying in 8.00 seconds after attempt 3 on backend 'active'.
+Backend 'active' exhausted after 4 attempts (APIConnectionError); switching to backend 'groq-2'.
+APIConnectionError; retrying in 2.00 seconds after attempt 1 on backend 'groq-2'.
+APIConnectionError; retrying in 4.00 seconds after attempt 2 on backend 'groq-2'.
+APIConnectionError; retrying in 8.00 seconds after attempt 3 on backend 'groq-2'.
+Backend 'groq-2' exhausted after 4 attempts (APIConnectionError); switching to backend 'groq-3'.
+APIConnectionError; retrying in 2.00 seconds after attempt 1 on backend 'groq-3'.
+APIConnectionError; retrying in 4.00 seconds after attempt 2 on backend 'groq-3'.
+APIConnectionError; retrying in 8.00 seconds after attempt 3 on backend 'groq-3'.
+  FAILED: APIConnectionError: Connection error.
+
+Example 2/5: multi_needle_dev_w240_d50_r000
+
+┌─ ◆ RLM ━ Recursive Language Model ──────────────────────────────────────────┐
+│                                                                             │
+│    Backend             thesis_fall…    Environment         evidence_loc…    │
+│    Model               openai/gpt-…    Max Iterations      6                │
+│    Sub-models          thesis_fall…    Max Depth           2                │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+APIConnectionError; retrying in 2.00 seconds after attempt 1 on backend 'active'.
+APIConnectionError; retrying in 4.00 seconds after attempt 2 on backend 'active'.
+APIConnectionError; retrying in 8.00 seconds after attempt 3 on backend 'active'.
+Backend 'active' exhausted after 4 attempts (APIConnectionError); switching to backend 'groq-2'.
+APIConnectionError; retrying in 2.00 seconds after attempt 1 on backend 'groq-2'.
+APIConnectionError; retrying in 4.00 seconds after attempt 2 on backend 'groq-2'.
+APIConnectionError; retrying in 8.00 seconds after attempt 3 on backend 'groq-2'.
+Backend 'groq-2' exhausted after 4 attempts (APIConnectionError); switching to backend 'groq-3'.
+APIConnectionError; retrying in 2.00 seconds after attempt 1 on backend 'groq-3'.
+APIConnectionError; retrying in 4.00 seconds after attempt 2 on backend 'groq-3'.
+APIConnectionError; retrying in 8.00 seconds after attempt 3 on backend 'groq-3'.
+  FAILED: APIConnectionError: Connection error.
+
+Example 3/5: real_qa_dev_w240_d50_r000
+
+┌─ ◆ RLM ━ Recursive Language Model ──────────────────────────────────────────┐
+│                                                                             │
+│    Backend             thesis_fall…    Environment         evidence_loc…    │
+│    Model               openai/gpt-…    Max Iterations      6                │
+│    Sub-models          thesis_fall…    Max Depth           2                │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+APIConnectionError; retrying in 2.00 seconds after attempt 1 on backend 'active'.
+APIConnectionError; retrying in 4.00 seconds after attempt 2 on backend 'active'.
+APIConnectionError; retrying in 8.00 seconds after attempt 3 on backend 'active'.
+Backend 'active' exhausted after 4 attempts (APIConnectionError); switching to backend 'groq-2'.
+APIConnectionError; retrying in 2.00 seconds after attempt 1 on backend 'groq-2'.
+APIConnectionError; retrying in 4.00 seconds after attempt 2 on backend 'groq-2'.
+APIConnectionError; retrying in 8.00 seconds after attempt 3 on backend 'groq-2'.
+Backend 'groq-2' exhausted after 4 attempts (APIConnectionError); switching to backend 'groq-3'.
+APIConnectionError; retrying in 2.00 seconds after attempt 1 on backend 'groq-3'.
+APIConnectionError; retrying in 4.00 seconds after attempt 2 on backend 'groq-3'.
+APIConnectionError; retrying in 8.00 seconds after attempt 3 on backend 'groq-3'.
+  FAILED: APIConnectionError: Connection error.
+
+Example 4/5: single_needle_dev_w240_d50_r000
+
+┌─ ◆ RLM ━ Recursive Language Model ──────────────────────────────────────────┐
+│                                                                             │
+│    Backend             thesis_fall…    Environment         evidence_loc…    │
+│    Model               openai/gpt-…    Max Iterations      6                │
+│    Sub-models          thesis_fall…    Max Depth           2                │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+APIConnectionError; retrying in 2.00 seconds after attempt 1 on backend 'active'.
+APIConnectionError; retrying in 4.00 seconds after attempt 2 on backend 'active'.

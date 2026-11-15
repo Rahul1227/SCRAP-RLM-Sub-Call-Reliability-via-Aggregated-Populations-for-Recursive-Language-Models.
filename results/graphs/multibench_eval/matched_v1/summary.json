@@ -1,0 +1,1684 @@
+{
+  "num_examples": 30,
+  "families": [
+    "single_needle",
+    "multi_needle",
+    "variable_tracking",
+    "aggregation",
+    "real_qa"
+  ],
+  "shared_config": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "reasoning_effort": "low",
+    "max_completion_tokens": 1000,
+    "population_size": 3,
+    "aggregation_k": 2,
+    "num_rounds": 1,
+    "aggregation_outputs_per_round": 1,
+    "aggregation_temperature": 0.7,
+    "aggregation_seed": 7,
+    "benchmark_sha256": "6f0640af324cc975494ccce6b89199aa92567623244515a849e03712ec65a811",
+    "scoring_version": "qa-alias-exact-f1-v1",
+    "max_input_characters": 16000,
+    "max_request_token_bound": 7600,
+    "allow_cross_provider_fallback": false
+  },
+  "methods": {
+    "baseline_rlm": {
+      "num_examples": 30,
+      "correct": 28,
+      "strict_exact_match": 0.9333333333333333,
+      "token_f1": 0.9555555555555556,
+      "wilson_95_low": 0.7867654163738308,
+      "wilson_95_high": 0.9815229762087295,
+      "failures": 0,
+      "mean_elapsed_seconds": 5.939566666666663,
+      "median_elapsed_seconds": 9.188000000000102,
+      "recorded_prompt_tokens": 31687,
+      "recorded_completion_tokens": 3010,
+      "recorded_client_calls": 60,
+      "proxy_client_calls": 0,
+      "recorded_total_tokens": 34697,
+      "recorded_upstream_calls": 60,
+      "coverage_note": "Token totals are provider-reported usage retained by the runners, not tokenizer estimates. Combined proxy token totals are already included in RLM usage and are never added twice. Recorded upstream calls replace each proxy call with its recorded upstream attempts. Direct-client retries and usage from failed RLM trajectories may be absent; these are recorded costs, not a complete billing audit. Latency includes pacing, retries and provider time."
+    },
+    "baseline_rsa_long_context": {
+      "num_examples": 30,
+      "correct": 26,
+      "strict_exact_match": 0.8666666666666667,
+      "token_f1": 0.9006535947712418,
+      "wilson_95_low": 0.703186733179637,
+      "wilson_95_high": 0.9469034451594526,
+      "failures": 0,
+      "mean_elapsed_seconds": 32.032833333333336,
+      "median_elapsed_seconds": 32.0,
+      "recorded_prompt_tokens": 61154,
+      "recorded_completion_tokens": 7026,
+      "recorded_client_calls": 120,
+      "proxy_client_calls": 0,
+      "recorded_total_tokens": 68180,
+      "recorded_upstream_calls": 121,
+      "coverage_note": "Token totals are provider-reported usage retained by the runners, not tokenizer estimates. Combined proxy token totals are already included in RLM usage and are never added twice. Recorded upstream calls replace each proxy call with its recorded upstream attempts. Direct-client retries and usage from failed RLM trajectories may be absent; these are recorded costs, not a complete billing audit. Latency includes pacing, retries and provider time."
+    },
+    "combined": {
+      "num_examples": 30,
+      "correct": 29,
+      "strict_exact_match": 0.9666666666666667,
+      "token_f1": 0.9888888888888889,
+      "wilson_95_low": 0.8332960900859082,
+      "wilson_95_high": 0.9940914096183874,
+      "failures": 0,
+      "mean_elapsed_seconds": 34.66770000000001,
+      "median_elapsed_seconds": 33.59400000000028,
+      "recorded_prompt_tokens": 81651,
+      "recorded_completion_tokens": 8365,
+      "recorded_client_calls": 60,
+      "proxy_client_calls": 30,
+      "recorded_total_tokens": 90016,
+      "recorded_upstream_calls": 153,
+      "coverage_note": "Token totals are provider-reported usage retained by the runners, not tokenizer estimates. Combined proxy token totals are already included in RLM usage and are never added twice. Recorded upstream calls replace each proxy call with its recorded upstream attempts. Direct-client retries and usage from failed RLM trajectories may be absent; these are recorded costs, not a complete billing audit. Latency includes pacing, retries and provider time."
+    }
+  },
+  "by_family": {
+    "single_needle": {
+      "baseline_rlm": {
+        "num_examples": 6,
+        "correct": 6,
+        "strict_exact_match": 1.0,
+        "token_f1": 1.0,
+        "wilson_95_low": 0.6096657120978346,
+        "wilson_95_high": 1.0,
+        "failures": 0,
+        "mean_elapsed_seconds": 1.5493333333333037,
+        "median_elapsed_seconds": 1.6324999999999363
+      },
+      "baseline_rsa_long_context": {
+        "num_examples": 6,
+        "correct": 6,
+        "strict_exact_match": 1.0,
+        "token_f1": 1.0,
+        "wilson_95_low": 0.6096657120978346,
+        "wilson_95_high": 1.0,
+        "failures": 0,
+        "mean_elapsed_seconds": 30.760500000000018,
+        "median_elapsed_seconds": 31.96849999999995
+      },
+      "combined": {
+        "num_examples": 6,
+        "correct": 6,
+        "strict_exact_match": 1.0,
+        "token_f1": 1.0,
+        "wilson_95_low": 0.6096657120978346,
+        "wilson_95_high": 1.0,
+        "failures": 0,
+        "mean_elapsed_seconds": 34.93233333333334,
+        "median_elapsed_seconds": 33.66399999999999
+      }
+    },
+    "multi_needle": {
+      "baseline_rlm": {
+        "num_examples": 6,
+        "correct": 5,
+        "strict_exact_match": 0.8333333333333334,
+        "token_f1": 0.8333333333333334,
+        "wilson_95_low": 0.43649717781352987,
+        "wilson_95_high": 0.9699466302516935,
+        "failures": 0,
+        "mean_elapsed_seconds": 4.382833333333338,
+        "median_elapsed_seconds": 1.6485000000000127
+      },
+      "baseline_rsa_long_context": {
+        "num_examples": 6,
+        "correct": 5,
+        "strict_exact_match": 0.8333333333333334,
+        "token_f1": 0.8333333333333334,
+        "wilson_95_low": 0.43649717781352987,
+        "wilson_95_high": 0.9699466302516935,
+        "failures": 0,
+        "mean_elapsed_seconds": 32.0,
+        "median_elapsed_seconds": 32.02350000000001
+      },
+      "combined": {
+        "num_examples": 6,
+        "correct": 6,
+        "strict_exact_match": 1.0,
+        "token_f1": 1.0,
+        "wilson_95_low": 0.6096657120978346,
+        "wilson_95_high": 1.0,
+        "failures": 0,
+        "mean_elapsed_seconds": 35.35383333333334,
+        "median_elapsed_seconds": 33.40599999999972
+      }
+    },
+    "variable_tracking": {
+      "baseline_rlm": {
+        "num_examples": 6,
+        "correct": 6,
+        "strict_exact_match": 1.0,
+        "token_f1": 1.0,
+        "wilson_95_low": 0.6096657120978346,
+        "wilson_95_high": 1.0,
+        "failures": 0,
+        "mean_elapsed_seconds": 7.085833333333312,
+        "median_elapsed_seconds": 9.570500000000038
+      },
+      "baseline_rsa_long_context": {
+        "num_examples": 6,
+        "correct": 6,
+        "strict_exact_match": 1.0,
+        "token_f1": 1.0,
+        "wilson_95_low": 0.6096657120978346,
+        "wilson_95_high": 1.0,
+        "failures": 0,
+        "mean_elapsed_seconds": 32.09883333333331,
+        "median_elapsed_seconds": 32.140499999999975
+      },
+      "combined": {
+        "num_examples": 6,
+        "correct": 6,
+        "strict_exact_match": 1.0,
+        "token_f1": 1.0,
+        "wilson_95_low": 0.6096657120978346,
+        "wilson_95_high": 1.0,
+        "failures": 0,
+        "mean_elapsed_seconds": 34.24499999999989,
+        "median_elapsed_seconds": 34.179999999999836
+      }
+    },
+    "aggregation": {
+      "baseline_rlm": {
+        "num_examples": 6,
+        "correct": 6,
+        "strict_exact_match": 1.0,
+        "token_f1": 1.0,
+        "wilson_95_low": 0.6096657120978346,
+        "wilson_95_high": 1.0,
+        "failures": 0,
+        "mean_elapsed_seconds": 8.526166666666692,
+        "median_elapsed_seconds": 9.594000000000051
+      },
+      "baseline_rsa_long_context": {
+        "num_examples": 6,
+        "correct": 6,
+        "strict_exact_match": 1.0,
+        "token_f1": 1.0,
+        "wilson_95_low": 0.6096657120978346,
+        "wilson_95_high": 1.0,
+        "failures": 0,
+        "mean_elapsed_seconds": 31.93483333333332,
+        "median_elapsed_seconds": 31.890499999999975
+      },
+      "combined": {
+        "num_examples": 6,
+        "correct": 6,
+        "strict_exact_match": 1.0,
+        "token_f1": 1.0,
+        "wilson_95_low": 0.6096657120978346,
+        "wilson_95_high": 1.0,
+        "failures": 0,
+        "mean_elapsed_seconds": 33.53650000000016,
+        "median_elapsed_seconds": 33.45300000000043
+      }
+    },
+    "real_qa": {
+      "baseline_rlm": {
+        "num_examples": 6,
+        "correct": 5,
+        "strict_exact_match": 0.8333333333333334,
+        "token_f1": 0.9444444444444444,
+        "wilson_95_low": 0.43649717781352987,
+        "wilson_95_high": 0.9699466302516935,
+        "failures": 0,
+        "mean_elapsed_seconds": 8.153666666666672,
+        "median_elapsed_seconds": 9.281500000000051
+      },
+      "baseline_rsa_long_context": {
+        "num_examples": 6,
+        "correct": 3,
+        "strict_exact_match": 0.5,
+        "token_f1": 0.6699346405228758,
+        "wilson_95_low": 0.1876163064826506,
+        "wilson_95_high": 0.8123836935173494,
+        "failures": 0,
+        "mean_elapsed_seconds": 33.37000000000004,
+        "median_elapsed_seconds": 32.02350000000001
+      },
+      "combined": {
+        "num_examples": 6,
+        "correct": 5,
+        "strict_exact_match": 0.8333333333333334,
+        "token_f1": 0.9444444444444444,
+        "wilson_95_low": 0.43649717781352987,
+        "wilson_95_high": 0.9699466302516935,
+        "failures": 0,
+        "mean_elapsed_seconds": 35.270833333333336,
+        "median_elapsed_seconds": 33.5
+      }
+    }
+  },
+  "paired_comparisons": {
+    "overall:combined_vs_baseline_rlm": {
+      "dataset_family": "overall",
+      "baseline": "baseline_rlm",
+      "wins": 1,
+      "losses": 0,
+      "ties": 29,
+      "accuracy_delta": 0.03333333333333333,
+      "paired_exact_p_value_two_sided": 1.0,
+      "num_examples": 30,
+      "holm_adjusted_p_value": 1.0
+    },
+    "overall:combined_vs_baseline_rsa_long_context": {
+      "dataset_family": "overall",
+      "baseline": "baseline_rsa_long_context",
+      "wins": 3,
+      "losses": 0,
+      "ties": 27,
+      "accuracy_delta": 0.1,
+      "paired_exact_p_value_two_sided": 0.25,
+      "num_examples": 30,
+      "holm_adjusted_p_value": 1.0
+    },
+    "single_needle:combined_vs_baseline_rlm": {
+      "dataset_family": "single_needle",
+      "baseline": "baseline_rlm",
+      "wins": 0,
+      "losses": 0,
+      "ties": 6,
+      "accuracy_delta": 0.0,
+      "paired_exact_p_value_two_sided": 1.0,
+      "num_examples": 6,
+      "holm_adjusted_p_value": 1.0
+    },
+    "single_needle:combined_vs_baseline_rsa_long_context": {
+      "dataset_family": "single_needle",
+      "baseline": "baseline_rsa_long_context",
+      "wins": 0,
+      "losses": 0,
+      "ties": 6,
+      "accuracy_delta": 0.0,
+      "paired_exact_p_value_two_sided": 1.0,
+      "num_examples": 6,
+      "holm_adjusted_p_value": 1.0
+    },
+    "multi_needle:combined_vs_baseline_rlm": {
+      "dataset_family": "multi_needle",
+      "baseline": "baseline_rlm",
+      "wins": 1,
+      "losses": 0,
+      "ties": 5,
+      "accuracy_delta": 0.16666666666666666,
+      "paired_exact_p_value_two_sided": 1.0,
+      "num_examples": 6,
+      "holm_adjusted_p_value": 1.0
+    },
+    "multi_needle:combined_vs_baseline_rsa_long_context": {
+      "dataset_family": "multi_needle",
+      "baseline": "baseline_rsa_long_context",
+      "wins": 1,
+      "losses": 0,
+      "ties": 5,
+      "accuracy_delta": 0.16666666666666666,
+      "paired_exact_p_value_two_sided": 1.0,
+      "num_examples": 6,
+      "holm_adjusted_p_value": 1.0
+    },
+    "variable_tracking:combined_vs_baseline_rlm": {
+      "dataset_family": "variable_tracking",
+      "baseline": "baseline_rlm",
+      "wins": 0,
+      "losses": 0,
+      "ties": 6,
+      "accuracy_delta": 0.0,
+      "paired_exact_p_value_two_sided": 1.0,
+      "num_examples": 6,
+      "holm_adjusted_p_value": 1.0
+    },
+    "variable_tracking:combined_vs_baseline_rsa_long_context": {
+      "dataset_family": "variable_tracking",
+      "baseline": "baseline_rsa_long_context",
+      "wins": 0,
+      "losses": 0,
+      "ties": 6,
+      "accuracy_delta": 0.0,
+      "paired_exact_p_value_two_sided": 1.0,
+      "num_examples": 6,
+      "holm_adjusted_p_value": 1.0
+    },
+    "aggregation:combined_vs_baseline_rlm": {
+      "dataset_family": "aggregation",
+      "baseline": "baseline_rlm",
+      "wins": 0,
+      "losses": 0,
+      "ties": 6,
+      "accuracy_delta": 0.0,
+      "paired_exact_p_value_two_sided": 1.0,
+      "num_examples": 6,
+      "holm_adjusted_p_value": 1.0
+    },
+    "aggregation:combined_vs_baseline_rsa_long_context": {
+      "dataset_family": "aggregation",
+      "baseline": "baseline_rsa_long_context",
+      "wins": 0,
+      "losses": 0,
+      "ties": 6,
+      "accuracy_delta": 0.0,
+      "paired_exact_p_value_two_sided": 1.0,
+      "num_examples": 6,
+      "holm_adjusted_p_value": 1.0
+    },
+    "real_qa:combined_vs_baseline_rlm": {
+      "dataset_family": "real_qa",
+      "baseline": "baseline_rlm",
+      "wins": 0,
+      "losses": 0,
+      "ties": 6,
+      "accuracy_delta": 0.0,
+      "paired_exact_p_value_two_sided": 1.0,
+      "num_examples": 6,
+      "holm_adjusted_p_value": 1.0
+    },
+    "real_qa:combined_vs_baseline_rsa_long_context": {
+      "dataset_family": "real_qa",
+      "baseline": "baseline_rsa_long_context",
+      "wins": 2,
+      "losses": 0,
+      "ties": 4,
+      "accuracy_delta": 0.3333333333333333,
+      "paired_exact_p_value_two_sided": 0.5,
+      "num_examples": 6,
+      "holm_adjusted_p_value": 1.0
+    }
+  },
+  "holm_hypothesis_count": 12,
+  "cells": [
+    {
+      "dimensions": [
+        "nominal_context_words"
+      ],
+      "condition": "baseline_rlm",
+      "nominal_context_words": 160,
+      "num_examples": 15,
+      "correct": 15,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.7961166989641515,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 4.97493333333332,
+      "median_elapsed_seconds": 2.280999999999949
+    },
+    {
+      "dimensions": [
+        "nominal_context_words"
+      ],
+      "condition": "baseline_rlm",
+      "nominal_context_words": 360,
+      "num_examples": 15,
+      "correct": 13,
+      "strict_exact_match": 0.8666666666666667,
+      "token_f1": 0.9111111111111111,
+      "wilson_95_low": 0.6211801716767764,
+      "wilson_95_high": 0.9626387408969346,
+      "failures": 0,
+      "mean_elapsed_seconds": 6.9042000000000066,
+      "median_elapsed_seconds": 9.563000000000102
+    },
+    {
+      "dimensions": [
+        "nominal_context_words"
+      ],
+      "condition": "baseline_rsa_long_context",
+      "nominal_context_words": 160,
+      "num_examples": 15,
+      "correct": 15,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.7961166989641515,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 32.10113333333335,
+      "median_elapsed_seconds": 32.125
+    },
+    {
+      "dimensions": [
+        "nominal_context_words"
+      ],
+      "condition": "baseline_rsa_long_context",
+      "nominal_context_words": 360,
+      "num_examples": 15,
+      "correct": 11,
+      "strict_exact_match": 0.7333333333333333,
+      "token_f1": 0.8013071895424837,
+      "wilson_95_low": 0.4804956594401943,
+      "wilson_95_high": 0.8910254667430761,
+      "failures": 0,
+      "mean_elapsed_seconds": 31.964533333333325,
+      "median_elapsed_seconds": 31.96900000000005
+    },
+    {
+      "dimensions": [
+        "nominal_context_words"
+      ],
+      "condition": "combined",
+      "nominal_context_words": 160,
+      "num_examples": 15,
+      "correct": 15,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.7961166989641515,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 34.93013333333335,
+      "median_elapsed_seconds": 33.57800000000043
+    },
+    {
+      "dimensions": [
+        "nominal_context_words"
+      ],
+      "condition": "combined",
+      "nominal_context_words": 360,
+      "num_examples": 15,
+      "correct": 14,
+      "strict_exact_match": 0.9333333333333333,
+      "token_f1": 0.9777777777777777,
+      "wilson_95_low": 0.7018347012621998,
+      "wilson_95_high": 0.9881331045067315,
+      "failures": 0,
+      "mean_elapsed_seconds": 34.40526666666668,
+      "median_elapsed_seconds": 33.61000000000013
+    },
+    {
+      "dimensions": [
+        "depth_fraction"
+      ],
+      "condition": "baseline_rlm",
+      "depth_fraction": 0.1,
+      "num_examples": 10,
+      "correct": 10,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.7224672001371107,
+      "wilson_95_high": 0.9999999999999999,
+      "failures": 0,
+      "mean_elapsed_seconds": 6.465700000000015,
+      "median_elapsed_seconds": 9.375500000000102
+    },
+    {
+      "dimensions": [
+        "depth_fraction"
+      ],
+      "condition": "baseline_rlm",
+      "depth_fraction": 0.5,
+      "num_examples": 10,
+      "correct": 9,
+      "strict_exact_match": 0.9,
+      "token_f1": 0.9666666666666667,
+      "wilson_95_low": 0.5958499732047615,
+      "wilson_95_high": 0.9821237869049271,
+      "failures": 0,
+      "mean_elapsed_seconds": 5.62489999999998,
+      "median_elapsed_seconds": 5.523500000000013
+    },
+    {
+      "dimensions": [
+        "depth_fraction"
+      ],
+      "condition": "baseline_rlm",
+      "depth_fraction": 0.9,
+      "num_examples": 10,
+      "correct": 9,
+      "strict_exact_match": 0.9,
+      "token_f1": 0.9,
+      "wilson_95_low": 0.5958499732047615,
+      "wilson_95_high": 0.9821237869049271,
+      "failures": 0,
+      "mean_elapsed_seconds": 5.728099999999995,
+      "median_elapsed_seconds": 5.844000000000051
+    },
+    {
+      "dimensions": [
+        "depth_fraction"
+      ],
+      "condition": "baseline_rsa_long_context",
+      "depth_fraction": 0.1,
+      "num_examples": 10,
+      "correct": 9,
+      "strict_exact_match": 0.9,
+      "token_f1": 0.9,
+      "wilson_95_low": 0.5958499732047615,
+      "wilson_95_high": 0.9821237869049271,
+      "failures": 0,
+      "mean_elapsed_seconds": 31.267200000000003,
+      "median_elapsed_seconds": 31.976499999999987
+    },
+    {
+      "dimensions": [
+        "depth_fraction"
+      ],
+      "condition": "baseline_rsa_long_context",
+      "depth_fraction": 0.5,
+      "num_examples": 10,
+      "correct": 8,
+      "strict_exact_match": 0.8,
+      "token_f1": 0.8666666666666667,
+      "wilson_95_low": 0.49016247153664183,
+      "wilson_95_high": 0.9433178485456247,
+      "failures": 0,
+      "mean_elapsed_seconds": 32.03589999999999,
+      "median_elapsed_seconds": 32.0625
+    },
+    {
+      "dimensions": [
+        "depth_fraction"
+      ],
+      "condition": "baseline_rsa_long_context",
+      "depth_fraction": 0.9,
+      "num_examples": 10,
+      "correct": 9,
+      "strict_exact_match": 0.9,
+      "token_f1": 0.9352941176470588,
+      "wilson_95_low": 0.5958499732047615,
+      "wilson_95_high": 0.9821237869049271,
+      "failures": 0,
+      "mean_elapsed_seconds": 32.795400000000015,
+      "median_elapsed_seconds": 31.961000000000013
+    },
+    {
+      "dimensions": [
+        "depth_fraction"
+      ],
+      "condition": "combined",
+      "depth_fraction": 0.1,
+      "num_examples": 10,
+      "correct": 10,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.7224672001371107,
+      "wilson_95_high": 0.9999999999999999,
+      "failures": 0,
+      "mean_elapsed_seconds": 35.56410000000005,
+      "median_elapsed_seconds": 33.984500000000025
+    },
+    {
+      "dimensions": [
+        "depth_fraction"
+      ],
+      "condition": "combined",
+      "depth_fraction": 0.5,
+      "num_examples": 10,
+      "correct": 9,
+      "strict_exact_match": 0.9,
+      "token_f1": 0.9666666666666667,
+      "wilson_95_low": 0.5958499732047615,
+      "wilson_95_high": 0.9821237869049271,
+      "failures": 0,
+      "mean_elapsed_seconds": 34.97800000000002,
+      "median_elapsed_seconds": 33.64800000000014
+    },
+    {
+      "dimensions": [
+        "depth_fraction"
+      ],
+      "condition": "combined",
+      "depth_fraction": 0.9,
+      "num_examples": 10,
+      "correct": 10,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.7224672001371107,
+      "wilson_95_high": 0.9999999999999999,
+      "failures": 0,
+      "mean_elapsed_seconds": 33.46099999999997,
+      "median_elapsed_seconds": 33.53899999999999
+    },
+    {
+      "dimensions": [
+        "nominal_context_words",
+        "depth_fraction"
+      ],
+      "condition": "baseline_rlm",
+      "nominal_context_words": 160,
+      "depth_fraction": 0.1,
+      "num_examples": 5,
+      "correct": 5,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.5655175352168251,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 4.996799999999984,
+      "median_elapsed_seconds": 2.280999999999949
+    },
+    {
+      "dimensions": [
+        "nominal_context_words",
+        "depth_fraction"
+      ],
+      "condition": "baseline_rlm",
+      "nominal_context_words": 160,
+      "depth_fraction": 0.5,
+      "num_examples": 5,
+      "correct": 5,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.5655175352168251,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 5.027999999999975,
+      "median_elapsed_seconds": 1.8589999999999236
+    },
+    {
+      "dimensions": [
+        "nominal_context_words",
+        "depth_fraction"
+      ],
+      "condition": "baseline_rlm",
+      "nominal_context_words": 160,
+      "depth_fraction": 0.9,
+      "num_examples": 5,
+      "correct": 5,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.5655175352168251,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 4.9,
+      "median_elapsed_seconds": 2.313000000000102
+    },
+    {
+      "dimensions": [
+        "nominal_context_words",
+        "depth_fraction"
+      ],
+      "condition": "baseline_rlm",
+      "nominal_context_words": 360,
+      "depth_fraction": 0.1,
+      "num_examples": 5,
+      "correct": 5,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.5655175352168251,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 7.934600000000046,
+      "median_elapsed_seconds": 9.563000000000102
+    },
+    {
+      "dimensions": [
+        "nominal_context_words",
+        "depth_fraction"
+      ],
+      "condition": "baseline_rlm",
+      "nominal_context_words": 360,
+      "depth_fraction": 0.5,
+      "num_examples": 5,
+      "correct": 4,
+      "strict_exact_match": 0.8,
+      "token_f1": 0.9333333333333333,
+      "wilson_95_low": 0.37553462976252533,
+      "wilson_95_high": 0.9637758913675698,
+      "failures": 0,
+      "mean_elapsed_seconds": 6.221799999999985,
+      "median_elapsed_seconds": 9.188000000000102
+    },
+    {
+      "dimensions": [
+        "nominal_context_words",
+        "depth_fraction"
+      ],
+      "condition": "baseline_rlm",
+      "nominal_context_words": 360,
+      "depth_fraction": 0.9,
+      "num_examples": 5,
+      "correct": 4,
+      "strict_exact_match": 0.8,
+      "token_f1": 0.8,
+      "wilson_95_low": 0.37553462976252533,
+      "wilson_95_high": 0.9637758913675698,
+      "failures": 0,
+      "mean_elapsed_seconds": 6.55619999999999,
+      "median_elapsed_seconds": 9.594000000000051
+    },
+    {
+      "dimensions": [
+        "nominal_context_words",
+        "depth_fraction"
+      ],
+      "condition": "baseline_rsa_long_context",
+      "nominal_context_words": 160,
+      "depth_fraction": 0.1,
+      "num_examples": 5,
+      "correct": 5,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.5655175352168251,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 30.559400000000004,
+      "median_elapsed_seconds": 31.936999999999898
+    },
+    {
+      "dimensions": [
+        "nominal_context_words",
+        "depth_fraction"
+      ],
+      "condition": "baseline_rsa_long_context",
+      "nominal_context_words": 160,
+      "depth_fraction": 0.5,
+      "num_examples": 5,
+      "correct": 5,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.5655175352168251,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 32.128200000000014,
+      "median_elapsed_seconds": 32.25
+    },
+    {
+      "dimensions": [
+        "nominal_context_words",
+        "depth_fraction"
+      ],
+      "condition": "baseline_rsa_long_context",
+      "nominal_context_words": 160,
+      "depth_fraction": 0.9,
+      "num_examples": 5,
+      "correct": 5,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.5655175352168251,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 33.615800000000036,
+      "median_elapsed_seconds": 32.125
+    },
+    {
+      "dimensions": [
+        "nominal_context_words",
+        "depth_fraction"
+      ],
+      "condition": "baseline_rsa_long_context",
+      "nominal_context_words": 360,
+      "depth_fraction": 0.1,
+      "num_examples": 5,
+      "correct": 4,
+      "strict_exact_match": 0.8,
+      "token_f1": 0.8,
+      "wilson_95_low": 0.37553462976252533,
+      "wilson_95_high": 0.9637758913675698,
+      "failures": 0,
+      "mean_elapsed_seconds": 31.975,
+      "median_elapsed_seconds": 32.03099999999995
+    },
+    {
+      "dimensions": [
+        "nominal_context_words",
+        "depth_fraction"
+      ],
+      "condition": "baseline_rsa_long_context",
+      "nominal_context_words": 360,
+      "depth_fraction": 0.5,
+      "num_examples": 5,
+      "correct": 3,
+      "strict_exact_match": 0.6,
+      "token_f1": 0.7333333333333333,
+      "wilson_95_low": 0.2307242812760128,
+      "wilson_95_high": 0.882379225767352,
+      "failures": 0,
+      "mean_elapsed_seconds": 31.943599999999968,
+      "median_elapsed_seconds": 31.96900000000005
+    },
+    {
+      "dimensions": [
+        "nominal_context_words",
+        "depth_fraction"
+      ],
+      "condition": "baseline_rsa_long_context",
+      "nominal_context_words": 360,
+      "depth_fraction": 0.9,
+      "num_examples": 5,
+      "correct": 4,
+      "strict_exact_match": 0.8,
+      "token_f1": 0.8705882352941177,
+      "wilson_95_low": 0.37553462976252533,
+      "wilson_95_high": 0.9637758913675698,
+      "failures": 0,
+      "mean_elapsed_seconds": 31.975,
+      "median_elapsed_seconds": 31.922000000000025
+    },
+    {
+      "dimensions": [
+        "nominal_context_words",
+        "depth_fraction"
+      ],
+      "condition": "combined",
+      "nominal_context_words": 160,
+      "depth_fraction": 0.1,
+      "num_examples": 5,
+      "correct": 5,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.5655175352168251,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 37.36560000000018,
+      "median_elapsed_seconds": 33.95300000000043
+    },
+    {
+      "dimensions": [
+        "nominal_context_words",
+        "depth_fraction"
+      ],
+      "condition": "combined",
+      "nominal_context_words": 160,
+      "depth_fraction": 0.5,
+      "num_examples": 5,
+      "correct": 5,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.5655175352168251,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 33.68099999999995,
+      "median_elapsed_seconds": 33.57800000000043
+    },
+    {
+      "dimensions": [
+        "nominal_context_words",
+        "depth_fraction"
+      ],
+      "condition": "combined",
+      "nominal_context_words": 160,
+      "depth_fraction": 0.9,
+      "num_examples": 5,
+      "correct": 5,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.5655175352168251,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 33.74379999999992,
+      "median_elapsed_seconds": 33.5619999999999
+    },
+    {
+      "dimensions": [
+        "nominal_context_words",
+        "depth_fraction"
+      ],
+      "condition": "combined",
+      "nominal_context_words": 360,
+      "depth_fraction": 0.1,
+      "num_examples": 5,
+      "correct": 5,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.5655175352168251,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 33.76259999999993,
+      "median_elapsed_seconds": 34.01599999999962
+    },
+    {
+      "dimensions": [
+        "nominal_context_words",
+        "depth_fraction"
+      ],
+      "condition": "combined",
+      "nominal_context_words": 360,
+      "depth_fraction": 0.5,
+      "num_examples": 5,
+      "correct": 4,
+      "strict_exact_match": 0.8,
+      "token_f1": 0.9333333333333333,
+      "wilson_95_low": 0.37553462976252533,
+      "wilson_95_high": 0.9637758913675698,
+      "failures": 0,
+      "mean_elapsed_seconds": 36.27500000000009,
+      "median_elapsed_seconds": 34.03099999999995
+    },
+    {
+      "dimensions": [
+        "nominal_context_words",
+        "depth_fraction"
+      ],
+      "condition": "combined",
+      "nominal_context_words": 360,
+      "depth_fraction": 0.9,
+      "num_examples": 5,
+      "correct": 5,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.5655175352168251,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 33.17820000000002,
+      "median_elapsed_seconds": 33.35900000000038
+    },
+    {
+      "dimensions": [
+        "dataset_family",
+        "nominal_context_words"
+      ],
+      "condition": "baseline_rlm",
+      "dataset_family": "single_needle",
+      "nominal_context_words": 160,
+      "num_examples": 3,
+      "correct": 3,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.4385029682449546,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 1.9686666666666497,
+      "median_elapsed_seconds": 1.8910000000000764
+    },
+    {
+      "dimensions": [
+        "dataset_family",
+        "nominal_context_words"
+      ],
+      "condition": "baseline_rlm",
+      "dataset_family": "single_needle",
+      "nominal_context_words": 360,
+      "num_examples": 3,
+      "correct": 3,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.4385029682449546,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 1.1299999999999575,
+      "median_elapsed_seconds": 1.0149999999998727
+    },
+    {
+      "dimensions": [
+        "dataset_family",
+        "nominal_context_words"
+      ],
+      "condition": "baseline_rlm",
+      "dataset_family": "multi_needle",
+      "nominal_context_words": 160,
+      "num_examples": 3,
+      "correct": 3,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.4385029682449546,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 1.5103333333333164,
+      "median_elapsed_seconds": 1.4529999999999745
+    },
+    {
+      "dimensions": [
+        "dataset_family",
+        "nominal_context_words"
+      ],
+      "condition": "baseline_rlm",
+      "dataset_family": "multi_needle",
+      "nominal_context_words": 360,
+      "num_examples": 3,
+      "correct": 2,
+      "strict_exact_match": 0.6666666666666666,
+      "token_f1": 0.6666666666666666,
+      "wilson_95_low": 0.2076596008020477,
+      "wilson_95_high": 0.9385080552796037,
+      "failures": 0,
+      "mean_elapsed_seconds": 7.2553333333333585,
+      "median_elapsed_seconds": 9.797000000000025
+    },
+    {
+      "dimensions": [
+        "dataset_family",
+        "nominal_context_words"
+      ],
+      "condition": "baseline_rlm",
+      "dataset_family": "variable_tracking",
+      "nominal_context_words": 160,
+      "num_examples": 3,
+      "correct": 3,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.4385029682449546,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 7.0516666666665815,
+      "median_elapsed_seconds": 9.625
+    },
+    {
+      "dimensions": [
+        "dataset_family",
+        "nominal_context_words"
+      ],
+      "condition": "baseline_rlm",
+      "dataset_family": "variable_tracking",
+      "nominal_context_words": 360,
+      "num_examples": 3,
+      "correct": 3,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.4385029682449546,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 7.120000000000043,
+      "median_elapsed_seconds": 9.563000000000102
+    },
+    {
+      "dimensions": [
+        "dataset_family",
+        "nominal_context_words"
+      ],
+      "condition": "baseline_rlm",
+      "dataset_family": "aggregation",
+      "nominal_context_words": 160,
+      "num_examples": 3,
+      "correct": 3,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.4385029682449546,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 7.375333333333401,
+      "median_elapsed_seconds": 9.594000000000051
+    },
+    {
+      "dimensions": [
+        "dataset_family",
+        "nominal_context_words"
+      ],
+      "condition": "baseline_rlm",
+      "dataset_family": "aggregation",
+      "nominal_context_words": 360,
+      "num_examples": 3,
+      "correct": 3,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.4385029682449546,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 9.676999999999984,
+      "median_elapsed_seconds": 9.594000000000051
+    },
+    {
+      "dimensions": [
+        "dataset_family",
+        "nominal_context_words"
+      ],
+      "condition": "baseline_rlm",
+      "dataset_family": "real_qa",
+      "nominal_context_words": 160,
+      "num_examples": 3,
+      "correct": 3,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.4385029682449546,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 6.96866666666665,
+      "median_elapsed_seconds": 9.375
+    },
+    {
+      "dimensions": [
+        "dataset_family",
+        "nominal_context_words"
+      ],
+      "condition": "baseline_rlm",
+      "dataset_family": "real_qa",
+      "nominal_context_words": 360,
+      "num_examples": 3,
+      "correct": 2,
+      "strict_exact_match": 0.6666666666666666,
+      "token_f1": 0.8888888888888888,
+      "wilson_95_low": 0.2076596008020477,
+      "wilson_95_high": 0.9385080552796037,
+      "failures": 0,
+      "mean_elapsed_seconds": 9.338666666666692,
+      "median_elapsed_seconds": 9.188000000000102
+    },
+    {
+      "dimensions": [
+        "dataset_family",
+        "nominal_context_words"
+      ],
+      "condition": "baseline_rsa_long_context",
+      "dataset_family": "single_needle",
+      "nominal_context_words": 160,
+      "num_examples": 3,
+      "correct": 3,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.4385029682449546,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 29.526333333333394,
+      "median_elapsed_seconds": 31.641000000000076
+    },
+    {
+      "dimensions": [
+        "dataset_family",
+        "nominal_context_words"
+      ],
+      "condition": "baseline_rsa_long_context",
+      "dataset_family": "single_needle",
+      "nominal_context_words": 360,
+      "num_examples": 3,
+      "correct": 3,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.4385029682449546,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 31.994666666666642,
+      "median_elapsed_seconds": 32.03099999999995
+    },
+    {
+      "dimensions": [
+        "dataset_family",
+        "nominal_context_words"
+      ],
+      "condition": "baseline_rsa_long_context",
+      "dataset_family": "multi_needle",
+      "nominal_context_words": 160,
+      "num_examples": 3,
+      "correct": 3,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.4385029682449546,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 32.0623333333333,
+      "median_elapsed_seconds": 32.0
+    },
+    {
+      "dimensions": [
+        "dataset_family",
+        "nominal_context_words"
+      ],
+      "condition": "baseline_rsa_long_context",
+      "dataset_family": "multi_needle",
+      "nominal_context_words": 360,
+      "num_examples": 3,
+      "correct": 2,
+      "strict_exact_match": 0.6666666666666666,
+      "token_f1": 0.6666666666666666,
+      "wilson_95_low": 0.2076596008020477,
+      "wilson_95_high": 0.9385080552796037,
+      "failures": 0,
+      "mean_elapsed_seconds": 31.9376666666667,
+      "median_elapsed_seconds": 32.047000000000025
+    },
+    {
+      "dimensions": [
+        "dataset_family",
+        "nominal_context_words"
+      ],
+      "condition": "baseline_rsa_long_context",
+      "dataset_family": "variable_tracking",
+      "nominal_context_words": 160,
+      "num_examples": 3,
+      "correct": 3,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.4385029682449546,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 32.22400000000001,
+      "median_elapsed_seconds": 32.15599999999995
+    },
+    {
+      "dimensions": [
+        "dataset_family",
+        "nominal_context_words"
+      ],
+      "condition": "baseline_rsa_long_context",
+      "dataset_family": "variable_tracking",
+      "nominal_context_words": 360,
+      "num_examples": 3,
+      "correct": 3,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.4385029682449546,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 31.973666666666606,
+      "median_elapsed_seconds": 31.764999999999873
+    },
+    {
+      "dimensions": [
+        "dataset_family",
+        "nominal_context_words"
+      ],
+      "condition": "baseline_rsa_long_context",
+      "dataset_family": "aggregation",
+      "nominal_context_words": 160,
+      "num_examples": 3,
+      "correct": 3,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.4385029682449546,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 31.942666666666657,
+      "median_elapsed_seconds": 31.78099999999995
+    },
+    {
+      "dimensions": [
+        "dataset_family",
+        "nominal_context_words"
+      ],
+      "condition": "baseline_rsa_long_context",
+      "dataset_family": "aggregation",
+      "nominal_context_words": 360,
+      "num_examples": 3,
+      "correct": 3,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.4385029682449546,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 31.926999999999982,
+      "median_elapsed_seconds": 31.922000000000025
+    },
+    {
+      "dimensions": [
+        "dataset_family",
+        "nominal_context_words"
+      ],
+      "condition": "baseline_rsa_long_context",
+      "dataset_family": "real_qa",
+      "nominal_context_words": 160,
+      "num_examples": 3,
+      "correct": 3,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.4385029682449546,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 34.7503333333334,
+      "median_elapsed_seconds": 32.266000000000076
+    },
+    {
+      "dimensions": [
+        "dataset_family",
+        "nominal_context_words"
+      ],
+      "condition": "baseline_rsa_long_context",
+      "dataset_family": "real_qa",
+      "nominal_context_words": 360,
+      "num_examples": 3,
+      "correct": 0,
+      "strict_exact_match": 0.0,
+      "token_f1": 0.33986928104575165,
+      "wilson_95_low": 5.551115123125783e-17,
+      "wilson_95_high": 0.5614970317550454,
+      "failures": 0,
+      "mean_elapsed_seconds": 31.989666666666682,
+      "median_elapsed_seconds": 31.96900000000005
+    },
+    {
+      "dimensions": [
+        "dataset_family",
+        "nominal_context_words"
+      ],
+      "condition": "combined",
+      "dataset_family": "single_needle",
+      "nominal_context_words": 160,
+      "num_examples": 3,
+      "correct": 3,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.4385029682449546,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 36.202999999999975,
+      "median_elapsed_seconds": 33.71799999999985
+    },
+    {
+      "dimensions": [
+        "dataset_family",
+        "nominal_context_words"
+      ],
+      "condition": "combined",
+      "dataset_family": "single_needle",
+      "nominal_context_words": 360,
+      "num_examples": 3,
+      "correct": 3,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.4385029682449546,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 33.66166666666671,
+      "median_elapsed_seconds": 33.61000000000013
+    },
+    {
+      "dimensions": [
+        "dataset_family",
+        "nominal_context_words"
+      ],
+      "condition": "combined",
+      "dataset_family": "multi_needle",
+      "nominal_context_words": 160,
+      "num_examples": 3,
+      "correct": 3,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.4385029682449546,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 33.45799999999978,
+      "median_elapsed_seconds": 33.452999999999975
+    },
+    {
+      "dimensions": [
+        "dataset_family",
+        "nominal_context_words"
+      ],
+      "condition": "combined",
+      "dataset_family": "multi_needle",
+      "nominal_context_words": 360,
+      "num_examples": 3,
+      "correct": 3,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.4385029682449546,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 37.249666666666904,
+      "median_elapsed_seconds": 33.20300000000043
+    },
+    {
+      "dimensions": [
+        "dataset_family",
+        "nominal_context_words"
+      ],
+      "condition": "combined",
+      "dataset_family": "variable_tracking",
+      "nominal_context_words": 160,
+      "num_examples": 3,
+      "correct": 3,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.4385029682449546,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 34.614666666666686,
+      "median_elapsed_seconds": 34.67199999999957
+    },
+    {
+      "dimensions": [
+        "dataset_family",
+        "nominal_context_words"
+      ],
+      "condition": "combined",
+      "dataset_family": "variable_tracking",
+      "nominal_context_words": 360,
+      "num_examples": 3,
+      "correct": 3,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.4385029682449546,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 33.875333333333096,
+      "median_elapsed_seconds": 34.03099999999995
+    },
+    {
+      "dimensions": [
+        "dataset_family",
+        "nominal_context_words"
+      ],
+      "condition": "combined",
+      "dataset_family": "aggregation",
+      "nominal_context_words": 160,
+      "num_examples": 3,
+      "correct": 3,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.4385029682449546,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 33.411333333333765,
+      "median_elapsed_seconds": 33.32800000000043
+    },
+    {
+      "dimensions": [
+        "dataset_family",
+        "nominal_context_words"
+      ],
+      "condition": "combined",
+      "dataset_family": "aggregation",
+      "nominal_context_words": 360,
+      "num_examples": 3,
+      "correct": 3,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.4385029682449546,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 33.661666666666555,
+      "median_elapsed_seconds": 33.75
+    },
+    {
+      "dimensions": [
+        "dataset_family",
+        "nominal_context_words"
+      ],
+      "condition": "combined",
+      "dataset_family": "real_qa",
+      "nominal_context_words": 160,
+      "num_examples": 3,
+      "correct": 3,
+      "strict_exact_match": 1.0,
+      "token_f1": 1.0,
+      "wilson_95_low": 0.4385029682449546,
+      "wilson_95_high": 1.0,
+      "failures": 0,
+      "mean_elapsed_seconds": 36.96366666666654,
+      "median_elapsed_seconds": 33.64099999999962
+    },
+    {
+      "dimensions": [
+        "dataset_family",
+        "nominal_context_words"
+      ],
+      "condition": "combined",
+      "dataset_family": "real_qa",
+      "nominal_context_words": 360,
+      "num_examples": 3,
+      "correct": 2,
+      "strict_exact_match": 0.6666666666666666,
+      "token_f1": 0.8888888888888888,
+      "wilson_95_low": 0.2076596008020477,
+      "wilson_95_high": 0.9385080552796037,
+      "failures": 0,
+      "mean_elapsed_seconds": 33.578000000000124,
+      "median_elapsed_seconds": 33.35900000000038
+    }
+  ],
+  "protocol_issues": [],
+  "posthoc_ordered_list_diagnostic": {
+    "scoring_version": "posthoc-ordered-three-v-identifiers-v1",
+    "status": "post_hoc_exploratory_not_predeclared_primary",
+    "definition": "Exactly three V-six-digit identifiers, separated by ASCII commas with optional whitespace; case-insensitive and order-sensitive. Bare lists or entire standard answer wrappers only. Failures remain incorrect. Secondary task-aware accuracy replaces only multi-needle primary QA scores; all other primary scores are unchanged.",
+    "interpretation": "Added after observing that SQuAD punctuation deletion joins comma-adjacent identifiers. This diagnostic is disclosed separately, has no new significance tests, and does not replace the frozen primary results. Token F1 is order-insensitive and cannot validate requested list order.",
+    "methods": {
+      "baseline_rlm": {
+        "num_multi_needle_examples": 6,
+        "primary_multi_correct": 5,
+        "primary_multi_exact_match": 0.8333333333333334,
+        "ordered_list_correct": 6,
+        "ordered_list_exact_match": 1.0,
+        "promoted_item_ids": [
+          "multi_needle_eval_w360_d90_r000"
+        ],
+        "demoted_item_ids": [],
+        "num_examples": 30,
+        "secondary_task_aware_correct": 29,
+        "secondary_task_aware_exact_match": 0.9666666666666667,
+        "primary_overall_exact_match": 0.9333333333333333
+      },
+      "baseline_rsa_long_context": {
+        "num_multi_needle_examples": 6,
+        "primary_multi_correct": 5,
+        "primary_multi_exact_match": 0.8333333333333334,
+        "ordered_list_correct": 6,
+        "ordered_list_exact_match": 1.0,
+        "promoted_item_ids": [
+          "multi_needle_eval_w360_d50_r000"
+        ],
+        "demoted_item_ids": [],
+        "num_examples": 30,
+        "secondary_task_aware_correct": 27,
+        "secondary_task_aware_exact_match": 0.9,
+        "primary_overall_exact_match": 0.8666666666666667
+      },
+      "combined": {
+        "num_multi_needle_examples": 6,
+        "primary_multi_correct": 6,
+        "primary_multi_exact_match": 1.0,
+        "ordered_list_correct": 6,
+        "ordered_list_exact_match": 1.0,
+        "promoted_item_ids": [],
+        "demoted_item_ids": [],
+        "num_examples": 30,
+        "secondary_task_aware_correct": 29,
+        "secondary_task_aware_exact_match": 0.9666666666666667,
+        "primary_overall_exact_match": 0.9666666666666667
+      }
+    }
+  },
+  "resource_note": "Token totals are provider-reported usage retained by the runners, not tokenizer estimates. Combined proxy token totals are already included in RLM usage and are never added twice. Recorded upstream calls replace each proxy call with its recorded upstream attempts. Direct-client retries and usage from failed RLM trajectories may be absent; these are recorded costs, not a complete billing audit. Latency includes pacing, retries and provider time.",
+  "interpretation": "One stochastic run per method on fixed compact adaptations. Every selected item, including failures, remains in each denominator. Descriptive Wilson intervals are not evidence of iid sampling; exact paired tests and Holm adjustment do not establish broad generalization. Length, depth and difficulty cells are descriptive and may be confounded.",
+  "dataset": {
+    "path": "results\\metrics\\multibench_eval\\matched_v1\\dataset.json",
+    "sha256": "6f0640af324cc975494ccce6b89199aa92567623244515a849e03712ec65a811"
+  },
+  "source_files": [
+    {
+      "condition": "baseline_rlm",
+      "path": "C:\\Users\\KIIT01\\Desktop\\Thesis\\results\\metrics\\multibench_eval\\matched_v1\\baseline_rlm_2026-11-15_11-02-14.json",
+      "sha256": "f760f86218026be3b148747efb5d73d82d0b36583e00be311ad4980de5295b91"
+    },
+    {
+      "condition": "baseline_rsa_long_context",
+      "path": "C:\\Users\\KIIT01\\Desktop\\Thesis\\results\\metrics\\multibench_eval\\matched_v1\\baseline_rsa_long_context_2026-11-15_11-05-15.json",
+      "sha256": "5b1e2d6dac8d29519cee85013107400e46cbebd3777514cc924edea82b7016d4"
+    },
+    {
+      "condition": "combined",
+      "path": "C:\\Users\\KIIT01\\Desktop\\Thesis\\results\\metrics\\multibench_eval\\matched_v1\\combined_2026-11-15_11-21-21.json",
+      "sha256": "d88bcb2822c7d3c4db9b63cad8c94decce1d2dd3393d2cc4384ba38ba77f804f"
+    }
+  ],
+  "analysis_code_sha256": "c58082b1c2cf23194c6a343b6b0d100d77a834c9e3b8e7ee4d2898d2dfa4eac6",
+  "run_manifest": {
+    "path": "results\\metrics\\multibench_eval\\matched_v1\\run_manifest.json",
+    "sha256": "0c27c52bfe1a2d56d169b969e1537a0181bbb2d84b72912766e4836d0abbc4b8",
+    "status": "complete",
+    "run_id": "matched_v1",
+    "split": "eval",
+    "dataset_sha256": "6f0640af324cc975494ccce6b89199aa92567623244515a849e03712ec65a811",
+    "source_sha256": {
+      "src\\__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "src\\aggregator.py": "828605955dd9f946f60753729e19451d3e3e42dcbcf8ecc5fba51ce2cce5accd",
+      "src\\compact_benchmark.py": "56da1bcc4ccd3dca47ba5139a4854bcf903ef8f1f4bd588327eb00f6143ceb50",
+      "src\\config.py": "fb1cab1a4b678ec1c4683bab8889b6e024893c192739128f66c986aa0d0d92f3",
+      "src\\filler_text.py": "55f662f409cfbe6d0e699a56a59d0417d0371ab48e504f5fda90a090daa27d34",
+      "src\\multibench.py": "04677b733a1af7561916a61c8d497642fa79e3eab494744e6cda368a3c28fa0b",
+      "src\\niah_generator.py": "ab4a75569615e73d7b42ad0d2cfd5058a627b23bcb37c28a21db667d724d247e",
+      "src\\nim_client.py": "6bc3448a0db7316c5181ab8cd62d2511908f7dd48b96f916b619081ee2ff8bc8",
+      "src\\progress.py": "b7f6f96de9d7faabf0380108caee9800ad2ffecbeb6bf5d6ffb7fad2b6b9515b",
+      "src\\prompts.py": "2fdfbe8eb43ace3af8b9455c755f313d1b4ce8ff9133ea23c20ba1895dbe68d4",
+      "src\\proxy_server.py": "937fc2407bb883d2d0a65b4e25f66679b20e0ae5e2ab52da9347cbc7dde34338",
+      "src\\qa_metrics.py": "3d01b2e9e5bb30c01fd5faa51305a0710141b1aa9b83263d6473c552303eb00e",
+      "src\\real_niah_generator.py": "0e12a3b48eec3caa9329c78584f0161b2ad2efcd28a61fa7e0c333a809ba29b4",
+      "src\\real_qa_benchmark.py": "b4b23298e108393928d4307c896f5a4b7a355c3af4ca63a5750a6bf69258b459",
+      "src\\reasoning_benchmarks.py": "27807e3e3cad5d3ecd3b462cf281545d35634c4216e01cf75ddf46a24175a379",
+      "src\\retrieval_benchmarks.py": "49679baa23774461be405c104c1d9f8b78dc176587c384da84ccacd27a38ab1b",
+      "src\\rlm_client.py": "fc54a9bafac3a58e6d8ff54aacecabf4a009e22737ee329f99fc91798a3f50f0",
+      "src\\scoring.py": "62feb221cf7316e930a086aee73607a35ae8fbdb8c2ae2e90b65841c86fba75a",
+      "src\\verification_protocol.py": "d16888700898d78cea597a426ecc76cdacf1e49701d6bfed0e7b119486c01b11",
+      "experiments\\analyze_multibench.py": "102d0b9eed9f65c330ba7f4e0a439495d955e273bee404949df05f08550598fa",
+      "experiments\\check_backends.py": "77511978ff2410cc2d3648caf714f05b3aa3f3bc191c183ccce035abfb8e80ef",
+      "experiments\\compare_aggregation.py": "528636d5dd6ddd826d57ecabdf6b2ec100e22519c0c3f4631062f778a1c5acf6",
+      "experiments\\compare_runs.py": "ac5dfbe62f68d7dbae1131782948c768861dcf5b16f33373f4f6a472725c0a4f",
+      "experiments\\configure_compact.py": "74a137d40267b1fef6cd1ae67b2395b8c675f72b7c0758c1120cbe780dbf05f4",
+      "experiments\\freeze_evaluation.py": "a2dc46167fd32f5bf9492a5ac7b99e44b7d6653b30852d3487f373faca2e73c9",
+      "experiments\\plot_results.py": "6abbb9299d6e6d2c09d12fc7fe48b3162603e99f13596d2ece5ff971e16666d3",
+      "experiments\\rescore_metrics.py": "238e05c5a56211080db6bab548a65f0f40e275a2dd0385a9ddebceac248cd5b1",
+      "experiments\\run_ablation.py": "342d589ee5967df048738da60b4cd0b586ae8ec3272e8c376abe2170e430d937",
+      "experiments\\run_baseline_rlm.py": "6bbe69e5033ec4dda9eddbfb3e09abfc8156252fde37376eb6a353fcafc53fd2",
+      "experiments\\run_baseline_rsa.py": "40dca09aa33abe68e35666b4dc0dde7f38b69fd10a5990117dd6191d5f90e40c",
+      "experiments\\run_combined.py": "3bd03596082d525989735f926832bd6387cce98024433c61ad27a67a41ab25aa",
+      "experiments\\run_multibench.py": "aaa555c228c6ef1601a9797685172e7e18aef5e29d942bc5a40d8657a0c1b96f",
+      "experiments\\verify_aggregator.py": "e850869b83e62fcd349332827008c1caea4aa3f60f86a1f602564efed60379ff",
+      "experiments\\verify_groq_connection.py": "24fbb68848ac7cb36d8d54ff03546cdeaff0e2384c8204868f9c111563f2dd36",
+      "experiments\\verify_proxy_server.py": "7dd818ae4ebd5279d838cadee77ad57d4efca95119d39c828d070ed75a7eb418",
+      "rlm\\rlm\\__init__.py": "0a0388938bdf88da3e3b214395395b17b1d1185b76faeea8286416463051c416",
+      "rlm\\rlm\\clients\\__init__.py": "4912a2df72660fdd3ad5e90ba1c522a6f750da5c4dab18ec95fcfcce39ec591e",
+      "rlm\\rlm\\clients\\anthropic.py": "3a2ca576a941a635137a5f67a12f7739f8cf069808ea5e0eaf7f7d6e36aa7be3",
+      "rlm\\rlm\\clients\\azure_openai.py": "66fdbfef8c6442547c91a28a2ea8d9520ce34c9def759ea0eb22e194467ecb86",
+      "rlm\\rlm\\clients\\base_lm.py": "044b65b96d9ce39d68985524caa0bbda7c6276fe20a69fb2f1196fb10c04abcc",
+      "rlm\\rlm\\clients\\gemini.py": "aaf9eab17ac44a98adc9c154ff52532e893e98d7bbbfe8e67868ed2c24c8528c",
+      "rlm\\rlm\\clients\\openai.py": "c81b0b08949900477bab7acd695464f687a88e0bb31e450a917a5782e49c8043",
+      "rlm\\rlm\\clients\\portkey.py": "545dabbc2b4d561a996c897bdbb2948fc1c7ff8a5a217ee069a02fa9409d505b",
+      "rlm\\rlm\\core\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rlm\\rlm\\core\\comms_utils.py": "6e268bb6d71d642ea771581e6cf1876746b6ef7bf6af8cabd2620a89bc4001f1",
+      "rlm\\rlm\\core\\lm_handler.py": "1eca691dce2b6f83a57a4c210917dbe4103cd7a3d3fc5aa203a07f1505515ded",
+      "rlm\\rlm\\core\\rlm.py": "f7df6af55027159b2f428ff98c9b19beb872618ee88aa8fef62c9498fa1e0562",
+      "rlm\\rlm\\core\\types.py": "eef76a1a8cf977475ac6f34bd25a8f8139bf05ab6c3b36f3578a1b6b9b0385c5",
+      "rlm\\rlm\\environments\\__init__.py": "495bb6d9df5da50a88417e7130211849c940f28fd7ff460ec705966cde598195",
+      "rlm\\rlm\\environments\\base_env.py": "288a7a08707783cd4116cccf1c7ebd77a5b577e3cb2a9febeb1ef67cf5c4e15b",
+      "rlm\\rlm\\environments\\constants.py": "6769e2a998d0ee05eeed5324272e64b30c285f7ff5479f58bc2aeaf0a372f668",
+      "rlm\\rlm\\environments\\daytona_repl.py": "cda1c4f7d4ca1349899f33e11fc38a978a5eb927aeead67011a9df8db55f1c10",
+      "rlm\\rlm\\environments\\docker_repl.py": "5324a28f09c010222eedb78b9f0689e740285aa43a11e80aa581403b2de0d1f3",
+      "rlm\\rlm\\environments\\e2b_repl.py": "91dd2dfc078571d827c2fb27d994c8f34ea3eb365bc00fa2758b0c7cf4f8a52b",
+      "rlm\\rlm\\environments\\ipython_repl.py": "10ecc7aa7260fed02a0e478a1a9a74bbaf5f5d7131717bf60c08992a6c4597c4",
+      "rlm\\rlm\\environments\\local_repl.py": "cee6bcfc530b01cef4b39f722b2efc084dd2fa08fe495b88ceda7efa63b5e31e",
+      "rlm\\rlm\\environments\\modal_repl.py": "37b31e4ebcc49322c7ec952d9519f91a1c6de37635337a44acae5fb73d11fc5a",
+      "rlm\\rlm\\environments\\prime_repl.py": "52791334b0e19240c4d60a00d2fab2406810fc74cb698dd81866a7f6991deea4",
+      "rlm\\rlm\\logger\\__init__.py": "00bfe7463efea98e13acaadf948be25d294e9410b086d17547f0b5c16c3e848b",
+      "rlm\\rlm\\logger\\rlm_logger.py": "b66d235f4827af1d2be8d1c297fd790a166b2bbcad7a7f348f8ca40c317496fc",
+      "rlm\\rlm\\logger\\verbose.py": "010c5ed3fce7f3f698b2f786365f6a8612e970fd27e829fbed59e40d55c13347",
+      "rlm\\rlm\\utils\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rlm\\rlm\\utils\\exceptions.py": "4acbbed03dba820f47743644c24a8f3f1a91c79483c9bc997c204593d9089fa7",
+      "rlm\\rlm\\utils\\parsing.py": "dd0a706c885ba5a820ecf81c9aa20e99457758108727f1900b045167998d03d6",
+      "rlm\\rlm\\utils\\prompts.py": "579c8ef220739f691d3896257b8289eec7e7b634fe473f41dea4adb83560b47e",
+      "rlm\\rlm\\utils\\rlm_utils.py": "cd577031bb6b45147fad2bb3b881c05e6f788e744b3a31a9c7826450215c244a",
+      "rlm\\rlm\\utils\\token_utils.py": "8bb444fc973a8dcf37751dcea74bd00cb793aa9d273023b81daa696027873472",
+      "RSA\\rewards\\code.py": "b51d851b0a65ded309a9249405a1cce06212dbd6b9b38d4c77bfa62a29ebd4b6",
+      "RSA\\rewards\\code_utils.py": "7ba438caff34b3daf71e91c0624b048c394627676dc33bc6c61f82abe6d20da3",
+      "RSA\\rewards\\math.py": "aad193afd8ce5f66b112f13b5252adb1a0e86dacf6acb982d7bdfd635b470e40",
+      "RSA\\rewards\\testing_util.py": "c389e452c7427540dea24e142dc8ba1df43ab25c89dd73544a4ff21340e72257"
+    },
+    "profile": {
+      "MODEL_PROVIDER": "groq",
+      "GROQ_MODEL_NAME": "openai/gpt-oss-120b",
+      "GROQ_REASONING_EFFORT": "low",
+      "ALLOW_CROSS_PROVIDER_FALLBACK": "false",
+      "MODEL_MAX_COMPLETION_TOKENS": "1000",
+      "MODEL_MAX_INPUT_CHARACTERS": "16000",
+      "MODEL_MAX_REQUEST_TOKEN_BOUND": "7600",
+      "POPULATION_SIZE": "3",
+      "AGGREGATION_K": "2",
+      "NUM_ROUNDS": "1",
+      "AGGREGATION_OUTPUTS_PER_ROUND": "1",
+      "AGGREGATION_TEMPERATURE": "0.7",
+      "AGGREGATION_SEED": "7",
+      "CONSENSUS_GUARD_MIN_VOTES": "2",
+      "NIM_MAX_CONCURRENCY": "1",
+      "NIM_MIN_REQUEST_INTERVAL_SECONDS": "8",
+      "NIM_MAX_RETRIES": "3",
+      "RLM_MAX_ITERATIONS": "6",
+      "RLM_MAX_DEPTH": "2",
+      "RLM_MAX_CONCURRENT_SUBCALLS": "1",
+      "CONFIRM_LARGE_RUN": "yes",
+      "MAX_EXAMPLES_PER_RUN": "0"
+    },
+    "started_at": "2026-11-15T05:26:31.270715+00:00",
+    "completed_at": "2026-11-15T06:08:42.545810+00:00"
+  }
+}

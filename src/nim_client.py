@@ -22,6 +22,16 @@ class InputBudgetError(ValueError):
     """The request exceeds the experiment's explicit input-size budget."""
 
 
+def request_token_upper_bound(messages: Sequence[Message], completion_tokens: int) -> int:
+    """Conservative content byte bound, plus explicit chat framing reserve.
+
+    This is not an exact tokenizer count. Byte-level BPE content tokens cannot
+    outnumber UTF-8 bytes; the framing reserve covers these plain chat messages.
+    """
+    return sum(len(str(message.get("content", "")).encode("utf-8")) + 64
+               for message in messages) + completion_tokens
+
+
 def validate_input_budget(
     messages: Sequence[Message],
     max_input_characters: int = config.MODEL_MAX_INPUT_CHARACTERS,
@@ -70,6 +80,7 @@ class NIMClient:
         backoff_multiplier: float = config.NIM_BACKOFF_MULTIPLIER,
         max_backoff_seconds: float = config.NIM_MAX_BACKOFF_SECONDS,
         max_input_characters: int = config.MODEL_MAX_INPUT_CHARACTERS,
+        max_request_token_bound: int = config.MODEL_MAX_REQUEST_TOKEN_BOUND,
         sender: Optional[CompletionSender] = None,
         sleep: Callable[[float], None] = time.sleep,
     ) -> None:
@@ -91,9 +102,12 @@ class NIMClient:
             raise ValueError("NIM_MIN_REQUEST_INTERVAL_SECONDS must be non-negative.")
         if max_completion_tokens < 1 or max_backoff_seconds < 0:
             raise ValueError("Completion budget must be positive and backoff non-negative.")
+        if max_request_token_bound < 0:
+            raise ValueError("Request token bound must be non-negative.")
 
         self.max_completion_tokens = max_completion_tokens
         self.max_input_characters = max_input_characters
+        self.max_request_token_bound = max_request_token_bound
         self.min_request_interval_seconds = min_request_interval_seconds
         self.max_retries = max_retries
         self.initial_backoff_seconds = initial_backoff_seconds
@@ -158,6 +172,13 @@ class NIMClient:
         self._request_state.attempt_history = []
         try:
             validate_input_budget(messages, self.max_input_characters)
+            bound = request_token_upper_bound(messages, self.max_completion_tokens)
+            if self.max_request_token_bound and bound > self.max_request_token_bound:
+                raise InputBudgetError(
+                    f"Conservative request bound {bound} exceeds {self.max_request_token_bound}; "
+                    "includes UTF-8 bytes, message framing, and reserved completion. "
+                    "No evidence was truncated and no API request was sent."
+                )
             answer = self._call_with_retry(messages, temperature)
             self._request_state.metadata["success"] = True
             return answer

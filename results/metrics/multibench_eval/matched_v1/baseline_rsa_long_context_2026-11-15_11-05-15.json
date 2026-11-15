@@ -1,0 +1,4218 @@
+{
+  "condition": "baseline_rsa_long_context",
+  "created_at": "2026-11-15T11:21:16.993489",
+  "run_config": {
+    "benchmark_path": "C:\\Users\\KIIT01\\Desktop\\Thesis\\results\\metrics\\multibench_eval\\matched_v1\\dataset.json",
+    "benchmark_sha256": "6f0640af324cc975494ccce6b89199aa92567623244515a849e03712ec65a811",
+    "scoring_version": "qa-alias-exact-f1-v1",
+    "max_input_characters": 16000,
+    "max_request_token_bound": 7600,
+    "allow_cross_provider_fallback": false,
+    "aggregation_method_version": "evidence-consensus-v2",
+    "max_completion_tokens": 1000,
+    "fallback_backends": [
+      {
+        "label": "active",
+        "model": "openai/gpt-oss-120b"
+      },
+      {
+        "label": "groq-2",
+        "model": "openai/gpt-oss-120b"
+      },
+      {
+        "label": "groq-3",
+        "model": "openai/gpt-oss-120b"
+      }
+    ],
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "reasoning_effort": "low",
+    "population_size": 3,
+    "aggregation_k": 2,
+    "num_rounds": 1,
+    "aggregation_outputs_per_round": 1,
+    "aggregation_temperature": 0.7,
+    "aggregation_seed": 7,
+    "benchmark": "long_context"
+  },
+  "summary": {
+    "num_examples": 30,
+    "accuracy": 0.9666666666666667,
+    "failure_rate": 0.0,
+    "tokens": {
+      "model_usage_summaries": {
+        "openai/gpt-oss-120b": {
+          "total_calls": 120,
+          "total_input_tokens": 61154,
+          "total_output_tokens": 7026
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "single_needle_eval_w160_d10_r000",
+      "question": "What is the seal of parcel K827598? Return only the seal identifier.",
+      "answer": "V548139",
+      "prediction": "V548139",
+      "extracted_answer": "V548139",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 1538,
+            "total_output_tokens": 93
+          }
+        }
+      },
+      "context_words": 160,
+      "context_utf8_bytes": 1007,
+      "dataset_family": "single_needle",
+      "depth_fraction": 0.1,
+      "nominal_context_words": 160,
+      "difficulty": "single-key retrieval",
+      "source": "https://github.com/gkamradt/needle-in-a-haystack",
+      "task_type": "single_needle",
+      "answer_aliases": [
+        "V548139"
+      ],
+      "split": "eval",
+      "benchmark_version": "compact-retrieval-v1",
+      "context_sha256": "65ec15e0a9605a8a6e950708d87dc2024a214f5f6319ef4a214a6b76f2cad8b9",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "V548139",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 24.735000000000127,
+      "num_calls": 4,
+      "initial_candidates": [
+        "V548139",
+        "V548139",
+        "V548139"
+      ],
+      "rounds": [
+        [
+          "V548139"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 345,
+          "completion_tokens": 20,
+          "total_tokens": 365,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 345,
+              "completion_tokens": 20,
+              "total_tokens": 365
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 345,
+          "completion_tokens": 24,
+          "total_tokens": 369,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 345,
+              "completion_tokens": 24,
+              "total_tokens": 369
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 345,
+          "completion_tokens": 19,
+          "total_tokens": 364,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 345,
+              "completion_tokens": 19,
+              "total_tokens": 364
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 503,
+          "completion_tokens": 30,
+          "total_tokens": 533,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 503,
+              "completion_tokens": 30,
+              "total_tokens": 533
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "V548139",
+      "single_shot_correct": true,
+      "initial_majority_answer": "V548139",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "single_needle_eval_w160_d50_r000",
+      "question": "What is the seal of parcel K839877? Return only the seal identifier.",
+      "answer": "V576399",
+      "prediction": "V576399",
+      "extracted_answer": "V576399",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 1538,
+            "total_output_tokens": 94
+          }
+        }
+      },
+      "context_words": 160,
+      "context_utf8_bytes": 1007,
+      "dataset_family": "single_needle",
+      "depth_fraction": 0.5,
+      "nominal_context_words": 160,
+      "difficulty": "single-key retrieval",
+      "source": "https://github.com/gkamradt/needle-in-a-haystack",
+      "task_type": "single_needle",
+      "answer_aliases": [
+        "V576399"
+      ],
+      "split": "eval",
+      "benchmark_version": "compact-retrieval-v1",
+      "context_sha256": "ebc1e7cf22b3cbdde03c95741174195e944e2887eb92deffa78a80d2317569b3",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "V576399",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 31.641000000000076,
+      "num_calls": 4,
+      "initial_candidates": [
+        "V576399",
+        "V576399",
+        "V576399"
+      ],
+      "rounds": [
+        [
+          "V576399"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 345,
+          "completion_tokens": 20,
+          "total_tokens": 365,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 345,
+              "completion_tokens": 20,
+              "total_tokens": 365
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 345,
+          "completion_tokens": 20,
+          "total_tokens": 365,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 345,
+              "completion_tokens": 20,
+              "total_tokens": 365
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 345,
+          "completion_tokens": 20,
+          "total_tokens": 365,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 345,
+              "completion_tokens": 20,
+              "total_tokens": 365
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 503,
+          "completion_tokens": 34,
+          "total_tokens": 537,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 503,
+              "completion_tokens": 34,
+              "total_tokens": 537
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "V576399",
+      "single_shot_correct": true,
+      "initial_majority_answer": "V576399",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "single_needle_eval_w160_d90_r000",
+      "question": "What is the seal of parcel K559699? Return only the seal identifier.",
+      "answer": "V845651",
+      "prediction": "V845651",
+      "extracted_answer": "V845651",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 1538,
+            "total_output_tokens": 87
+          }
+        }
+      },
+      "context_words": 160,
+      "context_utf8_bytes": 1007,
+      "dataset_family": "single_needle",
+      "depth_fraction": 0.9,
+      "nominal_context_words": 160,
+      "difficulty": "single-key retrieval",
+      "source": "https://github.com/gkamradt/needle-in-a-haystack",
+      "task_type": "single_needle",
+      "answer_aliases": [
+        "V845651"
+      ],
+      "split": "eval",
+      "benchmark_version": "compact-retrieval-v1",
+      "context_sha256": "43d29422536b431c4fa435959b0006c4e4668d29096b1f68d1db0234f10e605c",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "V845651",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 32.202999999999975,
+      "num_calls": 4,
+      "initial_candidates": [
+        "V845651",
+        "V845651",
+        "V845651"
+      ],
+      "rounds": [
+        [
+          "V845651"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 345,
+          "completion_tokens": 19,
+          "total_tokens": 364,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 345,
+              "completion_tokens": 19,
+              "total_tokens": 364
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 345,
+          "completion_tokens": 20,
+          "total_tokens": 365,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 345,
+              "completion_tokens": 20,
+              "total_tokens": 365
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 345,
+          "completion_tokens": 20,
+          "total_tokens": 365,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 345,
+              "completion_tokens": 20,
+              "total_tokens": 365
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 503,
+          "completion_tokens": 28,
+          "total_tokens": 531,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 503,
+              "completion_tokens": 28,
+              "total_tokens": 531
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "V845651",
+      "single_shot_correct": true,
+      "initial_majority_answer": "V845651",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "single_needle_eval_w360_d10_r000",
+      "question": "What is the seal of parcel K589674? Return only the seal identifier.",
+      "answer": "V524671",
+      "prediction": "V524671",
+      "extracted_answer": "V524671",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 2738,
+            "total_output_tokens": 108
+          }
+        }
+      },
+      "context_words": 360,
+      "context_utf8_bytes": 2267,
+      "dataset_family": "single_needle",
+      "depth_fraction": 0.1,
+      "nominal_context_words": 360,
+      "difficulty": "single-key retrieval",
+      "source": "https://github.com/gkamradt/needle-in-a-haystack",
+      "task_type": "single_needle",
+      "answer_aliases": [
+        "V524671"
+      ],
+      "split": "eval",
+      "benchmark_version": "compact-retrieval-v1",
+      "context_sha256": "bb5a3deb9664bf2993af2f16ae8a22bf97a0ca43cb7046b763a124e8825e3cb0",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "V524671",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 32.03099999999995,
+      "num_calls": 4,
+      "initial_candidates": [
+        "V524671",
+        "V524671",
+        "V524671"
+      ],
+      "rounds": [
+        [
+          "V524671"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 645,
+          "completion_tokens": 24,
+          "total_tokens": 669,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 645,
+              "completion_tokens": 24,
+              "total_tokens": 669
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 645,
+          "completion_tokens": 27,
+          "total_tokens": 672,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 645,
+              "completion_tokens": 27,
+              "total_tokens": 672
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 645,
+          "completion_tokens": 24,
+          "total_tokens": 669,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 645,
+              "completion_tokens": 24,
+              "total_tokens": 669
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 803,
+          "completion_tokens": 33,
+          "total_tokens": 836,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 803,
+              "completion_tokens": 33,
+              "total_tokens": 836
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "V524671",
+      "single_shot_correct": true,
+      "initial_majority_answer": "V524671",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "single_needle_eval_w360_d50_r000",
+      "question": "What is the seal of parcel K629259? Return only the seal identifier.",
+      "answer": "V607778",
+      "prediction": "V607778",
+      "extracted_answer": "V607778",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 2738,
+            "total_output_tokens": 99
+          }
+        }
+      },
+      "context_words": 360,
+      "context_utf8_bytes": 2267,
+      "dataset_family": "single_needle",
+      "depth_fraction": 0.5,
+      "nominal_context_words": 360,
+      "difficulty": "single-key retrieval",
+      "source": "https://github.com/gkamradt/needle-in-a-haystack",
+      "task_type": "single_needle",
+      "answer_aliases": [
+        "V607778"
+      ],
+      "split": "eval",
+      "benchmark_version": "compact-retrieval-v1",
+      "context_sha256": "bffc8427c5497e6c43178a9d63ddf5ba0f1c088f7557c5b986f2c966acbc9345",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "V607778",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 32.047000000000025,
+      "num_calls": 4,
+      "initial_candidates": [
+        "V607778",
+        "V607778",
+        "V607778"
+      ],
+      "rounds": [
+        [
+          "V607778"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 645,
+          "completion_tokens": 24,
+          "total_tokens": 669,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 645,
+              "completion_tokens": 24,
+              "total_tokens": 669
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 645,
+          "completion_tokens": 21,
+          "total_tokens": 666,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 645,
+              "completion_tokens": 21,
+              "total_tokens": 666
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 645,
+          "completion_tokens": 21,
+          "total_tokens": 666,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 645,
+              "completion_tokens": 21,
+              "total_tokens": 666
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 803,
+          "completion_tokens": 33,
+          "total_tokens": 836,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 803,
+              "completion_tokens": 33,
+              "total_tokens": 836
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "V607778",
+      "single_shot_correct": true,
+      "initial_majority_answer": "V607778",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "single_needle_eval_w360_d90_r000",
+      "question": "What is the seal of parcel K534924? Return only the seal identifier.",
+      "answer": "V697313",
+      "prediction": "V697313",
+      "extracted_answer": "V697313",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 2738,
+            "total_output_tokens": 93
+          }
+        }
+      },
+      "context_words": 360,
+      "context_utf8_bytes": 2267,
+      "dataset_family": "single_needle",
+      "depth_fraction": 0.9,
+      "nominal_context_words": 360,
+      "difficulty": "single-key retrieval",
+      "source": "https://github.com/gkamradt/needle-in-a-haystack",
+      "task_type": "single_needle",
+      "answer_aliases": [
+        "V697313"
+      ],
+      "split": "eval",
+      "benchmark_version": "compact-retrieval-v1",
+      "context_sha256": "480e1f2abd204fdb70dc2b3181f6bc42624a0d54658f8badcb49c3112e425c05",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "V697313",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 31.90599999999995,
+      "num_calls": 4,
+      "initial_candidates": [
+        "V697313",
+        "V697313",
+        "V697313"
+      ],
+      "rounds": [
+        [
+          "V697313"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 645,
+          "completion_tokens": 19,
+          "total_tokens": 664,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 645,
+              "completion_tokens": 19,
+              "total_tokens": 664
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 645,
+          "completion_tokens": 21,
+          "total_tokens": 666,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 645,
+              "completion_tokens": 21,
+              "total_tokens": 666
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 645,
+          "completion_tokens": 20,
+          "total_tokens": 665,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 645,
+              "completion_tokens": 20,
+              "total_tokens": 665
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 803,
+          "completion_tokens": 33,
+          "total_tokens": 836,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 803,
+              "completion_tokens": 33,
+              "total_tokens": 836
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "V697313",
+      "single_shot_correct": true,
+      "initial_majority_answer": "V697313",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "multi_needle_eval_w160_d10_r000",
+      "question": "What are the seals of parcels K896716, K629129, K553788, in exactly that order? Return only the three seal identifiers separated by commas.",
+      "answer": "V677145, V719250, V726567",
+      "prediction": "V677145, V719250, V726567",
+      "extracted_answer": "V677145, V719250, V726567",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 1630,
+            "total_output_tokens": 244
+          }
+        }
+      },
+      "context_words": 160,
+      "context_utf8_bytes": 1007,
+      "dataset_family": "multi_needle",
+      "depth_fraction": 0.1,
+      "nominal_context_words": 160,
+      "difficulty": "three-key ordered retrieval",
+      "source": "https://github.com/NVIDIA/RULER",
+      "task_type": "multi_needle",
+      "answer_aliases": [
+        "V677145, V719250, V726567"
+      ],
+      "split": "eval",
+      "benchmark_version": "compact-retrieval-v1",
+      "context_sha256": "3c1d14fa2c91a352fb31feb7d5116652f6ab8c2590d0be1e55900f3517d27dac",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "V677145, V719250, V726567",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 31.936999999999898,
+      "num_calls": 4,
+      "initial_candidates": [
+        "V677145, V719250, V726567",
+        "V677145, V719250, V726567",
+        "V677145, V719250, V726567"
+      ],
+      "rounds": [
+        [
+          "V677145, V719250, V726567"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 362,
+          "completion_tokens": 63,
+          "total_tokens": 425,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 362,
+              "completion_tokens": 63,
+              "total_tokens": 425
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 362,
+          "completion_tokens": 62,
+          "total_tokens": 424,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 362,
+              "completion_tokens": 62,
+              "total_tokens": 424
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 362,
+          "completion_tokens": 64,
+          "total_tokens": 426,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 362,
+              "completion_tokens": 64,
+              "total_tokens": 426
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 544,
+          "completion_tokens": 55,
+          "total_tokens": 599,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 544,
+              "completion_tokens": 55,
+              "total_tokens": 599
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "V677145, V719250, V726567",
+      "single_shot_correct": true,
+      "initial_majority_answer": "V677145, V719250, V726567",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "multi_needle_eval_w160_d50_r000",
+      "question": "What are the seals of parcels K562158, K796520, K848514, in exactly that order? Return only the three seal identifiers separated by commas.",
+      "answer": "V566655, V754312, V885363",
+      "prediction": "V566655, V754312, V885363",
+      "extracted_answer": "V566655, V754312, V885363",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 1630,
+            "total_output_tokens": 252
+          }
+        }
+      },
+      "context_words": 160,
+      "context_utf8_bytes": 1007,
+      "dataset_family": "multi_needle",
+      "depth_fraction": 0.5,
+      "nominal_context_words": 160,
+      "difficulty": "three-key ordered retrieval",
+      "source": "https://github.com/NVIDIA/RULER",
+      "task_type": "multi_needle",
+      "answer_aliases": [
+        "V566655, V754312, V885363"
+      ],
+      "split": "eval",
+      "benchmark_version": "compact-retrieval-v1",
+      "context_sha256": "6fa0885bdaaf6f1e001fa040ac89e92bef5b1a6a20380922669f74451c9c0afe",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "V566655, V754312, V885363",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 32.25,
+      "num_calls": 4,
+      "initial_candidates": [
+        "V566655, V754312, V885363",
+        "V566655, V754312, V885363",
+        "V566655, V754312, V885363"
+      ],
+      "rounds": [
+        [
+          "V566655, V754312, V885363"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 362,
+          "completion_tokens": 63,
+          "total_tokens": 425,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 362,
+              "completion_tokens": 63,
+              "total_tokens": 425
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 362,
+          "completion_tokens": 63,
+          "total_tokens": 425,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 362,
+              "completion_tokens": 63,
+              "total_tokens": 425
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 362,
+          "completion_tokens": 62,
+          "total_tokens": 424,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 362,
+              "completion_tokens": 62,
+              "total_tokens": 424
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 544,
+          "completion_tokens": 64,
+          "total_tokens": 608,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 544,
+              "completion_tokens": 64,
+              "total_tokens": 608
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "V566655, V754312, V885363",
+      "single_shot_correct": true,
+      "initial_majority_answer": "V566655, V754312, V885363",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "multi_needle_eval_w160_d90_r000",
+      "question": "What are the seals of parcels K583580, K649574, K678535, in exactly that order? Return only the three seal identifiers separated by commas.",
+      "answer": "V879037, V638589, V860423",
+      "prediction": "V879037, V638589, V860423",
+      "extracted_answer": "V879037, V638589, V860423",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 1630,
+            "total_output_tokens": 245
+          }
+        }
+      },
+      "context_words": 160,
+      "context_utf8_bytes": 1007,
+      "dataset_family": "multi_needle",
+      "depth_fraction": 0.9,
+      "nominal_context_words": 160,
+      "difficulty": "three-key ordered retrieval",
+      "source": "https://github.com/NVIDIA/RULER",
+      "task_type": "multi_needle",
+      "answer_aliases": [
+        "V879037, V638589, V860423"
+      ],
+      "split": "eval",
+      "benchmark_version": "compact-retrieval-v1",
+      "context_sha256": "3dd19187c402ab8ecbe0629b948b29f5c344b5ac2146733b0de9e5662aa9c421",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "V879037, V638589, V860423",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 32.0,
+      "num_calls": 4,
+      "initial_candidates": [
+        "V879037, V638589, V860423",
+        "V879037, V638589, V860423",
+        "V879037, V638589, V860423"
+      ],
+      "rounds": [
+        [
+          "V879037, V638589, V860423"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 362,
+          "completion_tokens": 62,
+          "total_tokens": 424,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 362,
+              "completion_tokens": 62,
+              "total_tokens": 424
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 362,
+          "completion_tokens": 64,
+          "total_tokens": 426,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 362,
+              "completion_tokens": 64,
+              "total_tokens": 426
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 362,
+          "completion_tokens": 62,
+          "total_tokens": 424,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 362,
+              "completion_tokens": 62,
+              "total_tokens": 424
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 544,
+          "completion_tokens": 57,
+          "total_tokens": 601,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 544,
+              "completion_tokens": 57,
+              "total_tokens": 601
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "V879037, V638589, V860423",
+      "single_shot_correct": true,
+      "initial_majority_answer": "V879037, V638589, V860423",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "multi_needle_eval_w360_d10_r000",
+      "question": "What are the seals of parcels K768105, K846337, K632725, in exactly that order? Return only the three seal identifiers separated by commas.",
+      "answer": "V751982, V578494, V749410",
+      "prediction": "V751982, V578494, V749410",
+      "extracted_answer": "V751982, V578494, V749410",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 2830,
+            "total_output_tokens": 247
+          }
+        }
+      },
+      "context_words": 360,
+      "context_utf8_bytes": 2267,
+      "dataset_family": "multi_needle",
+      "depth_fraction": 0.1,
+      "nominal_context_words": 360,
+      "difficulty": "three-key ordered retrieval",
+      "source": "https://github.com/NVIDIA/RULER",
+      "task_type": "multi_needle",
+      "answer_aliases": [
+        "V751982, V578494, V749410"
+      ],
+      "split": "eval",
+      "benchmark_version": "compact-retrieval-v1",
+      "context_sha256": "9eb3288604494aec573e1311e0c8f0a8a7b87ddf3683fb92f4a2df8c6fa082fb",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "V751982, V578494, V749410",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 32.047000000000025,
+      "num_calls": 4,
+      "initial_candidates": [
+        "V751982, V578494, V749410",
+        "V751982, V578494, V749410",
+        "V751982, V578494, V749410"
+      ],
+      "rounds": [
+        [
+          "V751982, V578494, V749410"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 662,
+          "completion_tokens": 62,
+          "total_tokens": 724,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 662,
+              "completion_tokens": 62,
+              "total_tokens": 724
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 662,
+          "completion_tokens": 63,
+          "total_tokens": 725,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 662,
+              "completion_tokens": 63,
+              "total_tokens": 725
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 662,
+          "completion_tokens": 63,
+          "total_tokens": 725,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 662,
+              "completion_tokens": 63,
+              "total_tokens": 725
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 844,
+          "completion_tokens": 59,
+          "total_tokens": 903,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 844,
+              "completion_tokens": 59,
+              "total_tokens": 903
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "V751982, V578494, V749410",
+      "single_shot_correct": true,
+      "initial_majority_answer": "V751982, V578494, V749410",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "multi_needle_eval_w360_d50_r000",
+      "question": "What are the seals of parcels K769741, K785583, K570974, in exactly that order? Return only the three seal identifiers separated by commas.",
+      "answer": "V645136, V655793, V640807",
+      "prediction": "V645136,V655793,V640807",
+      "extracted_answer": "V645136,V655793,V640807",
+      "correct": false,
+      "extraction_failed": false,
+      "match_type": "none",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 2826,
+            "total_output_tokens": 295
+          }
+        }
+      },
+      "context_words": 360,
+      "context_utf8_bytes": 2267,
+      "dataset_family": "multi_needle",
+      "depth_fraction": 0.5,
+      "nominal_context_words": 360,
+      "difficulty": "three-key ordered retrieval",
+      "source": "https://github.com/NVIDIA/RULER",
+      "task_type": "multi_needle",
+      "answer_aliases": [
+        "V645136, V655793, V640807"
+      ],
+      "split": "eval",
+      "benchmark_version": "compact-retrieval-v1",
+      "context_sha256": "9c12276cf91df78759ebaf6c371f726f722deff66e5b13fc5681992e86f5a8bb",
+      "strict_correct": false,
+      "token_f1": 0.0,
+      "strict_extracted_answer": "V645136,V655793,V640807",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 32.077999999999975,
+      "num_calls": 4,
+      "initial_candidates": [
+        "V645136,V655793,V640807",
+        "V645136, V655793, V640807",
+        "V645136,V655793,V640807"
+      ],
+      "rounds": [
+        [
+          "V645136,V655793,V640807"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 662,
+          "completion_tokens": 59,
+          "total_tokens": 721,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 662,
+              "completion_tokens": 59,
+              "total_tokens": 721
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 662,
+          "completion_tokens": 63,
+          "total_tokens": 725,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 662,
+              "completion_tokens": 63,
+              "total_tokens": 725
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 662,
+          "completion_tokens": 59,
+          "total_tokens": 721,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 662,
+              "completion_tokens": 59,
+              "total_tokens": 721
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 840,
+          "completion_tokens": 114,
+          "total_tokens": 954,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 840,
+              "completion_tokens": 114,
+              "total_tokens": 954
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "V645136,V655793,V640807",
+      "single_shot_correct": false,
+      "initial_majority_answer": "V645136,V655793,V640807",
+      "initial_majority_correct": false
+    },
+    {
+      "id": "multi_needle_eval_w360_d90_r000",
+      "question": "What are the seals of parcels K816307, K886565, K609573, in exactly that order? Return only the three seal identifiers separated by commas.",
+      "answer": "V702595, V513492, V518805",
+      "prediction": "V702595, V513492, V518805",
+      "extracted_answer": "V702595, V513492, V518805",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 2830,
+            "total_output_tokens": 248
+          }
+        }
+      },
+      "context_words": 360,
+      "context_utf8_bytes": 2267,
+      "dataset_family": "multi_needle",
+      "depth_fraction": 0.9,
+      "nominal_context_words": 360,
+      "difficulty": "three-key ordered retrieval",
+      "source": "https://github.com/NVIDIA/RULER",
+      "task_type": "multi_needle",
+      "answer_aliases": [
+        "V702595, V513492, V518805"
+      ],
+      "split": "eval",
+      "benchmark_version": "compact-retrieval-v1",
+      "context_sha256": "12b469c2c2b7467f9e7f60d39e0c473a50e8ec6826a69a148ca81dd246545fb0",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "V702595, V513492, V518805",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 31.688000000000102,
+      "num_calls": 4,
+      "initial_candidates": [
+        "V702595, V513492, V518805",
+        "V702595, V513492, V518805",
+        "V702595, V513492, V518805"
+      ],
+      "rounds": [
+        [
+          "V702595, V513492, V518805"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 662,
+          "completion_tokens": 63,
+          "total_tokens": 725,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 662,
+              "completion_tokens": 63,
+              "total_tokens": 725
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 662,
+          "completion_tokens": 63,
+          "total_tokens": 725,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 662,
+              "completion_tokens": 63,
+              "total_tokens": 725
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 662,
+          "completion_tokens": 64,
+          "total_tokens": 726,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 662,
+              "completion_tokens": 64,
+              "total_tokens": 726
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 844,
+          "completion_tokens": 58,
+          "total_tokens": 902,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 844,
+              "completion_tokens": 58,
+              "total_tokens": 902
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "V702595, V513492, V518805",
+      "single_shot_correct": true,
+      "initial_majority_answer": "V702595, V513492, V518805",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "variable_tracking_eval_0000",
+      "question": "Following the static equalities, what terminal tag does VE000a equal? Return only that tag.",
+      "answer": "tag_uvmjjqekt",
+      "prediction": "tag_uvmjjqekt",
+      "extracted_answer": "tag_uvmjjqekt",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 1479,
+            "total_output_tokens": 260
+          }
+        }
+      },
+      "context_words": 160,
+      "context_utf8_bytes": 855,
+      "dataset_family": "variable_tracking",
+      "depth_fraction": 0.1,
+      "actual_depth_fraction": 0.08125,
+      "nominal_context_words": 160,
+      "difficulty": "2_hops",
+      "source": "https://github.com/NVIDIA/RULER",
+      "task_type": "long_context",
+      "answer_aliases": [
+        "tag_uvmjjqekt"
+      ],
+      "split": "eval",
+      "context_sha256": "efe992b80034ab0901bc1f32abfe05cb739b287c54360641181f2026c39c33ca",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "tag_uvmjjqekt",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 32.391000000000076,
+      "num_calls": 4,
+      "initial_candidates": [
+        "tag_uvmjjqekt",
+        "tag_uvmjjqekt",
+        "tag_uvmjjqekt"
+      ],
+      "rounds": [
+        [
+          "tag_uvmjjqekt"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 328,
+          "completion_tokens": 67,
+          "total_tokens": 395,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 328,
+              "completion_tokens": 67,
+              "total_tokens": 395
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 328,
+          "completion_tokens": 67,
+          "total_tokens": 395,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 328,
+              "completion_tokens": 67,
+              "total_tokens": 395
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 328,
+          "completion_tokens": 59,
+          "total_tokens": 387,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 328,
+              "completion_tokens": 59,
+              "total_tokens": 387
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 495,
+          "completion_tokens": 67,
+          "total_tokens": 562,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 495,
+              "completion_tokens": 67,
+              "total_tokens": 562
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "tag_uvmjjqekt",
+      "single_shot_correct": true,
+      "initial_majority_answer": "tag_uvmjjqekt",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "variable_tracking_eval_0001",
+      "question": "Following the static equalities, what terminal tag does VE001a equal? Return only that tag.",
+      "answer": "tag_dbvuhtfmk",
+      "prediction": "tag_dbvuhtfmk",
+      "extracted_answer": "tag_dbvuhtfmk",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 1499,
+            "total_output_tokens": 225
+          }
+        }
+      },
+      "context_words": 160,
+      "context_utf8_bytes": 864,
+      "dataset_family": "variable_tracking",
+      "depth_fraction": 0.5,
+      "actual_depth_fraction": 0.4,
+      "nominal_context_words": 160,
+      "difficulty": "3_hops",
+      "source": "https://github.com/NVIDIA/RULER",
+      "task_type": "long_context",
+      "answer_aliases": [
+        "tag_dbvuhtfmk"
+      ],
+      "split": "eval",
+      "context_sha256": "e1ac6cd2be62016ec9f60bf1f9782447873ab7bfdf85e3029af318d532e9fc13",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "tag_dbvuhtfmk",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 32.15599999999995,
+      "num_calls": 4,
+      "initial_candidates": [
+        "tag_dbvuhtfmk",
+        "tag_dbvuhtfmk",
+        "tag_dbvuhtfmk"
+      ],
+      "rounds": [
+        [
+          "tag_dbvuhtfmk"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 333,
+          "completion_tokens": 53,
+          "total_tokens": 386,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 333,
+              "completion_tokens": 53,
+              "total_tokens": 386
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 333,
+          "completion_tokens": 55,
+          "total_tokens": 388,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 333,
+              "completion_tokens": 55,
+              "total_tokens": 388
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 333,
+          "completion_tokens": 55,
+          "total_tokens": 388,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 333,
+              "completion_tokens": 55,
+              "total_tokens": 388
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 500,
+          "completion_tokens": 62,
+          "total_tokens": 562,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 500,
+              "completion_tokens": 62,
+              "total_tokens": 562
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "tag_dbvuhtfmk",
+      "single_shot_correct": true,
+      "initial_majority_answer": "tag_dbvuhtfmk",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "variable_tracking_eval_0002",
+      "question": "Following the static equalities, what terminal tag does VE002a equal? Return only that tag.",
+      "answer": "tag_wpckvaujb",
+      "prediction": "tag_wpckvaujb",
+      "extracted_answer": "tag_wpckvaujb",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 1515,
+            "total_output_tokens": 421
+          }
+        }
+      },
+      "context_words": 160,
+      "context_utf8_bytes": 873,
+      "dataset_family": "variable_tracking",
+      "depth_fraction": 0.9,
+      "actual_depth_fraction": 0.70625,
+      "nominal_context_words": 160,
+      "difficulty": "4_hops",
+      "source": "https://github.com/NVIDIA/RULER",
+      "task_type": "long_context",
+      "answer_aliases": [
+        "tag_wpckvaujb"
+      ],
+      "split": "eval",
+      "context_sha256": "1a2fccb3526c26105a0f8b70bf55e4e2be28f0211abd1382f901a826ca44db1e",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "tag_wpckvaujb",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 32.125,
+      "num_calls": 4,
+      "initial_candidates": [
+        "tag_wpckvaujb",
+        "tag_wpckvaujb",
+        "tag_wpckvaujb"
+      ],
+      "rounds": [
+        [
+          "tag_wpckvaujb"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 337,
+          "completion_tokens": 130,
+          "total_tokens": 467,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 337,
+              "completion_tokens": 130,
+              "total_tokens": 467
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 337,
+          "completion_tokens": 107,
+          "total_tokens": 444,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 337,
+              "completion_tokens": 107,
+              "total_tokens": 444
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 337,
+          "completion_tokens": 98,
+          "total_tokens": 435,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 337,
+              "completion_tokens": 98,
+              "total_tokens": 435
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 504,
+          "completion_tokens": 86,
+          "total_tokens": 590,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 504,
+              "completion_tokens": 86,
+              "total_tokens": 590
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "tag_wpckvaujb",
+      "single_shot_correct": true,
+      "initial_majority_answer": "tag_wpckvaujb",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "variable_tracking_eval_0003",
+      "question": "Following the static equalities, what terminal tag does VE003a equal? Return only that tag.",
+      "answer": "tag_ftjbbuapn",
+      "prediction": "tag_ftjbbuapn",
+      "extracted_answer": "tag_ftjbbuapn",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 2347,
+            "total_output_tokens": 272
+          }
+        }
+      },
+      "context_words": 360,
+      "context_utf8_bytes": 1814,
+      "dataset_family": "variable_tracking",
+      "depth_fraction": 0.1,
+      "actual_depth_fraction": 0.09166666666666666,
+      "nominal_context_words": 360,
+      "difficulty": "2_hops",
+      "source": "https://github.com/NVIDIA/RULER",
+      "task_type": "long_context",
+      "answer_aliases": [
+        "tag_ftjbbuapn"
+      ],
+      "split": "eval",
+      "context_sha256": "e47bf398db8d66025636dad38df4fbc1b2357e4c7119dda4d5d60227fbc940ea",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "tag_ftjbbuapn",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 31.71900000000005,
+      "num_calls": 4,
+      "initial_candidates": [
+        "tag_ftjbbuapn",
+        "tag_ftjbbuapn",
+        "tag_ftjbbuapn"
+      ],
+      "rounds": [
+        [
+          "tag_ftjbbuapn"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 545,
+          "completion_tokens": 66,
+          "total_tokens": 611,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 545,
+              "completion_tokens": 66,
+              "total_tokens": 611
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 545,
+          "completion_tokens": 65,
+          "total_tokens": 610,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 545,
+              "completion_tokens": 65,
+              "total_tokens": 610
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 545,
+          "completion_tokens": 66,
+          "total_tokens": 611,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 545,
+              "completion_tokens": 66,
+              "total_tokens": 611
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 712,
+          "completion_tokens": 75,
+          "total_tokens": 787,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 712,
+              "completion_tokens": 75,
+              "total_tokens": 787
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "tag_ftjbbuapn",
+      "single_shot_correct": true,
+      "initial_majority_answer": "tag_ftjbbuapn",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "variable_tracking_eval_0004",
+      "question": "Following the static equalities, what terminal tag does VE004a equal? Return only that tag.",
+      "answer": "tag_qsfnyckcb",
+      "prediction": "tag_qsfnyckcb",
+      "extracted_answer": "tag_qsfnyckcb",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 2367,
+            "total_output_tokens": 341
+          }
+        }
+      },
+      "context_words": 360,
+      "context_utf8_bytes": 1827,
+      "dataset_family": "variable_tracking",
+      "depth_fraction": 0.5,
+      "actual_depth_fraction": 0.45555555555555555,
+      "nominal_context_words": 360,
+      "difficulty": "3_hops",
+      "source": "https://github.com/NVIDIA/RULER",
+      "task_type": "long_context",
+      "answer_aliases": [
+        "tag_qsfnyckcb"
+      ],
+      "split": "eval",
+      "context_sha256": "fda8acea450733c499ad6b237b7039578f7d6b6c6b6828a4aa2989093310fb2b",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "tag_qsfnyckcb",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 31.764999999999873,
+      "num_calls": 4,
+      "initial_candidates": [
+        "tag_qsfnyckcb",
+        "tag_qsfnyckcb",
+        "tag_qsfnyckcb"
+      ],
+      "rounds": [
+        [
+          "tag_qsfnyckcb"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 550,
+          "completion_tokens": 91,
+          "total_tokens": 641,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 550,
+              "completion_tokens": 91,
+              "total_tokens": 641
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 550,
+          "completion_tokens": 95,
+          "total_tokens": 645,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 550,
+              "completion_tokens": 95,
+              "total_tokens": 645
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 550,
+          "completion_tokens": 75,
+          "total_tokens": 625,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 550,
+              "completion_tokens": 75,
+              "total_tokens": 625
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 717,
+          "completion_tokens": 80,
+          "total_tokens": 797,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 717,
+              "completion_tokens": 80,
+              "total_tokens": 797
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "tag_qsfnyckcb",
+      "single_shot_correct": true,
+      "initial_majority_answer": "tag_qsfnyckcb",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "variable_tracking_eval_0005",
+      "question": "Following the static equalities, what terminal tag does VE005a equal? Return only that tag.",
+      "answer": "tag_bbrvyvmdc",
+      "prediction": "tag_bbrvyvmdc",
+      "extracted_answer": "tag_bbrvyvmdc",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 2394,
+            "total_output_tokens": 263
+          }
+        }
+      },
+      "context_words": 360,
+      "context_utf8_bytes": 1834,
+      "dataset_family": "variable_tracking",
+      "depth_fraction": 0.9,
+      "actual_depth_fraction": 0.8138888888888889,
+      "nominal_context_words": 360,
+      "difficulty": "4_hops",
+      "source": "https://github.com/NVIDIA/RULER",
+      "task_type": "long_context",
+      "answer_aliases": [
+        "tag_bbrvyvmdc"
+      ],
+      "split": "eval",
+      "context_sha256": "02be1d1f50f1d9aa1c770ccf0a51a82a38271e6443558630b37b3487cee09156",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "tag_bbrvyvmdc",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 32.4369999999999,
+      "num_calls": 4,
+      "initial_candidates": [
+        "tag_bbrvyvmdc",
+        "tag_bbrvyvmdc",
+        "tag_bbrvyvmdc"
+      ],
+      "rounds": [
+        [
+          "tag_bbrvyvmdc"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 556,
+          "completion_tokens": 65,
+          "total_tokens": 621,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 556,
+              "completion_tokens": 65,
+              "total_tokens": 621
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 556,
+          "completion_tokens": 65,
+          "total_tokens": 621,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 556,
+              "completion_tokens": 65,
+              "total_tokens": 621
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 556,
+          "completion_tokens": 63,
+          "total_tokens": 619,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 556,
+              "completion_tokens": 63,
+              "total_tokens": 619
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 726,
+          "completion_tokens": 70,
+          "total_tokens": 796,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 726,
+              "completion_tokens": 70,
+              "total_tokens": 796
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "tag_bbrvyvmdc",
+      "single_shot_correct": true,
+      "initial_majority_answer": "tag_bbrvyvmdc",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "aggregation_eval_0000",
+      "question": "How many table records have zone west AND state open? Return only the integer count.",
+      "answer": "4",
+      "prediction": "4",
+      "extracted_answer": "4",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 1528,
+            "total_output_tokens": 303
+          }
+        }
+      },
+      "context_words": 160,
+      "context_utf8_bytes": 820,
+      "dataset_family": "aggregation",
+      "depth_fraction": 0.1,
+      "actual_depth_fraction": 0.05625,
+      "nominal_context_words": 160,
+      "difficulty": "count_16_records",
+      "source": "https://github.com/NVIDIA/RULER",
+      "task_type": "long_context",
+      "answer_aliases": [
+        "4"
+      ],
+      "split": "eval",
+      "context_sha256": "d001b57c395b78e1d8c7321023f45c273242c79c1a1da2ca6e01f2f53a5a4295",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "4",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 31.78099999999995,
+      "num_calls": 4,
+      "initial_candidates": [
+        "4",
+        "4",
+        "4"
+      ],
+      "rounds": [
+        [
+          "4"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 344,
+          "completion_tokens": 79,
+          "total_tokens": 423,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 344,
+              "completion_tokens": 79,
+              "total_tokens": 423
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 344,
+          "completion_tokens": 73,
+          "total_tokens": 417,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 344,
+              "completion_tokens": 73,
+              "total_tokens": 417
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 344,
+          "completion_tokens": 94,
+          "total_tokens": 438,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 344,
+              "completion_tokens": 94,
+              "total_tokens": 438
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 496,
+          "completion_tokens": 57,
+          "total_tokens": 553,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 496,
+              "completion_tokens": 57,
+              "total_tokens": 553
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "4",
+      "single_shot_correct": true,
+      "initial_majority_answer": "4",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "aggregation_eval_0001",
+      "question": "What is the total units for table records with zone south AND state open? Return only the integer total.",
+      "answer": "48",
+      "prediction": "48",
+      "extracted_answer": "48",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 1544,
+            "total_output_tokens": 534
+          }
+        }
+      },
+      "context_words": 160,
+      "context_utf8_bytes": 824,
+      "dataset_family": "aggregation",
+      "depth_fraction": 0.5,
+      "actual_depth_fraction": 0.275,
+      "nominal_context_words": 160,
+      "difficulty": "sum_16_records",
+      "source": "https://github.com/NVIDIA/RULER",
+      "task_type": "long_context",
+      "answer_aliases": [
+        "48"
+      ],
+      "split": "eval",
+      "context_sha256": "7b12f132503ea3614ac129026d353ded910ed9f5bf04abb0c68dc320afe02b36",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "48",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 32.327999999999975,
+      "num_calls": 4,
+      "initial_candidates": [
+        "48",
+        "48",
+        "48"
+      ],
+      "rounds": [
+        [
+          "48"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 348,
+          "completion_tokens": 126,
+          "total_tokens": 474,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 348,
+              "completion_tokens": 126,
+              "total_tokens": 474
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 348,
+          "completion_tokens": 127,
+          "total_tokens": 475,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 348,
+              "completion_tokens": 127,
+              "total_tokens": 475
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 348,
+          "completion_tokens": 141,
+          "total_tokens": 489,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 348,
+              "completion_tokens": 141,
+              "total_tokens": 489
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 500,
+          "completion_tokens": 140,
+          "total_tokens": 640,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 500,
+              "completion_tokens": 140,
+              "total_tokens": 640
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "48",
+      "single_shot_correct": true,
+      "initial_majority_answer": "48",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "aggregation_eval_0002",
+      "question": "How many table records have zone west AND state closed? Return only the integer count.",
+      "answer": "4",
+      "prediction": "4",
+      "extracted_answer": "4",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 1528,
+            "total_output_tokens": 257
+          }
+        }
+      },
+      "context_words": 160,
+      "context_utf8_bytes": 821,
+      "dataset_family": "aggregation",
+      "depth_fraction": 0.9,
+      "actual_depth_fraction": 0.49375,
+      "nominal_context_words": 160,
+      "difficulty": "count_16_records",
+      "source": "https://github.com/NVIDIA/RULER",
+      "task_type": "long_context",
+      "answer_aliases": [
+        "4"
+      ],
+      "split": "eval",
+      "context_sha256": "de8e596b487161dd279500dbd6795bde1a9f8cb2ddce41d4213eb46bd8e5f637",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "4",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 31.71900000000005,
+      "num_calls": 4,
+      "initial_candidates": [
+        "4",
+        "4",
+        "4"
+      ],
+      "rounds": [
+        [
+          "4"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 344,
+          "completion_tokens": 63,
+          "total_tokens": 407,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 344,
+              "completion_tokens": 63,
+              "total_tokens": 407
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 344,
+          "completion_tokens": 57,
+          "total_tokens": 401,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 344,
+              "completion_tokens": 57,
+              "total_tokens": 401
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 344,
+          "completion_tokens": 57,
+          "total_tokens": 401,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 344,
+              "completion_tokens": 57,
+              "total_tokens": 401
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 496,
+          "completion_tokens": 80,
+          "total_tokens": 576,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 496,
+              "completion_tokens": 80,
+              "total_tokens": 576
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "4",
+      "single_shot_correct": true,
+      "initial_majority_answer": "4",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "aggregation_eval_0003",
+      "question": "How many table records have zone east AND state closed? Return only the integer count.",
+      "answer": "6",
+      "prediction": "6",
+      "extracted_answer": "6",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 2404,
+            "total_output_tokens": 356
+          }
+        }
+      },
+      "context_words": 360,
+      "context_utf8_bytes": 1786,
+      "dataset_family": "aggregation",
+      "depth_fraction": 0.1,
+      "actual_depth_fraction": 0.08055555555555556,
+      "nominal_context_words": 360,
+      "difficulty": "count_16_records",
+      "source": "https://github.com/NVIDIA/RULER",
+      "task_type": "long_context",
+      "answer_aliases": [
+        "6"
+      ],
+      "split": "eval",
+      "context_sha256": "43009005fde94f7dad3218417853e2789fc60c82ce983c3cd9457f5198005e2e",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "6",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 32.0,
+      "num_calls": 4,
+      "initial_candidates": [
+        "6",
+        "6",
+        "6"
+      ],
+      "rounds": [
+        [
+          "6"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 563,
+          "completion_tokens": 97,
+          "total_tokens": 660,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 563,
+              "completion_tokens": 97,
+              "total_tokens": 660
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 563,
+          "completion_tokens": 97,
+          "total_tokens": 660,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 563,
+              "completion_tokens": 97,
+              "total_tokens": 660
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 563,
+          "completion_tokens": 93,
+          "total_tokens": 656,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 563,
+              "completion_tokens": 93,
+              "total_tokens": 656
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 715,
+          "completion_tokens": 69,
+          "total_tokens": 784,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 715,
+              "completion_tokens": 69,
+              "total_tokens": 784
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "6",
+      "single_shot_correct": true,
+      "initial_majority_answer": "6",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "aggregation_eval_0004",
+      "question": "What is the total units for table records with zone south AND state closed? Return only the integer total.",
+      "answer": "42",
+      "prediction": "42",
+      "extracted_answer": "42",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 2420,
+            "total_output_tokens": 360
+          }
+        }
+      },
+      "context_words": 360,
+      "context_utf8_bytes": 1787,
+      "dataset_family": "aggregation",
+      "depth_fraction": 0.5,
+      "actual_depth_fraction": 0.4,
+      "nominal_context_words": 360,
+      "difficulty": "sum_16_records",
+      "source": "https://github.com/NVIDIA/RULER",
+      "task_type": "long_context",
+      "answer_aliases": [
+        "42"
+      ],
+      "split": "eval",
+      "context_sha256": "090df99daa5b93bb131ae636765d258e5e60700b8ac601dc784dff886f65da31",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "42",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 31.858999999999924,
+      "num_calls": 4,
+      "initial_candidates": [
+        "42",
+        "42",
+        "42"
+      ],
+      "rounds": [
+        [
+          "42"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 567,
+          "completion_tokens": 97,
+          "total_tokens": 664,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 567,
+              "completion_tokens": 97,
+              "total_tokens": 664
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 567,
+          "completion_tokens": 91,
+          "total_tokens": 658,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 567,
+              "completion_tokens": 91,
+              "total_tokens": 658
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 567,
+          "completion_tokens": 65,
+          "total_tokens": 632,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 567,
+              "completion_tokens": 65,
+              "total_tokens": 632
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 719,
+          "completion_tokens": 107,
+          "total_tokens": 826,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 719,
+              "completion_tokens": 107,
+              "total_tokens": 826
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "42",
+      "single_shot_correct": true,
+      "initial_majority_answer": "42",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "aggregation_eval_0005",
+      "question": "How many table records have zone north AND state closed? Return only the integer count.",
+      "answer": "5",
+      "prediction": "5",
+      "extracted_answer": "5",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 2404,
+            "total_output_tokens": 284
+          }
+        }
+      },
+      "context_words": 360,
+      "context_utf8_bytes": 1792,
+      "dataset_family": "aggregation",
+      "depth_fraction": 0.9,
+      "actual_depth_fraction": 0.7194444444444444,
+      "nominal_context_words": 360,
+      "difficulty": "count_16_records",
+      "source": "https://github.com/NVIDIA/RULER",
+      "task_type": "long_context",
+      "answer_aliases": [
+        "5"
+      ],
+      "split": "eval",
+      "context_sha256": "2072477f99deee61d8312a07177aaf2bfda1c6c03335e9254dae441d0a1deba0",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "5",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 31.922000000000025,
+      "num_calls": 4,
+      "initial_candidates": [
+        "5",
+        "5",
+        "5"
+      ],
+      "rounds": [
+        [
+          "5"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 563,
+          "completion_tokens": 85,
+          "total_tokens": 648,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 563,
+              "completion_tokens": 85,
+              "total_tokens": 648
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 563,
+          "completion_tokens": 67,
+          "total_tokens": 630,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 563,
+              "completion_tokens": 67,
+              "total_tokens": 630
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 563,
+          "completion_tokens": 68,
+          "total_tokens": 631,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 563,
+              "completion_tokens": 68,
+              "total_tokens": 631
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 715,
+          "completion_tokens": 64,
+          "total_tokens": 779,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 715,
+              "completion_tokens": 64,
+              "total_tokens": 779
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "5",
+      "single_shot_correct": true,
+      "initial_majority_answer": "5",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "real_qa_eval_w160_d10_r000",
+      "question": "What has partical physics made to describe sub-atomic forces?",
+      "answer": "Standard Model",
+      "prediction": "The Standard Model.",
+      "extracted_answer": "The Standard Model.",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 1530,
+            "total_output_tokens": 86
+          }
+        }
+      },
+      "context_words": 187,
+      "context_utf8_bytes": 1275,
+      "dataset_family": "real_qa",
+      "depth_fraction": 0.1,
+      "nominal_context_words": 160,
+      "difficulty": "extractive reading comprehension with same-article distractors",
+      "source_title": "Force",
+      "source": "https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json",
+      "task_type": "real_qa",
+      "answer_aliases": [
+        "Standard Model",
+        "a Standard Model"
+      ],
+      "split": "eval",
+      "benchmark_version": "compact-real-qa-v1",
+      "context_sha256": "a6798c9f7884c19dfc8d31d42266650cc5257ffb5773898c06aa348b04e1f386",
+      "source_qa_id": "57373a9fc3c5551400e51e7b",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "The Standard Model.",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 31.952999999999975,
+      "num_calls": 4,
+      "initial_candidates": [
+        "The Standard Model.",
+        "The Standard Model.",
+        "The Standard Model."
+      ],
+      "rounds": [
+        [
+          "The Standard Model."
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 343,
+          "completion_tokens": 20,
+          "total_tokens": 363,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 343,
+              "completion_tokens": 20,
+              "total_tokens": 363
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 343,
+          "completion_tokens": 21,
+          "total_tokens": 364,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 343,
+              "completion_tokens": 21,
+              "total_tokens": 364
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 343,
+          "completion_tokens": 21,
+          "total_tokens": 364,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 343,
+              "completion_tokens": 21,
+              "total_tokens": 364
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 501,
+          "completion_tokens": 24,
+          "total_tokens": 525,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 501,
+              "completion_tokens": 24,
+              "total_tokens": 525
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "The Standard Model.",
+      "single_shot_correct": true,
+      "initial_majority_answer": "The Standard Model.",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "real_qa_eval_w160_d50_r000",
+      "question": "Packet Switching contrast with what other principal",
+      "answer": "circuit switching",
+      "prediction": "Circuit switching.",
+      "extracted_answer": "Circuit switching.",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 1331,
+            "total_output_tokens": 94
+          }
+        }
+      },
+      "context_words": 162,
+      "context_utf8_bytes": 1127,
+      "dataset_family": "real_qa",
+      "depth_fraction": 0.5,
+      "nominal_context_words": 160,
+      "difficulty": "extractive reading comprehension with same-article distractors",
+      "source_title": "Packet_switching",
+      "source": "https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json",
+      "task_type": "real_qa",
+      "answer_aliases": [
+        "circuit switching"
+      ],
+      "split": "eval",
+      "benchmark_version": "compact-real-qa-v1",
+      "context_sha256": "47201e3faa4d58fdcb766620d4a19e85984c9b758662f4a1114a5cce0744d11f",
+      "source_qa_id": "5725d52f89a1e219009abf78",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "Circuit switching.",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 32.266000000000076,
+      "num_calls": 4,
+      "initial_candidates": [
+        "Circuit switching.",
+        "Circuit switching.",
+        "Circuit switching."
+      ],
+      "rounds": [
+        [
+          "Circuit switching."
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 294,
+          "completion_tokens": 19,
+          "total_tokens": 313,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 294,
+              "completion_tokens": 19,
+              "total_tokens": 313
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 294,
+          "completion_tokens": 19,
+          "total_tokens": 313,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 294,
+              "completion_tokens": 19,
+              "total_tokens": 313
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 294,
+          "completion_tokens": 19,
+          "total_tokens": 313,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 294,
+              "completion_tokens": 19,
+              "total_tokens": 313
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 449,
+          "completion_tokens": 37,
+          "total_tokens": 486,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 449,
+              "completion_tokens": 37,
+              "total_tokens": 486
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "Circuit switching.",
+      "single_shot_correct": true,
+      "initial_majority_answer": "Circuit switching.",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "real_qa_eval_w160_d90_r000",
+      "question": "Imperialism extends a country's power and what?",
+      "answer": "influence",
+      "prediction": "influence",
+      "extracted_answer": "influence",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 1443,
+            "total_output_tokens": 130
+          }
+        }
+      },
+      "context_words": 167,
+      "context_utf8_bytes": 1144,
+      "dataset_family": "real_qa",
+      "depth_fraction": 0.9,
+      "nominal_context_words": 160,
+      "difficulty": "extractive reading comprehension with same-article distractors",
+      "source_title": "Imperialism",
+      "source": "https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json",
+      "task_type": "real_qa",
+      "answer_aliases": [
+        "influence"
+      ],
+      "split": "eval",
+      "benchmark_version": "compact-real-qa-v1",
+      "context_sha256": "2ab76b0a07c59b0f7b9e0fd410665dc1f73e05c7b66209b395966a3d256706fe",
+      "source_qa_id": "573062662461fd1900a9cdf7",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "influence",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 40.03200000000015,
+      "num_calls": 4,
+      "initial_candidates": [
+        "influence.",
+        "influence",
+        "influence."
+      ],
+      "rounds": [
+        [
+          "influence"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 322,
+          "completion_tokens": 29,
+          "total_tokens": 351,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 322,
+              "completion_tokens": 29,
+              "total_tokens": 351
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 322,
+          "completion_tokens": 24,
+          "total_tokens": 346,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 322,
+              "completion_tokens": 24,
+              "total_tokens": 346
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 322,
+          "completion_tokens": 29,
+          "total_tokens": 351,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 322,
+              "completion_tokens": 29,
+              "total_tokens": 351
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 477,
+          "completion_tokens": 48,
+          "total_tokens": 525,
+          "success": true,
+          "physical_attempts": 2,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": false,
+              "error_type": "RateLimitError",
+              "status_code": 429,
+              "error_code": "rate_limit_exceeded"
+            },
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 477,
+              "completion_tokens": 48,
+              "total_tokens": 525
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "influence.",
+      "single_shot_correct": true,
+      "initial_majority_answer": "influence",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "real_qa_eval_w360_d10_r000",
+      "question": "Who is the producer of Doctor Who?",
+      "answer": "BBC",
+      "prediction": "The programme is produced by the BBC\u2019s drama department\u202f\u2013\u202fspecifically its Serial Division.",
+      "extracted_answer": "The programme is produced by the BBC\u2019s drama department\u202f\u2013\u202fspecifically its Serial Division.",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "contains",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 2640,
+            "total_output_tokens": 372
+          }
+        }
+      },
+      "context_words": 380,
+      "context_utf8_bytes": 2304,
+      "dataset_family": "real_qa",
+      "depth_fraction": 0.1,
+      "nominal_context_words": 360,
+      "difficulty": "extractive reading comprehension with same-article distractors",
+      "source_title": "Doctor_Who",
+      "source": "https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json",
+      "task_type": "real_qa",
+      "answer_aliases": [
+        "BBC"
+      ],
+      "split": "eval",
+      "benchmark_version": "compact-real-qa-v1",
+      "context_sha256": "05ca8ff814c45f834f3fb9801c30d4d4abb931a057beeb075ea0a69b56ab2f29",
+      "source_qa_id": "5727efabff5b5019007d98e2",
+      "strict_correct": false,
+      "token_f1": 0.0,
+      "strict_extracted_answer": "The programme is produced by the BBC\u2019s drama department\u202f\u2013\u202fspecifically its Serial Division.",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 32.077999999999975,
+      "num_calls": 4,
+      "initial_candidates": [
+        "Steven\u202fMoffat.",
+        "The programme is produced by the BBC.",
+        "The programme is produced by the BBC\u2019s drama department\u202f\u2013\u202fspecifically its Serial\u202fDivision."
+      ],
+      "rounds": [
+        [
+          "The programme is produced by the BBC\u2019s drama department\u202f\u2013\u202fspecifically its Serial Division."
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 615,
+          "completion_tokens": 98,
+          "total_tokens": 713,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 615,
+              "completion_tokens": 98,
+              "total_tokens": 713
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 615,
+          "completion_tokens": 109,
+          "total_tokens": 724,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 615,
+              "completion_tokens": 109,
+              "total_tokens": 724
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 615,
+          "completion_tokens": 105,
+          "total_tokens": 720,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 615,
+              "completion_tokens": 105,
+              "total_tokens": 720
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 795,
+          "completion_tokens": 60,
+          "total_tokens": 855,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 795,
+              "completion_tokens": 60,
+              "total_tokens": 855
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "Steven\u202fMoffat.",
+      "single_shot_correct": false,
+      "initial_majority_answer": "Steven\u202fMoffat.",
+      "initial_majority_correct": false
+    },
+    {
+      "id": "real_qa_eval_w360_d50_r000",
+      "question": "Along with geothermal and nuclear, what is a notable non-combustion heat source?",
+      "answer": "solar",
+      "prediction": "Solar energy.",
+      "extracted_answer": "Solar energy.",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "contains",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 2231,
+            "total_output_tokens": 110
+          }
+        }
+      },
+      "context_words": 344,
+      "context_utf8_bytes": 2174,
+      "dataset_family": "real_qa",
+      "depth_fraction": 0.5,
+      "nominal_context_words": 360,
+      "difficulty": "extractive reading comprehension with same-article distractors",
+      "source_title": "Steam_engine",
+      "source": "https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json",
+      "task_type": "real_qa",
+      "answer_aliases": [
+        "solar",
+        "solar power",
+        "solar power, nuclear power or geothermal energy"
+      ],
+      "split": "eval",
+      "benchmark_version": "compact-real-qa-v1",
+      "context_sha256": "71833178b84400450ddcd6574d00dbf002fa7b2bef3f94d8753f447a7a4e52cb",
+      "source_qa_id": "57112686b654c5140001fbd3",
+      "strict_correct": false,
+      "token_f1": 0.6666666666666666,
+      "strict_extracted_answer": "Solar energy.",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 31.96900000000005,
+      "num_calls": 4,
+      "initial_candidates": [
+        "Solar energy.",
+        "Solar energy.",
+        "Solar energy."
+      ],
+      "rounds": [
+        [
+          "Solar energy."
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 519,
+          "completion_tokens": 19,
+          "total_tokens": 538,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 519,
+              "completion_tokens": 19,
+              "total_tokens": 538
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 519,
+          "completion_tokens": 19,
+          "total_tokens": 538,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 519,
+              "completion_tokens": 19,
+              "total_tokens": 538
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 519,
+          "completion_tokens": 19,
+          "total_tokens": 538,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 519,
+              "completion_tokens": 19,
+              "total_tokens": 538
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 674,
+          "completion_tokens": 53,
+          "total_tokens": 727,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 674,
+              "completion_tokens": 53,
+              "total_tokens": 727
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "Solar energy.",
+      "single_shot_correct": true,
+      "initial_majority_answer": "Solar energy.",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "real_qa_eval_w360_d90_r000",
+      "question": "What company owns the American Broadcasting Company?",
+      "answer": "The Walt Disney Company",
+      "prediction": "The American Broadcasting Company is owned by The Walt\u202fDisney\u202fCompany (through its Disney\u2011ABC Television Group).",
+      "extracted_answer": "The American Broadcasting Company is owned by The Walt\u202fDisney\u202fCompany (through its Disney\u2011ABC Television Group).",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "contains",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 2346,
+            "total_output_tokens": 253
+          }
+        }
+      },
+      "context_words": 348,
+      "context_utf8_bytes": 2302,
+      "dataset_family": "real_qa",
+      "depth_fraction": 0.9,
+      "nominal_context_words": 360,
+      "difficulty": "extractive reading comprehension with same-article distractors",
+      "source_title": "American_Broadcasting_Company",
+      "source": "https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json",
+      "task_type": "real_qa",
+      "answer_aliases": [
+        "The Walt Disney Company",
+        "Disney\u2013ABC Television Group"
+      ],
+      "split": "eval",
+      "benchmark_version": "compact-real-qa-v1",
+      "context_sha256": "2b13001eb1ad046e240b6043f165b20dac678d91ce731a7b563440633ac585c5",
+      "source_qa_id": "57267b755951b619008f7433",
+      "strict_correct": false,
+      "token_f1": 0.35294117647058826,
+      "strict_extracted_answer": "The American Broadcasting Company is owned by The Walt\u202fDisney\u202fCompany (through its Disney\u2011ABC Television Group).",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 31.922000000000025,
+      "num_calls": 4,
+      "initial_candidates": [
+        "The American Broadcasting Company is owned by The Walt\u202fDisney\u202fCompany (through its Disney\u2011ABC Television Group).",
+        "The American Broadcasting Company is owned by The\u202fWalt\u202fDisney\u202fCompany (through its Disney\u2011ABC Television Group).",
+        "The American Broadcasting Company is owned by The Walt\u202fDisney\u202fCompany (through its Disney\u2011ABC Television Group)."
+      ],
+      "rounds": [
+        [
+          "The Walt\u202fDisney\u202fCompany (through its Disney\u2011ABC Television Group)"
+        ]
+      ],
+      "selection_source": "initial_majority_guard",
+      "aggregation_method_version": "evidence-consensus-v2",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 533,
+          "completion_tokens": 72,
+          "total_tokens": 605,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 533,
+              "completion_tokens": 72,
+              "total_tokens": 605
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 533,
+          "completion_tokens": 75,
+          "total_tokens": 608,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 533,
+              "completion_tokens": 75,
+              "total_tokens": 608
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 533,
+          "completion_tokens": 71,
+          "total_tokens": 604,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 533,
+              "completion_tokens": 71,
+              "total_tokens": 604
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "groq-2",
+          "prompt_tokens": 747,
+          "completion_tokens": 35,
+          "total_tokens": 782,
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "groq-2",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 747,
+              "completion_tokens": 35,
+              "total_tokens": 782
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "The American Broadcasting Company is owned by The Walt\u202fDisney\u202fCompany (through its Disney\u2011ABC Television Group).",
+      "single_shot_correct": true,
+      "initial_majority_answer": "The American Broadcasting Company is owned by The Walt\u202fDisney\u202fCompany (through its Disney\u2011ABC Television Group).",
+      "initial_majority_correct": true
+    }
+  ]
+}

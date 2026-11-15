@@ -1,0 +1,31 @@
+{
+  "verification_state_bypass": {
+    "accepted_answer": "fabricated",
+    "actual_verifier_calls": 0,
+    "audit_claimed_subcalls": 1
+  },
+  "isolated_answer_span_accepted": [
+    "Paris"
+  ],
+  "truncated_response_accepted": "partial answer",
+  "two_clients_have_no_shared_pacing": {
+    "configured_interval_seconds": 8,
+    "pacing_sleep_calls": 0
+  },
+  "rlm_retry_usage_dropped": {
+    "provider_reported_tokens_all_attempts": 25,
+    "adapter_recorded_tokens": 5,
+    "adapter_recorded_calls": 1
+  },
+  "changed_consensus_guard_accepted": {
+    "combined_guard": 99,
+    "both_comparison_and_run_validation_accept": true
+  },
+  "generic_qa_metric_false_equivalence": {
+    "negative_5_matches_positive_5": true,
+    "decimal_1_5_matches_integer_15": true
+  },
+  "failed_checkpoint_destroys_previous_snapshot": {
+    "remaining_bytes": 0
+  }
+}
