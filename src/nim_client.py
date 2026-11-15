@@ -358,6 +358,8 @@ class NIMClient:
             "prompt_tokens": getattr(usage, "prompt_tokens", 0) or 0,
             "completion_tokens": getattr(usage, "completion_tokens", 0) or 0,
             "total_tokens": getattr(usage, "total_tokens", 0) or 0,
+            "finish_reason": getattr(response.choices[0], "finish_reason", None)
+            if getattr(response, "choices", None) else None,
         }
         return self._extract_text(response)
 
@@ -365,6 +367,14 @@ class NIMClient:
         choices = getattr(response, "choices", None)
         if not choices:
             raise EmptyResponseError("Response did not include choices.")
+
+        finish_reason = getattr(choices[0], "finish_reason", None)
+        if finish_reason == "length":
+            # Retain usage for the failed physical attempt, then use the same
+            # bounded retry policy as empty responses. Partial text cannot vote.
+            raise EmptyResponseError("Incomplete response (finish_reason='length').")
+        if finish_reason in {"content_filter", "tool_calls", "function_call"}:
+            raise ValueError(f"Unsupported answer completion (finish_reason={finish_reason!r}).")
 
         message = getattr(choices[0], "message", None)
         content = getattr(message, "content", None)

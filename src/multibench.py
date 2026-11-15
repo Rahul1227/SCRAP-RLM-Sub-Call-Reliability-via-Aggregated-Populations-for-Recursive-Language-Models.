@@ -107,8 +107,8 @@ def generate_suite(corpus: dict, excluded_titles: set[str], seed: int = SEED,
 
 
 def write_json(path: Path, value: object) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    from src.persistence import atomic_write_json
+    atomic_write_json(path, value)
 
 
 def main() -> None:

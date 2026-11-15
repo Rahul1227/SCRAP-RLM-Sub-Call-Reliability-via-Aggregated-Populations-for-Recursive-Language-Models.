@@ -27,7 +27,14 @@ def compare_runs(runs: list[dict]) -> dict:
     for key in shared:
         if len({json.dumps(run.get("run_config", {}).get(key), sort_keys=True) for run in runs}) != 1:
             raise ValueError(f"Run configuration differs: {key}")
-    for key in ("verification_protocol", "root_temperature", "evidence_policy", "compact_root_action", "rlm_max_iterations"):
+    config_coverage = []
+    values = [run.get("run_config", {}).get("consensus_guard_min_votes") for run in runs]
+    recorded = [value for value in values if value is not None]
+    if len(set(recorded)) > 1:
+        raise ValueError("Run configuration differs: consensus_guard_min_votes")
+    if len(recorded) != len(runs):
+        config_coverage.append("Historical consensus_guard_min_votes is incomplete; missing values are unknown.")
+    for key in ("verification_protocol", "root_temperature", "evidence_policy", "compact_root_action", "rlm_max_iterations", "rlm_max_depth", "rlm_max_concurrent_subcalls"):
         if runs[0].get("run_config", {}).get(key) != runs[2].get("run_config", {}).get(key):
             raise ValueError(f"RLM protocol differs: {key}")
 
@@ -46,6 +53,8 @@ def compare_runs(runs: list[dict]) -> dict:
                 exact, f1 = score["strict_correct"], score["token_f1"]
             else:
                 exact, f1 = strict_metrics(row["prediction"], row["answer"])
+            if row.get("execution_failed") or row.get("error_type") or row.get("extraction_failed"):
+                exact, f1 = False, 0.0
             outcomes[condition].append(exact)
             f1_scores.append(f1)
             if condition != "baseline_rsa_long_context" and row.get("rlm_subcalls", 0) != 1:
@@ -81,6 +90,7 @@ def compare_runs(runs: list[dict]) -> dict:
         "combined_matches_or_exceeds_both": all(result["accuracy_delta"] >= 0 for result in comparisons.values()),
         "paired_p_below_0_05_against_both_unadjusted": significant,
         "protocol_issues": protocol_issues,
+        "configuration_coverage_notes": config_coverage,
         "interpretation": "One run per method on the fixed benchmark; does not establish general superiority. Protocol issues include failures or noncompliant delegation. Legacy accuracy includes substring matches; strict EM and token F1 are reported separately. Retry and aggregation token costs are not fully measured.",
         "examples": details,
     }

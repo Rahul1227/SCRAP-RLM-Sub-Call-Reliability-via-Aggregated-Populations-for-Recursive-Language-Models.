@@ -121,6 +121,7 @@ def build_aggregator_run_config(benchmark: str) -> dict[str, Any]:
         "aggregation_outputs_per_round": config.AGGREGATION_OUTPUTS_PER_ROUND,
         "aggregation_temperature": config.AGGREGATION_TEMPERATURE,
         "aggregation_seed": config.AGGREGATION_SEED,
+        "consensus_guard_min_votes": config.CONSENSUS_GUARD_MIN_VOTES,
         "benchmark": benchmark,
     }
 

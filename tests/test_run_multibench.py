@@ -78,7 +78,9 @@ class RunMultibenchTests(unittest.TestCase):
                    "max_request_token_bound": 0, "allow_cross_provider_fallback": True,
                    "population_size": 4, "aggregation_k": 3, "num_rounds": 2,
                    "aggregation_outputs_per_round": 2, "aggregation_seed": 8,
-                   "aggregation_temperature": 0.9}
+                   "aggregation_temperature": 0.9, "consensus_guard_min_votes": 99,
+                   "rlm_max_iterations": 99, "rlm_max_depth": 99,
+                   "rlm_max_concurrent_subcalls": 99}
         for key, replacement in changes.items():
             variant = copy.deepcopy(self.run)
             variant["run_config"][key] = replacement
@@ -156,6 +158,24 @@ class RunMultibenchTests(unittest.TestCase):
         self.assertFalse(output.exists())
         process.assert_not_called()
         proxy.assert_not_called()
+
+    def test_explicit_method_order_is_reported_and_duplicate_methods_rejected(self):
+        order = ["combined", "baseline_rlm", "baseline_rsa_long_context"]
+        stdout = io.StringIO()
+        argv = ["run_multibench", "--dry-run", "--method-order", *order]
+        with patch("sys.argv", argv), contextlib.redirect_stdout(stdout):
+            run_multibench.main()
+        self.assertEqual(json.loads(stdout.getvalue())["method_order"], order)
+        with patch("sys.argv", ["run_multibench", "--dry-run", "--method-order",
+                                "combined", "combined", "baseline_rlm"]), \
+                contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            run_multibench.main()
+
+    def test_run_ids_cannot_escape_output_root(self):
+        for run_id in ("..", "../escape", "C:/escape"):
+            with self.subTest(run_id=run_id), patch("sys.argv", ["run_multibench", "--dry-run", "--run-id", run_id]), \
+                    contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                run_multibench.main()
 
     def test_dry_run_rejects_dataset_modified_after_freezing(self):
         data = self.root / "data"

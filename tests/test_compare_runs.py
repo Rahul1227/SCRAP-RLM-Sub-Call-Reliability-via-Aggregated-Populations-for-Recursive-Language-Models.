@@ -18,6 +18,25 @@ def matched_runs():
 
 
 class CompareRunsTests(unittest.TestCase):
+    def test_failed_gold_predictions_stay_incorrect(self):
+        for flag in ("execution_failed", "error_type", "extraction_failed"):
+            runs = matched_runs()
+            runs[0]["examples"][0][flag] = True
+            report = compare_runs(runs)
+            self.assertEqual(report["summary"]["baseline_rlm"]["strict_exact_match"], 0)
+            self.assertEqual(report["summary"]["baseline_rlm"]["token_f1"], 0)
+            self.assertEqual(report["summary"]["baseline_rlm"]["failures"], 1)
+
+    def test_guard_drift_rejected_and_historical_missing_disclosed(self):
+        runs = matched_runs()
+        self.assertTrue(compare_runs(runs)["configuration_coverage_notes"])
+        for run in runs:
+            run["run_config"]["consensus_guard_min_votes"] = 2
+        self.assertFalse(compare_runs(runs)["configuration_coverage_notes"])
+        runs[2]["run_config"]["consensus_guard_min_votes"] = 99
+        with self.assertRaisesRegex(ValueError, "consensus_guard"):
+            compare_runs(runs)
+
     def test_legacy_match_does_not_establish_strict_superiority(self):
         report = compare_runs(matched_runs())
         self.assertFalse(report["combined_higher_strict_accuracy_than_both"])

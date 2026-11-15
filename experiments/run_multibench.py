@@ -5,6 +5,7 @@ intact. Default is development. Evaluation must be selected explicitly.
 """
 
 import argparse
+import importlib.metadata
 from datetime import datetime, timezone
 import json
 import os
@@ -75,10 +76,13 @@ def verify_run(path: Path, condition: str, rows: list[dict], dataset_hash: str) 
         "reasoning_effort": "low", "allow_cross_provider_fallback": False}
     for key in ("max_completion_tokens", "max_input_characters", "max_request_token_bound",
                 "population_size", "aggregation_k", "num_rounds", "aggregation_outputs_per_round",
-                "aggregation_seed"):
+                "aggregation_seed", "consensus_guard_min_votes"):
         expected[key] = int(PROFILE["MODEL_" + key.upper()] if key in
             {"max_completion_tokens", "max_input_characters", "max_request_token_bound"} else PROFILE[key.upper()])
     expected["aggregation_temperature"] = float(PROFILE["AGGREGATION_TEMPERATURE"])
+    if condition != "baseline_rsa_long_context":
+        for key in ("rlm_max_iterations", "rlm_max_depth", "rlm_max_concurrent_subcalls"):
+            expected[key] = int(PROFILE[key.upper()])
     for key, value in expected.items():
         if run["run_config"].get(key) != value:
             raise ValueError(f"Run profile mismatch: {key}")
@@ -91,9 +95,15 @@ def main() -> None:
     parser.add_argument("--run-id", default=datetime.now().strftime("%Y-%m-%d_%H-%M-%S"))
     parser.add_argument("--resume", type=Path, help="Resume completed conditions using their exact manifest; partial conditions are never silently rerun")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--method-order", nargs="+", choices=tuple(COMMANDS))
     parser.add_argument("--smoke", action="store_true", help="Use five frozen development items, one per family")
     parser.add_argument("--preflight-smoke", action="store_true", help="Complete a five-item development comparison before evaluation")
     args = parser.parse_args()
+    order = args.method_order or list(COMMANDS)
+    if len(order) != len(COMMANDS) or set(order) != set(COMMANDS):
+        parser.error("--method-order must contain each method exactly once")
+    if not args.run_id or Path(args.run_id).name != args.run_id or args.run_id in (".", ".."):
+        parser.error("--run-id must be a single directory name")
     if args.smoke and args.split != "dev":
         parser.error("Smoke checks must use development data")
     selection = "smoke" if args.smoke else args.split
@@ -113,10 +123,17 @@ def main() -> None:
     manifest = {"split": args.split, "run_id": args.run_id,
         "started_at": datetime.now(timezone.utc).isoformat(), "dataset": str(dataset),
         "dataset_sha256": dataset_hash, "profile": PROFILE, "source_sha256": source_hashes(),
-        "minimum_upstream_calls": len(rows) * 11, "runs": {}, "status": "planned"}
+        "minimum_upstream_calls": len(rows) * 11, "runs": {}, "status": "planned",
+        "method_order": order, "runtime": {"python": sys.version,
+            "packages": {name: importlib.metadata.version(name) for name in
+                         ("openai", "python-dotenv", "fastapi", "uvicorn", "requests", "matplotlib")}}}
     if args.resume:
         manifest_path = args.resume.resolve()
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        saved_order = manifest.get("method_order", list(COMMANDS))
+        if args.method_order is not None and order != saved_order:
+            raise ValueError("Resume requires identical method order")
+        order = saved_order
         if manifest["dataset_sha256"] != dataset_hash or manifest["split"] != args.split or manifest["profile"] != PROFILE:
             raise ValueError("Resume requires identical dataset, split and profile")
         if manifest["source_sha256"] != source_hashes():
@@ -126,7 +143,7 @@ def main() -> None:
     elif metrics.exists():
         raise ValueError("Run directory already exists; use --resume to inspect/continue")
     print(json.dumps({"split": args.split, "examples": len(rows), "minimum_upstream_calls": len(rows) * 11,
-                      "metrics": str(metrics), "profile": PROFILE}, indent=2), flush=True)
+                      "metrics": str(metrics), "profile": PROFILE, "method_order": order}, indent=2), flush=True)
     if args.dry_run:
         return
     if args.preflight_smoke:
@@ -155,7 +172,8 @@ def main() -> None:
     proxy = None
     flags = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
     try:
-        for condition, command in COMMANDS.items():
+        for condition in order:
+            command = COMMANDS[condition]
             if condition in manifest["runs"]:
                 verify_run(Path(manifest["runs"][condition]), condition, rows, dataset_hash)
                 continue

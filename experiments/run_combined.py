@@ -514,8 +514,8 @@ def write_metrics(condition: str, run: dict[str, Any], timestamp: Optional[str] 
     output_dir.mkdir(parents=True, exist_ok=True)
     timestamp = timestamp or datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
     path = output_dir / f"{condition}_{timestamp}.json"
-    with open(path, "w", encoding="utf-8") as file:
-        json.dump(run, file, indent=2)
+    from src.persistence import atomic_write_json
+    atomic_write_json(path, run)
 
 
 if __name__ == "__main__":

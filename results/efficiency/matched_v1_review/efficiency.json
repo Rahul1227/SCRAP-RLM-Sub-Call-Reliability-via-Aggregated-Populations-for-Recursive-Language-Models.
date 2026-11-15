@@ -1,0 +1,239 @@
+{
+  "schema_version": "recorded-efficiency-v1",
+  "coverage_note": "Recorded usage only; historical direct RLM retries and failed trajectory usage may be absent. Recorded upstream attempts include direct successful client calls plus aggregation attempts; they are lower bounds when direct retry telemetry is absent. Proxy tokens are never counted twice. Latency sums item wall times, including pacing and retries; it is not total experiment wall time. Estimated USD applies supplied uniform rates to retained token usage, not a provider invoice. Unknown and incomplete totals are null, not zero.",
+  "quantile_definition": "linear interpolation at (n-1)*q",
+  "pricing": {
+    "input_usd_per_million": null,
+    "output_usd_per_million": null,
+    "status": "unknown_rates_not_supplied"
+  },
+  "methods": {
+    "baseline_rlm": {
+      "num_examples": 30,
+      "correct": 28,
+      "strict_exact_match": 0.9333333333333333,
+      "latency_available_items": 30,
+      "total_item_seconds": 178.1869999999999,
+      "mean_elapsed_seconds": 5.939566666666663,
+      "p50_elapsed_seconds": 9.188000000000102,
+      "p95_elapsed_seconds": 10.064200000000026,
+      "recorded_prompt_tokens": 31687.0,
+      "recorded_completion_tokens": 3010.0,
+      "recorded_total_tokens": 34697.0,
+      "recorded_client_calls": 60.0,
+      "recorded_logical_upstream_calls": 60.0,
+      "recorded_upstream_attempts": 60.0,
+      "recorded_retry_attempts": null,
+      "retry_accounting_scope": "direct retry telemetry unavailable",
+      "estimated_recorded_usd": null,
+      "seconds_per_correct": 6.363821428571425,
+      "tokens_per_correct": 1239.1785714285713,
+      "upstream_attempts_per_correct": 2.142857142857143,
+      "estimated_usd_per_correct": null,
+      "correct_per_1000_recorded_tokens": 0.8069861947718823
+    },
+    "baseline_rsa_long_context": {
+      "num_examples": 30,
+      "correct": 26,
+      "strict_exact_match": 0.8666666666666667,
+      "latency_available_items": 30,
+      "total_item_seconds": 960.9850000000001,
+      "mean_elapsed_seconds": 32.032833333333336,
+      "p50_elapsed_seconds": 32.0,
+      "p95_elapsed_seconds": 32.41629999999998,
+      "recorded_prompt_tokens": 61154.0,
+      "recorded_completion_tokens": 7026.0,
+      "recorded_total_tokens": 68180.0,
+      "recorded_client_calls": 120.0,
+      "recorded_logical_upstream_calls": 120,
+      "recorded_upstream_attempts": 121.0,
+      "recorded_retry_attempts": 1.0,
+      "retry_accounting_scope": "all retained aggregation completions",
+      "estimated_recorded_usd": null,
+      "seconds_per_correct": 36.96096153846155,
+      "tokens_per_correct": 2622.3076923076924,
+      "upstream_attempts_per_correct": 4.653846153846154,
+      "estimated_usd_per_correct": null,
+      "correct_per_1000_recorded_tokens": 0.3813435024933998
+    },
+    "combined": {
+      "num_examples": 30,
+      "correct": 29,
+      "strict_exact_match": 0.9666666666666667,
+      "latency_available_items": 30,
+      "total_item_seconds": 1040.0310000000004,
+      "mean_elapsed_seconds": 34.66770000000001,
+      "p50_elapsed_seconds": 33.59400000000028,
+      "p95_elapsed_seconds": 43.21420000000002,
+      "recorded_prompt_tokens": 81651.0,
+      "recorded_completion_tokens": 8365.0,
+      "recorded_total_tokens": 90016.0,
+      "recorded_client_calls": 60.0,
+      "recorded_logical_upstream_calls": 150.0,
+      "recorded_upstream_attempts": 153.0,
+      "recorded_retry_attempts": 3.0,
+      "retry_accounting_scope": "aggregation_proxy_only; direct retries unavailable",
+      "estimated_recorded_usd": null,
+      "seconds_per_correct": 35.863137931034494,
+      "tokens_per_correct": 3104.0,
+      "upstream_attempts_per_correct": 5.275862068965517,
+      "estimated_usd_per_correct": null,
+      "correct_per_1000_recorded_tokens": 0.32216494845360827
+    }
+  },
+  "paired_combined_deltas": {
+    "combined_vs_baseline_rlm": {
+      "additional_correct": 1,
+      "accuracy_delta": 0.033333333333333326,
+      "latency_paired_items": 30,
+      "mean_paired_latency_delta_seconds": 28.72813333333335,
+      "incremental_resource_interpretation": "Resource difference divided by additional correct answers; null when gain <= 0.",
+      "total_item_seconds_delta": 861.8440000000005,
+      "total_item_seconds_per_additional_correct": 861.8440000000005,
+      "total_item_seconds_ratio": 5.836738931571894,
+      "recorded_total_tokens_delta": 55319.0,
+      "recorded_total_tokens_per_additional_correct": 55319.0,
+      "recorded_total_tokens_ratio": 2.594345332449491,
+      "recorded_upstream_attempts_delta": 93.0,
+      "recorded_upstream_attempts_per_additional_correct": 93.0,
+      "recorded_upstream_attempts_ratio": 2.55,
+      "estimated_recorded_usd_delta": null,
+      "estimated_recorded_usd_per_additional_correct": null,
+      "estimated_recorded_usd_ratio": null
+    },
+    "combined_vs_baseline_rsa_long_context": {
+      "additional_correct": 3,
+      "accuracy_delta": 0.09999999999999998,
+      "latency_paired_items": 30,
+      "mean_paired_latency_delta_seconds": 2.634866666666676,
+      "incremental_resource_interpretation": "Resource difference divided by additional correct answers; null when gain <= 0.",
+      "total_item_seconds_delta": 79.04600000000028,
+      "total_item_seconds_per_additional_correct": 26.34866666666676,
+      "total_item_seconds_ratio": 1.0822551860851108,
+      "recorded_total_tokens_delta": 21836.0,
+      "recorded_total_tokens_per_additional_correct": 7278.666666666667,
+      "recorded_total_tokens_ratio": 1.320269873863303,
+      "recorded_upstream_attempts_delta": 32.0,
+      "recorded_upstream_attempts_per_additional_correct": 10.666666666666666,
+      "recorded_upstream_attempts_ratio": 1.2644628099173554,
+      "estimated_recorded_usd_delta": null,
+      "estimated_recorded_usd_per_additional_correct": null,
+      "estimated_recorded_usd_ratio": null
+    }
+  },
+  "quality_resource_pareto_methods": {
+    "total_item_seconds": [
+      "baseline_rlm",
+      "combined"
+    ],
+    "recorded_total_tokens": [
+      "baseline_rlm",
+      "combined"
+    ],
+    "recorded_upstream_attempts": [
+      "baseline_rlm",
+      "combined"
+    ],
+    "estimated_recorded_usd": null
+  },
+  "configuration_coverage_notes": [
+    "Historical consensus_guard_min_votes is incomplete; missing values are unknown."
+  ],
+  "posthoc_ordered_list_diagnostic": {
+    "scoring_version": "posthoc-ordered-three-v-identifiers-v1",
+    "status": "post_hoc_exploratory_not_predeclared_primary",
+    "definition": "Exactly three V-six-digit identifiers, separated by ASCII commas with optional whitespace; case-insensitive and order-sensitive. Bare lists or entire standard answer wrappers only. Failures remain incorrect. Secondary task-aware accuracy replaces only multi-needle primary QA scores; all other primary scores are unchanged.",
+    "interpretation": "Added after observing that SQuAD punctuation deletion joins comma-adjacent identifiers. This diagnostic is disclosed separately, has no new significance tests, and does not replace the frozen primary results. Token F1 is order-insensitive and cannot validate requested list order.",
+    "methods": {
+      "baseline_rlm": {
+        "num_multi_needle_examples": 6,
+        "primary_multi_correct": 5,
+        "primary_multi_exact_match": 0.8333333333333334,
+        "ordered_list_correct": 6,
+        "ordered_list_exact_match": 1.0,
+        "promoted_item_ids": [
+          "multi_needle_eval_w360_d90_r000"
+        ],
+        "demoted_item_ids": [],
+        "num_examples": 30,
+        "secondary_task_aware_correct": 29,
+        "secondary_task_aware_exact_match": 0.9666666666666667,
+        "primary_overall_exact_match": 0.9333333333333333
+      },
+      "baseline_rsa_long_context": {
+        "num_multi_needle_examples": 6,
+        "primary_multi_correct": 5,
+        "primary_multi_exact_match": 0.8333333333333334,
+        "ordered_list_correct": 6,
+        "ordered_list_exact_match": 1.0,
+        "promoted_item_ids": [
+          "multi_needle_eval_w360_d50_r000"
+        ],
+        "demoted_item_ids": [],
+        "num_examples": 30,
+        "secondary_task_aware_correct": 27,
+        "secondary_task_aware_exact_match": 0.9,
+        "primary_overall_exact_match": 0.8666666666666667
+      },
+      "combined": {
+        "num_multi_needle_examples": 6,
+        "primary_multi_correct": 6,
+        "primary_multi_exact_match": 1.0,
+        "ordered_list_correct": 6,
+        "ordered_list_exact_match": 1.0,
+        "promoted_item_ids": [],
+        "demoted_item_ids": [],
+        "num_examples": 30,
+        "secondary_task_aware_correct": 29,
+        "secondary_task_aware_exact_match": 0.9666666666666667,
+        "primary_overall_exact_match": 0.9666666666666667
+      }
+    }
+  },
+  "provenance": {
+    "dataset": {
+      "filename": "dataset.json",
+      "sha256": "6f0640af324cc975494ccce6b89199aa92567623244515a849e03712ec65a811"
+    },
+    "run_manifest": {
+      "filename": "run_manifest.json",
+      "sha256": "0c27c52bfe1a2d56d169b969e1537a0181bbb2d84b72912766e4836d0abbc4b8"
+    },
+    "selected_runs": [
+      {
+        "condition": "baseline_rlm",
+        "filename": "baseline_rlm_2026-11-15_11-02-14.json",
+        "sha256": "f760f86218026be3b148747efb5d73d82d0b36583e00be311ad4980de5295b91"
+      },
+      {
+        "condition": "baseline_rsa_long_context",
+        "filename": "baseline_rsa_long_context_2026-11-15_11-05-15.json",
+        "sha256": "5b1e2d6dac8d29519cee85013107400e46cbebd3777514cc924edea82b7016d4"
+      },
+      {
+        "condition": "combined",
+        "filename": "combined_2026-11-15_11-21-21.json",
+        "sha256": "d88bcb2822c7d3c4db9b63cad8c94decce1d2dd3393d2cc4384ba38ba77f804f"
+      }
+    ],
+    "implementation": [
+      {
+        "filename": "efficiency.py",
+        "sha256": "3534aa59af298e799a9db701d9b888603cbc4898b8755a7d3a4a030ef695dd21"
+      },
+      {
+        "filename": "analyze_multibench.py",
+        "sha256": "c58082b1c2cf23194c6a343b6b0d100d77a834c9e3b8e7ee4d2898d2dfa4eac6"
+      },
+      {
+        "filename": "compare_runs.py",
+        "sha256": "0fc061a65b15b0c42fabbe38a4987b8001c343e967d0dd9807ccd0e6c550ccc2"
+      },
+      {
+        "filename": "analyze_efficiency.py",
+        "sha256": "723ba4f01b49b8a2b297e2fd0450ab76267e8e5fe7decefb5ef715feb9761693"
+      }
+    ],
+    "scoring_version": "qa-alias-exact-f1-v1"
+  }
+}

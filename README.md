@@ -23,6 +23,53 @@ official long-context benchmark scores. The earlier results below are preserved.
 The numbered sections retain the earlier compact-QA experiment and its supported
 configuration; use the linked guide for the five-family suite.
 
+### Reliability and defense improvements
+
+The [defense protocol](docs/defense_protocol.md) separates the current evidence
+from a prospective test of the hypothesis. It specifies equal-call controls,
+mechanism ablations, repeated measurements, task-aware scoring and criteria for
+a practical gain. These controls and the larger proposed dataset are future
+experiments, not results already obtained. The new `src/task_scoring.py` parser
+is available for development validation; historical primary scores stay frozen.
+
+Checkpoints and run manifests now use atomic replacement. Failed executions
+cannot score as correct in the shared comparator. New runs validate the consensus
+guard and RLM limits, retain dependency versions and method order, and reject
+truncated, filtered or tool-call completions as final answers. Historical missing
+configuration fields are disclosed rather than reconstructed.
+
+Rebuild time, tokens, inference attempts and per-correct-answer resource analysis
+without any model requests:
+
+```powershell
+python -m experiments.analyze_efficiency --dataset results/metrics/multibench_eval/matched_v1/dataset.json --run-manifest results/metrics/multibench_eval/matched_v1/run_manifest.json --output-dir results/efficiency/matched_v1_review
+```
+
+The report includes mean/median/p95 item latency, retry coverage, paired resource
+differences and Pareto comparisons. Supply both `--input-usd-per-million` and
+`--output-usd-per-million` for an explicit uniform price scenario. Omitted prices
+remain unknown; token estimates do not represent an invoice. Historical direct
+RLM retries and failed-trajectory usage are incomplete, and latency includes
+unequal client pacing. These limits prevent a complete billing or pure inference
+speed claim. See the [resource report](results/efficiency/matched_v1_review/report.md).
+
+Plan six repetitions with all six method orders (no inference by default):
+
+```powershell
+python -m experiments.run_repeated --split eval --repeats 6 --run-id defense_repeated_v1 --dry-run
+```
+
+Add `--execute` to collect the planned series. It needs at least **1,980** upstream
+calls before retries. It measures stochastic stability on the existing 30 items;
+it does not create new independent questions or repair the ceiling effect. The
+series stops on a process/validation failure and preserves its manifest without
+automatically resampling interrupted work. A new held-out suite and the remaining
+deadline, shared-pacing, full-accounting and worker-isolation work described in the
+defense protocol are still needed for the stronger prospective study.
+
+The [validation record](results/ReliabilityValidation-2026-11-15.md) records
+177 passing offline tests, dry-run checks, and remaining engineering limits.
+
 The completed 30-item evaluation produced primary exact match of **96.7%
 combined, 93.3% RLM, and 86.7% RSA**, with zero execution failures. A disclosed
 ordered-list diagnostic corrects a comma-spacing artifact and puts RLM and

@@ -29,6 +29,36 @@ def error(status, message="", code=None, headers=None):
 
 
 class FallbackTests(unittest.TestCase):
+    def test_partial_filtered_and_tool_outputs_cannot_be_accepted(self):
+        client = self.make_client()
+        for reason in ("length", "content_filter", "tool_calls", "function_call"):
+            response = SimpleNamespace(choices=[SimpleNamespace(
+                finish_reason=reason, message=SimpleNamespace(content="plausible partial answer"))])
+            with self.subTest(reason=reason), self.assertRaises((EmptyResponseError, ValueError)):
+                client._extract_text(response)
+        valid = SimpleNamespace(choices=[SimpleNamespace(
+            finish_reason="stop", message=SimpleNamespace(content="complete"))])
+        self.assertEqual(client._extract_text(valid), "complete")
+
+    def test_truncation_retries_are_bounded_and_preserve_attempt_usage(self):
+        def response(reason, text):
+            return SimpleNamespace(model="one", usage=SimpleNamespace(
+                prompt_tokens=10, completion_tokens=5, total_tokens=15), choices=[
+                    SimpleNamespace(finish_reason=reason, message=SimpleNamespace(content=text))])
+        client = self.make_client(fallback_chain=[backend("one")])
+        create = client._clients[0].chat.completions.create
+        create.side_effect = [response("length", "partial"), response("stop", "complete")]
+        self.assertEqual(client.chat_completion([]), "complete")
+        history = client.last_completion_metadata["attempt_history"]
+        self.assertEqual([event["success"] for event in history], [False, True])
+        self.assertEqual(sum(event["total_tokens"] for event in history), 30)
+        create.side_effect = None
+        create.return_value = response("length", "partial")
+        create.reset_mock()
+        with self.assertRaises(EmptyResponseError):
+            client.chat_completion([])
+        self.assertEqual(create.call_count, 2)
+
     def make_client(self, sender=None, **overrides):
         options = dict(fallback_chain=[backend("one"), backend("two"), backend("three")],
                        max_retries=1, min_request_interval_seconds=0,
