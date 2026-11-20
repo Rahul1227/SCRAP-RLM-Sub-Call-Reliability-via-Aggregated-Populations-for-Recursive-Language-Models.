@@ -498,9 +498,11 @@ def write_artifacts(report: dict, rows: list[dict], output_dir: Path, figure_nam
     for condition in CONDITIONS:
         value = report["methods"][condition]
         calls = value["recorded_upstream_calls"]
+        tokens = value["recorded_total_tokens"]
+        tokens_per_item = f"{tokens/value['num_examples']:.1f}" if tokens is not None else "unavailable"
         lines.append(f"| {LABELS[condition]} | {value['correct']}/{value['num_examples']} ({value['strict_exact_match']:.1%}) | "
                      f"{value['token_f1']:.1%} | {value['wilson_95_low']:.1%}–{value['wilson_95_high']:.1%} | "
-                     f"{value['failures']} | {value['mean_elapsed_seconds']:.2f} | {value['recorded_total_tokens']/value['num_examples']:.1f} | "
+                     f"{value['failures']} | {value['mean_elapsed_seconds']:.2f} | {tokens_per_item} | "
                      + (f"{calls/value['num_examples']:.2f} |" if calls is not None else "unavailable |"))
     lines += ["", "## Paired comparisons", "", "Wins mean Combined alone was correct; losses mean the baseline alone was correct. "
               "Ties include both-correct and both-incorrect items. Exact two-sided paired McNemar tests use only discordant pairs. "

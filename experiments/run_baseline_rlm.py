@@ -25,6 +25,7 @@ from experiments.run_combined import (
     write_metrics,
 )
 from src import config
+from src import inference_accounting
 
 ERROR_PLACEHOLDER = "[ERROR: no answer produced]"
 
@@ -65,6 +66,7 @@ def main() -> None:
             verbose=True,
         )
 
+        inference_accounting.reset()
         started = time.monotonic()
         try:
             result = rlm.completion(build_prompt(example), root_prompt=build_root_prompt(example))
@@ -89,6 +91,8 @@ def main() -> None:
                     **protocol.audit(),
                 }
             )
+
+        extra_fields[-1]["direct_inference"] = inference_accounting.snapshot()
 
         # Save after every example, not just at the end -- RLM runs are the
         # most expensive per example, so a crash on example N shouldn't cost

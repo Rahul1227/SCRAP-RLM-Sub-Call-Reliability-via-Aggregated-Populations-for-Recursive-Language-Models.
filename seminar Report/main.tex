@@ -1,0 +1,1356 @@
+%% ============================================================
+%% main.tex — Recursive Language Models: Seminar Report
+%% Indian Institute of Technology Roorkee
+%% Student: Rahul Yadav | Enrolment: 25535037
+%% Guide:   Prof. Durga Toshniwal
+%% Title:   Recursive Language Models: Scaling Inference Beyond the Context Window
+%% Version: Refined (post-review revisions)
+%% ============================================================
+
+\documentclass[12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage[hidelinks]{hyperref}
+\usepackage{natbib}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{url}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage{threeparttable}
+
+\graphicspath{{./figures/}}
+
+\newcommand{\figplaceholder}[1]{%
+    \textcolor{red}{\textbf{[FIGURE PLACEHOLDER: #1]}}%
+}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\bibliographystyle{plainnat}
+\onehalfspacing
+
+\begin{document}
+
+%% ============================================================
+%% TITLE PAGE
+%% ============================================================
+\begin{titlepage}
+\singlespacing
+\setlength{\parskip}{0pt}
+\begin{center}
+
+\vspace*{0.1cm}
+
+\textbf{A}
+
+\vspace{0.3cm}
+
+\textbf{\large Seminar Report}
+
+\vspace{0.35cm}
+
+on
+
+\vspace{0.9cm}
+
+{\LARGE\textbf{Recursive Language Models: Scaling Inference\\[0.15cm]
+Beyond the Context Window}}
+
+\vspace{1.6cm}
+
+Submitted in partial fulfilment of Credit of Coursework Requirement\\[0.25cm]
+for the award of the degree\\[0.35cm]
+of \textbf{M.Tech.}\ in Computer Science and Engineering
+
+\vspace{1.3cm}
+
+\textit{Under the guidance of}
+
+\vspace{0.45cm}
+
+\textbf{Prof.\ Durga Toshniwal}\\[0.15cm]
+Department of Computer Science and Engineering
+
+\vspace{1.3cm}
+
+\textit{by}
+
+\vspace{0.45cm}
+
+\textbf{Rahul Yadav}\\[0.25cm]
+Enrolment No.\ 25535037
+
+\vfill
+
+\includegraphics[width=0.3\textwidth]{iitr_logo.png}
+
+\vspace{0.5cm}
+
+\textbf{Department of Computer Science and Engineering}\\[0.3cm]
+Indian Institute of Technology Roorkee, Roorkee-247667 (India)\\[0.2cm]
+\textbf{May, 2026}
+
+\end{center}
+\end{titlepage}
+
+%% ============================================================
+%% FRONT MATTER
+%% ============================================================
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+%% --- Candidate's Declaration ---
+\clearpage
+\thispagestyle{plain}
+
+\begin{center}
+    {\Large\textbf{Candidate's Declaration}}
+\end{center}
+
+\vspace{0.9cm}
+
+I, Rahul Yadav, declare that this seminar report titled \textit{Recursive
+Language Models: Scaling Inference Beyond the Context Window} is an original
+record of work carried out by me during January~2026 to May~2026, under the
+supervision of Prof.\ Durga Toshniwal, Department of Computer Science and
+Engineering, Indian Institute of Technology Roorkee.
+
+The material presented here has not been submitted, in whole or in part,
+for any other degree or professional qualification at this or any other
+institution. All references to external sources have been acknowledged
+appropriately throughout the text.
+
+I accept full responsibility for the content of this document and for the
+accuracy of the information it contains.
+
+\vspace{3cm}
+
+\noindent
+\begin{minipage}[t]{0.45\textwidth}
+    Place: Roorkee
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.45\textwidth}
+    \raggedleft
+    Date: May, 2026\\[1.4cm]
+    \textbf{Rahul Yadav}\\[0.1cm]
+    Enrolment No.\ 25535037
+\end{minipage}
+
+%% --- Acknowledgement ---
+\clearpage
+\thispagestyle{plain}
+
+\begin{center}
+    {\Large\textbf{Acknowledgement}}
+\end{center}
+
+\vspace{0.5cm}
+
+I am grateful to Prof.\ Durga Toshniwal for her guidance throughout this
+seminar. She introduced me to the area of inference-time scaling and recursive
+decomposition in language models, a topic I had not previously studied in
+depth. The specific feedback she provided on earlier drafts helped me correct
+several misconceptions and improved the report considerably.
+
+I also thank the faculty of the Department of Computer Science and Engineering
+at IIT Roorkee. The courses I completed over the past year gave me the
+mathematical and systems background I needed to read and engage with the
+papers surveyed here.
+
+Several classmates at IIT Roorkee helped me think through difficult material
+at various points during the semester. I am also grateful to my family for
+their continued support throughout the M.Tech.\ programme.
+
+%% --- Abstract ---
+\clearpage
+\thispagestyle{plain}
+\phantomsection
+\addcontentsline{toc}{section}{Abstract}
+
+\begin{center}
+    {\Large\textbf{Abstract}}
+\end{center}
+
+\vspace{0.5cm}
+
+Large language models degrade as inputs grow, even within their stated context
+windows. GPT-5 scores 0.1\% on the OOLONG-Pairs benchmark at 32K tokens, well
+inside its 256K-token context window, because that task requires comparing every
+pair of entries in the input and the model cannot handle that load.
+
+The challenge has structural roots. Recursive neural networks in the 2010s
+tackled similar problems over parse trees by applying shared weights at each
+node. That decomposition principle has since moved from the architecture to the
+inference step: current methods let the model decide how to break a problem
+down at test time.
+
+Three recent frameworks take this approach. Recursive Language Models (Zhang,
+Kraska, Khattab, MIT CSAIL) store the input in a REPL and call the model
+recursively over slices; GPT-5 with this scaffold scores 91.3\% on
+BrowseComp+(1K), a multi-hop task over up to 11 million tokens, where the
+base model scores 0\%. Recursive Self-Aggregation (Venkatraman et al.)
+maintains a population of reasoning chains and recombines subsets across
+refinement steps; Qwen3-4B with RSA achieves 73.18\% on AIME-25, matching
+o3-mini-high. Self-Reflective Program Search (Alizadeh, Shojaee et al.)
+replaces recursion with uncertainty-guided selection over K candidate
+programs; Qwen3-Coder with SRLM improves over RLM by 22.6 percentage points
+on BrowseComp+(1K).
+
+These results point toward a shared conclusion: inference-time compute is a
+distinct scaling axis from training. Outcomes that a base model cannot reach
+become reachable by spending more compute at test time, with no change to the
+weights. What remains open is whether native recursive training at scale can
+make this the standard interface rather than an external scaffold.
+
+%% --- Table of Contents ---
+\clearpage
+\thispagestyle{plain}
+\setcounter{tocdepth}{2}
+\tableofcontents
+
+%% --- List of Tables and Figures ---
+\clearpage
+\thispagestyle{plain}
+\phantomsection
+\addcontentsline{toc}{section}{List of Tables and Figures}
+\listoftables
+\vspace{0.8cm}
+\listoffigures
+
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+%% ============================================================
+%% SECTION 1 — INTRODUCTION
+%% ============================================================
+
+\section{Introduction}
+
+\subsection{The Context Window Problem}
+
+GPT-5 has a stated context window of 256,000 tokens, enough to hold a short novel or several years of
+email. A single production codebase, a year of research notes, or a collection of company documents can
+exceed that limit easily. Even within the stated window, however, nominal size and effective capacity are
+different things. Performance drops well before a model reaches its declared limit, and for tasks that
+require combining information from across the full input, the drop is steep.
+
+This pattern has a name. Hong, Troynikov, and Huber coined the term ``context rot'' to describe how LLM
+accuracy falls as input length grows, even when inputs fit comfortably inside the nominal window
+\citep{hong2025contextrot}.
+The severity depends on what the task demands. A single lookup degrades slowly because the model only
+needs to locate one token range. Aggregating every line of the input degrades faster, at a rate
+proportional to input length. Comparing every pair of entries is worse still: the number of required
+comparisons grows quadratically, and a flat attention mechanism cannot handle that efficiently in a
+single pass.
+
+OOLONG-Pairs is the benchmark that captures the quadratic case. Zhang et al.\ constructed 20 synthetic
+tasks from the OOLONG benchmark \citep{bertsch2025oolong} that require aggregation over all pairs of
+input entries \citep{zhang2026rlm}.
+At 32,000 tokens, which is well inside GPT-5's 256K-token window, the base model scores 0.1\% on
+OOLONG-Pairs.
+The task is not asking for something exotic. It asks the model to touch every pair of items in a sequence
+that fills a modest fraction of the nominal window. Scoring near zero at 32K demonstrates that context
+rot is not a boundary phenomenon at the token limit; it operates continuously from much shorter inputs
+onward.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{figures/context_rot_comparison}
+    \caption{GPT-5 and RLM(GPT-5) compared across input lengths on three benchmarks of increasing
+             complexity. Base GPT-5 degrades sharply as length and task complexity rise; the RLM
+             scaffold holds steady. \citep{zhang2026rlm}}
+    \label{fig:context_rot_comparison}
+\end{figure}
+
+Figure~\ref{fig:context_rot_comparison} shows the degradation pattern across three benchmarks: S-NIAH
+\citep{hsieh2024ruler} has constant complexity and holds up as length grows; OOLONG \citep{bertsch2025oolong}
+has linear complexity and degrades at a moderate rate; OOLONG-Pairs hits near-zero almost immediately
+for the base model. Context rot is not a quirk of one model or one benchmark. It is a structural
+consequence of how Transformers distribute attention over a flat token sequence when the task imposes
+complexity the sequence cannot accommodate in a single pass.
+
+\subsection{A Historical Parallel}
+
+The problem of decomposing a complex input into manageable parts is not structurally new. Sequential
+processing under resource constraints has appeared throughout the history of neural networks, and one
+family of models from the 2010s faced a closely related version of it.
+
+Natural language has hierarchical structure. Words combine into phrases, phrases combine into clauses,
+and clauses combine into sentences. A flat sequence model has no native representation of that hierarchy;
+it must approximate the structure through depth and learned attention patterns. Recursive neural networks
+took a different approach: they applied a shared set of weight matrices at each node of a parse tree,
+building up sentence representations by following the actual structure of the input from leaves to root
+\citep{liu2025survey}.
+
+This worked because it matched the structure of the problem. The model
+did not need to discover syntactic hierarchy from position and attention. It was given the parse tree and
+told to process it node by node. The same principle, applied at inference time rather than at the
+architecture level, is what distinguishes the three methods this report surveys.
+
+\subsection{What This Report Reviews}
+
+This report surveys three inference-time methods that give an LLM the ability to decompose long or
+complex inputs systematically, without changing the underlying model weights.
+
+Recursive Language Models (RLMs), developed by Zhang, Kraska, and Khattab at MIT CSAIL, address the
+problem of inputs that stress or exceed the context window \citep{zhang2026rlm}.
+An RLM stores the input as a variable in a persistent REPL environment. The model never sees the full
+input in its context window; instead it writes code to inspect, slice, and aggregate the input, calling
+itself recursively over subsets. GPT-5 with the RLM scaffold scores 91.3\% on BrowseComp+(1K), a
+multi-hop task over 6--11 million tokens, where the base model scores 0\% because it cannot fit the
+input into its context at all.
+
+Self-Reflective Program Search (SRLM), developed by Alizadeh, Shojaee et al.\ at Apple, builds on RLMs
+and asks a different question: which of several candidate interaction programs is most likely to produce
+a correct answer \citep{alizadeh2026srlm}.
+SRLM generates $K$ independent programs, then selects among them using three uncertainty signals:
+sampling-based consistency, verbalized confidence, and trace length. With Qwen3-Coder as the backbone,
+SRLM improves over RLM by 22.6 percentage points on BrowseComp+(1K).
+
+Recursive Self-Aggregation (RSA), developed by Venkatraman, Jain et al., targets reasoning quality
+rather than input length \citep{venkatraman2025rsa}.
+RSA maintains a population of $N$ candidate reasoning chains and refines them over $T$ steps by
+combining random subsets of chains into new ones. Qwen3-4B with RSA achieves 73.18\% on AIME-25,
+matching o3-mini-high on that benchmark.
+
+Table~\ref{tab:method_overview} summarises the three frameworks. The remainder of the report examines
+each method in depth and then compares them across a unified benchmark set, before turning to
+limitations and open problems.
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Overview of the three inference-time frameworks surveyed in this report.}
+    \label{tab:method_overview}
+    \begin{tabular}{p{1.4cm}p{4.3cm}p{4.8cm}p{1.8cm}}
+        \toprule
+        \textbf{Method} & \textbf{Core Idea} & \textbf{Headline Result} & \textbf{Training Required?} \\
+        \midrule
+        RLM   & REPL $+$ recursive sub-calls over externalised prompt
+              & 91.3\% on BrowseComp+(1K) vs.\ 0\% for base model \citep{zhang2026rlm}
+              & Optional \\[4pt]
+        SRLM  & $K$ candidate programs selected via 3-signal uncertainty scoring
+              & $+$22.6 pp over RLM on BrowseComp+(1K) \citep{alizadeh2026srlm}
+              & None \\[4pt]
+        RSA   & Population of $N$ chains, $K$-subset aggregation over $T$ steps
+              & 73.18\% on AIME-25 with Qwen3-4B, matching o3-mini-high \citep{venkatraman2025rsa}
+              & Optional \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+%% ============================================================
+%% SECTION 2 — CONCEPTUAL LINEAGE
+%% ============================================================
+
+\section{Conceptual Lineage: From Recursive Neural Networks to Inference-Time Decomposition}
+
+\subsection{Recurrent Neural Networks}
+
+A recurrent neural network (RNN) extends a feedforward network by maintaining a hidden state that
+persists across timesteps. At step $t$, the network updates this state as:
+
+\begin{equation}
+    h_t = g(W x_t + U h_{t-1} + b)
+    \label{eq:rnn}
+\end{equation}
+
+where $x_t$ is the current input, $h_{t-1}$ is the previous hidden state, $W$ and $U$ are learned
+weight matrices, $b$ is a bias vector, and $g$ is a nonlinearity such as tanh \citep{liu2025survey}.
+The same weight matrices apply at every timestep, so the network reads each position with the same
+transformation and accumulates history through the hidden state. This shared structure allows the
+model to factor a joint distribution over sequences as:
+
+\begin{equation}
+    p(x_1, \ldots, x_T) = \prod_{t=1}^{T} p(x_t \mid x_{<t})
+    \label{eq:chain_rule}
+\end{equation}
+
+Two early successes for RNNs were machine translation and speech recognition. Both tasks need the model
+to integrate information that is spread across the entire input rather than concentrated in one place
+\citep{liu2025survey}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{figures/rnn_taxonomy}
+    \caption{Taxonomy of recurrent neural network variants, from simple RNNs through gated, deep,
+             bidirectional, and structured families. \citep{liu2025survey}}
+    \label{fig:rnn_taxonomy}
+\end{figure}
+
+\subsection{The Gradient Problem and Gating}
+
+Training standard RNNs on long sequences exposed a fundamental problem. Backpropagation through time
+computes the gradient by multiplying a chain of Jacobian matrices, one per timestep \citep{bengio1994vanishing}.
+When the spectral radius $\rho$ of the recurrent weight matrix satisfies $\rho < 1$, gradients
+shrink exponentially as they flow back through earlier steps, preventing the network from learning
+long-range dependencies. When $\rho > 1$, gradients grow without bound and training collapses
+\citep{liu2025survey}.
+
+Hochreiter and Schmidhuber introduced Long Short-Term Memory (LSTM) in 1997 to address this
+\citep{hochreiter1997lstm, liu2025survey}. The LSTM adds an explicit memory cell $c_t$ controlled by
+three gates: an input gate $i_t$ that writes new information into the cell, a forget gate $f_t$ that
+discards stale content, and an output gate $o_t$ that exposes the cell to the hidden state. The cell
+update and hidden state are:
+
+\begin{equation}
+    c_t = f_t \odot c_{t-1} + i_t \odot \tanh(W_c x_t + U_c h_{t-1})
+    \label{eq:lstm_cell}
+\end{equation}
+
+\begin{equation}
+    h_t = o_t \odot \tanh(c_t)
+    \label{eq:lstm_hidden}
+\end{equation}
+
+GRUs \citep{cho2014gru} achieve similar gating behaviour with fewer parameters by merging the cell and
+hidden state into a single vector.
+
+\subsection{Recursive Neural Networks and Tree Structures}
+
+A recurrent neural network processes input as a linear chain, where each step receives the previous
+hidden state and produces the next. A recursive neural network (RecursiveNN) abandons the chain
+entirely and instead applies shared weights over a tree topology, following the structure of a parse
+tree or other hierarchical input rather than a temporal sequence \citep{liu2025survey}.
+
+For a binary tree, each parent node $\eta$ with left child $l(\eta)$ and right child $r(\eta)$ is
+computed as:
+
+\begin{equation}
+    x_\eta = \sigma(W_L \, x_{l(\eta)} + W_R \, x_{r(\eta)} + b)
+    \label{eq:recursive_nn}
+\end{equation}
+
+where $W_L$ and $W_R$ are separate weight matrices for left and right children, and $\sigma$ is a
+nonlinearity \citep{liu2025survey}. In the phrase ``not good'', ``not'' is the left child and ``good''
+is the right child, so Equation~\ref{eq:recursive_nn} produces a single vector encoding negated
+sentiment. That vector then combines with neighbouring nodes higher in the tree, and composition
+follows the parse structure all the way to the sentence root.
+
+The most influential version of this idea is the Recursive Neural Tensor Network.
+\citet{socher2013rntn} introduced it to capture multiplicative composition effects that a plain
+matrix product cannot represent, by augmenting Equation~\ref{eq:recursive_nn} with tensor interactions
+between child vectors. Learning that kind of composition needed supervision at intermediate nodes, not
+only at sentence roots, which is why the Stanford NLP group hand-annotated every node of every parse
+tree in their sentiment corpus: roughly 215{,}000 phrase labels across 11{,}855 sentences.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{figures/recursive_nn_tree}
+    \caption{A recursive neural network over a binary parse tree. Each parent node is computed from
+             its children using shared weights, with the root carrying the final sentence
+             representation. \citep{liu2025survey}}
+    \label{fig:recursive_nn_tree}
+\end{figure}
+
+\subsection{The Bridge to Modern Inference}
+
+The Transformer architecture, introduced in 2017, replaced recurrence with global self-attention and
+made large-scale parallel training possible \citep{vaswani2017transformer}. Context capacity became
+the new constraint: because self-attention scales quadratically with sequence length, both
+computational cost and effective performance degrade as inputs grow.
+
+The decomposition idea, however, did not disappear. It moved up one level. Recursive networks
+decomposed problems at the architecture level by following parse trees during forward computation.
+Modern inference-time methods apply the same principle at the level of computation strategy: the model
+decides how to break the problem down at test time, without a fixed tree structure and without
+retraining.
+
+%% ============================================================
+%% SECTION 3 — PRIOR APPROACHES AND THEIR LIMITS
+%% ============================================================
+
+\section{Prior Approaches and Their Limits}
+
+\subsection{Context Rot and Effective Context Windows}
+
+Section~1 introduced ``context rot'' as a label for a measurable phenomenon. This subsection
+gives the term a precise definition and shows that the rate of decay depends on the structure
+of the task, not on input length alone.
+
+Context rot is the gap between a model's nominal context window and the input lengths at
+which the model still performs well \citep{hong2025contextrot}. GPT-5 advertises 256{,}000
+tokens, but its accuracy does not stay flat across that range. The decline begins well before
+the limit, and it is steepest on tasks whose computational structure cannot be served in a
+single attention pass.
+
+The three benchmarks shown in Figure~\ref{fig:context_rot_comparison} make the pattern
+visible by varying complexity while holding everything else constant. S-NIAH
+\citep{hsieh2024ruler} asks the model to retrieve one fact from a long stream. The work the
+model has to do is independent of haystack length; only the haystack itself grows. Frontier
+models now handle this reliably even at a million tokens. OOLONG \citep{bertsch2025oolong}
+requires aggregation over every entry in the input, so the work scales linearly with input
+length, and accuracy decays at a corresponding rate. OOLONG-Pairs requires aggregation over
+every pair of entries, which grows quadratically; at 32K tokens, well inside the nominal
+window of every frontier model, base GPT-5 scores 0.1\%.
+
+The lesson is structural. A flat attention pass over a token sequence cannot perform work
+that scales faster than the sequence length, regardless of how large the context window is.
+Lengthening the window does not solve the problem. It pushes the failure mode further out
+and leaves the underlying constraint in place.
+
+\subsection{Four Existing Approaches and Why They Fall Short}
+
+Four families of methods address the long-input problem. None solves it completely; each leaves
+a different piece in place.
+
+The most direct response is to make the window larger. ALiBi \citep{press2022alibi} extrapolates
+beyond training length using linear position biases, treating long context as an extension of short
+context. Mamba goes further: it replaces attention with a linear-time state-space model that scales
+with sequence length rather than its square \citep{gu2024mamba}. Infini-Attention takes another route
+again, adding a compressive memory that summarises older context as new tokens arrive
+\citep{munkhdalai2024infini}. These approaches buy real headroom. They do not change what happens
+during inference. The model still processes its input in a single pass, and the context-rot curve
+shifts outward rather than flattening.
+
+A second line of work compresses the input before the model sees it. ReSum \citep{wu2025resum}
+compresses agent histories during long-horizon tasks; Context-Folding \citep{sun2025folding}
+maintains a rolling compressed representation; MemGPT \citep{packer2024memgpt} pages content
+between a working window and longer-term storage. The cost of compression is that the policy has
+to guess in advance what later queries will need. Anything dropped at compression time cannot be
+recovered when the query that needs it arrives.
+
+Retrieval frameworks come at the problem from a different angle. They leave the input intact,
+index it, and surface only the slices relevant to the current query. RAG variants do this with
+embedding-based search. CodeAct \citep{wang2024codeact} pairs the LLM with executable code so the
+model can run searches itself. The approach works when the answer concentrates in a few passages
+and breaks when it does not. A task that requires touching every entry of the input, such as
+comparing all pairs or aggregating counts, has no answer-concentrating retrieval policy: the answer
+depends on every passage.
+
+The fourth approach decomposes the task by spawning sub-agents that handle subproblems and report
+back. THREAD \citep{schroeder2025thread} recurses through this pattern, and ReDel
+\citep{zhu2024redel} provides tooling for it. The decomposition is verbalised: the main model
+writes a natural-language description of what each sub-agent should do. Two limits follow. The
+number of sub-tasks is bounded by what the model can name explicitly in one turn, and each
+sub-agent inherits the same context window as its parent, so the system as a whole cannot read
+more input than a single model can hold.
+
+These four families overlap in motivation and sometimes in implementation. What none of them
+gives the model is the ability to decide, at inference time, how to slice the input
+programmatically and how many sub-calls to launch based on what the input actually contains. The
+next section introduces a method that does.
+
+%% ============================================================
+%% SECTION 4 — RECURSIVE LANGUAGE MODELS
+%% ============================================================
+
+\section{Recursive Language Models}
+
+\subsection{Core Idea}
+
+A standard LLM treats the input prompt as a string it reads in full. Every token enters the
+context window, attention runs over the entire sequence, and the model produces its answer.
+This works when the input fits and when the task can be answered in one pass. It fails when
+either condition breaks.
+
+Recursive Language Models, introduced by \citet{zhang2026rlm}, take a different approach.
+The input prompt is not fed to the model as text. It is placed inside a persistent Python
+REPL as a variable, and the model is given a programming interface to that variable. The
+model writes code: it can slice the prompt, search it, count things, and call an LLM
+(including itself) on the result of any expression it chooses to evaluate.
+
+Compare it with how a programmer works with a codebase. No
+engineer holds a million lines of source in working memory. They grep for the symbol they
+care about, open the file at the right line, and call helper functions when they need to.
+RLMs give an LLM the same affordances over its input. The prompt is no longer something
+the model reads in one swallow; it is an object the model interacts with through code.
+
+This is not the same as tool use. In tool-use frameworks like ReAct \citep{yao2023react},
+the prompt is still fed to the model in the usual way, and the tool exposes some external
+resource such as a search engine, a calculator, or a database. The prompt and the tool are
+separate. In an RLM, the prompt itself is the external object, and the tool is whatever code
+the model decides to run against it.
+
+\subsection{The REPL-Based Inference Algorithm}
+
+Algorithm~\ref{alg:rlm} gives the inference loop. On launch, the prompt $P$ enters the REPL as a
+variable rather than as text the model reads directly. A function named sub-LLM is also exposed,
+which the model can call with any string argument. The root model is given only constant-size
+metadata about $P$: its length, a short prefix, and any structural information that is cheap to
+summarise. At no point does $P$ enter the model's own context window.
+
+\begin{algorithm}[H]
+\caption{Recursive Language Model Inference}
+\label{alg:rlm}
+\begin{algorithmic}[1]
+\Require Base LLM $M$ with context size $K$; prompt $P$
+\Ensure Final answer string
+\State Initialise persistent REPL environment $E$
+\State Store $P$ as a string variable in $E$
+\State Register sub-LLM call function in $E$
+\State Initialise model conversation history with $\text{metadata}(P)$
+\Repeat
+    \State $M$ generates Python code from current history
+    \State Execute the code inside $E$
+    \State Append $\text{metadata}(\text{stdout})$ to history
+\Until{$E$ contains a variable named $\text{Final}$}
+\State \Return $E[\text{Final}]$
+\end{algorithmic}
+\end{algorithm}
+
+Two things in this loop are worth flagging. First, the model's context window holds
+only metadata of $P$ and a running summary of code outputs, never $P$ itself. The size of
+$P$ does not enter the model's context, so it does not enter the context-rot curve. Second,
+the answer is not generated as autoregressive output. It is written into a variable inside
+the REPL. The model can build that variable iteratively across many turns, and the answer
+length is bounded by REPL memory rather than by the model's output token limit.
+
+\begin{figure}[H]
+    \raggedleft
+    \includegraphics[width=1.2\textwidth]{figures/rlm_architecture}
+    \caption{The RLM inference architecture. The prompt is stored as a variable in a
+             persistent REPL. The base LLM sees only metadata, generates Python code, and the
+             REPL executes it, optionally invoking sub-LLM calls inside loops.
+             \citep{zhang2026rlm}}
+    \label{fig:rlm_architecture}
+\end{figure}
+
+\subsection{Three Design Principles}
+
+What separates the RLM design from earlier code-execution agents comes down to where the prompt
+lives, where the output goes, and what the loop body can contain. Each choice is consequential.
+
+Standard agents put the prompt directly into the model's context window before any code runs. The
+RLM design refuses to do that. The prompt is a string variable in the REPL, not a token sequence
+the model attends to. CodeAct \citep{wang2024codeact}, for instance, uses code execution but still
+feeds the input to the model in the usual way, so it inherits the long-input limitation even with
+the code interface available.
+
+A similar inversion governs the output. Standard generation produces a single autoregressive
+completion, capped at the model's max output tokens. In RLM, the answer accumulates in a REPL
+variable that the model writes to across many turns, and any sub-LLM call can append to that
+variable. The output is bounded by REPL memory, which means long reports or thousand-entry lists
+become tractable in a way they are not for plain completion.
+
+The third move is the one that gives the algorithm its name. The code the model writes can call
+the sub-LLM in a loop. If twenty chunks need processing, the model writes a loop with twenty
+iterations. \citet{zhang2026rlm} note that this gives RLMs the ability to perform
+$\Omega(|P|)$ or $\Omega(|P|^2)$ semantic operations on the input, work that no fixed-context
+system can do at all.
+
+Table~\ref{tab:rlm_design_comparison} contrasts a system that satisfies all three properties
+against one that does not.
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Three design choices that separate RLMs from inadequate scaffolds.}
+    \label{tab:rlm_design_comparison}
+    \begin{tabular}{p{3cm}p{5.2cm}p{5cm}}
+        \toprule
+        \textbf{Aspect} & \textbf{Good Design (RLM)} & \textbf{Poor Design} \\
+        \midrule
+        Prompt placement & Variable in REPL, accessed via code & Inserted into LLM context window \\[4pt]
+        Output mechanism & Written to REPL variable across turns & Generated autoregressively in one turn \\[4pt]
+        Sub-LLM calls    & Invoked programmatically inside loops & Verbalised one at a time per turn \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Emergent Patterns in RLM Trajectories}
+
+Once the base model has the REPL interface, the way it uses that interface is not specified
+by the algorithm. The model writes whatever code it thinks will help. \citet{zhang2026rlm}
+observed three recurring patterns across BrowseComp+, OOLONG, and LongBench-v2 CodeQA runs.
+
+The first pattern is \textbf{regex filtering}. Instead of reading the prompt, the model
+writes a regular expression that targets the relevant content. On a long document where only
+certain sections matter for the question, the model identifies those sections by keyword and
+only reads the matches. The cost is proportional to the number of matches, not to the length
+of the document.
+
+The second is \textbf{chunk decomposition with sub-LLM calls}. The model splits the prompt
+into chunks by newline or section header, then writes a loop that calls the sub-LLM on each
+chunk. Each sub-call processes a slice that fits inside the model's context window. The
+outputs are collected into a list, and the root model reasons over the list rather than over
+the original prompt.
+
+The third is \textbf{variable buffering}. When the answer itself is long, say a report
+assembled from many sub-calls, the model writes the answer incrementally into a REPL
+variable. Each turn appends to it. The final variable can be larger than any single model
+output, because nothing in the REPL caps its length.
+
+These patterns are not hard-coded. Different base models gravitate toward different
+strategies. GPT-5 used sub-calls sparingly, often solving tasks with a few well-targeted
+regex queries. Qwen3-Coder, by contrast, defaulted to splitting the prompt aggressively
+and launching a sub-call per chunk, sometimes one per line of input. The behaviour reflects
+the strengths of each base model rather than a property of the RLM framework itself.
+
+\begin{figure}[H]
+    \raggedright
+    \includegraphics[width=1.0\textwidth]{figures/rlm_trajectory_patterns}
+    \caption{Three emergent execution patterns in RLM trajectories: (a) regex filtering,
+             (b) chunk decomposition with sub-LLM calls, and (c) variable buffering for
+             unbounded output. \citep{zhang2026rlm}}
+    \label{fig:rlm_trajectory_patterns}
+\end{figure}
+
+\subsection{Training Native RLMs}
+
+The RLM scaffold works zero-shot on capable base models, but smaller models without specific
+training tend to misuse the interface. They write malformed code, forget to assign the Final
+variable, or invoke sub-LLM calls with the wrong arguments. \citet{zhang2026rlm} address
+this by distilling a native RLM from a stronger teacher.
+
+The pipeline is straightforward to describe and surprisingly cheap to run. The teacher is
+Qwen3-Coder-480B-A35B-Instruct, a mixture-of-experts model that handles the RLM scaffold
+well out of the box \citep{yang2025qwen3}. The student is Qwen3-8B. The training data starts
+with 750 tasks from LongBenchPro. The teacher generates three candidate trajectories per
+task, which yields 2{,}250 candidates total. After filtering out trajectories that score
+zero or contain only a single turn, and after correcting trajectories with common formatting
+mistakes around the Final tag, 1{,}072 valid trajectories remain. Each trajectory is split
+into per-turn samples, and the student is trained with supervised fine-tuning using the
+prime-rl library. The run takes 48 H100-hours at batch size 64 for 300 steps.
+
+What makes this tractable is a structural observation. In an RLM trajectory, only the root
+model needs to use the recursive interface. The leaf sub-LLM calls are normal LLM queries
+with normal prompts. So training only needs to teach the root behaviour, which is constant
+across tasks: when to recurse, how to write REPL code, and how to assemble outputs. The
+same training trajectories that work for one task transfer to others.
+
+The resulting model, RLM-Qwen3-8B, achieves a 28.3\% median improvement over base Qwen3-8B
+across four held-out tasks, at lower inference cost than the summary-based baselines on the
+same tasks.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{figures/rlm_training_statistics}
+    \caption{Training trajectory statistics for RLM-Qwen3-8B. Of 2{,}250 candidate
+             trajectories from Qwen3-Coder-480B, 1{,}072 pass filtering and are split into
+             per-turn SFT samples. \citep{zhang2026rlm}}
+    \label{fig:rlm_training_statistics}
+\end{figure}
+
+Three failure modes are worth noting. First, synchronous sub-LLM calls are slow. Each call blocks
+the main loop until it returns, so trajectories with many sub-calls run serially even when they
+could run in parallel. Second, thinking models with limited max output tokens hit their own
+context limits inside sub-calls when the reasoning chain is long. Third, distinguishing the
+Final variable assignment from intermediate output is brittle: in the candidate trajectories,
+16\% had an incorrect Final answer despite producing the right intermediate work, and 13\%
+misused the related FINAL\_VAR tag. \citet{zhang2026rlm} report fixing these programmatically
+before training.
+
+One thing about this distillation approach is worth questioning. The recipe relies on a frontier
+teacher model (Qwen3-Coder-480B) being available and willing to produce RLM-style trajectories
+zero-shot. It works because Qwen3-Coder happens to handle the scaffold well out of the box.
+If no frontier model handled RLM reliably, there would be no bootstrap from which a student model
+could learn. The recipe inherits whatever blind spots its teacher has, and the route to better
+RLMs runs through better teachers rather than through better small-model training.
+
+%% ============================================================
+%% SECTION 5 — SELF-REFLECTIVE PROGRAM SEARCH (SRLM)
+%% ============================================================
+
+\section{Self-Reflective Program Search}
+
+\subsection{The Central Question}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/srlm_overview}
+    \caption{Overview of SRLM. $K$ candidate programs interact with the prompt through a REPL.
+             Three intrinsic uncertainty signals are computed per program; joint selection picks
+             the least uncertain among the self-consistent set. \citep{alizadeh2026srlm}}
+    \label{fig:srlm_overview}
+\end{figure}
+
+RLMs achieve their gains through two ingredients used together: externalising the prompt as a REPL
+variable, and recursively calling the model on slices of it. Alizadeh, Shojaee, and colleagues at
+Apple asked a question the original paper left open: which of these two ingredients does the actual
+work? \citep{alizadeh2026srlm}
+
+Their answer is that externalisation does most of it. Recursive sub-calls contribute on some task
+types and not at all on others. What matters more, in their experiments, is whether the model can
+inspect candidate interaction programs and select among them based on intrinsic uncertainty
+signals, with no labels, verifier, or reward model required.
+
+The more interesting part of the result shows up at moderate input lengths. On contexts below 131K
+tokens, well inside the native window of most modern models, running RLM on the base model actually
+hurts accuracy compared to running the base model alone. The overhead of writing code and parsing
+REPL output is not free, and below the regime where the long-input problem bites, the overhead
+costs more than the framework gains. SRLM, which removes the obligation to recurse, does not have
+this problem.
+
+\subsection{Three Uncertainty Signals}
+
+SRLM samples $K=8$ candidate programs from the model and selects one of them based on whether the
+program looks confident in what it produced. Three signals are used together. None works well on
+its own. That is the whole point: their failure modes are different, so combining them recovers
+what any one of them misses.
+
+The first signal counts how many of the $K$ programs produced the same final answer:
+\begin{equation}
+    \text{prob}(a) = \frac{1}{K} \sum_{k=1}^{K} \mathbf{1}\!\left[\text{out}(p^{(k)}) = a\right]
+    \label{eq:srlm_selfconsistency}
+\end{equation}
+The plurality answer $\hat{a}$ defines a self-consistent subset $S = \{p^{(k)} : \text{out}(p^{(k)})
+= \hat{a}\}$. This is the same trick as self-consistency \citep{wang2023selfconsist} applied to whole
+programs rather than chain-of-thought traces. It only looks at the final output and ignores how the
+program got there.
+
+Verbalised confidence fills that gap. At each generation step, the model is prompted to attach a
+confidence score between 0 and 100 to whatever it just produced, via a structured suffix that asks
+for $\{\text{``confidence''}: N\}$ in JSON. Summed in log-space across the steps of a program, this
+gives:
+\begin{equation}
+    VC(p^{(k)}) = \sum_t \log\!\left(\frac{\nu_t^{(k)}}{100}\right) \le 0
+    \label{eq:srlm_vc}
+\end{equation}
+Values closer to zero mean higher claimed confidence along the way. The signal captures something
+self-consistency cannot: a program might agree with the majority answer while having reached it
+through low-confidence intermediate steps.
+
+The third signal is the simplest. Count tokens:
+\begin{equation}
+    \text{Len}(p^{(k)}) = \sum_t \ell_t^{(k)}
+    \label{eq:srlm_len}
+\end{equation}
+\citet{devic2025trace} showed that for reasoning models, incorrect chains are systematically
+longer than correct ones. When the model is sure, it is brief. When it isn't, the trace grows.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{figures/srlm_uncertainty_ablation}
+    \caption{Ablation of SRLM's three uncertainty signals. Each signal alone yields modest gains
+             over RLM; the combined signal gives the largest improvement on every benchmark.
+             \citep{alizadeh2026srlm}}
+    \label{fig:srlm_uncertainty_ablation}
+\end{figure}
+
+Why does no single signal suffice? Self-consistency fails when $K$ is small or when the K programs
+disagree widely. Verbalised confidence fails when the model is confidently wrong, which happens on
+unfamiliar domains. Trace length fails for problems whose correct solutions genuinely require long
+traces. The three failure modes are largely uncorrelated, so combining the signals filters more
+bad programs than any one signal could on its own.
+
+\subsection{Joint Selection Mechanism}
+
+Selection runs in two passes. Self-consistency first identifies the plurality answer $\hat{a}$ and
+shrinks the $K$ candidates to the subset $S$ that produced it. Within $S$, a joint score is
+computed:
+\begin{equation}
+    s(p) = VC(p) \cdot \text{Len}(p), \qquad p^* = \arg\max_{p \in S} s(p)
+    \label{eq:srlm_joint}
+\end{equation}
+Since $VC(p) \le 0$ and $\text{Len}(p) > 0$, the score $s(p)$ is non-positive. Argmax picks the
+program closest to zero, which is the one combining high confidence with a short trace within the
+consistent set.
+
+This procedure needs no labelled data. It needs no external verifier or reward model. The intrinsic
+outputs of the $K$ programs are all the supervision SRLM uses.
+
+\subsection{Results and What They Reveal}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{figures/srlm_context_length_performance}
+    \caption{SRLM versus RLM versus base model across context lengths from 1K to 4M tokens on
+             OOLONG and LongBench-v2. SRLM is the only system that wins at every length.
+             \citep{alizadeh2026srlm}}
+    \label{fig:srlm_context_length_performance}
+\end{figure}
+
+The result breaks down differently by backbone model. With Qwen3-Coder-480B as the backbone, SRLM
+improves over plain RLM by 22.6 percentage points on BrowseComp+(1K), from 37.1\% to 59.7\%.
+The gains on OOLONG(131K) and CodeQA are more modest at $+6.1$ and $+5.1$ respectively. With GPT-5
+as the backbone, the pattern reverses: BrowseComp+ improves by only $+6.4$ points (86.0\% to
+92.4\%), while OOLONG(131K) shows the largest gain at $+12.5$ (53.0\% to 65.5\%) and CodeQA gains
+$+9.4$ (59.5\% to 68.9\%).
+What the cross-model contrast reveals is that SRLM is most valuable where the underlying RLM is
+weakest: Qwen3-Coder struggles more on BrowseComp+ than GPT-5 does, and SRLM closes the gap.
+
+The domain breakdown in LongBench-v2 sharpens the point. RLM helps on tasks where the model
+searches structurally through the input: code question answering, structured-data QA, document QA
+where the answer sits in one specific place. RLM hurts on tasks where the input requires semantic
+interpretation across many parts: dialogue history QA, and single-document QA when the answer
+requires synthesis. SRLM helps on both kinds. On the structural tasks it preserves what recursion
+was doing, and on the semantic tasks it provides gains where recursion did not.
+
+One cost the paper does not analyse in detail is worth flagging. SRLM samples $K=8$ candidate
+programs per evaluation, so inference cost is roughly eight times what a single program would
+require, before the joint-scoring overhead is added. For short-context tasks the multiplier is
+large in absolute terms. For the long-context tasks SRLM targets, eight modest sub-inferences
+still cost less than one full ingestion of a multi-million-token corpus, but the breakeven point
+shifts with backbone size and with how aggressively the candidate programs invoke sub-calls of
+their own.
+
+If recursion is not always necessary for long-context performance, where is recursion actually the
+right move? Section~6 examines a method that uses recursion not for long inputs but for hard
+reasoning.
+
+%% ============================================================
+%% SECTION 6 — RECURSIVE SELF-AGGREGATION (RSA)
+%% ============================================================
+
+\section{Recursive Self-Aggregation}
+
+\subsection{Population-Based Reasoning}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{figures/rsa_scaling_taxonomy}
+    \caption{Three families of test-time scaling. Parallel scaling lacks depth, sequential scaling
+             lacks breadth, and hybrid methods such as RSA combine both. \citep{venkatraman2025rsa}}
+    \label{fig:rsa_scaling_taxonomy}
+\end{figure}
+
+Test-time compute can be spent in three broad ways. The simplest is parallel: sample $K$
+independent answers from the model and combine them, usually by majority vote or best-of-$N$
+selection. The other extreme is sequential: take one answer and refine it through repeated
+self-criticism \citep{madaan2023selfrefine}. Each has a known problem. Parallel scaling explores
+widely but never reflects on what it has produced. Sequential scaling reflects deeply on a single
+path but cannot recover from a wrong starting point.
+
+Recursive Self-Aggregation \citep{venkatraman2025rsa} is a hybrid. It maintains a population of
+$N$ candidate solutions and refines them through repeated mixing rather than through independent
+refinement. At each step, every candidate in the population is replaced by a new solution generated
+by feeding $K$ candidates from the population back into the model with an aggregation prompt.
+Evolutionary algorithms work the same way: a population of candidates is repeatedly mixed and
+selected over many generations. Here the LLM does the mixing through aggregation, and $T$ sets how
+many rounds of mixing occur.
+
+The effect is depth without commitment. The population can refine over many steps, but no single
+line of reasoning becomes load-bearing. If one chain leads to a dead end, neighbouring chains in
+the population can carry the answer forward.
+
+\subsection{The RSA Algorithm}
+
+\begin{algorithm}[H]
+\caption{Recursive Self-Aggregation}
+\label{alg:rsa}
+\begin{algorithmic}[1]
+\Require Policy $p_\theta$; problem $x$; population size $N$; subset size $K$; iterations $T$
+\Ensure One answer drawn from the final population
+\State Draw $N$ initial candidate solutions independently from $p_\theta(\cdot \mid x)$, forming the population $P_1$
+\For{iteration $t = 1$ to $T$}
+    \State Initialise an empty next population $P_{t+1}$
+    \For{slot $i = 1$ to $N$}
+        \State Choose $K$ distinct candidates uniformly at random from $P_t$; call this subset $S_i^{(t)}$
+        \State Prompt the policy with $S_i^{(t)}$ and $x$, then sample one new candidate $\tau_i^{(t+1)}$
+        \State Add $\tau_i^{(t+1)}$ to $P_{t+1}$
+    \EndFor
+\EndFor
+\State \Return one candidate from $P_{T+1}$ chosen uniformly at random (or by majority vote)
+\end{algorithmic}
+\end{algorithm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{figures/rsa_algorithm_overview}
+    \caption{The RSA algorithm. A population of $N$ candidate reasoning chains is maintained;
+             in each step, $K$ candidates are sub-sampled per slot and aggregated by the LLM.
+             The process repeats for $T$ steps. \citep{venkatraman2025rsa}}
+    \label{fig:rsa_algorithm_overview}
+\end{figure}
+
+Three numbers parameterise the algorithm and their interactions matter. $N$ is the population size
+and caps the ceiling: \citet{venkatraman2025rsa} prove that Pass@1 of RSA converges asymptotically
+to Pass@$N$ of the initial sampling distribution, which is an upper bound on what the system can
+achieve.
+$T$ is the depth of the search and improves performance monotonically on nearly every benchmark
+configuration. $K$ controls how fast diverse reasoning gets mixed: $K=1$ reduces to ordinary
+self-refinement and offers no crossover; $K=2$ produces the largest single jump in performance
+over $K=1$; $K=3$ and $K=4$ add diminishing gains because the model has to attend to multiple long
+candidate chains in a single prompt and starts losing fidelity to any individual one. Beyond
+$K=4$, the practical context-window limits of current models become binding.
+
+\subsection{Aggregation-Aware Reinforcement Learning}
+
+RSA works on top of any base model, but pairing it with a model fine-tuned via ordinary
+reasoning-RL is not automatic. Standard RL trains the model to maximise $p(\text{correct} \mid
+\text{query})$. The RSA aggregation step asks for $p(\text{correct} \mid \text{query},
+K \text{ candidates})$, a different distribution the RL training never targeted. Applied directly,
+standard-RL$+$RSA can underperform base$+$RSA: training has pushed the model toward producing
+confident solutions in isolation, which works against the aggregation step's need for the model to
+weigh and reconcile candidate answers.
+
+The fix is aggregation-aware RL. Training runs on a 50/50 mix of standard prompts and aggregation
+prompts. The aggregation prompts include $K=4$ reference-model candidates and ask the model to
+produce an improved answer by combining them. Optimisation uses RLOO \citep{ahmadian2024rloo} for
+300 steps at a learning rate of $10^{-6}$. The resulting model retains its standalone reasoning
+ability while also learning what to do when $K$ candidate answers are placed in front of it.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{figures/rsa_aggregation_rl}
+    \caption{Aggregation-aware RL training versus standard RL and base model, all combined with
+             RSA. Aggregation-aware training wins on four of five benchmarks, including
+             LiveCodeBench despite no code training data. \citep{venkatraman2025rsa}}
+    \label{fig:rsa_aggregation_rl}
+\end{figure}
+
+Aggregation-aware RL beats both base$+$RSA and standard-RL$+$RSA on four of five benchmarks. The
+more telling result is what happens on LiveCodeBench. Aggregation-aware training contains no code
+in its training mix, yet performance on the code benchmark improves anyway. This is evidence that
+the training teaches a domain-general skill rather than memorising any task-specific pattern.
+
+\subsection{Results and Scaling Behaviour}
+
+Qwen3-4B-Instruct-2507 with RSA ($N=16$, $K=4$, $T=10$) scores 73.18\% on AIME-25. The same model
+without RSA scores 43.91\%.
+That improvement of nearly 30 points puts a four-billion-parameter model at parity with DeepSeek-R1
+\citep{guo2025deepseekr1} and o3-mini-high on AIME-25, neither of which is small. The effect is not
+limited to math: HMMT-25 climbs from 27.17\% to 47.55\%, LiveCodeBench-v6 from 49.63\% to 56.72\%,
+and Reasoning Gym Games from 53.88\% to 68.98\%. Table~\ref{tab:rsa_results} collects the numbers.
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{RSA performance with Qwen3-4B-Instruct-2507 across four reasoning benchmarks.
+             RSA configuration: $N=16$, $K=4$, $T=10$.}
+    \label{tab:rsa_results}
+    \begin{tabular}{lcccc}
+        \toprule
+        \textbf{Benchmark} & \textbf{Base} & \textbf{Self-Refine} & \textbf{Majority Vote} & \textbf{RSA} \\
+        \midrule
+        AIME-25           & 43.91 & 53.33 & 68.33 & \textbf{73.18} \\
+        HMMT-25           & 27.17 & ---   & ---   & \textbf{47.55} \\
+        LiveCodeBench-v6  & 49.63 & ---   & ---   & \textbf{56.72} \\
+        RG Games          & 53.88 & ---   & ---   & \textbf{68.98} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{figures/rsa_results_models}
+    \caption{RSA Pass@1 improvements across six reasoning benchmarks and five model families. The
+             teal portion of each bar is the base model score; the gold portion is the gain from
+             adding RSA. DeepSeek-R1 and o3-mini (high) are shown as reference baselines for
+             comparison. \citep{venkatraman2025rsa}}
+    \label{fig:rsa_results_models}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{figures/rsa_hyperparameter_scaling}
+    \caption{RSA scaling on ARC-AGI-2 for four $(N, K)$ configurations. Performance climbs with
+             RSA steps $T$ across all settings. The largest population with the largest subset
+             size ($N=16, K=4$) approaches the average human test-taker baseline at around
+             $T=9$. The configuration $N=1, K=1$ reduces to ordinary self-refinement and gains
+             least. \citep{venkatraman2025rsa}}
+    \label{fig:rsa_hyperparameter_scaling}
+\end{figure}
+
+The scaling curve in Figure~\ref{fig:rsa_hyperparameter_scaling} makes the parameter trade-offs
+concrete on a single benchmark. Performance climbs with RSA steps $T$ across every configuration
+tested. The largest setting, $N=16$ with $K=4$, reaches the average human test-taker baseline
+at around step nine. The $N=1, K=1$ line, which is ordinary self-refinement, gains the least. The
+practical implication for other tasks is that $K$ should be set as large as the context window
+allows but probably not beyond 4, and $T$ should be pushed as far as the compute budget allows.
+
+One result the paper underplays is structurally important. The $K=2$ jump being the largest
+single gain implies most of RSA's benefit comes from the very fact of seeing alternatives, not
+from comparing many of them in parallel. A method that pairs two reasoning chains at a time and
+iterates over $T$ rounds may capture most of the gain that RSA delivers without the engineering
+complexity of managing larger populations. The paper does not test this directly. It is the
+experiment most worth running in follow-up work.
+
+%% ============================================================
+%% SECTION 7 — SYNTHESIS
+%% ============================================================
+
+\section{Synthesis: Comparing the Three Frameworks}
+
+The three frameworks surveyed in Sections~4 through~6 share a structural impulse but target
+different problems and demand different commitments at training time.
+
+RLM is built for inputs that exceed the model's effective context capacity. Its central move is
+to put the prompt outside the model's view entirely, and the results reflect that design
+emphasis: massive gains on tasks where the input is the bottleneck (91.3\% on BrowseComp+(1K)
+against 0\% for the base model), modest or negative outcomes on tasks that fit comfortably inside
+the window. SRLM extends RLM into the cases where pure recursion does not help, by adding
+intrinsic uncertainty selection on top of programmatic context interaction. Its gains are largest
+where RLM is weakest, which often means semantic-heavy domains or smaller backbone models. RSA
+targets a different problem: not input length but reasoning depth, on tasks where one inference
+pass leaves the model short of the answer.
+
+How much training each method needs depends on what problem it is solving. RLM works zero-shot on
+strong base models like GPT-5 and Qwen3-Coder-480B. For smaller models, distillation from a
+stronger teacher yields large gains ($+28.3\%$ on Qwen3-8B), but the recipe costs 48 H100-hours
+and depends on a curated trajectory dataset. SRLM requires no training at all, since its
+uncertainty signals are intrinsic to the model's outputs. RSA runs on any base model, but its
+full effectiveness depends on aggregation-aware RL that mixes standard and aggregation prompts
+during training.
+
+Whether the three methods can be composed is an open question the papers gesture at but do not
+test. SRLM's uncertainty-guided selection could plausibly sit on top of RSA's population: produce
+$N$ reasoning chains, then select from them not by majority vote but by joint uncertainty score.
+RSA could plausibly run on RLM sub-call outputs: when a sub-call returns a result the root model
+is unsure about, aggregate over several parallel sub-calls and pick the most consistent answer.
+Both compositions are straightforward to implement on paper, and both could extend the regime
+where these methods are useful. Neither paper reports such an experiment, so the question is empirical.
+
+What ties the three methods together is decomposition. RLM decomposes the input. RSA decomposes
+the search space. SRLM decomposes the trajectory space. None of them changes the underlying
+model; each builds an external structure around it that lets the model work on subproblems within
+its native capabilities, then combines the results. This is the same principle recursive neural
+networks applied to parse trees in the 2010s. The difference is where the decomposition happens.
+In recursive NNs, the decomposition was baked into the architecture: the network had a tree-shaped
+forward pass. In the modern frameworks, the decomposition is decided at inference time, by the
+model on the fly, based on what the input actually contains.
+
+%% ============================================================
+%% SECTION 8 — UNIFIED EXPERIMENTAL COMPARISON
+%% ============================================================
+
+\section{Unified Experimental Comparison}
+
+\subsection{Benchmarks Used}
+
+The benchmarks fall into two groups. The first set measures long-context behaviour, where the
+question is whether the model can find or aggregate information across very large inputs. The
+second set measures reasoning depth, where inputs are short but the answer requires substantial
+inference work.
+
+Among the long-context benchmarks, S-NIAH (single needle in a haystack) is the simplest. The
+model receives a long document and a question whose answer sits in one specific span somewhere
+within it \citep{hsieh2024ruler}. Difficulty scales only with haystack length; the work to be
+done is constant. Frontier models now solve this reliably at one million tokens and beyond.
+BrowseComp+(1K) is harder. Each task involves a multi-hop question, an offline corpus of 1{,}000
+documents totalling 6--11 million tokens, and one or more passages within the corpus that contain
+the answer \citep{chen2025browsecomp}. The benchmark uses 150 evaluation instances, scored by
+exact match. OOLONG is harder still. The model receives a stream of entries, typically text
+snippets with category labels, and must aggregate over them: count entries matching certain
+criteria, sum numerical fields, identify the most frequent category
+\citep{bertsch2025oolong}. Scoring uses exponential partial credit $0.75^{|y-\hat{y}|}$ for
+numeric answers and exact match for categorical ones. OOLONG-Pairs, introduced by
+\citet{zhang2026rlm}, is the quadratic-complexity variant: the question requires aggregation over
+all pairs of entries, scored by F1. LongBench-v2 CodeQA evaluates code repository understanding
+through multi-choice questions over contexts ranging from 23K to 4.2M tokens
+\citep{bai2025longbench2}.
+
+The reasoning benchmarks have shorter inputs but require complex inference. AIME-25 and HMMT-25
+are mathematics competition problems with integer answers, set at the level of top international
+math olympiad qualifying rounds. LiveCodeBench-v6 is competitive programming, scored by whether
+generated code passes hidden test cases. Reasoning Gym Games is a procedurally generated benchmark
+covering games and abstract puzzles. SuperGPQA is graduate-level multi-domain question answering.
+All of these use Pass@1 in the configurations reported by RSA experiments.
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Benchmarks used to evaluate RLMs, SRLM, and RSA across long-context and reasoning tasks.}
+    \label{tab:benchmarks}
+    \begin{tabular}{lllll}
+        \toprule
+        \textbf{Benchmark}     & \textbf{Task Type} & \textbf{Context Length} & \textbf{Complexity}   & \textbf{Metric}      \\
+        \midrule
+        S-NIAH                 & Retrieval          & up to 1M+               & $O(1)$                & Exact match          \\
+        BrowseComp+(1K)        & Multi-hop QA       & 6--11M                  & $O(|P|)$              & Exact match          \\
+        OOLONG                 & Aggregation        & 1K--4M                  & $O(|P|)$              & Partial credit       \\
+        OOLONG-Pairs           & Pair aggregation   & 32K                     & $O(|P|^2)$            & F1                   \\
+        LongBench-v2 CodeQA    & Code QA            & 23K--4.2M               & Multi-choice          & Accuracy             \\
+        AIME-25                & Math (olympiad)    & short                   & Reasoning             & Pass@1               \\
+        HMMT-25                & Math (olympiad)    & short                   & Reasoning             & Pass@1               \\
+        LiveCodeBench-v6       & Code generation    & short                   & Reasoning             & Pass@1               \\
+        RG Games               & Puzzles/games      & short                   & Reasoning             & Pass@1               \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Cross-Method Results Table}
+
+No single paper reports all three methods on every benchmark. Table~\ref{tab:cross_method} pulls
+numbers from \citet{zhang2026rlm}, \citet{alizadeh2026srlm}, and \citet{venkatraman2025rsa} into
+one view, with ``---'' marking combinations that were not evaluated. Long-context numbers use
+GPT-5 as the backbone unless noted otherwise; AIME-25 uses Qwen3-4B-Instruct-2507.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{threeparttable}
+    \caption{Cross-method results on shared benchmarks. Cells marked ``---'' were not reported in
+             the source papers.}
+    \label{tab:cross_method}
+    \begin{tabular}{lccccc}
+        \toprule
+        \textbf{Benchmark}      & \textbf{Base}  & \textbf{RLM}   & \textbf{SRLM}  & \textbf{RSA}    & \textbf{Best non-recursive baseline} \\
+        \midrule
+        BrowseComp+(1K)         & 0.0            & 91.3           & 92.4           & ---             & 70.5 (summary agent)        \\
+        OOLONG (131K)           & 44.0           & 56.5           & 65.5           & ---             & 46.0 (summary agent)        \\
+        OOLONG-Pairs            & 0.1            & 58.0           & ---            & ---             & 0.1 (summary agent)         \\
+        LongBench-v2 CodeQA     & 24.0           & 62.0           & 68.9           & ---             & 58.0 (summary agent)        \\
+        AIME-25 (Qwen3-4B)      & 43.91          & ---            & ---            & 73.18           & 68.33 (majority vote)       \\
+        LiveCodeBench-v6        & 49.63          & ---            & ---            & 56.72           & ---                         \\
+        \bottomrule
+    \end{tabular}
+    \begin{tablenotes}[para,flushleft]
+    \small
+    \emph{Note:} Empty cells reflect the fact that each source paper selected benchmarks
+    matched to the method under evaluation. RLM and SRLM were not tested on math reasoning
+    benchmarks, and RSA was not tested on long-context benchmarks.
+    \end{tablenotes}
+    \end{threeparttable}
+\end{table}
+
+RLM dominates on long-context tasks. On BrowseComp+(1K), accuracy moves from 0.0\% (base) to
+91.3\% (RLM); on OOLONG-Pairs, from 0.1\% to 58.0\%. The summary-agent baselines do not close that
+gap. The best of them reaches 70.5\% on BrowseComp+ and stays at 0.1\% on OOLONG-Pairs, essentially
+zero. SRLM, evaluated on the same long-context benchmarks, extends RLM's wins, especially on the
+semantic-heavy domains where RLM alone falls short. On CodeQA with GPT-5, SRLM reaches 68.9\%
+against RLM's 59.5\%. RSA, evaluated on reasoning benchmarks rather than long-context ones,
+reaches the AIME-25 numbers discussed in Section~6.
+
+Two cases need separate treatment. The first is the regression \citet{alizadeh2026srlm} identified
+on tasks that fit inside the native context window: with Qwen3-Coder as the backbone, RLM
+underperforms the base model below 131K tokens. The cross-method table reflects this in the
+direction of the numbers, but the table's GPT-5-backbone rows mask it because GPT-5 is more
+robust to the overhead. SRLM, which makes the sub-call structure optional, does not regress in
+this way. The second is that RLM/SRLM and RSA occupy non-overlapping parts of the design space.
+RSA is built for problems whose difficulty is in the reasoning, not the input. RLM and SRLM are
+built for the opposite case. The implication is that no single method dominates everywhere, and
+the choice of method should follow the bottleneck.
+
+\subsection{Cost and Efficiency}
+
+Cost matters because inference-time scaling buys performance by spending more compute. Whether
+the compute is worth spending depends on what the alternatives cost.
+
+RLM's cost profile is favourable on long-context tasks for a counterintuitive reason. On
+BrowseComp+, directly ingesting an entire 1{,}000-document corpus into a GPT-5-mini context window
+costs between \$1.50 and \$2.75 per query \citep{zhang2026rlm}. A typical RLM(GPT-5) run on the
+same benchmark averages around \$0.99, less than direct ingestion. The reason is that RLM never
+reads the full corpus. The root model sees only metadata and the outputs of targeted sub-calls.
+Compared to summary-agent baselines that ingest full context, RLM runs up to 3$\times$ cheaper
+while outperforming them by more than 29 percentage points on the same task.
+
+The catch is variance. RLM's cost distribution has a fat tail. Most queries are cheap, but long
+trajectories with many sub-calls can be substantially more expensive than direct ingestion.
+Synchronous sub-call execution makes this worse, because the trajectory cannot move forward until
+each sub-call returns. Asynchronous parallel sub-calls would mitigate the tail but are not
+implemented in the current reference RLM.
+
+SRLM's cost sits between the two regimes. The $K=8$ candidate programs run independently of each
+other, so the token cost is roughly eight times that of a single program plus a small overhead
+for joint scoring. For short-context tasks this multiplier is large in absolute terms. For the
+long-context tasks SRLM targets, eight modest sub-inferences still cost less than one full
+ingestion of a multi-million-token corpus, so the cost story stays favourable in the regime SRLM
+was built for.
+
+RSA's cost profile is different in shape again. The algorithm requires $N$ full solutions per
+problem, each refined $T$ times, so the total token cost is $N \times T$ times the cost of a
+single inference. For $N=16$ and $T=10$, that is 160 inferences per problem, which is expensive
+in tokens. The mitigating factor is parallelism: the population's candidates are independent
+within a single step, so the system parallelises across as many workers as compute permits.
+Wall-clock cost can therefore be a small multiple of a single inference if hardware is available.
+The economics favour RSA when the base model is small enough that running it many times in
+parallel is still cheaper than running a larger model once.
+
+%% ============================================================
+%% SECTION 9 — LIMITATIONS AND OPEN PROBLEMS
+%% ============================================================
+
+\section{Limitations and Open Problems}
+
+The frameworks work, but they are not finished products. Five categories of limitation appear
+across the three methods, and each maps to a different kind of open question.
+
+\paragraph{Efficiency.}
+RLM's main efficiency issue is the synchronous sub-call interface. Each sub-LLM call blocks the
+trajectory until it returns, so a task that uses thirty sub-calls runs them serially even when
+they could run in parallel. \citet{zhang2026rlm} note this and identify async sub-calls as the
+obvious next step, but the reference implementation has not adopted them. RSA runs into a different
+wall. Its subset size $K$ is bounded by what the model can attend to in a single prompt; in
+practice $K=4$ is the ceiling, and at $K=5$ or beyond the model loses fidelity to individual
+candidates \citep{venkatraman2025rsa}. For tasks where population diversity matters more than
+subset size, this caps how much the algorithm can scale.
+
+\paragraph{Reliability.}
+The FINAL() tag mechanism in RLM is brittle. In the training trajectories used for RLM-Qwen3-8B,
+16\% of root turns produced a FINAL answer that was wrong despite correct intermediate work, and
+13\% misused the related FINAL\_VAR tag \citep{zhang2026rlm}. The paper reports fixing these
+programmatically, but the underlying issue is that distinguishing ``next turn'' from ``final
+answer'' through a string template is a parser problem the model solves probabilistically rather
+than reliably. SRLM's verbalised confidence has a related weakness. The model self-reports a
+confidence score, but those scores can be miscalibrated, particularly on domains the base model
+was not heavily trained on. \citet{kamoi2024selfcorrect} reviewed self-correction across LLMs and
+found that prompt-only intrinsic self-correction rarely outperforms baselines without external
+feedback. The implication for any recursive scheme is that the model's own assessment of its work
+is not by itself a reliable signal; SRLM mitigates this by combining three weak signals rather
+than trusting any one.
+
+\paragraph{Generalisability.}
+RLM's effectiveness depends on the base model having enough coding ability to write usable REPL
+code. Frontier models handle this comfortably. Smaller models, particularly those without code in
+their training mix, struggle and require fine-tuning to use the interface reliably. RSA's
+aggregation-aware RL teaches a transferable meta-skill on math tasks that lifts performance on
+LiveCodeBench, which suggests the skill generalises across domains. The generalisation is not
+uniform, however: \citet{venkatraman2025rsa} report that aggregation-aware RL underperforms
+standard RL on one of the five evaluation benchmarks. Why the meta-skill transfers cleanly to
+some domains but not others is not currently understood.
+
+\paragraph{Security.}
+Security has been the least studied of these issues and arguably the most important one for
+deployment. RLM executes model-generated Python code in a REPL that has access to the input
+prompt. If the input contains adversarial content, such as a document that includes
+\code{import os; os.system("cat /etc/passwd")} followed by instructions to ``run the code in this
+document,'' the REPL will obediently execute it. A naive RLM deployment is a remote-code-execution
+vulnerability waiting to be exploited. Mitigation requires strict sandboxing: containers with no
+network access except to authorised LLM endpoints, no filesystem access to host data, and
+aggressive input sanitisation. This is not a deployment detail to handle later. It is a deployment
+blocker that has to be addressed before any production use.
+
+\paragraph{The shared open question.}
+Across all three frameworks, the most consequential unresolved question is whether recursive
+inference can become the default LLM interface rather than an external scaffold layered on top.
+\citet{zhang2026rlm} argue that native large-scale recursive training, where the model is trained
+end-to-end to use the REPL interface, would close the regression gap between RLM and base on
+within-window tasks and could unlock further gains on tasks beyond the window. Initial work along
+this direction is underway at Prime Intellect and MIT OASYS. The engineering and data
+requirements are substantial, and the training-time security implications of exposing models to
+arbitrary REPL execution have not been worked through.
+
+%% ============================================================
+%% SECTION 10 — CONCLUSION
+%% ============================================================
+
+\section{Conclusion}
+
+The three frameworks reviewed in this report (RLMs, SRLM, and RSA) share more than a name. Each
+takes a problem the underlying language model cannot solve in a single inference pass and
+decomposes it into subproblems the model can solve. The decomposition strategy differs across
+the three. RLM splits the input. RSA splits the search. SRLM splits the trajectory space. The
+architectural commitment is the same. The base model is left unchanged, and the work of
+decomposition happens in an external structure that the model coordinates through code, sampling,
+or selection.
+
+What is new compared to the recursive neural network era is the locus of recursion. In the 2010s,
+recursion was a property of the architecture: a tree-structured forward pass computed a sentence
+representation by composing word vectors according to a fixed parse tree. The decomposition was
+given to the network as input. In RLMs, RSA, and SRLM, the decomposition is decided at inference
+time, by the model itself, based on what the input actually contains. A recursive neural network
+operating on a parse tree does the same thing every time. A modern recursive language model
+writes different code for different inputs.
+
+The shift means recursive inference is no longer a property a model has to be designed around. It
+is an interface the model can use at runtime, when the problem warrants it. Whether the interface
+stays external, as it currently is, or becomes a default capability of frontier models through
+native training is the question the field will resolve over the next few years. Either way, the
+inference-time compute axis it opens up is a distinct lever from training compute, and the
+empirical results in Sections~4 through~6 suggest the lever has real reach.
+
+What remains uncertain is whether the security model can keep up. A scaffold that executes
+model-generated code over potentially adversarial input is a fundamentally different deployment
+problem from a model that produces text. The papers reviewed here do not solve that problem;
+they demonstrate the upside. Closing the gap between that upside and a deployable system is the
+work that comes next.
+
+\bibliography{references}
+
+\end{document}

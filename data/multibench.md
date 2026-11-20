@@ -209,6 +209,46 @@ incomplete retained usage, so resource figures describe recorded work rather
 than a complete billing audit. Latency includes pacing and quota waits. Read
 resource limitations alongside any accuracy-versus-cost comparison.
 
+## Detailed quality and resource graphs
+
+For one fresh evaluation, run `python -m experiments.run_multibench --split eval
+--run-id new_id` once. After completion, generate all figures with one offline
+command:
+
+```powershell
+python -m experiments.analyze_detailed --dataset results/metrics/multibench_eval/new_id/dataset.json --run-manifest results/metrics/multibench_eval/new_id/run_manifest.json --output-dir results/graphs/multibench_eval/new_id --input-usd-per-million 0.15 --output-usd-per-million 0.60 --pricing-source https://console.groq.com/docs/model/openai/gpt-oss-120b
+```
+
+The original eight quality figures are joined by twelve resource figures:
+
+9. Overall quality, wall time, estimated USD, LLM attempts and tokens.
+10. All principal metrics by benchmark family.
+11. Every item latency, empirical latency CDF, mean, median and p95.
+12. Input/output token and estimated cost composition.
+13. Direct calls, aggregation calls, retries and attempts per item.
+14. Accuracy versus time, cost, LLM attempts and tokens.
+15. Time, cost, calls and tokens per exact-match answer.
+16. Per-benchmark time/cost scatter with call counts and correctness.
+17. Quality and resources versus context length and assigned evidence depth.
+18. An annotated per-item resource audit across all methods.
+19. Cumulative time, estimated cost, calls and tokens in dataset order.
+20. Quality and resources by construction difficulty.
+
+`detailed_analysis.md` includes overall and benchmark-level numerical tables.
+`method_resources.csv`, `benchmark_resources.csv` and dimension-specific CSVs
+reconcile with the expanded `per_item.csv`. Rates must both be supplied explicitly.
+They apply uniformly without cache discounts or free-tier allowances; no account
+billing claim is made. The example uses Groq's published uncached input/output
+rates for `openai/gpt-oss-120b`, checked on 2026-11-17.
+
+Direct inference telemetry is retained on successful and failed new RLM items,
+including token usage returned for rejected/truncated responses. Proxy counters
+are cumulative and are differenced per question. Tokens reported by the proxy
+are counted once. API errors without token usage still prevent an invoice audit.
+Historical missing telemetry remains disclosed, and unknown values are blank or
+null rather than fabricated zeros. Latency includes unequal client pacing and
+provider waits; it is not a pure inference-speed measurement.
+
 ## Sources and attribution
 
 - [Needle in a Haystack](https://github.com/gkamradt/needle-in-a-haystack): inspiration for single-fact retrieval and depth variation.

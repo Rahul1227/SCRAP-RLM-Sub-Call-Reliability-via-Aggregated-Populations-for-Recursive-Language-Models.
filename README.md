@@ -23,6 +23,33 @@ official long-context benchmark scores. The earlier results below are preserved.
 The numbered sections retain the earlier compact-QA experiment and its supported
 configuration; use the linked guide for the five-family suite.
 
+For one fresh 30-question evaluation and detailed graphs covering quality, time,
+cost, tokens, LLM calls and retries across all five benchmark families:
+
+```powershell
+python -m experiments.run_multibench --split eval --run-id single_eval_2026-11-17
+python -m experiments.analyze_detailed --dataset results/metrics/multibench_eval/single_eval_2026-11-17/dataset.json --run-manifest results/metrics/multibench_eval/single_eval_2026-11-17/run_manifest.json --output-dir results/graphs/multibench_eval/single_eval_2026-11-17 --input-usd-per-million 0.15 --output-usd-per-million 0.60 --pricing-source https://console.groq.com/docs/model/openai/gpt-oss-120b
+```
+
+Use a new run ID for another evaluation. The second command is entirely offline
+and can regenerate the report without model requests. It exports 20 PNG figures,
+a gallery, detailed Markdown reports, and per-item, per-method, per-benchmark,
+length, depth and difficulty CSVs. Prices are explicit uniform uncached token-rate
+estimates; they do not represent an invoice or account charges. The example rates
+were checked against the linked Groq model page on 2026-11-17.
+
+New RLM runs retain direct logical calls, physical attempts and provider-reported
+tokens from unsuccessful attempts separately from successful RLM trajectories.
+Combined analysis adds upstream proxy work once, using differences between
+cumulative counters. Historical runs still disclose missing retry telemetry.
+
+The completed **2026-11-17 single evaluation** scored **29/30 RLM, 27/30 RSA,
+and 28/30 Combined**, with zero execution failures. The disclosed list-format
+diagnostic raises Combined to 29/30 without changing its primary score. Overall
+paired comparisons are not statistically significant. RLM used fewer recorded
+tokens and upstream attempts in this run. See the [20-figure gallery](results/graphs/multibench_eval/single_eval_2026-11-17/index.md)
+and [detailed quality/resource report](results/graphs/multibench_eval/single_eval_2026-11-17/detailed_analysis.md).
+
 ### Reliability and defense improvements
 
 The [defense protocol](docs/defense_protocol.md) separates the current evidence

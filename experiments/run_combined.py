@@ -12,6 +12,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from src import config
+from src import inference_accounting
 from src.scoring import score_answer
 
 ERROR_PLACEHOLDER = "[ERROR: no answer produced]"
@@ -54,6 +55,7 @@ def main() -> None:
             verbose=True,
         )
 
+        inference_accounting.reset()
         started = time.monotonic()
         try:
             result = rlm.completion(build_prompt(example), root_prompt=build_root_prompt(example))
@@ -86,6 +88,8 @@ def main() -> None:
                     **proxy_metrics(),
                 }
             )
+
+        extra_fields[-1]["direct_inference"] = inference_accounting.snapshot()
 
         # Save after every example, not just at the end -- RLM runs are the
         # most expensive per example, so a crash on example N shouldn't cost

@@ -10,6 +10,7 @@ from rlm.core.types import ModelUsageSummary, UsageSummary
 
 from src import config
 from src.nim_client import NIMClient
+from src import inference_accounting
 
 BACKEND_NAME = "thesis_fallback"
 
@@ -45,7 +46,10 @@ class FallbackRLMClient(BaseLM):
         else:
             raise ValueError(f"Invalid prompt type: {type(prompt)}")
 
-        answer = self.client.chat_completion(messages, self.sampling_args.get("temperature"))
+        try:
+            answer = self.client.chat_completion(messages, self.sampling_args.get("temperature"))
+        finally:
+            inference_accounting.record(self.client.last_completion_metadata)
         usage = self.client.last_completion_metadata
         used_model = usage["model_name"] + self.usage_namespace
         last = ModelUsageSummary(1, usage["prompt_tokens"], usage["completion_tokens"])
