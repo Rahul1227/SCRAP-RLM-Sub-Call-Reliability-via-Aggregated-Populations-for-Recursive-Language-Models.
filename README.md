@@ -1,5 +1,14 @@
 # SCRAP: Sub-Call Reliability via Aggregated Populations for Recursive Language Models
 
+The thesis figure package is now in [final graphs](<final graphs/index.html>).
+Start the next thesis-writing session with the
+[Phase I thesis handoff](<final graphs/THESIS_HANDOFF.md>): it records the agreed
+scope, dataset, measured results, figure plan, limitations and Phase II future
+work. Figures 1–11 describe the original compact QA evaluation; figure 13 shows
+the two recorded five-family benchmark runs. The
+[expanded resource report](<final graphs/report.md>) and CSV/JSON exports retain
+the measured evidence and explicit historical token-cost assumptions.
+
 This thesis prototype asks a practical question: **does an RLM give more reliable
 answers when its verification call uses several candidate answers and a synthesis
 step instead of one model response?**
@@ -22,6 +31,36 @@ figures with paired statistics. These are compact task adaptations, rather than
 official long-context benchmark scores. The earlier results below are preserved.
 The numbered sections retain the earlier compact-QA experiment and its supported
 configuration; use the linked guide for the five-family suite.
+
+The [existing multi-evidence challenge](data/challenge_qa.md) contains ten
+development and thirty evaluation questions covering temporal updates, multi-hop
+joins, conditional aggregation, source precedence and ordered constraints.
+The [21 November continuation protocol](results/CombinedImprovementProtocol-2026-11-21.md)
+tests aggregation `evidence-consensus-v3` with Combined first. Candidate checks
+now cover relationships and disqualifying records; consensus preserves exact
+identifier distinctions and requested list order. Both RSA and Combined use the
+same improved aggregator, still with three candidates and one synthesis.
+Historical scores and frozen task files are preserved. The new source-only
+dataset audit validates references against visible context and question without
+rewriting any files:
+
+```powershell
+python -m src.challenge_benchmark --audit-only
+```
+
+New matched runs check source fingerprints before and after each method. The
+typed challenge analyzer enforces the declared RLM limits, aggregation version
+agreement, complete coverage and valid resource accounting. See the
+[continuation audit](results/ContinuationAudit-2026-11-21.md) for the incomplete
+prior smoke attempt and reproduction commands. New experiment outcomes are
+reported separately from the earlier compact and multibench evidence.
+
+The completed [21 November development comparison](results/graphs/challenge_dev/challenge_improved_2026-11-21_dev_network/analysis.md)
+scored **10/10 for all three methods**, with zero execution failures. Recorded
+tokens were 18,348 RLM, 51,202 RSA and 58,169 Combined. This validates execution
+and exposes a development ceiling; it does not establish a Combined accuracy
+gain. The initial sandbox connection-failure attempt remains preserved under
+its separate run ID.
 
 For one fresh 30-question evaluation and detailed graphs covering quality, time,
 cost, tokens, LLM calls and retries across all five benchmark families:

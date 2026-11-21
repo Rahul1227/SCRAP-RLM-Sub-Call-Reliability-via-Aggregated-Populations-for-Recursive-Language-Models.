@@ -1,0 +1,72 @@
+Proxy request chatcmpl-7411753707054851b9266bd26bec5f3d failed.
+Traceback (most recent call last):
+  File "C:\Users\KIIT01\Desktop\Thesis\src\proxy_server.py", line 169, in chat_completions
+    answer, trace = aggregator.aggregate_with_trace(request.messages)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIIT01\Desktop\Thesis\tests\test_proxy_accounting.py", line 42, in fail
+    raise exc
+RuntimeError: upstream unavailable
+----------------------------------------------------------------------
+Ran 54 tests in 7.249s
+
+OK
+{
+  "run_id": "challenge_fixture",
+  "methods": {
+    "baseline_rlm": {
+      "num_examples": 5,
+      "correct": 5,
+      "task_success_rate": 1.0,
+      "descriptive_wilson_95_low": 0.5655175352168251,
+      "descriptive_wilson_95_high": 1.0,
+      "execution_failures": 0,
+      "total_seconds": 10.0,
+      "mean_seconds": 2.0,
+      "prompt_tokens": 550,
+      "completion_tokens": 100,
+      "total_tokens": 650,
+      "direct_logical_calls": 5,
+      "aggregation_logical_calls": 0,
+      "logical_upstream_calls": 5,
+      "upstream_attempts": 10,
+      "retry_attempts": 5
+    },
+    "baseline_rsa_long_context": {
+      "num_examples": 5,
+      "correct": 5,
+      "task_success_rate": 1.0,
+      "descriptive_wilson_95_low": 0.5655175352168251,
+      "descriptive_wilson_95_high": 1.0,
+      "execution_failures": 0,
+      "total_seconds": 10.0,
+      "mean_seconds": 2.0,
+      "prompt_tokens": 550.0,
+      "completion_tokens": 100.0,
+      "total_tokens": 650.0,
+      "direct_logical_calls": 0,
+      "aggregation_logical_calls": 10,
+      "logical_upstream_calls": 10,
+      "upstream_attempts": 15,
+      "retry_attempts": 5
+    },
+    "combined": {
+      "num_examples": 5,
+      "correct": 5,
+      "task_success_rate": 1.0,
+      "descriptive_wilson_95_low": 0.5655175352168251,
+      "descriptive_wilson_95_high": 1.0,
+      "execution_failures": 0,
+      "total_seconds": 10.0,
+      "mean_seconds": 2.0,
+      "prompt_tokens": 1550.0,
+      "completion_tokens": 200.0,
+      "total_tokens": 1750.0,
+      "direct_logical_calls": 5,
+      "aggregation_logical_calls": 10.0,
+      "logical_upstream_calls": 15.0,
+      "upstream_attempts": 25.0,
+      "retry_attempts": 10.0
+    }
+  },
+  "analysis": "C:\\Users\\KIIT01\\AppData\\Local\\Temp\\tmp9hddg0nn\\analysis\\analysis.md"
+}

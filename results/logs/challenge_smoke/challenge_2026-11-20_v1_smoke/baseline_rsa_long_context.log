@@ -1,0 +1,5 @@
+[baseline_rsa_long_context] Running the aggregator over 5 example(s) at N=3, T=1: exactly 20 groq calls.
+
+Example 1/5: temporal_updates_dev_00
+  1/4 calls done (1.7s)  2/4 calls done (12.1s)  3/4 calls done (16.9s)RateLimitError; retrying in 3.50 seconds after attempt 1 on backend 'active'.
+  4/4 calls done (32.9s)

@@ -1,0 +1,28 @@
+% Original project diagram. Uses only core TikZ features.
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+    \tikzset{routebox/.style={draw,rounded corners=2pt,align=center,minimum height=1.0cm,text width=2.65cm,inner sep=4pt}}
+    \node[anchor=west,font=\small\bfseries] at (-0.6,0.95) {RLM: one direct verifier};
+    \node[routebox] (a1) at (0.9,0) {Context and\\question};
+    \node[routebox] (a2) at (4.3,0) {Root controller\\and REPL};
+    \node[routebox] (a3) at (7.7,0) {One direct\\verifier call};
+    \node[routebox] (a4) at (11.1,0) {Verifier\\answer};
+    \draw[->,thick] (a1) -- (a2);
+    \draw[->,thick] (a2) -- (a3);
+    \draw[->,thick] (a3) -- (a4);
+    \node[anchor=west,font=\small\bfseries] at (-0.6,-1.25) {RSA: no controller};
+    \node[routebox] (b1) at (0.9,-2.2) {Context and\\question};
+    \node[routebox] (b2) at (4.3,-2.2) {Three candidate\\calls};
+    \node[routebox] (b3) at (7.7,-2.2) {One synthesis\\and guard};
+    \node[routebox] (b4) at (11.1,-2.2) {Selected\\answer};
+    \draw[->,thick] (b1) -- (b2);
+    \draw[->,thick] (b2) -- (b3);
+    \draw[->,thick] (b3) -- (b4);
+    \node[anchor=west,font=\small\bfseries] at (-0.6,-3.45) {Combined: RLM verification through RSA};
+    \node[routebox] (c1) at (0.9,-4.4) {Context and\\question};
+    \node[routebox] (c2) at (4.3,-4.4) {Root controller\\and REPL};
+    \node[routebox] (c3) at (7.7,-4.4) {Proxy to RSA\\(four calls)};
+    \node[routebox] (c4) at (11.1,-4.4) {Verifier\\answer};
+    \draw[->,thick] (c1) -- (c2);
+    \draw[->,thick] (c2) -- (c3);
+    \draw[->,thick] (c3) -- (c4);
+\end{tikzpicture}

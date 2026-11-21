@@ -1,0 +1,134 @@
+{
+  "condition": "combined",
+  "created_at": "2026-11-21T10:35:50.375023",
+  "run_config": {
+    "benchmark_path": "C:\\Users\\KIIT01\\Desktop\\Thesis\\results\\metrics\\challenge_dev\\challenge_improved_2026-11-21_dev\\dataset.json",
+    "benchmark_sha256": "6f86f497948677ea04deeadfd48541606c62b0aea20ce2016e88a48ef3322124",
+    "scoring_version": "qa-alias-exact-f1-v1",
+    "max_input_characters": 16000,
+    "max_request_token_bound": 7600,
+    "allow_cross_provider_fallback": false,
+    "aggregation_method_version": "evidence-consensus-v3",
+    "method_version": "evidence-verified-rlm-v2",
+    "verification_protocol": "evidence-verified-rlm-v2",
+    "evidence_max_characters": 8000,
+    "verification_fallback": "budget_checked_full_context",
+    "evidence_policy": "full_context_when_budget_fits",
+    "root_temperature": 0.0,
+    "compact_root_action": "verify_context_without_initial_exploration",
+    "root_backend": "thesis_fallback",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "max_completion_tokens": 1000,
+    "fallback_backends": [
+      {
+        "label": "active",
+        "model": "openai/gpt-oss-120b"
+      },
+      {
+        "label": "groq-2",
+        "model": "openai/gpt-oss-120b"
+      },
+      {
+        "label": "groq-3",
+        "model": "openai/gpt-oss-120b"
+      }
+    ],
+    "reasoning_effort": "low",
+    "rlm_max_iterations": 6,
+    "rlm_max_depth": 2,
+    "rlm_max_concurrent_subcalls": 1,
+    "population_size": 3,
+    "aggregation_k": 2,
+    "num_rounds": 1,
+    "aggregation_outputs_per_round": 1,
+    "aggregation_temperature": 0.7,
+    "aggregation_seed": 7,
+    "consensus_guard_min_votes": 2
+  },
+  "summary": {
+    "num_examples": 1,
+    "accuracy": 0.0,
+    "failure_rate": 1.0,
+    "tokens": {
+      "model_usage_summaries": {}
+    },
+    "proxy": {
+      "requests": 0,
+      "upstream_calls": 0,
+      "failures": 0,
+      "elapsed_seconds": 0.0,
+      "physical_attempts": 0,
+      "logical_calls_including_failed": 0,
+      "reported_prompt_tokens": 0,
+      "reported_completion_tokens": 0,
+      "backend_calls": {}
+    }
+  },
+  "examples": [
+    {
+      "id": "temporal_updates_dev_00",
+      "question": "At the close of 2026-06-18, which permit applies to D-TU00-StationA? Return only the permit identifier, with its original case and punctuation.",
+      "answer": "D-TU00-Permit-BFNF3L6T",
+      "prediction": "[ERROR: no answer produced]",
+      "extracted_answer": "[ERROR: no answer produced]",
+      "correct": false,
+      "extraction_failed": false,
+      "match_type": "none",
+      "execution_failed": true,
+      "usage": {
+        "model_usage_summaries": {}
+      },
+      "context_words": 494,
+      "context_utf8_bytes": 3542,
+      "dataset_family": "temporal_updates",
+      "depth_fraction": null,
+      "actual_depth_fraction": 0.05263157894736842,
+      "difficulty": "explicit multi-evidence rules",
+      "source": "Locally generated synthetic records; no human or model-generated answers.",
+      "task_type": "long_context",
+      "answer_aliases": [
+        "D-TU00-Permit-BFNF3L6T"
+      ],
+      "answer_type": "identifier",
+      "split": "dev",
+      "benchmark_version": "targeted-multievidence-v1",
+      "context_sha256": "c9489734ac4ec79c305882d5289c78748de05ae1c1cb9ea803254a63c6a527db",
+      "strict_correct": false,
+      "token_f1": 0.0,
+      "strict_extracted_answer": "",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 88.6880000000001,
+      "error_type": "APIConnectionError",
+      "error_message": "Connection error.",
+      "verification_protocol": "evidence-verified-rlm-v2",
+      "verification_attempts": 0,
+      "rlm_subcalls": 0,
+      "root_verification_used": false,
+      "full_context_fallback": false,
+      "selected_full_context": false,
+      "evidence_selection_source": "rlm_selected_passage",
+      "evidence_characters": 0,
+      "selected_passages": [],
+      "verification_error": null,
+      "proxy_requests": 0,
+      "proxy_upstream_calls": 0,
+      "proxy_failures": 0,
+      "proxy_elapsed_seconds": 0.0,
+      "proxy_physical_attempts": 0,
+      "proxy_logical_calls_including_failed": 0,
+      "proxy_reported_prompt_tokens": 0,
+      "proxy_reported_completion_tokens": 0,
+      "proxy_backend_calls": {},
+      "direct_inference": {
+        "schema_version": "direct-inference-v1",
+        "logical_calls": 1,
+        "physical_attempts": 12,
+        "successful_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "responses_with_usage": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+\chapter{Introduction}
+\label{ch:introduction}
+
+\section{Background}
+
+A language model can give a wrong answer even when the answer is in its input. It may miss a useful sentence. It may confuse two similar names. It may also return a long explanation when the task asks for one short value. These failures matter when a larger system uses that answer in its next step. A small error in an intermediate answer can then affect the final result.
+
+In this report, \emph{context} means the source text given with a question. \emph{Evidence} means the part of that text used to support an answer. A context window is the input capacity of a model. This capacity does not by itself tell whether the model will use every relevant detail well. \citet{liu2024lostmiddle} showed that the position of information can affect question answering and retrieval. Their findings concern the models and tasks they tested. They do not imply that every model fails in the same way.
+
+Recursive Language Models (RLM) place source text in an external programming environment. A controller can inspect the text and send smaller requests to a model \citep{zhang2026rlm}. I call such a request a \emph{sub-call}. Recursive Self-Aggregation (RSA) takes another approach. It generates several candidate solutions and uses a model to combine them \citep{venkatraman2026rsa}. These ideas led to the question studied in this thesis: can population aggregation improve an RLM verification sub-call?
+
+\section{Objective}
+
+My main objective was to build and test this combination. I named the prototype SCRAP: Sub-Call Reliability via Aggregated Populations for Recursive Language Models. I used the word reliability to describe the problem I wanted to study. It is not a claim that the prototype guarantees a correct answer.
+
+I compared three execution routes. The first used an RLM controller with one direct verifier. The second used RSA on the question and context without an RLM controller. The third used the RLM controller with an aggregated verifier. I refer to these routes as RLM, RSA, and Combined throughout this report.
+
+I also measured the resources used by each route. A method can answer more questions correctly while making many more requests. It can also use more tokens without improving its score. I therefore recorded answer quality, execution failures, item wall time, model calls, retries, and available token usage. These measurements help explain the practical cost of adding aggregation.
+
+\section{Motivation}
+
+In my seminar, I reviewed RLM, RSA, and Self-Reflective Program Search for Long Context (SRLM). The seminar was a literature survey. It described other authors' methods and results. In its comparison section, I considered placing population aggregation inside an RLM sub-call. The seminar did not test that combination.
+
+This thesis follows that idea with an implementation and a local evaluation. I focused on the verifier answer. The verifier receives the question and evidence selected from the source text. If it returns an imprecise answer, the controller may use that answer without correcting it. Generating several answers could expose a disagreement. A synthesis step could then choose or produce a better answer. This is the intended mechanism, but it needs measurement.
+
+Agreement also has limits. Several answers from the same model can repeat the same error. A synthesis response can change a correct candidate into an incorrect one. More computation therefore does not guarantee an improvement. I treated a gain as a research question rather than a property of the design.
+
+\section{Problem Statement}
+
+Given a question and a source context, I wanted to compare the final answers from the three routes. Each route used the same hosted base model and the same evaluation items. The two RLM routes shared the same evidence-verification interface. Their main difference was whether verification used one model response or a population of responses.
+
+The default aggregation setting used three initial candidates and one synthesis response. It did not train or fine-tune a model. The implementation used hosted model requests through an application programming interface (API). I reused the upstream RLM library and wrote the project adapters, proxy, aggregation loop, and evaluation support. The original RLM and RSA methods remain the work of their authors.
+
+I measured correctness using a fixed answer-scoring procedure. The primary metric was strict exact match after the recorded answer extraction and normalisation rules. Token F1 gave partial credit for overlapping answer words. A failed execution remained in the evaluation and counted as incorrect. This definition makes the comparison repeatable, but it does not capture every form of answer quality.
+
+\section{Research Questions and Scope}
+
+I used four questions to guide the study:
+
+\begin{enumerate}[label=\textbf{RQ\arabic*:},leftmargin=*]
+  \item How do RLM, RSA, and Combined compare on answer correctness?
+  \item How much time, token usage, and model work does each route require?
+  \item Which answer errors and scoring choices affect the result?
+  \item What does the current experiment leave untested about the proposed combination?
+\end{enumerate}
+
+The main saved evaluation contained 30 items from five task families. These covered single-fact retrieval, multiple-fact retrieval, variable tracking, filtered aggregation, and real-text question answering. Each family contained six evaluation items. A separate development split contained 15 items. These were local compact adaptations and selected SQuAD questions, rather than an official full benchmark run.
+
+The compact scope is important. All evaluation contexts fit into the verification allowance. In the latest run, both RLM routes selected the full context on every item. The experiment therefore tested the verification routes on compact inputs. It did not show that SCRAP can decompose long documents or extend a model's effective context window.
+
+The routes also used different amounts of computation. A typical successful item required two logical model calls for RLM, four for RSA, and five for Combined. Retries could add physical attempts. These differences prevent a clean claim that aggregation alone caused a score change at an equal resource budget. I discuss that limit with the results.
+
+\section{Contributions and Report Organisation}
+
+My contribution was a working integration and an auditable comparison. I built a local proxy that lets an RLM verifier use the population aggregation loop. I added evidence checks so that selected passages must come from the supplied context. I also kept prediction records, run settings, dataset snapshots, and resource measurements for later analysis.
+
+The latest saved run was completed on 17 November 2026. RLM answered 29 of 30 items correctly under the primary metric. RSA answered 27, and Combined answered 28. A separately reported list-format diagnostic raised Combined to 29. I retained the primary scores and reported the diagnostic separately. These findings show why output format and resource use must be examined with accuracy. They do not establish a consistent advantage for Combined.
+
+Chapter~\ref{ch:literature} reviews the methods and evaluation ideas used in this thesis. Chapter~\ref{ch:methodology} explains my implementation, dataset, and experimental setup. Chapter~\ref{ch:results} presents the results, error cases, resource measurements, and limitations. Chapter~\ref{ch:conclusion} states the conclusions and describes the work still needed.

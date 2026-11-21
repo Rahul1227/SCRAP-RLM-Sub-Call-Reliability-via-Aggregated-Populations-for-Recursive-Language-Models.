@@ -1,0 +1,37 @@
+[combined] Running RLM over 10 example(s). At least ~50 groq calls expected under the required verification protocol (1 root + 4 verification calls per example); extra RLM iterations may add more.
+
+Example 1/10: temporal_updates_dev_00
+
+┌─ ◆ RLM ━ Recursive Language Model ──────────────────────────────────────────┐
+│                                                                             │
+│    Backend             thesis_fall…    Environment         evidence_loc…    │
+│    Model               openai/gpt-…    Max Iterations      6                │
+│    Sub-models          openai          Max Depth           2                │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+APIConnectionError; retrying in 2.00 seconds after attempt 1 on backend 'active'.
+APIConnectionError; retrying in 4.00 seconds after attempt 2 on backend 'active'.
+APIConnectionError; retrying in 8.00 seconds after attempt 3 on backend 'active'.
+Backend 'active' exhausted after 4 attempts (APIConnectionError); switching to backend 'groq-2'.
+APIConnectionError; retrying in 2.00 seconds after attempt 1 on backend 'groq-2'.
+APIConnectionError; retrying in 4.00 seconds after attempt 2 on backend 'groq-2'.
+APIConnectionError; retrying in 8.00 seconds after attempt 3 on backend 'groq-2'.
+Backend 'groq-2' exhausted after 4 attempts (APIConnectionError); switching to backend 'groq-3'.
+APIConnectionError; retrying in 2.00 seconds after attempt 1 on backend 'groq-3'.
+APIConnectionError; retrying in 4.00 seconds after attempt 2 on backend 'groq-3'.
+APIConnectionError; retrying in 8.00 seconds after attempt 3 on backend 'groq-3'.
+  FAILED: APIConnectionError: Connection error.
+
+Example 2/10: temporal_updates_dev_01
+
+┌─ ◆ RLM ━ Recursive Language Model ──────────────────────────────────────────┐
+│                                                                             │
+│    Backend             thesis_fall…    Environment         evidence_loc…    │
+│    Model               openai/gpt-…    Max Iterations      6                │
+│    Sub-models          openai          Max Depth           2                │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+APIConnectionError; retrying in 2.00 seconds after attempt 1 on backend 'active'.
+APIConnectionError; retrying in 4.00 seconds after attempt 2 on backend 'active'.

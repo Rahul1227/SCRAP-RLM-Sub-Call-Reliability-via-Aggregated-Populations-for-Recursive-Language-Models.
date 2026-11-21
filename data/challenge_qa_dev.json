@@ -1,0 +1,1266 @@
+[
+  {
+    "id": "temporal_updates_dev_00",
+    "task_type": "long_context",
+    "dataset_family": "temporal_updates",
+    "split": "dev",
+    "context": "Office note D-TU00-N09. The building caretaker checked the lamps in the east corridor during the morning round. Replacement bulbs are stored in a separate maintenance cupboard.\n\nUpdate D-TU00-U1: station D-TU00-StationA; effective 2026-06-26; permit D-TU00-Permit-94LSCS83. The dated assignment remains subject to the cancellation register.\n\nUpdate D-TU00-U4: station D-TU00-StationB; effective 2026-06-16; permit D-TU00-Permit-H6VDQPS3. The dated assignment remains subject to the cancellation register.\n\nOffice note D-TU00-N08. The office keeps the weekly room booking sheet beside the reception desk. This sheet records meetings and does not change operational registers.\n\nUpdate D-TU00-U2: station D-TU00-StationA; effective 2026-06-08; permit D-TU00-Permit-BFNF3L6T. The dated assignment remains subject to the cancellation register.\n\nOffice note D-TU00-N11. The monthly stationery order lists paper, folders, envelopes and pens for the office. This order is handled separately from shipment and equipment records.\n\nOffice note D-TU00-N02. Staff enter visitor appointments in the front desk calendar before the end of each working day. Calendar entries do not grant access permissions.\n\nPermit rule. At an as-of date, use the station update with the latest effective date on or before that date. Ignore the order in which records appear. A cancellation removes the named update only when its filing date is on or before the as-of date. A later cancellation has no effect on an earlier lookup. Different stations have separate permits.\n\nOffice note D-TU00-N03. The monthly stationery order lists paper, folders, envelopes and pens for the office. This order is handled separately from shipment and equipment records.\n\nCancellation filed 2026-06-27: update D-TU00-U2 is cancelled. The filing date determines when this cancellation may be applied.\n\nOffice note D-TU00-N07. The finance clerk files utility receipts in month order after checking the invoice number. Utility receipts are separate from the records used for these questions.\n\nOffice note D-TU00-N10. Staff enter visitor appointments in the front desk calendar before the end of each working day. Calendar entries do not grant access permissions.\n\nUpdate D-TU00-U3: station D-TU00-StationA; effective 2026-06-12; permit D-TU00-Permit-XRPEG83Z. The dated assignment remains subject to the cancellation register.\n\nOffice note D-TU00-N00. The office keeps the weekly room booking sheet beside the reception desk. This sheet records meetings and does not change operational registers.\n\nOffice note D-TU00-N01. The building caretaker checked the lamps in the east corridor during the morning round. Replacement bulbs are stored in a separate maintenance cupboard.\n\nCancellation filed 2026-06-14: update D-TU00-U3 is cancelled. The filing date determines when this cancellation may be applied.\n\nOffice note D-TU00-N04. A delivery driver left empty storage crates beside the loading door after lunch. The facilities team will collect these crates during the evening round.\n\nOffice note D-TU00-N05. The training room notice lists the next fire drill and the assembly point. Attendance at the drill does not change any item in a register.\n\nUpdate D-TU00-U0: station D-TU00-StationA; effective 2026-06-03; permit D-TU00-Permit-S8XTDDG5. The dated assignment remains subject to the cancellation register.\n\nOffice note D-TU00-N06. The cleaning team signed the daily room checklist after checking windows, tables and floor space. This checklist contains no changes to operational assignments.",
+    "question": "At the close of 2026-06-18, which permit applies to D-TU00-StationA? Return only the permit identifier, with its original case and punctuation.",
+    "answer_type": "identifier",
+    "benchmark_version": "targeted-multievidence-v1",
+    "generation_seed": 20262129,
+    "master_seed": 20261120,
+    "context_words": 494,
+    "context_utf8_bytes": 3542,
+    "context_sha256": "c9489734ac4ec79c305882d5289c78748de05ae1c1cb9ea803254a63c6a527db",
+    "depth_fraction": null,
+    "actual_depth_fraction": 0.05263157894736842,
+    "support_depth_fractions": [
+      0.05263157894736842,
+      0.1720647773279352,
+      0.3117408906882591,
+      0.48582995951417,
+      0.6295546558704453,
+      0.7672064777327935,
+      0.9129554655870445
+    ],
+    "support_record_indices": [
+      1,
+      4,
+      7,
+      9,
+      12,
+      15,
+      18
+    ],
+    "support_statements": [
+      "Update D-TU00-U1: station D-TU00-StationA; effective 2026-06-26; permit D-TU00-Permit-94LSCS83. The dated assignment remains subject to the cancellation register.",
+      "Update D-TU00-U2: station D-TU00-StationA; effective 2026-06-08; permit D-TU00-Permit-BFNF3L6T. The dated assignment remains subject to the cancellation register.",
+      "Permit rule. At an as-of date, use the station update with the latest effective date on or before that date. Ignore the order in which records appear. A cancellation removes the named update only when its filing date is on or before the as-of date. A later cancellation has no effect on an earlier lookup. Different stations have separate permits.",
+      "Cancellation filed 2026-06-27: update D-TU00-U2 is cancelled. The filing date determines when this cancellation may be applied.",
+      "Update D-TU00-U3: station D-TU00-StationA; effective 2026-06-12; permit D-TU00-Permit-XRPEG83Z. The dated assignment remains subject to the cancellation register.",
+      "Cancellation filed 2026-06-14: update D-TU00-U3 is cancelled. The filing date determines when this cancellation may be applied.",
+      "Update D-TU00-U0: station D-TU00-StationA; effective 2026-06-03; permit D-TU00-Permit-S8XTDDG5. The dated assignment remains subject to the cancellation register."
+    ],
+    "depth_definition": "Measured word starts of required rule/record blocks; no nominal depth manipulation or causal depth comparison.",
+    "difficulty": "explicit multi-evidence rules",
+    "oracle": {
+      "station": "D-TU00-StationA",
+      "cutoff": "2026-06-18",
+      "updates": [
+        {
+          "record": "D-TU00-U0",
+          "station": "D-TU00-StationA",
+          "effective": "2026-06-03",
+          "permit": "D-TU00-Permit-S8XTDDG5"
+        },
+        {
+          "record": "D-TU00-U1",
+          "station": "D-TU00-StationA",
+          "effective": "2026-06-26",
+          "permit": "D-TU00-Permit-94LSCS83"
+        },
+        {
+          "record": "D-TU00-U2",
+          "station": "D-TU00-StationA",
+          "effective": "2026-06-08",
+          "permit": "D-TU00-Permit-BFNF3L6T"
+        },
+        {
+          "record": "D-TU00-U3",
+          "station": "D-TU00-StationA",
+          "effective": "2026-06-12",
+          "permit": "D-TU00-Permit-XRPEG83Z"
+        },
+        {
+          "record": "D-TU00-U4",
+          "station": "D-TU00-StationB",
+          "effective": "2026-06-16",
+          "permit": "D-TU00-Permit-H6VDQPS3"
+        }
+      ],
+      "revocations": [
+        {
+          "record": "D-TU00-U3",
+          "filed": "2026-06-14"
+        },
+        {
+          "record": "D-TU00-U2",
+          "filed": "2026-06-27"
+        }
+      ]
+    },
+    "source": "Locally generated synthetic records; no human or model-generated answers.",
+    "answer": "D-TU00-Permit-BFNF3L6T",
+    "answer_aliases": [
+      "D-TU00-Permit-BFNF3L6T"
+    ]
+  },
+  {
+    "id": "temporal_updates_dev_01",
+    "task_type": "long_context",
+    "dataset_family": "temporal_updates",
+    "split": "dev",
+    "context": "Office note D-TU01-N00. The office keeps the weekly room booking sheet beside the reception desk. This sheet records meetings and does not change operational registers.\n\nCancellation filed 2026-06-14: update D-TU01-U2 is cancelled. The filing date determines when this cancellation may be applied.\n\nOffice note D-TU01-N05. The training room notice lists the next fire drill and the assembly point. Attendance at the drill does not change any item in a register.\n\nOffice note D-TU01-N06. The cleaning team signed the daily room checklist after checking windows, tables and floor space. This checklist contains no changes to operational assignments.\n\nUpdate D-TU01-U1: station D-TU01-StationA; effective 2026-06-26; permit D-TU01-Permit-CUS7CYMS. The dated assignment remains subject to the cancellation register.\n\nOffice note D-TU01-N07. The finance clerk files utility receipts in month order after checking the invoice number. Utility receipts are separate from the records used for these questions.\n\nOffice note D-TU01-N02. Staff enter visitor appointments in the front desk calendar before the end of each working day. Calendar entries do not grant access permissions.\n\nUpdate D-TU01-U2: station D-TU01-StationA; effective 2026-06-12; permit D-TU01-Permit-D6WSZJLR. The dated assignment remains subject to the cancellation register.\n\nOffice note D-TU01-N01. The building caretaker checked the lamps in the east corridor during the morning round. Replacement bulbs are stored in a separate maintenance cupboard.\n\nUpdate D-TU01-U0: station D-TU01-StationA; effective 2026-06-03; permit D-TU01-Permit-UXA3JZGP. The dated assignment remains subject to the cancellation register.\n\nOffice note D-TU01-N11. The monthly stationery order lists paper, folders, envelopes and pens for the office. This order is handled separately from shipment and equipment records.\n\nOffice note D-TU01-N03. The monthly stationery order lists paper, folders, envelopes and pens for the office. This order is handled separately from shipment and equipment records.\n\nUpdate D-TU01-U3: station D-TU01-StationA; effective 2026-06-08; permit D-TU01-Permit-WD2GMYAV. The dated assignment remains subject to the cancellation register.\n\nOffice note D-TU01-N10. Staff enter visitor appointments in the front desk calendar before the end of each working day. Calendar entries do not grant access permissions.\n\nOffice note D-TU01-N08. The office keeps the weekly room booking sheet beside the reception desk. This sheet records meetings and does not change operational registers.\n\nCancellation filed 2026-06-27: update D-TU01-U3 is cancelled. The filing date determines when this cancellation may be applied.\n\nOffice note D-TU01-N09. The building caretaker checked the lamps in the east corridor during the morning round. Replacement bulbs are stored in a separate maintenance cupboard.\n\nOffice note D-TU01-N04. A delivery driver left empty storage crates beside the loading door after lunch. The facilities team will collect these crates during the evening round.\n\nPermit rule. At an as-of date, use the station update with the latest effective date on or before that date. Ignore the order in which records appear. A cancellation removes the named update only when its filing date is on or before the as-of date. A later cancellation has no effect on an earlier lookup. Different stations have separate permits.\n\nUpdate D-TU01-U4: station D-TU01-StationB; effective 2026-06-16; permit D-TU01-Permit-F32X9H4T. The dated assignment remains subject to the cancellation register.",
+    "question": "At the close of 2026-06-19, which permit applies to D-TU01-StationA? Return only the permit identifier, with its original case and punctuation.",
+    "answer_type": "identifier",
+    "benchmark_version": "targeted-multievidence-v1",
+    "generation_seed": 20262129,
+    "master_seed": 20261120,
+    "context_words": 494,
+    "context_utf8_bytes": 3542,
+    "context_sha256": "21e4508bbedd54ee9c3f1c8889ce801fe1cf2eee66cc35dd6978d8134d540644",
+    "depth_fraction": null,
+    "actual_depth_fraction": 0.05060728744939271,
+    "support_depth_fractions": [
+      0.05060728744939271,
+      0.19433198380566802,
+      0.33805668016194335,
+      0.4251012145748988,
+      0.5647773279352226,
+      0.7024291497975709,
+      0.8441295546558705
+    ],
+    "support_record_indices": [
+      1,
+      4,
+      7,
+      9,
+      12,
+      15,
+      18
+    ],
+    "support_statements": [
+      "Cancellation filed 2026-06-14: update D-TU01-U2 is cancelled. The filing date determines when this cancellation may be applied.",
+      "Update D-TU01-U1: station D-TU01-StationA; effective 2026-06-26; permit D-TU01-Permit-CUS7CYMS. The dated assignment remains subject to the cancellation register.",
+      "Update D-TU01-U2: station D-TU01-StationA; effective 2026-06-12; permit D-TU01-Permit-D6WSZJLR. The dated assignment remains subject to the cancellation register.",
+      "Update D-TU01-U0: station D-TU01-StationA; effective 2026-06-03; permit D-TU01-Permit-UXA3JZGP. The dated assignment remains subject to the cancellation register.",
+      "Update D-TU01-U3: station D-TU01-StationA; effective 2026-06-08; permit D-TU01-Permit-WD2GMYAV. The dated assignment remains subject to the cancellation register.",
+      "Cancellation filed 2026-06-27: update D-TU01-U3 is cancelled. The filing date determines when this cancellation may be applied.",
+      "Permit rule. At an as-of date, use the station update with the latest effective date on or before that date. Ignore the order in which records appear. A cancellation removes the named update only when its filing date is on or before the as-of date. A later cancellation has no effect on an earlier lookup. Different stations have separate permits."
+    ],
+    "depth_definition": "Measured word starts of required rule/record blocks; no nominal depth manipulation or causal depth comparison.",
+    "difficulty": "explicit multi-evidence rules",
+    "oracle": {
+      "station": "D-TU01-StationA",
+      "cutoff": "2026-06-19",
+      "updates": [
+        {
+          "record": "D-TU01-U0",
+          "station": "D-TU01-StationA",
+          "effective": "2026-06-03",
+          "permit": "D-TU01-Permit-UXA3JZGP"
+        },
+        {
+          "record": "D-TU01-U1",
+          "station": "D-TU01-StationA",
+          "effective": "2026-06-26",
+          "permit": "D-TU01-Permit-CUS7CYMS"
+        },
+        {
+          "record": "D-TU01-U2",
+          "station": "D-TU01-StationA",
+          "effective": "2026-06-12",
+          "permit": "D-TU01-Permit-D6WSZJLR"
+        },
+        {
+          "record": "D-TU01-U3",
+          "station": "D-TU01-StationA",
+          "effective": "2026-06-08",
+          "permit": "D-TU01-Permit-WD2GMYAV"
+        },
+        {
+          "record": "D-TU01-U4",
+          "station": "D-TU01-StationB",
+          "effective": "2026-06-16",
+          "permit": "D-TU01-Permit-F32X9H4T"
+        }
+      ],
+      "revocations": [
+        {
+          "record": "D-TU01-U2",
+          "filed": "2026-06-14"
+        },
+        {
+          "record": "D-TU01-U3",
+          "filed": "2026-06-27"
+        }
+      ]
+    },
+    "source": "Locally generated synthetic records; no human or model-generated answers.",
+    "answer": "D-TU01-Permit-WD2GMYAV",
+    "answer_aliases": [
+      "D-TU01-Permit-WD2GMYAV"
+    ]
+  },
+  {
+    "id": "multi_hop_dev_00",
+    "task_type": "long_context",
+    "dataset_family": "multi_hop",
+    "split": "dev",
+    "context": "Cabinet D-MH00-Cabinet2 has seal D-MH00-Seal-E9NGMFBQ. This is a static assignment in the current operations register.\n\nTeam D-MH00-Team0 uses cabinet D-MH00-Cabinet0. This is a static assignment in the current operations register.\n\nAssignment rule. Follow the recorded dispatch-to-route, route-to-team, team-to-cabinet and cabinet-to-seal links. Each left-hand identifier has exactly one assignment of its stated kind. Similar identifier endings have no meaning. Record order does not change an assignment.\n\nTeam D-MH00-Team1 uses cabinet D-MH00-Cabinet2. This is a static assignment in the current operations register.\n\nOffice note D-MH00-N01. The building caretaker checked the lamps in the east corridor during the morning round. Replacement bulbs are stored in a separate maintenance cupboard.\n\nRoute D-MH00-Route2 is handled by team D-MH00-Team0. This is a static assignment in the current operations register.\n\nOffice note D-MH00-N04. A delivery driver left empty storage crates beside the loading door after lunch. The facilities team will collect these crates during the evening round.\n\nDispatch D-MH00-Dispatch0 uses route D-MH00-Route1. This is a static assignment in the current operations register.\n\nCabinet D-MH00-Cabinet3 has seal D-MH00-Seal-5HP5ZH2M. This is a static assignment in the current operations register.\n\nOffice note D-MH00-N00. The office keeps the weekly room booking sheet beside the reception desk. This sheet records meetings and does not change operational registers.\n\nDispatch D-MH00-Dispatch3 uses route D-MH00-Route2. This is a static assignment in the current operations register.\n\nDispatch D-MH00-Dispatch1 uses route D-MH00-Route0. This is a static assignment in the current operations register.\n\nCabinet D-MH00-Cabinet1 has seal D-MH00-Seal-3QTWF8ZG. This is a static assignment in the current operations register.\n\nRoute D-MH00-Route0 is handled by team D-MH00-Team1. This is a static assignment in the current operations register.\n\nOffice note D-MH00-N03. The monthly stationery order lists paper, folders, envelopes and pens for the office. This order is handled separately from shipment and equipment records.\n\nTeam D-MH00-Team2 uses cabinet D-MH00-Cabinet3. This is a static assignment in the current operations register.\n\nOffice note D-MH00-N07. The finance clerk files utility receipts in month order after checking the invoice number. Utility receipts are separate from the records used for these questions.\n\nTeam D-MH00-Team3 uses cabinet D-MH00-Cabinet1. This is a static assignment in the current operations register.\n\nOffice note D-MH00-N02. Staff enter visitor appointments in the front desk calendar before the end of each working day. Calendar entries do not grant access permissions.\n\nCabinet D-MH00-Cabinet0 has seal D-MH00-Seal-QBV96VG5. This is a static assignment in the current operations register.\n\nRoute D-MH00-Route3 is handled by team D-MH00-Team2. This is a static assignment in the current operations register.\n\nOffice note D-MH00-N06. The cleaning team signed the daily room checklist after checking windows, tables and floor space. This checklist contains no changes to operational assignments.\n\nRoute D-MH00-Route1 is handled by team D-MH00-Team3. This is a static assignment in the current operations register.\n\nOffice note D-MH00-N05. The training room notice lists the next fire drill and the assembly point. Attendance at the drill does not change any item in a register.\n\nDispatch D-MH00-Dispatch2 uses route D-MH00-Route3. This is a static assignment in the current operations register.",
+    "question": "Which seal is reached from dispatch D-MH00-Dispatch0 by following all four recorded links? Return only the seal identifier.",
+    "answer_type": "identifier",
+    "benchmark_version": "targeted-multievidence-v1",
+    "generation_seed": 20262129,
+    "master_seed": 20261120,
+    "context_words": 495,
+    "context_utf8_bytes": 3563,
+    "context_sha256": "c3a4cf779030c6bf6b21c4bd42ec0ce85b335e23422ed91f68c71f981aa4c60f",
+    "depth_fraction": null,
+    "actual_depth_fraction": 0.06060606060606061,
+    "support_depth_fractions": [
+      0.06060606060606061,
+      0.30303030303030304,
+      0.47474747474747475,
+      0.6787878787878788,
+      0.8787878787878788
+    ],
+    "support_record_indices": [
+      2,
+      7,
+      12,
+      17,
+      22
+    ],
+    "support_statements": [
+      "Assignment rule. Follow the recorded dispatch-to-route, route-to-team, team-to-cabinet and cabinet-to-seal links. Each left-hand identifier has exactly one assignment of its stated kind. Similar identifier endings have no meaning. Record order does not change an assignment.",
+      "Dispatch D-MH00-Dispatch0 uses route D-MH00-Route1. This is a static assignment in the current operations register.",
+      "Cabinet D-MH00-Cabinet1 has seal D-MH00-Seal-3QTWF8ZG. This is a static assignment in the current operations register.",
+      "Team D-MH00-Team3 uses cabinet D-MH00-Cabinet1. This is a static assignment in the current operations register.",
+      "Route D-MH00-Route1 is handled by team D-MH00-Team3. This is a static assignment in the current operations register."
+    ],
+    "depth_definition": "Measured word starts of required rule/record blocks; no nominal depth manipulation or causal depth comparison.",
+    "difficulty": "explicit multi-evidence rules",
+    "oracle": {
+      "start": "D-MH00-Dispatch0",
+      "links": {
+        "dispatch_route": {
+          "D-MH00-Dispatch0": "D-MH00-Route1",
+          "D-MH00-Dispatch1": "D-MH00-Route0",
+          "D-MH00-Dispatch2": "D-MH00-Route3",
+          "D-MH00-Dispatch3": "D-MH00-Route2"
+        },
+        "route_team": {
+          "D-MH00-Route1": "D-MH00-Team3",
+          "D-MH00-Route0": "D-MH00-Team1",
+          "D-MH00-Route3": "D-MH00-Team2",
+          "D-MH00-Route2": "D-MH00-Team0"
+        },
+        "team_cabinet": {
+          "D-MH00-Team3": "D-MH00-Cabinet1",
+          "D-MH00-Team1": "D-MH00-Cabinet2",
+          "D-MH00-Team2": "D-MH00-Cabinet3",
+          "D-MH00-Team0": "D-MH00-Cabinet0"
+        },
+        "cabinet_seal": {
+          "D-MH00-Cabinet1": "D-MH00-Seal-3QTWF8ZG",
+          "D-MH00-Cabinet2": "D-MH00-Seal-E9NGMFBQ",
+          "D-MH00-Cabinet3": "D-MH00-Seal-5HP5ZH2M",
+          "D-MH00-Cabinet0": "D-MH00-Seal-QBV96VG5"
+        }
+      }
+    },
+    "source": "Locally generated synthetic records; no human or model-generated answers.",
+    "answer": "D-MH00-Seal-3QTWF8ZG",
+    "answer_aliases": [
+      "D-MH00-Seal-3QTWF8ZG"
+    ]
+  },
+  {
+    "id": "multi_hop_dev_01",
+    "task_type": "long_context",
+    "dataset_family": "multi_hop",
+    "split": "dev",
+    "context": "Office note D-MH01-N00. The office keeps the weekly room booking sheet beside the reception desk. This sheet records meetings and does not change operational registers.\n\nTeam D-MH01-Team1 uses cabinet D-MH01-Cabinet2. This is a static assignment in the current operations register.\n\nTeam D-MH01-Team2 uses cabinet D-MH01-Cabinet3. This is a static assignment in the current operations register.\n\nOffice note D-MH01-N05. The training room notice lists the next fire drill and the assembly point. Attendance at the drill does not change any item in a register.\n\nTeam D-MH01-Team3 uses cabinet D-MH01-Cabinet0. This is a static assignment in the current operations register.\n\nOffice note D-MH01-N04. A delivery driver left empty storage crates beside the loading door after lunch. The facilities team will collect these crates during the evening round.\n\nTeam D-MH01-Team0 uses cabinet D-MH01-Cabinet1. This is a static assignment in the current operations register.\n\nRoute D-MH01-Route2 is handled by team D-MH01-Team2. This is a static assignment in the current operations register.\n\nCabinet D-MH01-Cabinet2 has seal D-MH01-Seal-SZNB2PDD. This is a static assignment in the current operations register.\n\nOffice note D-MH01-N03. The monthly stationery order lists paper, folders, envelopes and pens for the office. This order is handled separately from shipment and equipment records.\n\nOffice note D-MH01-N06. The cleaning team signed the daily room checklist after checking windows, tables and floor space. This checklist contains no changes to operational assignments.\n\nOffice note D-MH01-N07. The finance clerk files utility receipts in month order after checking the invoice number. Utility receipts are separate from the records used for these questions.\n\nCabinet D-MH01-Cabinet3 has seal D-MH01-Seal-E77FMYEV. This is a static assignment in the current operations register.\n\nRoute D-MH01-Route1 is handled by team D-MH01-Team0. This is a static assignment in the current operations register.\n\nDispatch D-MH01-Dispatch2 uses route D-MH01-Route3. This is a static assignment in the current operations register.\n\nCabinet D-MH01-Cabinet0 has seal D-MH01-Seal-PQ3X7PE2. This is a static assignment in the current operations register.\n\nCabinet D-MH01-Cabinet1 has seal D-MH01-Seal-8K99R5EM. This is a static assignment in the current operations register.\n\nDispatch D-MH01-Dispatch1 uses route D-MH01-Route2. This is a static assignment in the current operations register.\n\nOffice note D-MH01-N02. Staff enter visitor appointments in the front desk calendar before the end of each working day. Calendar entries do not grant access permissions.\n\nOffice note D-MH01-N01. The building caretaker checked the lamps in the east corridor during the morning round. Replacement bulbs are stored in a separate maintenance cupboard.\n\nDispatch D-MH01-Dispatch0 uses route D-MH01-Route1. This is a static assignment in the current operations register.\n\nRoute D-MH01-Route3 is handled by team D-MH01-Team1. This is a static assignment in the current operations register.\n\nAssignment rule. Follow the recorded dispatch-to-route, route-to-team, team-to-cabinet and cabinet-to-seal links. Each left-hand identifier has exactly one assignment of its stated kind. Similar identifier endings have no meaning. Record order does not change an assignment.\n\nRoute D-MH01-Route0 is handled by team D-MH01-Team3. This is a static assignment in the current operations register.\n\nDispatch D-MH01-Dispatch3 uses route D-MH01-Route0. This is a static assignment in the current operations register.",
+    "question": "Which seal is reached from dispatch D-MH01-Dispatch1 by following all four recorded links? Return only the seal identifier.",
+    "answer_type": "identifier",
+    "benchmark_version": "targeted-multievidence-v1",
+    "generation_seed": 20262129,
+    "master_seed": 20261120,
+    "context_words": 495,
+    "context_utf8_bytes": 3563,
+    "context_sha256": "11486c08b5e2ac4298f028bc8f24fff00d2ece4c7923b1a22b3fcd898dedcf84",
+    "depth_fraction": null,
+    "actual_depth_fraction": 0.08080808080808081,
+    "support_depth_fractions": [
+      0.08080808080808081,
+      0.2828282828282828,
+      0.509090909090909,
+      0.6646464646464646,
+      0.8646464646464647
+    ],
+    "support_record_indices": [
+      2,
+      7,
+      12,
+      17,
+      22
+    ],
+    "support_statements": [
+      "Team D-MH01-Team2 uses cabinet D-MH01-Cabinet3. This is a static assignment in the current operations register.",
+      "Route D-MH01-Route2 is handled by team D-MH01-Team2. This is a static assignment in the current operations register.",
+      "Cabinet D-MH01-Cabinet3 has seal D-MH01-Seal-E77FMYEV. This is a static assignment in the current operations register.",
+      "Dispatch D-MH01-Dispatch1 uses route D-MH01-Route2. This is a static assignment in the current operations register.",
+      "Assignment rule. Follow the recorded dispatch-to-route, route-to-team, team-to-cabinet and cabinet-to-seal links. Each left-hand identifier has exactly one assignment of its stated kind. Similar identifier endings have no meaning. Record order does not change an assignment."
+    ],
+    "depth_definition": "Measured word starts of required rule/record blocks; no nominal depth manipulation or causal depth comparison.",
+    "difficulty": "explicit multi-evidence rules",
+    "oracle": {
+      "start": "D-MH01-Dispatch1",
+      "links": {
+        "dispatch_route": {
+          "D-MH01-Dispatch0": "D-MH01-Route1",
+          "D-MH01-Dispatch1": "D-MH01-Route2",
+          "D-MH01-Dispatch2": "D-MH01-Route3",
+          "D-MH01-Dispatch3": "D-MH01-Route0"
+        },
+        "route_team": {
+          "D-MH01-Route1": "D-MH01-Team0",
+          "D-MH01-Route2": "D-MH01-Team2",
+          "D-MH01-Route3": "D-MH01-Team1",
+          "D-MH01-Route0": "D-MH01-Team3"
+        },
+        "team_cabinet": {
+          "D-MH01-Team0": "D-MH01-Cabinet1",
+          "D-MH01-Team2": "D-MH01-Cabinet3",
+          "D-MH01-Team1": "D-MH01-Cabinet2",
+          "D-MH01-Team3": "D-MH01-Cabinet0"
+        },
+        "cabinet_seal": {
+          "D-MH01-Cabinet1": "D-MH01-Seal-8K99R5EM",
+          "D-MH01-Cabinet3": "D-MH01-Seal-E77FMYEV",
+          "D-MH01-Cabinet2": "D-MH01-Seal-SZNB2PDD",
+          "D-MH01-Cabinet0": "D-MH01-Seal-PQ3X7PE2"
+        }
+      }
+    },
+    "source": "Locally generated synthetic records; no human or model-generated answers.",
+    "answer": "D-MH01-Seal-E77FMYEV",
+    "answer_aliases": [
+      "D-MH01-Seal-E77FMYEV"
+    ]
+  },
+  {
+    "id": "conditional_aggregation_dev_00",
+    "task_type": "long_context",
+    "dataset_family": "conditional_aggregation",
+    "split": "dev",
+    "context": "Shipment D-CA00-S7: zone east; class general; row status released; units 12. The units belong to this shipment only.\n\nOffice note D-CA00-N00. The office keeps the weekly room booking sheet beside the reception desk. This sheet records meetings and does not change operational registers.\n\nStatus notice for D-CA00-S0: sequence 15; unsigned; status released. This notice concerns status only and does not change recorded units.\n\nStatus notice for D-CA00-S0: sequence 4; signed; status released. This notice concerns status only and does not change recorded units.\n\nOffice note D-CA00-N05. The training room notice lists the next fire drill and the assembly point. Attendance at the drill does not change any item in a register.\n\nShipment D-CA00-S8: zone east; class medical; row status held; units 16. The units belong to this shipment only.\n\nShipment D-CA00-S0: zone west; class medical; row status released; units 33. The units belong to this shipment only.\n\nOffice note D-CA00-N03. The monthly stationery order lists paper, folders, envelopes and pens for the office. This order is handled separately from shipment and equipment records.\n\nShipment D-CA00-S1: zone west; class medical; row status held; units 13. The units belong to this shipment only.\n\nStatus notice for D-CA00-S0: sequence 9; signed; status held. This notice concerns status only and does not change recorded units.\n\nOffice note D-CA00-N06. The cleaning team signed the daily room checklist after checking windows, tables and floor space. This checklist contains no changes to operational assignments.\n\nShipment D-CA00-S5: zone west; class medical; row status held; units 9. The units belong to this shipment only.\n\nStatus notice for D-CA00-S1: sequence 7; signed; status released. This notice concerns status only and does not change recorded units.\n\nShipment D-CA00-S3: zone east; class medical; row status released; units 14. The units belong to this shipment only.\n\nOffice note D-CA00-N01. The building caretaker checked the lamps in the east corridor during the morning round. Replacement bulbs are stored in a separate maintenance cupboard.\n\nShipment D-CA00-S9: zone east; class general; row status released; units 32. The units belong to this shipment only.\n\nShipment D-CA00-S2: zone west; class medical; row status released; units 28. The units belong to this shipment only.\n\nOffice note D-CA00-N02. Staff enter visitor appointments in the front desk calendar before the end of each working day. Calendar entries do not grant access permissions.\n\nShipment rule. Include only west-zone medical shipments whose final status is released. For each shipment, the signed status notice with the largest sequence number replaces its row status. Unsigned notices never replace a status, even if their sequence is larger. Without a signed notice, keep the row status. Count shipments or add units only as the question requests.\n\nShipment D-CA00-S6: zone east; class medical; row status held; units 21. The units belong to this shipment only.\n\nOffice note D-CA00-N04. A delivery driver left empty storage crates beside the loading door after lunch. The facilities team will collect these crates during the evening round.\n\nShipment D-CA00-S4: zone west; class medical; row status held; units 19. The units belong to this shipment only.",
+    "question": "What is the total number of units in west-zone medical shipments with final status released under the shipment rule? Return only one integer.",
+    "answer_type": "integer",
+    "benchmark_version": "targeted-multievidence-v1",
+    "generation_seed": 20262129,
+    "master_seed": 20261120,
+    "context_words": 502,
+    "context_utf8_bytes": 3300,
+    "context_sha256": "dc531a1cf868fcaa23cea07bab1e1f145648e9e9f5d05baafb3df62cfa082ccf",
+    "depth_fraction": null,
+    "actual_depth_fraction": 0.0,
+    "support_depth_fractions": [
+      0.0,
+      0.08565737051792828,
+      0.1254980079681275,
+      0.22111553784860558,
+      0.25697211155378485,
+      0.34462151394422313,
+      0.3804780876494024,
+      0.4721115537848606,
+      0.5079681274900398,
+      0.547808764940239,
+      0.6354581673306773,
+      0.6713147410358565,
+      0.7589641434262948,
+      0.8745019920318725,
+      0.9641434262948207
+    ],
+    "support_record_indices": [
+      0,
+      2,
+      3,
+      5,
+      6,
+      8,
+      9,
+      11,
+      12,
+      13,
+      15,
+      16,
+      18,
+      19,
+      21
+    ],
+    "support_statements": [
+      "Shipment D-CA00-S7: zone east; class general; row status released; units 12. The units belong to this shipment only.",
+      "Status notice for D-CA00-S0: sequence 15; unsigned; status released. This notice concerns status only and does not change recorded units.",
+      "Status notice for D-CA00-S0: sequence 4; signed; status released. This notice concerns status only and does not change recorded units.",
+      "Shipment D-CA00-S8: zone east; class medical; row status held; units 16. The units belong to this shipment only.",
+      "Shipment D-CA00-S0: zone west; class medical; row status released; units 33. The units belong to this shipment only.",
+      "Shipment D-CA00-S1: zone west; class medical; row status held; units 13. The units belong to this shipment only.",
+      "Status notice for D-CA00-S0: sequence 9; signed; status held. This notice concerns status only and does not change recorded units.",
+      "Shipment D-CA00-S5: zone west; class medical; row status held; units 9. The units belong to this shipment only.",
+      "Status notice for D-CA00-S1: sequence 7; signed; status released. This notice concerns status only and does not change recorded units.",
+      "Shipment D-CA00-S3: zone east; class medical; row status released; units 14. The units belong to this shipment only.",
+      "Shipment D-CA00-S9: zone east; class general; row status released; units 32. The units belong to this shipment only.",
+      "Shipment D-CA00-S2: zone west; class medical; row status released; units 28. The units belong to this shipment only.",
+      "Shipment rule. Include only west-zone medical shipments whose final status is released. For each shipment, the signed status notice with the largest sequence number replaces its row status. Unsigned notices never replace a status, even if their sequence is larger. Without a signed notice, keep the row status. Count shipments or add units only as the question requests.",
+      "Shipment D-CA00-S6: zone east; class medical; row status held; units 21. The units belong to this shipment only.",
+      "Shipment D-CA00-S4: zone west; class medical; row status held; units 19. The units belong to this shipment only."
+    ],
+    "depth_definition": "Measured word starts of required rule/record blocks; no nominal depth manipulation or causal depth comparison.",
+    "difficulty": "explicit multi-evidence rules",
+    "oracle": {
+      "records": [
+        {
+          "shipment": "D-CA00-S0",
+          "zone": "west",
+          "category": "medical",
+          "status": "released",
+          "units": 33
+        },
+        {
+          "shipment": "D-CA00-S1",
+          "zone": "west",
+          "category": "medical",
+          "status": "held",
+          "units": 13
+        },
+        {
+          "shipment": "D-CA00-S2",
+          "zone": "west",
+          "category": "medical",
+          "status": "released",
+          "units": 28
+        },
+        {
+          "shipment": "D-CA00-S3",
+          "zone": "east",
+          "category": "medical",
+          "status": "released",
+          "units": 14
+        },
+        {
+          "shipment": "D-CA00-S4",
+          "zone": "west",
+          "category": "medical",
+          "status": "held",
+          "units": 19
+        },
+        {
+          "shipment": "D-CA00-S5",
+          "zone": "west",
+          "category": "medical",
+          "status": "held",
+          "units": 9
+        },
+        {
+          "shipment": "D-CA00-S6",
+          "zone": "east",
+          "category": "medical",
+          "status": "held",
+          "units": 21
+        },
+        {
+          "shipment": "D-CA00-S7",
+          "zone": "east",
+          "category": "general",
+          "status": "released",
+          "units": 12
+        },
+        {
+          "shipment": "D-CA00-S8",
+          "zone": "east",
+          "category": "medical",
+          "status": "held",
+          "units": 16
+        },
+        {
+          "shipment": "D-CA00-S9",
+          "zone": "east",
+          "category": "general",
+          "status": "released",
+          "units": 32
+        }
+      ],
+      "notices": [
+        {
+          "shipment": "D-CA00-S0",
+          "sequence": 4,
+          "signed": true,
+          "status": "released"
+        },
+        {
+          "shipment": "D-CA00-S0",
+          "sequence": 9,
+          "signed": true,
+          "status": "held"
+        },
+        {
+          "shipment": "D-CA00-S0",
+          "sequence": 15,
+          "signed": false,
+          "status": "released"
+        },
+        {
+          "shipment": "D-CA00-S1",
+          "sequence": 7,
+          "signed": true,
+          "status": "released"
+        }
+      ],
+      "operation": "sum",
+      "zone": "west",
+      "category": "medical",
+      "status": "released"
+    },
+    "source": "Locally generated synthetic records; no human or model-generated answers.",
+    "answer": "41",
+    "answer_aliases": [
+      "41"
+    ]
+  },
+  {
+    "id": "conditional_aggregation_dev_01",
+    "task_type": "long_context",
+    "dataset_family": "conditional_aggregation",
+    "split": "dev",
+    "context": "Status notice for D-CA01-S0: sequence 9; signed; status held. This notice concerns status only and does not change recorded units.\n\nOffice note D-CA01-N01. The building caretaker checked the lamps in the east corridor during the morning round. Replacement bulbs are stored in a separate maintenance cupboard.\n\nShipment D-CA01-S1: zone west; class medical; row status held; units 21. The units belong to this shipment only.\n\nShipment D-CA01-S6: zone west; class medical; row status held; units 35. The units belong to this shipment only.\n\nOffice note D-CA01-N02. Staff enter visitor appointments in the front desk calendar before the end of each working day. Calendar entries do not grant access permissions.\n\nShipment D-CA01-S8: zone east; class medical; row status held; units 32. The units belong to this shipment only.\n\nShipment D-CA01-S0: zone west; class medical; row status released; units 22. The units belong to this shipment only.\n\nOffice note D-CA01-N03. The monthly stationery order lists paper, folders, envelopes and pens for the office. This order is handled separately from shipment and equipment records.\n\nShipment D-CA01-S3: zone east; class medical; row status released; units 37. The units belong to this shipment only.\n\nStatus notice for D-CA01-S0: sequence 4; signed; status released. This notice concerns status only and does not change recorded units.\n\nOffice note D-CA01-N05. The training room notice lists the next fire drill and the assembly point. Attendance at the drill does not change any item in a register.\n\nShipment D-CA01-S9: zone west; class medical; row status released; units 23. The units belong to this shipment only.\n\nStatus notice for D-CA01-S1: sequence 7; signed; status released. This notice concerns status only and does not change recorded units.\n\nShipment D-CA01-S7: zone east; class general; row status released; units 4. The units belong to this shipment only.\n\nOffice note D-CA01-N04. A delivery driver left empty storage crates beside the loading door after lunch. The facilities team will collect these crates during the evening round.\n\nShipment D-CA01-S2: zone west; class medical; row status released; units 25. The units belong to this shipment only.\n\nStatus notice for D-CA01-S0: sequence 15; unsigned; status released. This notice concerns status only and does not change recorded units.\n\nOffice note D-CA01-N00. The office keeps the weekly room booking sheet beside the reception desk. This sheet records meetings and does not change operational registers.\n\nShipment rule. Include only west-zone medical shipments whose final status is released. For each shipment, the signed status notice with the largest sequence number replaces its row status. Unsigned notices never replace a status, even if their sequence is larger. Without a signed notice, keep the row status. Count shipments or add units only as the question requests.\n\nShipment D-CA01-S4: zone west; class medical; row status released; units 17. The units belong to this shipment only.\n\nOffice note D-CA01-N06. The cleaning team signed the daily room checklist after checking windows, tables and floor space. This checklist contains no changes to operational assignments.\n\nShipment D-CA01-S5: zone west; class medical; row status released; units 28. The units belong to this shipment only.",
+    "question": "How many shipments are there in west-zone medical shipments with final status released under the shipment rule? Return only one integer.",
+    "answer_type": "integer",
+    "benchmark_version": "targeted-multievidence-v1",
+    "generation_seed": 20262129,
+    "master_seed": 20261120,
+    "context_words": 502,
+    "context_utf8_bytes": 3308,
+    "context_sha256": "7d9ea8bc1a527fe788e475fba667262b8203d0eb34706d9a346a532d8bfd6e77",
+    "depth_fraction": null,
+    "actual_depth_fraction": 0.0,
+    "support_depth_fractions": [
+      0.0,
+      0.09163346613545817,
+      0.12749003984063745,
+      0.2151394422310757,
+      0.250996015936255,
+      0.3386454183266932,
+      0.3745019920318725,
+      0.4701195219123506,
+      0.5059760956175299,
+      0.545816733067729,
+      0.6354581673306773,
+      0.6713147410358565,
+      0.7609561752988048,
+      0.8764940239043825,
+      0.9641434262948207
+    ],
+    "support_record_indices": [
+      0,
+      2,
+      3,
+      5,
+      6,
+      8,
+      9,
+      11,
+      12,
+      13,
+      15,
+      16,
+      18,
+      19,
+      21
+    ],
+    "support_statements": [
+      "Status notice for D-CA01-S0: sequence 9; signed; status held. This notice concerns status only and does not change recorded units.",
+      "Shipment D-CA01-S1: zone west; class medical; row status held; units 21. The units belong to this shipment only.",
+      "Shipment D-CA01-S6: zone west; class medical; row status held; units 35. The units belong to this shipment only.",
+      "Shipment D-CA01-S8: zone east; class medical; row status held; units 32. The units belong to this shipment only.",
+      "Shipment D-CA01-S0: zone west; class medical; row status released; units 22. The units belong to this shipment only.",
+      "Shipment D-CA01-S3: zone east; class medical; row status released; units 37. The units belong to this shipment only.",
+      "Status notice for D-CA01-S0: sequence 4; signed; status released. This notice concerns status only and does not change recorded units.",
+      "Shipment D-CA01-S9: zone west; class medical; row status released; units 23. The units belong to this shipment only.",
+      "Status notice for D-CA01-S1: sequence 7; signed; status released. This notice concerns status only and does not change recorded units.",
+      "Shipment D-CA01-S7: zone east; class general; row status released; units 4. The units belong to this shipment only.",
+      "Shipment D-CA01-S2: zone west; class medical; row status released; units 25. The units belong to this shipment only.",
+      "Status notice for D-CA01-S0: sequence 15; unsigned; status released. This notice concerns status only and does not change recorded units.",
+      "Shipment rule. Include only west-zone medical shipments whose final status is released. For each shipment, the signed status notice with the largest sequence number replaces its row status. Unsigned notices never replace a status, even if their sequence is larger. Without a signed notice, keep the row status. Count shipments or add units only as the question requests.",
+      "Shipment D-CA01-S4: zone west; class medical; row status released; units 17. The units belong to this shipment only.",
+      "Shipment D-CA01-S5: zone west; class medical; row status released; units 28. The units belong to this shipment only."
+    ],
+    "depth_definition": "Measured word starts of required rule/record blocks; no nominal depth manipulation or causal depth comparison.",
+    "difficulty": "explicit multi-evidence rules",
+    "oracle": {
+      "records": [
+        {
+          "shipment": "D-CA01-S0",
+          "zone": "west",
+          "category": "medical",
+          "status": "released",
+          "units": 22
+        },
+        {
+          "shipment": "D-CA01-S1",
+          "zone": "west",
+          "category": "medical",
+          "status": "held",
+          "units": 21
+        },
+        {
+          "shipment": "D-CA01-S2",
+          "zone": "west",
+          "category": "medical",
+          "status": "released",
+          "units": 25
+        },
+        {
+          "shipment": "D-CA01-S3",
+          "zone": "east",
+          "category": "medical",
+          "status": "released",
+          "units": 37
+        },
+        {
+          "shipment": "D-CA01-S4",
+          "zone": "west",
+          "category": "medical",
+          "status": "released",
+          "units": 17
+        },
+        {
+          "shipment": "D-CA01-S5",
+          "zone": "west",
+          "category": "medical",
+          "status": "released",
+          "units": 28
+        },
+        {
+          "shipment": "D-CA01-S6",
+          "zone": "west",
+          "category": "medical",
+          "status": "held",
+          "units": 35
+        },
+        {
+          "shipment": "D-CA01-S7",
+          "zone": "east",
+          "category": "general",
+          "status": "released",
+          "units": 4
+        },
+        {
+          "shipment": "D-CA01-S8",
+          "zone": "east",
+          "category": "medical",
+          "status": "held",
+          "units": 32
+        },
+        {
+          "shipment": "D-CA01-S9",
+          "zone": "west",
+          "category": "medical",
+          "status": "released",
+          "units": 23
+        }
+      ],
+      "notices": [
+        {
+          "shipment": "D-CA01-S0",
+          "sequence": 4,
+          "signed": true,
+          "status": "released"
+        },
+        {
+          "shipment": "D-CA01-S0",
+          "sequence": 9,
+          "signed": true,
+          "status": "held"
+        },
+        {
+          "shipment": "D-CA01-S0",
+          "sequence": 15,
+          "signed": false,
+          "status": "released"
+        },
+        {
+          "shipment": "D-CA01-S1",
+          "sequence": 7,
+          "signed": true,
+          "status": "released"
+        }
+      ],
+      "operation": "count",
+      "zone": "west",
+      "category": "medical",
+      "status": "released"
+    },
+    "source": "Locally generated synthetic records; no human or model-generated answers.",
+    "answer": "5",
+    "answer_aliases": [
+      "5"
+    ]
+  },
+  {
+    "id": "source_precedence_dev_00",
+    "task_type": "long_context",
+    "dataset_family": "source_precedence",
+    "split": "dev",
+    "context": "Office note D-SP00-N06. The cleaning team signed the daily room checklist after checking windows, tables and floor space. This checklist contains no changes to operational assignments.\n\nDocument type correction: site D-SP00-SiteA; register D-SP00-Register1; sequence 10; signed; permit D-SP00-Permit-62Q7B4W3. The document applies only to its stated site and register.\n\nOffice note D-SP00-N04. A delivery driver left empty storage crates beside the loading door after lunch. The facilities team will collect these crates during the evening round.\n\nAuthority rule. For the site and register named in the question, start with its signed register. A signed correction for that same site and register replaces the register value. If several such corrections exist, use the largest sequence number. Unsigned corrections, other sites and other register numbers do not apply. A draft never replaces a signed register or a signed correction, regardless of sequence.\n\nOffice note D-SP00-N03. The monthly stationery order lists paper, folders, envelopes and pens for the office. This order is handled separately from shipment and equipment records.\n\nDocument type draft: site D-SP00-SiteA; register D-SP00-Register1; sequence 18; unsigned; permit D-SP00-Permit-GYRM99V6. The document applies only to its stated site and register.\n\nOffice note D-SP00-N08. The office keeps the weekly room booking sheet beside the reception desk. This sheet records meetings and does not change operational registers.\n\nDocument type correction: site D-SP00-SiteA; register D-SP00-Register1; sequence 11; signed; permit D-SP00-Permit-QD5ETL7B. The document applies only to its stated site and register.\n\nOffice note D-SP00-N01. The building caretaker checked the lamps in the east corridor during the morning round. Replacement bulbs are stored in a separate maintenance cupboard.\n\nOffice note D-SP00-N00. The office keeps the weekly room booking sheet beside the reception desk. This sheet records meetings and does not change operational registers.\n\nDocument type correction: site D-SP00-SiteB; register D-SP00-Register1; sequence 25; signed; permit D-SP00-Permit-JRV35VGR. The document applies only to its stated site and register.\n\nOffice note D-SP00-N02. Staff enter visitor appointments in the front desk calendar before the end of each working day. Calendar entries do not grant access permissions.\n\nDocument type correction: site D-SP00-SiteA; register D-SP00-Register1; sequence 20; unsigned; permit D-SP00-Permit-KT4FFCV4. The document applies only to its stated site and register.\n\nOffice note D-SP00-N05. The training room notice lists the next fire drill and the assembly point. Attendance at the drill does not change any item in a register.\n\nDocument type register: site D-SP00-SiteA; register D-SP00-Register1; sequence 1; signed; permit D-SP00-Permit-8JTJFRH5. The document applies only to its stated site and register.\n\nOffice note D-SP00-N07. The finance clerk files utility receipts in month order after checking the invoice number. Utility receipts are separate from the records used for these questions.\n\nDocument type correction: site D-SP00-SiteA; register D-SP00-Register9; sequence 23; signed; permit D-SP00-Permit-VWYLLPLE. The document applies only to its stated site and register.\n\nOffice note D-SP00-N09. The building caretaker checked the lamps in the east corridor during the morning round. Replacement bulbs are stored in a separate maintenance cupboard.",
+    "question": "Under the authority rule, what permit is authoritative for site D-SP00-SiteA, register D-SP00-Register1? Return only the permit identifier.",
+    "answer_type": "identifier",
+    "benchmark_version": "targeted-multievidence-v1",
+    "generation_seed": 20262129,
+    "master_seed": 20261120,
+    "context_words": 481,
+    "context_utf8_bytes": 3458,
+    "context_sha256": "a6ff555dcfbac28d18b33213f7a99e5ee499cb88b7c3c61baaa39383c8907670",
+    "depth_fraction": null,
+    "actual_depth_fraction": 0.05405405405405406,
+    "support_depth_fractions": [
+      0.05405405405405406,
+      0.15592515592515593,
+      0.34303534303534305,
+      0.4407484407484408,
+      0.5925155925155925,
+      0.6923076923076923,
+      0.7962577962577962,
+      0.9002079002079002
+    ],
+    "support_record_indices": [
+      1,
+      3,
+      5,
+      7,
+      10,
+      12,
+      14,
+      16
+    ],
+    "support_statements": [
+      "Document type correction: site D-SP00-SiteA; register D-SP00-Register1; sequence 10; signed; permit D-SP00-Permit-62Q7B4W3. The document applies only to its stated site and register.",
+      "Authority rule. For the site and register named in the question, start with its signed register. A signed correction for that same site and register replaces the register value. If several such corrections exist, use the largest sequence number. Unsigned corrections, other sites and other register numbers do not apply. A draft never replaces a signed register or a signed correction, regardless of sequence.",
+      "Document type draft: site D-SP00-SiteA; register D-SP00-Register1; sequence 18; unsigned; permit D-SP00-Permit-GYRM99V6. The document applies only to its stated site and register.",
+      "Document type correction: site D-SP00-SiteA; register D-SP00-Register1; sequence 11; signed; permit D-SP00-Permit-QD5ETL7B. The document applies only to its stated site and register.",
+      "Document type correction: site D-SP00-SiteB; register D-SP00-Register1; sequence 25; signed; permit D-SP00-Permit-JRV35VGR. The document applies only to its stated site and register.",
+      "Document type correction: site D-SP00-SiteA; register D-SP00-Register1; sequence 20; unsigned; permit D-SP00-Permit-KT4FFCV4. The document applies only to its stated site and register.",
+      "Document type register: site D-SP00-SiteA; register D-SP00-Register1; sequence 1; signed; permit D-SP00-Permit-8JTJFRH5. The document applies only to its stated site and register.",
+      "Document type correction: site D-SP00-SiteA; register D-SP00-Register9; sequence 23; signed; permit D-SP00-Permit-VWYLLPLE. The document applies only to its stated site and register."
+    ],
+    "depth_definition": "Measured word starts of required rule/record blocks; no nominal depth manipulation or causal depth comparison.",
+    "difficulty": "explicit multi-evidence rules",
+    "oracle": {
+      "site": "D-SP00-SiteA",
+      "register": "D-SP00-Register1",
+      "documents": [
+        {
+          "kind": "draft",
+          "site": "D-SP00-SiteA",
+          "register": "D-SP00-Register1",
+          "sequence": 18,
+          "signed": false,
+          "permit": "D-SP00-Permit-GYRM99V6"
+        },
+        {
+          "kind": "register",
+          "site": "D-SP00-SiteA",
+          "register": "D-SP00-Register1",
+          "sequence": 1,
+          "signed": true,
+          "permit": "D-SP00-Permit-8JTJFRH5"
+        },
+        {
+          "kind": "correction",
+          "site": "D-SP00-SiteA",
+          "register": "D-SP00-Register1",
+          "sequence": 11,
+          "signed": true,
+          "permit": "D-SP00-Permit-QD5ETL7B"
+        },
+        {
+          "kind": "correction",
+          "site": "D-SP00-SiteA",
+          "register": "D-SP00-Register1",
+          "sequence": 10,
+          "signed": true,
+          "permit": "D-SP00-Permit-62Q7B4W3"
+        },
+        {
+          "kind": "correction",
+          "site": "D-SP00-SiteA",
+          "register": "D-SP00-Register1",
+          "sequence": 20,
+          "signed": false,
+          "permit": "D-SP00-Permit-KT4FFCV4"
+        },
+        {
+          "kind": "correction",
+          "site": "D-SP00-SiteA",
+          "register": "D-SP00-Register9",
+          "sequence": 23,
+          "signed": true,
+          "permit": "D-SP00-Permit-VWYLLPLE"
+        },
+        {
+          "kind": "correction",
+          "site": "D-SP00-SiteB",
+          "register": "D-SP00-Register1",
+          "sequence": 25,
+          "signed": true,
+          "permit": "D-SP00-Permit-JRV35VGR"
+        }
+      ]
+    },
+    "source": "Locally generated synthetic records; no human or model-generated answers.",
+    "answer": "D-SP00-Permit-QD5ETL7B",
+    "answer_aliases": [
+      "D-SP00-Permit-QD5ETL7B"
+    ]
+  },
+  {
+    "id": "source_precedence_dev_01",
+    "task_type": "long_context",
+    "dataset_family": "source_precedence",
+    "split": "dev",
+    "context": "Office note D-SP01-N01. The building caretaker checked the lamps in the east corridor during the morning round. Replacement bulbs are stored in a separate maintenance cupboard.\n\nDocument type register: site D-SP01-SiteA; register D-SP01-Register1; sequence 1; signed; permit D-SP01-Permit-DL5C7EBG. The document applies only to its stated site and register.\n\nOffice note D-SP01-N00. The office keeps the weekly room booking sheet beside the reception desk. This sheet records meetings and does not change operational registers.\n\nAuthority rule. For the site and register named in the question, start with its signed register. A signed correction for that same site and register replaces the register value. If several such corrections exist, use the largest sequence number. Unsigned corrections, other sites and other register numbers do not apply. A draft never replaces a signed register or a signed correction, regardless of sequence.\n\nOffice note D-SP01-N05. The training room notice lists the next fire drill and the assembly point. Attendance at the drill does not change any item in a register.\n\nDocument type draft: site D-SP01-SiteA; register D-SP01-Register1; sequence 18; unsigned; permit D-SP01-Permit-4EQ2TXJ8. The document applies only to its stated site and register.\n\nOffice note D-SP01-N04. A delivery driver left empty storage crates beside the loading door after lunch. The facilities team will collect these crates during the evening round.\n\nDocument type correction: site D-SP01-SiteA; register D-SP01-Register9; sequence 23; signed; permit D-SP01-Permit-N7RQRUBR. The document applies only to its stated site and register.\n\nOffice note D-SP01-N07. The finance clerk files utility receipts in month order after checking the invoice number. Utility receipts are separate from the records used for these questions.\n\nOffice note D-SP01-N02. Staff enter visitor appointments in the front desk calendar before the end of each working day. Calendar entries do not grant access permissions.\n\nDocument type correction: site D-SP01-SiteA; register D-SP01-Register1; sequence 20; unsigned; permit D-SP01-Permit-HP87X4KW. The document applies only to its stated site and register.\n\nOffice note D-SP01-N08. The office keeps the weekly room booking sheet beside the reception desk. This sheet records meetings and does not change operational registers.\n\nDocument type correction: site D-SP01-SiteB; register D-SP01-Register1; sequence 25; signed; permit D-SP01-Permit-9LG5AVK8. The document applies only to its stated site and register.\n\nOffice note D-SP01-N03. The monthly stationery order lists paper, folders, envelopes and pens for the office. This order is handled separately from shipment and equipment records.\n\nDocument type correction: site D-SP01-SiteA; register D-SP01-Register1; sequence 12; signed; permit D-SP01-Permit-55LBTAQ6. The document applies only to its stated site and register.\n\nOffice note D-SP01-N09. The building caretaker checked the lamps in the east corridor during the morning round. Replacement bulbs are stored in a separate maintenance cupboard.\n\nDocument type correction: site D-SP01-SiteA; register D-SP01-Register1; sequence 13; signed; permit D-SP01-Permit-SPFXY3RA. The document applies only to its stated site and register.\n\nOffice note D-SP01-N06. The cleaning team signed the daily room checklist after checking windows, tables and floor space. This checklist contains no changes to operational assignments.",
+    "question": "Under the authority rule, what permit is authoritative for site D-SP01-SiteA, register D-SP01-Register1? Return only the permit identifier.",
+    "answer_type": "identifier",
+    "benchmark_version": "targeted-multievidence-v1",
+    "generation_seed": 20262129,
+    "master_seed": 20261120,
+    "context_words": 481,
+    "context_utf8_bytes": 3458,
+    "context_sha256": "760d98fec1a104ee4c097d9eb0c293dd47263cddf35d36fdadc6b563f6594362",
+    "depth_fraction": null,
+    "actual_depth_fraction": 0.05405405405405406,
+    "support_depth_fractions": [
+      0.05405405405405406,
+      0.15176715176715178,
+      0.34303534303534305,
+      0.44490644490644493,
+      0.6029106029106029,
+      0.7006237006237006,
+      0.8004158004158004,
+      0.9002079002079002
+    ],
+    "support_record_indices": [
+      1,
+      3,
+      5,
+      7,
+      10,
+      12,
+      14,
+      16
+    ],
+    "support_statements": [
+      "Document type register: site D-SP01-SiteA; register D-SP01-Register1; sequence 1; signed; permit D-SP01-Permit-DL5C7EBG. The document applies only to its stated site and register.",
+      "Authority rule. For the site and register named in the question, start with its signed register. A signed correction for that same site and register replaces the register value. If several such corrections exist, use the largest sequence number. Unsigned corrections, other sites and other register numbers do not apply. A draft never replaces a signed register or a signed correction, regardless of sequence.",
+      "Document type draft: site D-SP01-SiteA; register D-SP01-Register1; sequence 18; unsigned; permit D-SP01-Permit-4EQ2TXJ8. The document applies only to its stated site and register.",
+      "Document type correction: site D-SP01-SiteA; register D-SP01-Register9; sequence 23; signed; permit D-SP01-Permit-N7RQRUBR. The document applies only to its stated site and register.",
+      "Document type correction: site D-SP01-SiteA; register D-SP01-Register1; sequence 20; unsigned; permit D-SP01-Permit-HP87X4KW. The document applies only to its stated site and register.",
+      "Document type correction: site D-SP01-SiteB; register D-SP01-Register1; sequence 25; signed; permit D-SP01-Permit-9LG5AVK8. The document applies only to its stated site and register.",
+      "Document type correction: site D-SP01-SiteA; register D-SP01-Register1; sequence 12; signed; permit D-SP01-Permit-55LBTAQ6. The document applies only to its stated site and register.",
+      "Document type correction: site D-SP01-SiteA; register D-SP01-Register1; sequence 13; signed; permit D-SP01-Permit-SPFXY3RA. The document applies only to its stated site and register."
+    ],
+    "depth_definition": "Measured word starts of required rule/record blocks; no nominal depth manipulation or causal depth comparison.",
+    "difficulty": "explicit multi-evidence rules",
+    "oracle": {
+      "site": "D-SP01-SiteA",
+      "register": "D-SP01-Register1",
+      "documents": [
+        {
+          "kind": "draft",
+          "site": "D-SP01-SiteA",
+          "register": "D-SP01-Register1",
+          "sequence": 18,
+          "signed": false,
+          "permit": "D-SP01-Permit-4EQ2TXJ8"
+        },
+        {
+          "kind": "register",
+          "site": "D-SP01-SiteA",
+          "register": "D-SP01-Register1",
+          "sequence": 1,
+          "signed": true,
+          "permit": "D-SP01-Permit-DL5C7EBG"
+        },
+        {
+          "kind": "correction",
+          "site": "D-SP01-SiteA",
+          "register": "D-SP01-Register1",
+          "sequence": 12,
+          "signed": true,
+          "permit": "D-SP01-Permit-55LBTAQ6"
+        },
+        {
+          "kind": "correction",
+          "site": "D-SP01-SiteA",
+          "register": "D-SP01-Register1",
+          "sequence": 13,
+          "signed": true,
+          "permit": "D-SP01-Permit-SPFXY3RA"
+        },
+        {
+          "kind": "correction",
+          "site": "D-SP01-SiteA",
+          "register": "D-SP01-Register1",
+          "sequence": 20,
+          "signed": false,
+          "permit": "D-SP01-Permit-HP87X4KW"
+        },
+        {
+          "kind": "correction",
+          "site": "D-SP01-SiteA",
+          "register": "D-SP01-Register9",
+          "sequence": 23,
+          "signed": true,
+          "permit": "D-SP01-Permit-N7RQRUBR"
+        },
+        {
+          "kind": "correction",
+          "site": "D-SP01-SiteB",
+          "register": "D-SP01-Register1",
+          "sequence": 25,
+          "signed": true,
+          "permit": "D-SP01-Permit-9LG5AVK8"
+        }
+      ]
+    },
+    "source": "Locally generated synthetic records; no human or model-generated answers.",
+    "answer": "D-SP01-Permit-SPFXY3RA",
+    "answer_aliases": [
+      "D-SP01-Permit-SPFXY3RA"
+    ]
+  },
+  {
+    "id": "ordered_constraints_dev_00",
+    "task_type": "long_context",
+    "dataset_family": "ordered_constraints",
+    "split": "dev",
+    "context": "Certificate D-OC00-Cert3-KF4YCGVG: asset D-OC00-Asset3; issued 2026-07-12; valid from 2026-07-01 until 2026-07-31; status active.\n\nCertificate D-OC00-Cert2-Q3LKUNA3: asset D-OC00-Asset2; issued 2026-07-07; valid from 2026-07-01 until 2026-07-13; status active.\n\nOffice note D-OC00-N02. Staff enter visitor appointments in the front desk calendar before the end of each working day. Calendar entries do not grant access permissions.\n\nCertificate D-OC00-Cert0-DKKXGMYV: asset D-OC00-Asset0; issued 2026-07-12; valid from 2026-07-01 until 2026-07-31; status revoked.\n\nOffice note D-OC00-N08. The office keeps the weekly room booking sheet beside the reception desk. This sheet records meetings and does not change operational registers.\n\nCertificate D-OC00-Cert1-4DZJBY67: asset D-OC00-Asset1; issued 2026-07-12; valid from 2026-07-01 until 2026-07-31; status active.\n\nOffice note D-OC00-N09. The building caretaker checked the lamps in the east corridor during the morning round. Replacement bulbs are stored in a separate maintenance cupboard.\n\nOffice note D-OC00-N05. The training room notice lists the next fire drill and the assembly point. Attendance at the drill does not change any item in a register.\n\nCertificate D-OC00-Cert0-CPAKJ238: asset D-OC00-Asset0; issued 2026-07-07; valid from 2026-07-01 until 2026-07-31; status active.\n\nCertificate D-OC00-Cert3-YEF2YT8C: asset D-OC00-Asset3; issued 2026-07-07; valid from 2026-07-01 until 2026-07-31; status active.\n\nCertificate D-OC00-Cert2-639CQKVJ: asset D-OC00-Asset2; issued 2026-07-02; valid from 2026-07-01 until 2026-07-31; status active.\n\nOffice note D-OC00-N04. A delivery driver left empty storage crates beside the loading door after lunch. The facilities team will collect these crates during the evening round.\n\nCertificate D-OC00-Cert0-52HUR8D6: asset D-OC00-Asset0; issued 2026-07-02; valid from 2026-07-01 until 2026-07-31; status active.\n\nOffice note D-OC00-N01. The building caretaker checked the lamps in the east corridor during the morning round. Replacement bulbs are stored in a separate maintenance cupboard.\n\nCertificate D-OC00-Cert1-XSHR3TJS: asset D-OC00-Asset1; issued 2026-07-07; valid from 2026-07-20 until 2026-07-31; status active.\n\nOffice note D-OC00-N00. The office keeps the weekly room booking sheet beside the reception desk. This sheet records meetings and does not change operational registers.\n\nOffice note D-OC00-N07. The finance clerk files utility receipts in month order after checking the invoice number. Utility receipts are separate from the records used for these questions.\n\nCertificate D-OC00-Cert1-LF2W3UEN: asset D-OC00-Asset1; issued 2026-07-02; valid from 2026-07-01 until 2026-07-31; status active.\n\nCertificate D-OC00-Cert3-76UZYFZG: asset D-OC00-Asset3; issued 2026-07-02; valid from 2026-07-01 until 2026-07-31; status revoked.\n\nCertificate D-OC00-Cert2-NKPF8QSZ: asset D-OC00-Asset2; issued 2026-07-12; valid from 2026-07-01 until 2026-07-31; status active.\n\nOffice note D-OC00-N03. The monthly stationery order lists paper, folders, envelopes and pens for the office. This order is handled separately from shipment and equipment records.\n\nCertificate rule. On the query date, a certificate is eligible only if its status is active and its valid-from and valid-until dates include that date. Both boundary dates are included. A revoked certificate is never eligible. For each asset, choose the eligible certificate with the latest issue date. Report certificates in the asset order stated in the question, not in document order.\n\nOffice note D-OC00-N06. The cleaning team signed the daily room checklist after checking windows, tables and floor space. This checklist contains no changes to operational assignments.",
+    "question": "On 2026-07-15, which certificates apply to assets D-OC00-Asset1, D-OC00-Asset0, D-OC00-Asset2, in exactly that order? Return only the three certificate identifiers separated by ASCII commas. Preserve their case and punctuation.",
+    "answer_type": "ordered_identifiers",
+    "benchmark_version": "targeted-multievidence-v1",
+    "generation_seed": 20262129,
+    "master_seed": 20261120,
+    "context_words": 481,
+    "context_utf8_bytes": 3727,
+    "context_sha256": "8a0cace42eba82bc8ac1cdc88df3067fb6e4689cb853493d5d010f6c29427339",
+    "depth_fraction": null,
+    "actual_depth_fraction": 0.02702702702702703,
+    "support_depth_fractions": [
+      0.02702702702702703,
+      0.10810810810810811,
+      0.18711018711018712,
+      0.3264033264033264,
+      0.3804573804573805,
+      0.46361746361746364,
+      0.5446985446985447,
+      0.681912681912682,
+      0.735966735966736,
+      0.817047817047817
+    ],
+    "support_record_indices": [
+      1,
+      3,
+      5,
+      8,
+      10,
+      12,
+      14,
+      17,
+      19,
+      21
+    ],
+    "support_statements": [
+      "Certificate D-OC00-Cert2-Q3LKUNA3: asset D-OC00-Asset2; issued 2026-07-07; valid from 2026-07-01 until 2026-07-13; status active.",
+      "Certificate D-OC00-Cert0-DKKXGMYV: asset D-OC00-Asset0; issued 2026-07-12; valid from 2026-07-01 until 2026-07-31; status revoked.",
+      "Certificate D-OC00-Cert1-4DZJBY67: asset D-OC00-Asset1; issued 2026-07-12; valid from 2026-07-01 until 2026-07-31; status active.",
+      "Certificate D-OC00-Cert0-CPAKJ238: asset D-OC00-Asset0; issued 2026-07-07; valid from 2026-07-01 until 2026-07-31; status active.",
+      "Certificate D-OC00-Cert2-639CQKVJ: asset D-OC00-Asset2; issued 2026-07-02; valid from 2026-07-01 until 2026-07-31; status active.",
+      "Certificate D-OC00-Cert0-52HUR8D6: asset D-OC00-Asset0; issued 2026-07-02; valid from 2026-07-01 until 2026-07-31; status active.",
+      "Certificate D-OC00-Cert1-XSHR3TJS: asset D-OC00-Asset1; issued 2026-07-07; valid from 2026-07-20 until 2026-07-31; status active.",
+      "Certificate D-OC00-Cert1-LF2W3UEN: asset D-OC00-Asset1; issued 2026-07-02; valid from 2026-07-01 until 2026-07-31; status active.",
+      "Certificate D-OC00-Cert2-NKPF8QSZ: asset D-OC00-Asset2; issued 2026-07-12; valid from 2026-07-01 until 2026-07-31; status active.",
+      "Certificate rule. On the query date, a certificate is eligible only if its status is active and its valid-from and valid-until dates include that date. Both boundary dates are included. A revoked certificate is never eligible. For each asset, choose the eligible certificate with the latest issue date. Report certificates in the asset order stated in the question, not in document order."
+    ],
+    "depth_definition": "Measured word starts of required rule/record blocks; no nominal depth manipulation or causal depth comparison.",
+    "difficulty": "explicit multi-evidence rules",
+    "oracle": {
+      "assets": [
+        "D-OC00-Asset1",
+        "D-OC00-Asset0",
+        "D-OC00-Asset2"
+      ],
+      "date": "2026-07-15",
+      "records": [
+        {
+          "asset": "D-OC00-Asset0",
+          "certificate": "D-OC00-Cert0-CPAKJ238",
+          "issued": "2026-07-07",
+          "valid_from": "2026-07-01",
+          "valid_until": "2026-07-31",
+          "status": "active"
+        },
+        {
+          "asset": "D-OC00-Asset0",
+          "certificate": "D-OC00-Cert0-52HUR8D6",
+          "issued": "2026-07-02",
+          "valid_from": "2026-07-01",
+          "valid_until": "2026-07-31",
+          "status": "active"
+        },
+        {
+          "asset": "D-OC00-Asset0",
+          "certificate": "D-OC00-Cert0-DKKXGMYV",
+          "issued": "2026-07-12",
+          "valid_from": "2026-07-01",
+          "valid_until": "2026-07-31",
+          "status": "revoked"
+        },
+        {
+          "asset": "D-OC00-Asset1",
+          "certificate": "D-OC00-Cert1-LF2W3UEN",
+          "issued": "2026-07-02",
+          "valid_from": "2026-07-01",
+          "valid_until": "2026-07-31",
+          "status": "active"
+        },
+        {
+          "asset": "D-OC00-Asset1",
+          "certificate": "D-OC00-Cert1-XSHR3TJS",
+          "issued": "2026-07-07",
+          "valid_from": "2026-07-20",
+          "valid_until": "2026-07-31",
+          "status": "active"
+        },
+        {
+          "asset": "D-OC00-Asset1",
+          "certificate": "D-OC00-Cert1-4DZJBY67",
+          "issued": "2026-07-12",
+          "valid_from": "2026-07-01",
+          "valid_until": "2026-07-31",
+          "status": "active"
+        },
+        {
+          "asset": "D-OC00-Asset2",
+          "certificate": "D-OC00-Cert2-Q3LKUNA3",
+          "issued": "2026-07-07",
+          "valid_from": "2026-07-01",
+          "valid_until": "2026-07-13",
+          "status": "active"
+        },
+        {
+          "asset": "D-OC00-Asset2",
+          "certificate": "D-OC00-Cert2-639CQKVJ",
+          "issued": "2026-07-02",
+          "valid_from": "2026-07-01",
+          "valid_until": "2026-07-31",
+          "status": "active"
+        },
+        {
+          "asset": "D-OC00-Asset2",
+          "certificate": "D-OC00-Cert2-NKPF8QSZ",
+          "issued": "2026-07-12",
+          "valid_from": "2026-07-01",
+          "valid_until": "2026-07-31",
+          "status": "active"
+        },
+        {
+          "asset": "D-OC00-Asset3",
+          "certificate": "D-OC00-Cert3-YEF2YT8C",
+          "issued": "2026-07-07",
+          "valid_from": "2026-07-01",
+          "valid_until": "2026-07-31",
+          "status": "active"
+        },
+        {
+          "asset": "D-OC00-Asset3",
+          "certificate": "D-OC00-Cert3-KF4YCGVG",
+          "issued": "2026-07-12",
+          "valid_from": "2026-07-01",
+          "valid_until": "2026-07-31",
+          "status": "active"
+        },
+        {
+          "asset": "D-OC00-Asset3",
+          "certificate": "D-OC00-Cert3-76UZYFZG",
+          "issued": "2026-07-02",
+          "valid_from": "2026-07-01",
+          "valid_until": "2026-07-31",
+          "status": "revoked"
+        }
+      ]
+    },
+    "source": "Locally generated synthetic records; no human or model-generated answers.",
+    "answer": "D-OC00-Cert1-4DZJBY67, D-OC00-Cert0-CPAKJ238, D-OC00-Cert2-NKPF8QSZ",
+    "answer_aliases": [
+      "D-OC00-Cert1-4DZJBY67, D-OC00-Cert0-CPAKJ238, D-OC00-Cert2-NKPF8QSZ"
+    ]
+  },
+  {
+    "id": "ordered_constraints_dev_01",
+    "task_type": "long_context",
+    "dataset_family": "ordered_constraints",
+    "split": "dev",
+    "context": "Certificate D-OC01-Cert3-V5N2GHYR: asset D-OC01-Asset3; issued 2026-07-07; valid from 2026-07-01 until 2026-07-31; status active.\n\nCertificate D-OC01-Cert2-2XUDZ59S: asset D-OC01-Asset2; issued 2026-07-02; valid from 2026-07-01 until 2026-07-31; status active.\n\nOffice note D-OC01-N09. The building caretaker checked the lamps in the east corridor during the morning round. Replacement bulbs are stored in a separate maintenance cupboard.\n\nCertificate D-OC01-Cert0-UFA3GYKR: asset D-OC01-Asset0; issued 2026-07-12; valid from 2026-07-01 until 2026-07-31; status active.\n\nOffice note D-OC01-N00. The office keeps the weekly room booking sheet beside the reception desk. This sheet records meetings and does not change operational registers.\n\nCertificate rule. On the query date, a certificate is eligible only if its status is active and its valid-from and valid-until dates include that date. Both boundary dates are included. A revoked certificate is never eligible. For each asset, choose the eligible certificate with the latest issue date. Report certificates in the asset order stated in the question, not in document order.\n\nCertificate D-OC01-Cert3-9PBUHUM4: asset D-OC01-Asset3; issued 2026-07-12; valid from 2026-07-01 until 2026-07-31; status revoked.\n\nOffice note D-OC01-N07. The finance clerk files utility receipts in month order after checking the invoice number. Utility receipts are separate from the records used for these questions.\n\nCertificate D-OC01-Cert1-7H2TP8R5: asset D-OC01-Asset1; issued 2026-07-12; valid from 2026-07-01 until 2026-07-31; status active.\n\nOffice note D-OC01-N03. The monthly stationery order lists paper, folders, envelopes and pens for the office. This order is handled separately from shipment and equipment records.\n\nCertificate D-OC01-Cert2-ZV4YY5VF: asset D-OC01-Asset2; issued 2026-07-07; valid from 2026-07-01 until 2026-07-13; status active.\n\nOffice note D-OC01-N02. Staff enter visitor appointments in the front desk calendar before the end of each working day. Calendar entries do not grant access permissions.\n\nCertificate D-OC01-Cert2-VZ5Z9XNH: asset D-OC01-Asset2; issued 2026-07-12; valid from 2026-07-01 until 2026-07-31; status active.\n\nOffice note D-OC01-N05. The training room notice lists the next fire drill and the assembly point. Attendance at the drill does not change any item in a register.\n\nCertificate D-OC01-Cert1-M6C4CTVS: asset D-OC01-Asset1; issued 2026-07-02; valid from 2026-07-20 until 2026-07-31; status active.\n\nOffice note D-OC01-N04. A delivery driver left empty storage crates beside the loading door after lunch. The facilities team will collect these crates during the evening round.\n\nOffice note D-OC01-N08. The office keeps the weekly room booking sheet beside the reception desk. This sheet records meetings and does not change operational registers.\n\nCertificate D-OC01-Cert1-QQX4T3VN: asset D-OC01-Asset1; issued 2026-07-07; valid from 2026-07-01 until 2026-07-31; status active.\n\nOffice note D-OC01-N01. The building caretaker checked the lamps in the east corridor during the morning round. Replacement bulbs are stored in a separate maintenance cupboard.\n\nCertificate D-OC01-Cert0-6G6LKECG: asset D-OC01-Asset0; issued 2026-07-02; valid from 2026-07-01 until 2026-07-31; status revoked.\n\nOffice note D-OC01-N06. The cleaning team signed the daily room checklist after checking windows, tables and floor space. This checklist contains no changes to operational assignments.\n\nCertificate D-OC01-Cert0-D7X7J9Y6: asset D-OC01-Asset0; issued 2026-07-07; valid from 2026-07-01 until 2026-07-31; status active.\n\nCertificate D-OC01-Cert3-Q6HCZ7ZV: asset D-OC01-Asset3; issued 2026-07-02; valid from 2026-07-01 until 2026-07-31; status active.",
+    "question": "On 2026-07-15, which certificates apply to assets D-OC01-Asset2, D-OC01-Asset0, D-OC01-Asset1, in exactly that order? Return only the three certificate identifiers separated by ASCII commas. Preserve their case and punctuation.",
+    "answer_type": "ordered_identifiers",
+    "benchmark_version": "targeted-multievidence-v1",
+    "generation_seed": 20262129,
+    "master_seed": 20261120,
+    "context_words": 481,
+    "context_utf8_bytes": 3727,
+    "context_sha256": "b4fde3333837aa1b6d1220c2c06c9f63b8841852d15b907524700f534f146dd5",
+    "depth_fraction": null,
+    "actual_depth_fraction": 0.02702702702702703,
+    "support_depth_fractions": [
+      0.02702702702702703,
+      0.10810810810810811,
+      0.18711018711018712,
+      0.40124740124740127,
+      0.48232848232848236,
+      0.5634095634095634,
+      0.6486486486486487,
+      0.7837837837837838,
+      0.8648648648648649,
+      0.9459459459459459
+    ],
+    "support_record_indices": [
+      1,
+      3,
+      5,
+      8,
+      10,
+      12,
+      14,
+      17,
+      19,
+      21
+    ],
+    "support_statements": [
+      "Certificate D-OC01-Cert2-2XUDZ59S: asset D-OC01-Asset2; issued 2026-07-02; valid from 2026-07-01 until 2026-07-31; status active.",
+      "Certificate D-OC01-Cert0-UFA3GYKR: asset D-OC01-Asset0; issued 2026-07-12; valid from 2026-07-01 until 2026-07-31; status active.",
+      "Certificate rule. On the query date, a certificate is eligible only if its status is active and its valid-from and valid-until dates include that date. Both boundary dates are included. A revoked certificate is never eligible. For each asset, choose the eligible certificate with the latest issue date. Report certificates in the asset order stated in the question, not in document order.",
+      "Certificate D-OC01-Cert1-7H2TP8R5: asset D-OC01-Asset1; issued 2026-07-12; valid from 2026-07-01 until 2026-07-31; status active.",
+      "Certificate D-OC01-Cert2-ZV4YY5VF: asset D-OC01-Asset2; issued 2026-07-07; valid from 2026-07-01 until 2026-07-13; status active.",
+      "Certificate D-OC01-Cert2-VZ5Z9XNH: asset D-OC01-Asset2; issued 2026-07-12; valid from 2026-07-01 until 2026-07-31; status active.",
+      "Certificate D-OC01-Cert1-M6C4CTVS: asset D-OC01-Asset1; issued 2026-07-02; valid from 2026-07-20 until 2026-07-31; status active.",
+      "Certificate D-OC01-Cert1-QQX4T3VN: asset D-OC01-Asset1; issued 2026-07-07; valid from 2026-07-01 until 2026-07-31; status active.",
+      "Certificate D-OC01-Cert0-6G6LKECG: asset D-OC01-Asset0; issued 2026-07-02; valid from 2026-07-01 until 2026-07-31; status revoked.",
+      "Certificate D-OC01-Cert0-D7X7J9Y6: asset D-OC01-Asset0; issued 2026-07-07; valid from 2026-07-01 until 2026-07-31; status active."
+    ],
+    "depth_definition": "Measured word starts of required rule/record blocks; no nominal depth manipulation or causal depth comparison.",
+    "difficulty": "explicit multi-evidence rules",
+    "oracle": {
+      "assets": [
+        "D-OC01-Asset2",
+        "D-OC01-Asset0",
+        "D-OC01-Asset1"
+      ],
+      "date": "2026-07-15",
+      "records": [
+        {
+          "asset": "D-OC01-Asset0",
+          "certificate": "D-OC01-Cert0-D7X7J9Y6",
+          "issued": "2026-07-07",
+          "valid_from": "2026-07-01",
+          "valid_until": "2026-07-31",
+          "status": "active"
+        },
+        {
+          "asset": "D-OC01-Asset0",
+          "certificate": "D-OC01-Cert0-UFA3GYKR",
+          "issued": "2026-07-12",
+          "valid_from": "2026-07-01",
+          "valid_until": "2026-07-31",
+          "status": "active"
+        },
+        {
+          "asset": "D-OC01-Asset0",
+          "certificate": "D-OC01-Cert0-6G6LKECG",
+          "issued": "2026-07-02",
+          "valid_from": "2026-07-01",
+          "valid_until": "2026-07-31",
+          "status": "revoked"
+        },
+        {
+          "asset": "D-OC01-Asset1",
+          "certificate": "D-OC01-Cert1-M6C4CTVS",
+          "issued": "2026-07-02",
+          "valid_from": "2026-07-20",
+          "valid_until": "2026-07-31",
+          "status": "active"
+        },
+        {
+          "asset": "D-OC01-Asset1",
+          "certificate": "D-OC01-Cert1-7H2TP8R5",
+          "issued": "2026-07-12",
+          "valid_from": "2026-07-01",
+          "valid_until": "2026-07-31",
+          "status": "active"
+        },
+        {
+          "asset": "D-OC01-Asset1",
+          "certificate": "D-OC01-Cert1-QQX4T3VN",
+          "issued": "2026-07-07",
+          "valid_from": "2026-07-01",
+          "valid_until": "2026-07-31",
+          "status": "active"
+        },
+        {
+          "asset": "D-OC01-Asset2",
+          "certificate": "D-OC01-Cert2-2XUDZ59S",
+          "issued": "2026-07-02",
+          "valid_from": "2026-07-01",
+          "valid_until": "2026-07-31",
+          "status": "active"
+        },
+        {
+          "asset": "D-OC01-Asset2",
+          "certificate": "D-OC01-Cert2-ZV4YY5VF",
+          "issued": "2026-07-07",
+          "valid_from": "2026-07-01",
+          "valid_until": "2026-07-13",
+          "status": "active"
+        },
+        {
+          "asset": "D-OC01-Asset2",
+          "certificate": "D-OC01-Cert2-VZ5Z9XNH",
+          "issued": "2026-07-12",
+          "valid_from": "2026-07-01",
+          "valid_until": "2026-07-31",
+          "status": "active"
+        },
+        {
+          "asset": "D-OC01-Asset3",
+          "certificate": "D-OC01-Cert3-9PBUHUM4",
+          "issued": "2026-07-12",
+          "valid_from": "2026-07-01",
+          "valid_until": "2026-07-31",
+          "status": "revoked"
+        },
+        {
+          "asset": "D-OC01-Asset3",
+          "certificate": "D-OC01-Cert3-V5N2GHYR",
+          "issued": "2026-07-07",
+          "valid_from": "2026-07-01",
+          "valid_until": "2026-07-31",
+          "status": "active"
+        },
+        {
+          "asset": "D-OC01-Asset3",
+          "certificate": "D-OC01-Cert3-Q6HCZ7ZV",
+          "issued": "2026-07-02",
+          "valid_from": "2026-07-01",
+          "valid_until": "2026-07-31",
+          "status": "active"
+        }
+      ]
+    },
+    "source": "Locally generated synthetic records; no human or model-generated answers.",
+    "answer": "D-OC01-Cert2-VZ5Z9XNH, D-OC01-Cert0-UFA3GYKR, D-OC01-Cert1-7H2TP8R5",
+    "answer_aliases": [
+      "D-OC01-Cert2-VZ5Z9XNH, D-OC01-Cert0-UFA3GYKR, D-OC01-Cert1-7H2TP8R5"
+    ]
+  }
+]

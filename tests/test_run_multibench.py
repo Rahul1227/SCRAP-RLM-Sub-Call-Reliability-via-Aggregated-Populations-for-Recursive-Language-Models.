@@ -138,6 +138,17 @@ class RunMultibenchTests(unittest.TestCase):
             runtime.write_bytes(b"changed = True\n")
             self.assertNotEqual(hashes, run_multibench.source_hashes())
 
+    def test_source_drift_is_rejected_during_a_frozen_run(self):
+        manifest = {"source_sha256": {"src/task.py": "original"}}
+        with patch.object(run_multibench, "source_hashes", return_value=manifest["source_sha256"]):
+            run_multibench.verify_frozen_sources(manifest)
+        for changed in ({"src/task.py": "modified"}, {},
+                        {"src/task.py": "original", "src/new.py": "new"}):
+            with self.subTest(changed=changed), patch.object(
+                    run_multibench, "source_hashes", return_value=changed), self.assertRaisesRegex(
+                        RuntimeError, "Source changed during frozen run"):
+                run_multibench.verify_frozen_sources(manifest)
+
     def test_dry_run_checks_frozen_data_without_launching_or_writing(self):
         data = self.root / "data"
         data.mkdir()

@@ -1,0 +1,35 @@
+{
+  "split": "eval",
+  "examples": 30,
+  "minimum_upstream_calls": 330,
+  "metrics": "C:\\Users\\KIIT01\\Desktop\\Thesis\\results\\metrics\\challenge_eval\\challenge_improved_2026-11-21_eval",
+  "profile": {
+    "MODEL_PROVIDER": "groq",
+    "GROQ_MODEL_NAME": "openai/gpt-oss-120b",
+    "GROQ_REASONING_EFFORT": "low",
+    "ALLOW_CROSS_PROVIDER_FALLBACK": "false",
+    "MODEL_MAX_COMPLETION_TOKENS": "1000",
+    "MODEL_MAX_INPUT_CHARACTERS": "16000",
+    "MODEL_MAX_REQUEST_TOKEN_BOUND": "7600",
+    "POPULATION_SIZE": "3",
+    "AGGREGATION_K": "2",
+    "NUM_ROUNDS": "1",
+    "AGGREGATION_OUTPUTS_PER_ROUND": "1",
+    "AGGREGATION_TEMPERATURE": "0.7",
+    "AGGREGATION_SEED": "7",
+    "CONSENSUS_GUARD_MIN_VOTES": "2",
+    "NIM_MAX_CONCURRENCY": "1",
+    "NIM_MIN_REQUEST_INTERVAL_SECONDS": "8",
+    "NIM_MAX_RETRIES": "3",
+    "RLM_MAX_ITERATIONS": "6",
+    "RLM_MAX_DEPTH": "2",
+    "RLM_MAX_CONCURRENT_SUBCALLS": "1",
+    "CONFIRM_LARGE_RUN": "yes",
+    "MAX_EXAMPLES_PER_RUN": "0"
+  },
+  "method_order": [
+    "combined",
+    "baseline_rlm",
+    "baseline_rsa_long_context"
+  ]
+}

@@ -1,0 +1,48 @@
+\chapter{Conclusion and Future Work}
+\label{chap:conclusion}
+
+\section{Work Completed}
+
+In my seminar, I reviewed methods that use extra computation during inference. I considered using RSA inside an RLM sub-call. In this thesis, I built an API-based prototype to test that idea. I compared a direct-verifier RLM, standalone RSA, and their combination. I used the same hosted base model for all three routes.
+
+The combined route sends the RLM verification request through a local proxy. The proxy generates three candidate answers and one synthesis response. A consensus guard can retain a strict initial majority. Both RLM routes share an evidence-verification interface. The interface checks source membership and records full-context selection and fallback separately.
+
+I also built tools to preserve and analyse the experiment. These tools save predictions after each item. They retain a dataset snapshot, public settings, and source hashes. The analysis measures strict exact match, token F1, failures, wall time, token use, and model calls. The resulting tables and images can be rebuilt from saved evidence without new model requests.
+
+This contribution is an implementation and an evaluation of the proposed combination. I reused the upstream RLM library and adapted the RSA population idea. I did not train a new base model. I did not implement every method discussed in the seminar.
+
+\section{Conclusions}
+
+The latest evaluation contained 30 questions across five compact task families. All methods completed without execution failures. RLM obtained 29 primary exact matches, RSA obtained 27, and Combined obtained 28. The paired comparisons did not establish an accuracy advantage for Combined. They also did not establish that the methods are equivalent.
+
+One combined answer failed because its identifier list had no spaces after commas. The separate ordered-list diagnostic accepted that answer. It placed RLM and Combined at 29 matches each. I kept the original primary result unchanged. This case showed that a general QA normalizer can misrepresent a structured answer.
+
+The combined method used more recorded tokens and logical calls than RLM. Its latest total was 89,615 tokens and 150 logical calls. RLM used 34,657 tokens and 60 logical calls. These measurements do not support a practical combined advantage in this run. The estimated dollar figures describe a saved price scenario, while wall times include client pacing and provider waits.
+
+The error cases also limit the type of claim I can make. Some failures involved longer wording rather than an obviously different fact. All methods solved the synthetic tasks after the list diagnostic. Both RLM routes selected the full context on every evaluation item. I therefore found no evidence here that aggregation improved long-document decomposition or added a general reasoning ability.
+
+The main lesson is that an extra verification stage needs a clear measured benefit. More candidate answers and a synthesis response add work. They can also repeat the same error. Their value must be tested with suitable tasks, fixed scoring rules, and a fair resource comparison.
+
+\section{Future Work}
+
+\subsection{Harder data and scoring fixed in advance}
+
+A future study should use a newly held-out suite. It should exclude previously used source articles and use harder retrieval and reasoning questions. Evidence placement and task difficulty should vary independently. This would make it easier to study why a method succeeds or fails.
+
+The answer-type parser in the project is a useful starting point. A new study should assign types such as QA, ordered identifiers, and integers before inference. It should freeze the parser and failure rules at the same time. The existing parser is implemented, but a new confirmatory evaluation with it has not been completed.
+
+\subsection{Repeated and equal-budget comparisons}
+
+Repeated model responses are needed to measure stochastic variation. The repeated-run planner supports a schedule with all six method orders. That campaign remains proposed. Its responses would be repetitions on the same items, not additional independent questions.
+
+Equal-budget controls are also needed. For example, a five-call control could compare other ways to spend the combined route's default call budget. Separate tests could remove synthesis or the majority guard. These comparisons would help distinguish the aggregation mechanism from extra sampling and prompt differences. They have not yet been run.
+
+\subsection{Better execution controls}
+
+The verifier state should be owned by a trusted process. Generated Python should run in an isolated worker with a narrow interface. Shared pacing and end-to-end deadlines should cover the whole route. A durable attempt ledger should retain partial work when execution stops. Current checkpoints and accounting improve the record, but do not complete these controls.
+
+Finally, a separate long-document study should require useful evidence selection. Its documents should exceed the intact verification allowance while keeping the task feasible. That study should inspect the selected evidence and actual decomposition steps. It would test a central RLM claim that the present compact evaluation cannot answer.
+
+\section{Closing Remarks}
+
+I built a working system that combines an RLM controller with population-based verification. The saved experiments helped me measure its costs and limits. They did not show a consistent gain over the single-verifier RLM. This result gives a clear direction for the next study: use harder tasks, suitable scoring, repeated measurements, and equal-budget controls before claiming an improvement.

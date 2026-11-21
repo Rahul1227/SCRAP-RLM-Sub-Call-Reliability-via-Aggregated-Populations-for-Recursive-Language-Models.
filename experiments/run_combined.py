@@ -103,8 +103,11 @@ def main() -> None:
 
 
 def build_rlm_run_config() -> dict[str, Any]:
+    from src.aggregator import AGGREGATION_METHOD_VERSION
+
     return {
         **benchmark_run_metadata(),
+        "aggregation_method_version": AGGREGATION_METHOD_VERSION,
         "method_version": "evidence-verified-rlm-v2",
         "verification_protocol": "evidence-verified-rlm-v2",
         "evidence_max_characters": 8000,
@@ -415,6 +418,7 @@ def build_run_output(
         "source",
         "task_type",
         "answer_aliases",
+        "answer_type",
         "dataset_split",
         "split",
         "benchmark_version",

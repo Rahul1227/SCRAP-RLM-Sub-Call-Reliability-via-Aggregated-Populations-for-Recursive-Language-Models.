@@ -1,10 +1,13 @@
+import json
 import os
+from pathlib import Path
 import unittest
 
 os.environ.setdefault("GROQ_API_KEY", "offline-test-key")
 
 from src.aggregator import RSAAggregator
-from src.prompts import build_aggregation_prompt
+from src.nim_client import request_token_upper_bound
+from src.prompts import build_aggregation_prompt, build_candidate_messages
 
 
 class ScriptedClient:
@@ -39,6 +42,110 @@ class AggregationTests(unittest.TestCase):
         self.assertEqual(result, "East")
         self.assertEqual(len(client.calls), 4)
         self.assertEqual(len(completed), 4)
+
+    def test_complementary_checks_keep_first_candidate_and_original_evidence(self):
+        aggregator, client = make_aggregator(["A", "B", "C", "D"])
+        messages = [{"role": "system", "content": "Return the requested output."},
+                    {"role": "user", "content": "Question and complete unique source."}]
+        aggregator.aggregate(messages)
+        self.assertEqual(client.calls[0], messages)
+        self.assertEqual(client.calls[1][:-1], messages)
+        self.assertEqual(client.calls[2][:-1], messages)
+        self.assertIn("required relationship", client.calls[1][-1]["content"])
+        self.assertIn("disqualifying conditions", client.calls[2][-1]["content"])
+        self.assertEqual(len(messages), 2)
+        self.assertEqual(client.calls[-1][:-1], messages)
+
+    def test_case_sensitive_identifiers_cannot_form_false_majority(self):
+        messages = [{"role": "user", "content": "Return the identifier with its original case and punctuation."}]
+        aggregator, _ = make_aggregator(["Permit-AB", "permit-ab", "Permit-ZZ", "Permit-ZZ"])
+        answer, trace = aggregator.aggregate_with_trace(messages)
+        self.assertEqual(answer, "Permit-ZZ")
+        self.assertEqual(trace.selection_source, "aggregated_population")
+        self.assertNotEqual(aggregator._answer_key("001", messages), aggregator._answer_key("1", messages))
+        self.assertNotEqual(aggregator._answer_key("The-A", messages), aggregator._answer_key("The-A.", messages))
+
+    def test_opaque_codes_remain_distinct_without_an_explicit_case_contract(self):
+        aggregator, _ = make_aggregator(["P-12AB", "p-12ab", "P-99ZZ", "P-99ZZ"])
+        answer, trace = aggregator.aggregate_with_trace([{"role": "user", "content": "Which value applies?"}])
+        self.assertEqual(answer, "P-99ZZ")
+        self.assertEqual(trace.selection_source, "aggregated_population")
+        self.assertNotEqual(aggregator._answer_key("AB001"), aggregator._answer_key("ab001"))
+
+    def test_challenge_development_candidates_and_synthesis_fit_request_budget(self):
+        rows = json.loads((Path(__file__).resolve().parents[1] / "data/challenge_qa_dev.json").read_text(encoding="utf-8"))
+        for row in rows:
+            # Use only the visible task. No oracle, support selection or answer
+            # metadata is needed to exercise all four actual request builders.
+            prompt = ("Use the context to answer the question. Return only the final answer.\n\n"
+                      f"Context:\n{row['context']}\n\nQuestion:\n{row['question']}")
+            messages = [{"role": "user", "content": prompt}]
+            aggregator, client = make_aggregator(["X" * 160] * 4)
+            aggregator.aggregate(messages)
+            with self.subTest(item=row["id"]):
+                self.assertEqual(len(client.calls), 4)
+                for request in client.calls:
+                    self.assertLessEqual(request_token_upper_bound(request, 1000), 7600)
+                    self.assertIn(row["context"], request[0]["content"])
+
+    def test_json_presentation_does_not_split_votes_but_order_case_and_types_do(self):
+        aggregator, _ = make_aggregator([])
+        key = aggregator._answer_key
+        self.assertEqual(key('["North", "South"]'), key('[ "North","South" ]'))
+        self.assertEqual(key('{"a":1,"b":2}'), key('{ "b": 2, "a": 1 }'))
+        for first, second in [('["North"]', '["north"]'), ('["A","B"]', '["B","A"]'),
+                              ('[1]', '["1"]'), ('[true]', '[1]'), ('["A"]', '["A","A"]')]:
+            self.assertNotEqual(key(first), key(second))
+        self.assertNotEqual(key('{"a":0,"a":1}'), key('{"a":1}'))
+        self.assertNotEqual(key('[NaN]'), key('["nan"]'))
+        self.assertNotEqual(key('{"a":0,"a":1}'), key('{"A":1}'))
+        self.assertNotEqual(key('[9007199254740992.0]'), key('[9007199254740993.0]'))
+        self.assertNotEqual(key('[1e400]'), key('[1e500]'))
+        self.assertNotEqual(key('[1e400]'), key('[Infinity]'))
+
+    def test_exact_identifier_list_spacing_retains_case_and_member_order(self):
+        messages = [{"role": "user", "content": (
+            "Return comma-separated identifiers with their original case and punctuation."
+        )}]
+        aggregator, _ = make_aggregator([])
+        key = lambda value: aggregator._answer_key(value, messages)
+        self.assertEqual(key("Key-A, Key-B"), key("Key-A,Key-B"))
+        self.assertNotEqual(key("Key-A,Key-B"), key("key-a,key-b"))
+        self.assertNotEqual(key("Key-A,Key-B"), key("Key-B,Key-A"))
+
+    def test_exact_wrappers_preserve_identifier_punctuation(self):
+        messages = [{"role": "user", "content": "Return the identifier with its original case and punctuation."}]
+        aggregator, _ = make_aggregator(["Answer: Key-A.", "Key-A", "Key-Z", "Key-Z"])
+        result, trace = aggregator.aggregate_with_trace(messages)
+        self.assertEqual(result, "Key-Z")
+        self.assertEqual(trace.selection_source, "aggregated_population")
+        key = lambda value: aggregator._answer_key(value, messages)
+        self.assertEqual(key("Answer: Key-A"), key("Key-A"))
+        self.assertEqual(key(r"\boxed{Key-A}"), key("Key-A"))
+        self.assertEqual(key("Answer: _Key-A_"), "_Key-A_")
+        self.assertNotEqual(key("Answer: Key-A."), key("Key-A"))
+        self.assertNotEqual(key("Reasoning. Answer: Key-A"), key("Key-A"))
+
+    def test_ascii_comma_contract_uses_actual_dataset_wording(self):
+        messages = [{"role": "user", "content": (
+            "Return only the three certificate identifiers separated by ASCII commas. "
+            "Preserve their case and punctuation."
+        )}]
+        aggregator, _ = make_aggregator([])
+        key = lambda value: aggregator._answer_key(value, messages)
+        self.assertEqual(key("Key-A, Key-B, Key-C"), key("Key-A,Key-B,Key-C"))
+        self.assertNotEqual(key("Key-A,Key-B,Key-C"), key("key-a,Key-B,Key-C"))
+
+    def test_comma_spacing_consensus_preserves_requested_list_order(self):
+        messages = [{"role": "user", "content": "Return a comma-separated list in order."}]
+        aggregator, _ = make_aggregator(["North, South", "North,South", "West,East", "North,East"])
+        answer, trace = aggregator.aggregate_with_trace(messages)
+        self.assertEqual(aggregator._answer_key(answer, messages), "north,south")
+        self.assertEqual(trace.selection_source, "initial_majority_guard")
+        self.assertNotEqual(aggregator._answer_key("North,South", messages),
+                            aggregator._answer_key("South,North", messages))
+        self.assertNotEqual(aggregator._answer_key("North,South", messages),
+                            aggregator._answer_key("North,North,South", messages))
 
     def test_synthesis_preserves_system_and_conversation_without_duplicate_context(self):
         aggregator, client = make_aggregator(["A", "B", "C", "D"])
@@ -116,7 +223,7 @@ class AggregationTests(unittest.TestCase):
         self.assertEqual(result, "F")
         self.assertEqual([len(round_) for round_ in trace.rounds], [2, 2])
         self.assertEqual(len(client.calls), 7)
-        self.assertEqual(trace.method_version, "evidence-consensus-v2")
+        self.assertEqual(trace.method_version, "evidence-consensus-v3")
 
     def test_trace_preserves_usage_and_actual_backend_without_credentials(self):
         aggregator, client = make_aggregator(["A", "B", "C", "D"])

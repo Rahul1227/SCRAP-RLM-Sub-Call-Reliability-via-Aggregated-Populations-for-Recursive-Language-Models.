@@ -1,0 +1,891 @@
+{
+  "title": "Compact evaluation: expanded offline resource report",
+  "model_calls_made_by_this_analysis": 0,
+  "historical_inference_date": "2026-11-14",
+  "analysis_date": "2026-11-21",
+  "dataset_sha256": "dfcb89431a9e219be8922b62ce6a8b7bc700aa6940d09e73c9af0784ff2a9cfd",
+  "num_examples": 12,
+  "primary_scoring": "qa-alias-exact-f1-v1",
+  "methods": [
+    {
+      "num_examples": 12,
+      "correct": 9,
+      "strict_exact_match": 0.75,
+      "latency_available_items": 12,
+      "total_item_seconds": 141.06300000000192,
+      "mean_elapsed_seconds": 11.75525000000016,
+      "p50_elapsed_seconds": 11.805000000000291,
+      "p95_elapsed_seconds": 13.767400000000997,
+      "recorded_prompt_tokens": 16515.0,
+      "recorded_completion_tokens": 982.0,
+      "recorded_total_tokens": 17497.0,
+      "recorded_client_calls": 24.0,
+      "recorded_logical_upstream_calls": 24.0,
+      "recorded_upstream_attempts": null,
+      "recorded_retry_attempts": null,
+      "retry_accounting_scope": "direct retry telemetry unavailable",
+      "estimated_recorded_usd": 0.0030664499999999996,
+      "seconds_per_correct": 15.67366666666688,
+      "tokens_per_correct": 1944.111111111111,
+      "upstream_attempts_per_correct": null,
+      "estimated_usd_per_correct": 0.0003407166666666666,
+      "correct_per_1000_recorded_tokens": 0.5143738926673144,
+      "condition": "baseline_rlm",
+      "token_f1": 0.8814814814814814,
+      "execution_failures": 0,
+      "root_logical_calls": 12,
+      "direct_verifier_calls": 12,
+      "aggregation_logical_calls": 0,
+      "aggregation_physical_attempts": null,
+      "aggregation_retry_attempts": null,
+      "total_physical_attempts": null,
+      "minimum_observed_physical_attempts": 24,
+      "root_retry_attempts": null,
+      "direct_retry_attempts": null,
+      "estimated_input_usd": 0.00247725,
+      "estimated_output_usd": 0.0005891999999999999,
+      "logical_calls_per_correct": 2.6666666666666665,
+      "observed_attempts_per_correct_lower_bound": 2.6666666666666665
+    },
+    {
+      "num_examples": 12,
+      "correct": 9,
+      "strict_exact_match": 0.75,
+      "latency_available_items": 12,
+      "total_item_seconds": 255.77999999999884,
+      "mean_elapsed_seconds": 21.314999999999902,
+      "p50_elapsed_seconds": 20.17199999999866,
+      "p95_elapsed_seconds": 25.338100000000303,
+      "recorded_prompt_tokens": 40243.0,
+      "recorded_completion_tokens": 1722.0,
+      "recorded_total_tokens": 41965.0,
+      "recorded_client_calls": 48.0,
+      "recorded_logical_upstream_calls": 48,
+      "recorded_upstream_attempts": 52,
+      "recorded_retry_attempts": 4.0,
+      "retry_accounting_scope": "all retained aggregation completions",
+      "estimated_recorded_usd": 0.007069649999999999,
+      "seconds_per_correct": 28.41999999999987,
+      "tokens_per_correct": 4662.777777777777,
+      "upstream_attempts_per_correct": 5.777777777777778,
+      "estimated_usd_per_correct": 0.0007855166666666666,
+      "correct_per_1000_recorded_tokens": 0.2144644346479209,
+      "condition": "baseline_rsa_long_context",
+      "token_f1": 0.8722222222222221,
+      "execution_failures": 0,
+      "root_logical_calls": 0,
+      "direct_verifier_calls": 0,
+      "aggregation_logical_calls": 48,
+      "aggregation_physical_attempts": 52,
+      "aggregation_retry_attempts": 4,
+      "total_physical_attempts": 52,
+      "minimum_observed_physical_attempts": 52,
+      "root_retry_attempts": null,
+      "direct_retry_attempts": null,
+      "estimated_input_usd": 0.00603645,
+      "estimated_output_usd": 0.0010332,
+      "logical_calls_per_correct": 5.333333333333333,
+      "observed_attempts_per_correct_lower_bound": 5.777777777777778
+    },
+    {
+      "num_examples": 12,
+      "correct": 11,
+      "strict_exact_match": 0.9166666666666666,
+      "latency_available_items": 12,
+      "total_item_seconds": 373.0159999999996,
+      "mean_elapsed_seconds": 31.084666666666635,
+      "p50_elapsed_seconds": 31.70299999999952,
+      "p95_elapsed_seconds": 50.188849999999526,
+      "recorded_prompt_tokens": 48801.0,
+      "recorded_completion_tokens": 2728.0,
+      "recorded_total_tokens": 51529.0,
+      "recorded_client_calls": 24.0,
+      "recorded_logical_upstream_calls": 60.0,
+      "recorded_upstream_attempts": null,
+      "recorded_retry_attempts": 15.0,
+      "retry_accounting_scope": "aggregation_proxy_only; direct retries unavailable",
+      "estimated_recorded_usd": 0.008956949999999998,
+      "seconds_per_correct": 33.91054545454542,
+      "tokens_per_correct": 4684.454545454545,
+      "upstream_attempts_per_correct": null,
+      "estimated_usd_per_correct": 0.0008142681818181816,
+      "correct_per_1000_recorded_tokens": 0.21347202546139069,
+      "condition": "combined",
+      "token_f1": 0.9868421052631579,
+      "execution_failures": 0,
+      "root_logical_calls": 12,
+      "direct_verifier_calls": 0,
+      "aggregation_logical_calls": 48,
+      "aggregation_physical_attempts": 63,
+      "aggregation_retry_attempts": 15,
+      "total_physical_attempts": null,
+      "minimum_observed_physical_attempts": 75,
+      "root_retry_attempts": null,
+      "direct_retry_attempts": null,
+      "estimated_input_usd": 0.007320149999999999,
+      "estimated_output_usd": 0.0016367999999999999,
+      "logical_calls_per_correct": 5.454545454545454,
+      "observed_attempts_per_correct_lower_bound": 6.818181818181818
+    }
+  ],
+  "combined_vs_baselines": {
+    "baseline_rlm": {
+      "wins": 2,
+      "losses": 0,
+      "ties": 10,
+      "accuracy_delta": 0.16666666666666666,
+      "paired_exact_p_value_two_sided": 0.5
+    },
+    "baseline_rsa_long_context": {
+      "wins": 2,
+      "losses": 0,
+      "ties": 10,
+      "accuracy_delta": 0.16666666666666666,
+      "paired_exact_p_value_two_sided": 0.5
+    }
+  },
+  "incremental_resources": {
+    "combined_vs_baseline_rlm": {
+      "additional_correct": 2,
+      "accuracy_delta": 0.16666666666666663,
+      "latency_paired_items": 12,
+      "mean_paired_latency_delta_seconds": 19.329416666666475,
+      "incremental_resource_interpretation": "Resource difference divided by additional correct answers; null when gain <= 0.",
+      "total_item_seconds_delta": 231.9529999999977,
+      "total_item_seconds_per_additional_correct": 115.97649999999885,
+      "total_item_seconds_ratio": 2.6443220405066854,
+      "recorded_total_tokens_delta": 34032.0,
+      "recorded_total_tokens_per_additional_correct": 17016.0,
+      "recorded_total_tokens_ratio": 2.9450191461393382,
+      "recorded_upstream_attempts_delta": null,
+      "recorded_upstream_attempts_per_additional_correct": null,
+      "recorded_upstream_attempts_ratio": null,
+      "estimated_recorded_usd_delta": 0.005890499999999998,
+      "estimated_recorded_usd_per_additional_correct": 0.002945249999999999,
+      "estimated_recorded_usd_ratio": 2.920950936750966,
+      "attempt_comparison_coverage": "Complete Combined physical attempts are unknown; attempt differences and ratios are unavailable."
+    },
+    "combined_vs_baseline_rsa_long_context": {
+      "additional_correct": 2,
+      "accuracy_delta": 0.16666666666666663,
+      "latency_paired_items": 12,
+      "mean_paired_latency_delta_seconds": 9.769666666666732,
+      "incremental_resource_interpretation": "Resource difference divided by additional correct answers; null when gain <= 0.",
+      "total_item_seconds_delta": 117.23600000000079,
+      "total_item_seconds_per_additional_correct": 58.61800000000039,
+      "total_item_seconds_ratio": 1.4583470169677117,
+      "recorded_total_tokens_delta": 9564.0,
+      "recorded_total_tokens_per_additional_correct": 4782.0,
+      "recorded_total_tokens_ratio": 1.2279042058858574,
+      "recorded_upstream_attempts_delta": null,
+      "recorded_upstream_attempts_per_additional_correct": null,
+      "recorded_upstream_attempts_ratio": null,
+      "estimated_recorded_usd_delta": 0.0018872999999999989,
+      "estimated_recorded_usd_per_additional_correct": 0.0009436499999999994,
+      "estimated_recorded_usd_ratio": 1.2669580530860791,
+      "attempt_comparison_coverage": "Complete Combined physical attempts are unknown; attempt differences and ratios are unavailable."
+    }
+  },
+  "pricing": {
+    "input_usd_per_million": 0.15,
+    "output_usd_per_million": 0.6,
+    "source": "https://console.groq.com/docs/model/openai/gpt-oss-120b",
+    "status": "uniform_uncached_token_rate_estimate",
+    "interpretation": "Historical rates reused from saved 17 November report; not a current price assertion or provider bill."
+  },
+  "settings": {
+    "baseline_rlm": {
+      "benchmark_path": "data/compact_qa_eval.json",
+      "benchmark_sha256": "dfcb89431a9e219be8922b62ce6a8b7bc700aa6940d09e73c9af0784ff2a9cfd",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "max_input_characters": 16000,
+      "allow_cross_provider_fallback": false,
+      "method_version": "evidence-verified-rlm-v2",
+      "verification_protocol": "evidence-verified-rlm-v2",
+      "evidence_max_characters": 8000,
+      "verification_fallback": "budget_checked_full_context",
+      "evidence_policy": "full_context_when_budget_fits",
+      "root_temperature": 0.0,
+      "compact_root_action": "verify_context_without_initial_exploration",
+      "root_backend": "thesis_fallback",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "max_completion_tokens": 1000,
+      "fallback_backends": [
+        {
+          "label": "active",
+          "model": "openai/gpt-oss-120b"
+        },
+        {
+          "label": "groq-2",
+          "model": "openai/gpt-oss-120b"
+        },
+        {
+          "label": "groq-3",
+          "model": "openai/gpt-oss-120b"
+        }
+      ],
+      "reasoning_effort": "low",
+      "rlm_max_iterations": 4,
+      "rlm_max_depth": 2,
+      "rlm_max_concurrent_subcalls": 1,
+      "population_size": 3,
+      "aggregation_k": 2,
+      "num_rounds": 1,
+      "aggregation_outputs_per_round": 1,
+      "aggregation_temperature": 0.7,
+      "aggregation_seed": 7,
+      "consensus_guard_min_votes": 2
+    },
+    "baseline_rsa_long_context": {
+      "benchmark_path": "data/compact_qa_eval.json",
+      "benchmark_sha256": "dfcb89431a9e219be8922b62ce6a8b7bc700aa6940d09e73c9af0784ff2a9cfd",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "max_input_characters": 16000,
+      "allow_cross_provider_fallback": false,
+      "aggregation_method_version": "evidence-consensus-v2",
+      "max_completion_tokens": 1000,
+      "fallback_backends": [
+        {
+          "label": "active",
+          "model": "openai/gpt-oss-120b"
+        },
+        {
+          "label": "groq-2",
+          "model": "openai/gpt-oss-120b"
+        },
+        {
+          "label": "groq-3",
+          "model": "openai/gpt-oss-120b"
+        }
+      ],
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "reasoning_effort": "low",
+      "population_size": 3,
+      "aggregation_k": 2,
+      "num_rounds": 1,
+      "aggregation_outputs_per_round": 1,
+      "aggregation_temperature": 0.7,
+      "aggregation_seed": 7,
+      "benchmark": "long_context"
+    },
+    "combined": {
+      "benchmark_path": "data/compact_qa_eval.json",
+      "benchmark_sha256": "dfcb89431a9e219be8922b62ce6a8b7bc700aa6940d09e73c9af0784ff2a9cfd",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "max_input_characters": 16000,
+      "allow_cross_provider_fallback": false,
+      "method_version": "evidence-verified-rlm-v2",
+      "verification_protocol": "evidence-verified-rlm-v2",
+      "evidence_max_characters": 8000,
+      "verification_fallback": "budget_checked_full_context",
+      "evidence_policy": "full_context_when_budget_fits",
+      "root_temperature": 0.0,
+      "compact_root_action": "verify_context_without_initial_exploration",
+      "root_backend": "thesis_fallback",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "max_completion_tokens": 1000,
+      "fallback_backends": [
+        {
+          "label": "active",
+          "model": "openai/gpt-oss-120b"
+        },
+        {
+          "label": "groq-2",
+          "model": "openai/gpt-oss-120b"
+        },
+        {
+          "label": "groq-3",
+          "model": "openai/gpt-oss-120b"
+        }
+      ],
+      "reasoning_effort": "low",
+      "rlm_max_iterations": 4,
+      "rlm_max_depth": 2,
+      "rlm_max_concurrent_subcalls": 1,
+      "population_size": 3,
+      "aggregation_k": 2,
+      "num_rounds": 1,
+      "aggregation_outputs_per_round": 1,
+      "aggregation_temperature": 0.7,
+      "aggregation_seed": 7,
+      "consensus_guard_min_votes": 2
+    }
+  },
+  "coverage": {
+    "full_run_tokens": "recorded successful client/provider usage; failed attempt usage may be absent",
+    "logical_calls": "complete successful calls in these retained runs, including upstream aggregation",
+    "physical_attempts": "RSA measured; RLM and Combined full totals unavailable; lower bounds reported separately",
+    "retries": "RSA all retained aggregation retries; Combined proxy retries only; historical direct retries unknown",
+    "per_item_tokens": "RSA measured; RLM and Combined full per-item totals unavailable; Combined proxy portion retained",
+    "cost": "estimated from retained input/output tokens at explicit historical rates; not invoice",
+    "latency": "item wall time including client pacing and retries; queue/inference decomposition unavailable",
+    "cache": "cache-hit/cache-miss tokens not retained"
+  },
+  "source_sha256": {
+    "data\\compact_qa_eval.json": "dfcb89431a9e219be8922b62ce6a8b7bc700aa6940d09e73c9af0784ff2a9cfd",
+    "results\\metrics\\compact_eval\\baseline_rlm_2026-11-14_19-12-58.json": "48b2d26b2b003b4b0d7949a61fa547208e3912aa8bf0f232be652776582a3aab",
+    "results\\metrics\\compact_eval\\baseline_rsa_long_context_2026-11-14_19-16-04.json": "f318acf0c7fcb1f311a58c9ed66ca18a572ec5676278b4968b94c08e08a4bf03",
+    "results\\metrics\\compact_eval\\combined_2026-11-14_19-20-39.json": "ac148313f7e4c728917cc36fc85e1178cd7e8652567c6c3b29ec6d0ba0cf4706",
+    "results\\metrics\\compact_eval\\three_way_comparison.json": "c559bd12da27375db07b02022b1dc0d7e80b70f14e1d0c6c04eb551ad0937363",
+    "results\\metrics\\compact_eval\\method_manifest.json": "e1d88b9faff09e113bea6660320803ced20176771f8e35332733d2376bb8a17e",
+    "results\\graphs\\multibench_eval\\single_eval_2026-11-17\\summary.json": "6a3cfbcd576cca58e137aac50e7e5d55a7d48ab02c8fdd176b10fcb21b0debdc",
+    "results\\logs\\compact_eval\\baseline_rlm_2026-11-14_19-12-58_87cc6b39.jsonl": "43edf87181d1369bc820bdca68462c48fec2f7baff9d48e957f63147585d66b5",
+    "results\\logs\\compact_eval\\combined_rlm_proxy_2026-11-14_19-20-39_a6dde38c.jsonl": "b523603697a8e8b6e3c4a9861c4513d3fce42b1e0c8a7091bb0a16883a2fb1b5",
+    "src\\qa_metrics.py": "3d01b2e9e5bb30c01fd5faa51305a0710141b1aa9b83263d6473c552303eb00e",
+    "src\\efficiency.py": "3534aa59af298e799a9db701d9b888603cbc4898b8755a7d3a4a030ef695dd21",
+    "experiments\\compare_runs.py": "0fc061a65b15b0c42fabbe38a4987b8001c343e967d0dd9807ccd0e6c550ccc2",
+    "results\\graphs\\multibench_eval\\matched_v1\\summary.json": "886de6cc2d272cf59821e33c7ab3af4e121861089edf2f4a1ab51d540dc6ccd4",
+    "results\\metrics\\multibench_eval\\matched_v1\\run_manifest.json": "0c27c52bfe1a2d56d169b969e1537a0181bbb2d84b72912766e4836d0abbc4b8",
+    "results\\metrics\\multibench_eval\\matched_v1\\baseline_rlm_2026-11-15_11-02-14.json": "f760f86218026be3b148747efb5d73d82d0b36583e00be311ad4980de5295b91",
+    "results\\metrics\\multibench_eval\\matched_v1\\baseline_rsa_long_context_2026-11-15_11-05-15.json": "5b1e2d6dac8d29519cee85013107400e46cbebd3777514cc924edea82b7016d4",
+    "results\\metrics\\multibench_eval\\matched_v1\\combined_2026-11-15_11-21-21.json": "d88bcb2822c7d3c4db9b63cad8c94decce1d2dd3393d2cc4384ba38ba77f804f",
+    "results\\metrics\\multibench_eval\\single_eval_2026-11-17\\run_manifest.json": "32b91d705d4128ed57f2ec59ceb49a30a1757a530d00d8a5c0edf7a48c46f802",
+    "results\\metrics\\multibench_eval\\single_eval_2026-11-17\\baseline_rlm_2026-11-17_12-35-24.json": "686538e29603d3f3580726433145618bd41a9bd6c7e05ded55d5911d629e83b9",
+    "results\\metrics\\multibench_eval\\single_eval_2026-11-17\\baseline_rsa_long_context_2026-11-17_12-38-54.json": "2c7dd704caafd3c9ab60bcbc20f63a224d4750cf5b9bc23cdb5cb123639c14d0",
+    "results\\metrics\\multibench_eval\\single_eval_2026-11-17\\combined_2026-11-17_12-55-53.json": "c670db6e887058bf10edd6e21a42e8e6eaa4881483dda97cc53d47511cd59c1b"
+  },
+  "report_script_sha256": "45c76379c7c214f6e41a3e41f35253ea694d3864dff11fa495779b04c173f82d",
+  "saved_multibench": [
+    {
+      "run_id": "matched_v1",
+      "date": "15 November 2026",
+      "methods": {
+        "baseline_rlm": {
+          "num_examples": 30,
+          "correct": 28,
+          "strict_exact_match": 0.9333333333333333,
+          "token_f1": 0.9555555555555556,
+          "wilson_95_low": 0.7867654163738308,
+          "wilson_95_high": 0.9815229762087295,
+          "failures": 0,
+          "mean_elapsed_seconds": 5.939566666666663,
+          "median_elapsed_seconds": 9.188000000000102,
+          "recorded_prompt_tokens": 31687,
+          "recorded_completion_tokens": 3010,
+          "recorded_client_calls": 60,
+          "proxy_client_calls": 0,
+          "recorded_total_tokens": 34697,
+          "recorded_upstream_calls": 60,
+          "coverage_note": "Token totals are provider-reported usage retained by the runners, not tokenizer estimates. Combined proxy token totals are already included in RLM usage and are never added twice. Recorded upstream calls replace each proxy call with its recorded upstream attempts. Direct-client retries and usage from failed RLM trajectories may be absent; these are recorded costs, not a complete billing audit. Latency includes pacing, retries and provider time."
+        },
+        "baseline_rsa_long_context": {
+          "num_examples": 30,
+          "correct": 26,
+          "strict_exact_match": 0.8666666666666667,
+          "token_f1": 0.9006535947712418,
+          "wilson_95_low": 0.703186733179637,
+          "wilson_95_high": 0.9469034451594526,
+          "failures": 0,
+          "mean_elapsed_seconds": 32.032833333333336,
+          "median_elapsed_seconds": 32.0,
+          "recorded_prompt_tokens": 61154,
+          "recorded_completion_tokens": 7026,
+          "recorded_client_calls": 120,
+          "proxy_client_calls": 0,
+          "recorded_total_tokens": 68180,
+          "recorded_upstream_calls": 121,
+          "coverage_note": "Token totals are provider-reported usage retained by the runners, not tokenizer estimates. Combined proxy token totals are already included in RLM usage and are never added twice. Recorded upstream calls replace each proxy call with its recorded upstream attempts. Direct-client retries and usage from failed RLM trajectories may be absent; these are recorded costs, not a complete billing audit. Latency includes pacing, retries and provider time."
+        },
+        "combined": {
+          "num_examples": 30,
+          "correct": 29,
+          "strict_exact_match": 0.9666666666666667,
+          "token_f1": 0.9888888888888889,
+          "wilson_95_low": 0.8332960900859082,
+          "wilson_95_high": 0.9940914096183874,
+          "failures": 0,
+          "mean_elapsed_seconds": 34.66770000000001,
+          "median_elapsed_seconds": 33.59400000000028,
+          "recorded_prompt_tokens": 81651,
+          "recorded_completion_tokens": 8365,
+          "recorded_client_calls": 60,
+          "proxy_client_calls": 30,
+          "recorded_total_tokens": 90016,
+          "recorded_upstream_calls": 153,
+          "coverage_note": "Token totals are provider-reported usage retained by the runners, not tokenizer estimates. Combined proxy token totals are already included in RLM usage and are never added twice. Recorded upstream calls replace each proxy call with its recorded upstream attempts. Direct-client retries and usage from failed RLM trajectories may be absent; these are recorded costs, not a complete billing audit. Latency includes pacing, retries and provider time."
+        }
+      },
+      "by_family": {
+        "single_needle": {
+          "baseline_rlm": {
+            "num_examples": 6,
+            "correct": 6,
+            "strict_exact_match": 1.0,
+            "token_f1": 1.0,
+            "wilson_95_low": 0.6096657120978346,
+            "wilson_95_high": 1.0,
+            "failures": 0,
+            "mean_elapsed_seconds": 1.5493333333333037,
+            "median_elapsed_seconds": 1.6324999999999363
+          },
+          "baseline_rsa_long_context": {
+            "num_examples": 6,
+            "correct": 6,
+            "strict_exact_match": 1.0,
+            "token_f1": 1.0,
+            "wilson_95_low": 0.6096657120978346,
+            "wilson_95_high": 1.0,
+            "failures": 0,
+            "mean_elapsed_seconds": 30.760500000000018,
+            "median_elapsed_seconds": 31.96849999999995
+          },
+          "combined": {
+            "num_examples": 6,
+            "correct": 6,
+            "strict_exact_match": 1.0,
+            "token_f1": 1.0,
+            "wilson_95_low": 0.6096657120978346,
+            "wilson_95_high": 1.0,
+            "failures": 0,
+            "mean_elapsed_seconds": 34.93233333333334,
+            "median_elapsed_seconds": 33.66399999999999
+          }
+        },
+        "multi_needle": {
+          "baseline_rlm": {
+            "num_examples": 6,
+            "correct": 5,
+            "strict_exact_match": 0.8333333333333334,
+            "token_f1": 0.8333333333333334,
+            "wilson_95_low": 0.43649717781352987,
+            "wilson_95_high": 0.9699466302516935,
+            "failures": 0,
+            "mean_elapsed_seconds": 4.382833333333338,
+            "median_elapsed_seconds": 1.6485000000000127
+          },
+          "baseline_rsa_long_context": {
+            "num_examples": 6,
+            "correct": 5,
+            "strict_exact_match": 0.8333333333333334,
+            "token_f1": 0.8333333333333334,
+            "wilson_95_low": 0.43649717781352987,
+            "wilson_95_high": 0.9699466302516935,
+            "failures": 0,
+            "mean_elapsed_seconds": 32.0,
+            "median_elapsed_seconds": 32.02350000000001
+          },
+          "combined": {
+            "num_examples": 6,
+            "correct": 6,
+            "strict_exact_match": 1.0,
+            "token_f1": 1.0,
+            "wilson_95_low": 0.6096657120978346,
+            "wilson_95_high": 1.0,
+            "failures": 0,
+            "mean_elapsed_seconds": 35.35383333333334,
+            "median_elapsed_seconds": 33.40599999999972
+          }
+        },
+        "variable_tracking": {
+          "baseline_rlm": {
+            "num_examples": 6,
+            "correct": 6,
+            "strict_exact_match": 1.0,
+            "token_f1": 1.0,
+            "wilson_95_low": 0.6096657120978346,
+            "wilson_95_high": 1.0,
+            "failures": 0,
+            "mean_elapsed_seconds": 7.085833333333312,
+            "median_elapsed_seconds": 9.570500000000038
+          },
+          "baseline_rsa_long_context": {
+            "num_examples": 6,
+            "correct": 6,
+            "strict_exact_match": 1.0,
+            "token_f1": 1.0,
+            "wilson_95_low": 0.6096657120978346,
+            "wilson_95_high": 1.0,
+            "failures": 0,
+            "mean_elapsed_seconds": 32.09883333333331,
+            "median_elapsed_seconds": 32.140499999999975
+          },
+          "combined": {
+            "num_examples": 6,
+            "correct": 6,
+            "strict_exact_match": 1.0,
+            "token_f1": 1.0,
+            "wilson_95_low": 0.6096657120978346,
+            "wilson_95_high": 1.0,
+            "failures": 0,
+            "mean_elapsed_seconds": 34.24499999999989,
+            "median_elapsed_seconds": 34.179999999999836
+          }
+        },
+        "aggregation": {
+          "baseline_rlm": {
+            "num_examples": 6,
+            "correct": 6,
+            "strict_exact_match": 1.0,
+            "token_f1": 1.0,
+            "wilson_95_low": 0.6096657120978346,
+            "wilson_95_high": 1.0,
+            "failures": 0,
+            "mean_elapsed_seconds": 8.526166666666692,
+            "median_elapsed_seconds": 9.594000000000051
+          },
+          "baseline_rsa_long_context": {
+            "num_examples": 6,
+            "correct": 6,
+            "strict_exact_match": 1.0,
+            "token_f1": 1.0,
+            "wilson_95_low": 0.6096657120978346,
+            "wilson_95_high": 1.0,
+            "failures": 0,
+            "mean_elapsed_seconds": 31.93483333333332,
+            "median_elapsed_seconds": 31.890499999999975
+          },
+          "combined": {
+            "num_examples": 6,
+            "correct": 6,
+            "strict_exact_match": 1.0,
+            "token_f1": 1.0,
+            "wilson_95_low": 0.6096657120978346,
+            "wilson_95_high": 1.0,
+            "failures": 0,
+            "mean_elapsed_seconds": 33.53650000000016,
+            "median_elapsed_seconds": 33.45300000000043
+          }
+        },
+        "real_qa": {
+          "baseline_rlm": {
+            "num_examples": 6,
+            "correct": 5,
+            "strict_exact_match": 0.8333333333333334,
+            "token_f1": 0.9444444444444444,
+            "wilson_95_low": 0.43649717781352987,
+            "wilson_95_high": 0.9699466302516935,
+            "failures": 0,
+            "mean_elapsed_seconds": 8.153666666666672,
+            "median_elapsed_seconds": 9.281500000000051
+          },
+          "baseline_rsa_long_context": {
+            "num_examples": 6,
+            "correct": 3,
+            "strict_exact_match": 0.5,
+            "token_f1": 0.6699346405228758,
+            "wilson_95_low": 0.1876163064826506,
+            "wilson_95_high": 0.8123836935173494,
+            "failures": 0,
+            "mean_elapsed_seconds": 33.37000000000004,
+            "median_elapsed_seconds": 32.02350000000001
+          },
+          "combined": {
+            "num_examples": 6,
+            "correct": 5,
+            "strict_exact_match": 0.8333333333333334,
+            "token_f1": 0.9444444444444444,
+            "wilson_95_low": 0.43649717781352987,
+            "wilson_95_high": 0.9699466302516935,
+            "failures": 0,
+            "mean_elapsed_seconds": 35.270833333333336,
+            "median_elapsed_seconds": 33.5
+          }
+        }
+      },
+      "dataset_sha256": "6f0640af324cc975494ccce6b89199aa92567623244515a849e03712ec65a811"
+    },
+    {
+      "run_id": "single_eval_2026-11-17",
+      "date": "17 November 2026",
+      "methods": {
+        "baseline_rlm": {
+          "num_examples": 30,
+          "correct": 29,
+          "strict_exact_match": 0.9666666666666667,
+          "token_f1": 0.9888888888888889,
+          "wilson_95_low": 0.8332960900859082,
+          "wilson_95_high": 0.9940914096183874,
+          "failures": 0,
+          "mean_elapsed_seconds": 6.875933333333584,
+          "median_elapsed_seconds": 9.031500000000051,
+          "recorded_prompt_tokens": 31687,
+          "recorded_completion_tokens": 2970,
+          "recorded_client_calls": 60,
+          "proxy_client_calls": 0,
+          "recorded_total_tokens": 34657,
+          "recorded_upstream_calls": 79,
+          "coverage_note": "One stochastic evaluation per method; all items and failures retained. Time is item wall time including client pacing, provider waits and retries. Direct-client telemetry, where available, retains failed-attempt usage independently of RLM success. Combined replaces proxy requests with upstream aggregation calls and counts proxy tokens once. Historical direct retry counts can be incomplete. Unknown measurements remain null. USD is a uniform uncached token-rate estimate, not an invoice or measured account charge; free-tier allowances, caching discounts and usage absent from provider error responses are not priced. Family, depth, length and difficulty comparisons are descriptive; this single run measures no between-run variance."
+        },
+        "baseline_rsa_long_context": {
+          "num_examples": 30,
+          "correct": 27,
+          "strict_exact_match": 0.9,
+          "token_f1": 0.9333333333333333,
+          "wilson_95_low": 0.7437891742081593,
+          "wilson_95_high": 0.9654001112526658,
+          "failures": 0,
+          "mean_elapsed_seconds": 33.71933333333339,
+          "median_elapsed_seconds": 31.95299999999952,
+          "recorded_prompt_tokens": 61161.0,
+          "recorded_completion_tokens": 6698.0,
+          "recorded_client_calls": 120,
+          "proxy_client_calls": 0,
+          "recorded_total_tokens": 67859.0,
+          "recorded_upstream_calls": 124,
+          "coverage_note": "One stochastic evaluation per method; all items and failures retained. Time is item wall time including client pacing, provider waits and retries. Direct-client telemetry, where available, retains failed-attempt usage independently of RLM success. Combined replaces proxy requests with upstream aggregation calls and counts proxy tokens once. Historical direct retry counts can be incomplete. Unknown measurements remain null. USD is a uniform uncached token-rate estimate, not an invoice or measured account charge; free-tier allowances, caching discounts and usage absent from provider error responses are not priced. Family, depth, length and difficulty comparisons are descriptive; this single run measures no between-run variance."
+        },
+        "combined": {
+          "num_examples": 30,
+          "correct": 28,
+          "strict_exact_match": 0.9333333333333333,
+          "token_f1": 0.9555555555555556,
+          "wilson_95_low": 0.7867654163738308,
+          "wilson_95_high": 0.9815229762087295,
+          "failures": 0,
+          "mean_elapsed_seconds": 33.36920000000009,
+          "median_elapsed_seconds": 32.01499999999942,
+          "recorded_prompt_tokens": 81652.0,
+          "recorded_completion_tokens": 7963.0,
+          "recorded_client_calls": 60,
+          "proxy_client_calls": 30,
+          "recorded_total_tokens": 89615.0,
+          "recorded_upstream_calls": 153.0,
+          "coverage_note": "One stochastic evaluation per method; all items and failures retained. Time is item wall time including client pacing, provider waits and retries. Direct-client telemetry, where available, retains failed-attempt usage independently of RLM success. Combined replaces proxy requests with upstream aggregation calls and counts proxy tokens once. Historical direct retry counts can be incomplete. Unknown measurements remain null. USD is a uniform uncached token-rate estimate, not an invoice or measured account charge; free-tier allowances, caching discounts and usage absent from provider error responses are not priced. Family, depth, length and difficulty comparisons are descriptive; this single run measures no between-run variance."
+        }
+      },
+      "by_family": {
+        "single_needle": {
+          "baseline_rlm": {
+            "num_examples": 6,
+            "correct": 6,
+            "strict_exact_match": 1.0,
+            "token_f1": 1.0,
+            "wilson_95_low": 0.6096657120978346,
+            "wilson_95_high": 1.0,
+            "failures": 0,
+            "mean_elapsed_seconds": 4.315000000000509,
+            "median_elapsed_seconds": 1.7345000000013897
+          },
+          "baseline_rsa_long_context": {
+            "num_examples": 6,
+            "correct": 6,
+            "strict_exact_match": 1.0,
+            "token_f1": 1.0,
+            "wilson_95_low": 0.6096657120978346,
+            "wilson_95_high": 1.0,
+            "failures": 0,
+            "mean_elapsed_seconds": 38.65383333333375,
+            "median_elapsed_seconds": 32.00000000000091
+          },
+          "combined": {
+            "num_examples": 6,
+            "correct": 6,
+            "strict_exact_match": 1.0,
+            "token_f1": 1.0,
+            "wilson_95_low": 0.6096657120978346,
+            "wilson_95_high": 1.0,
+            "failures": 0,
+            "mean_elapsed_seconds": 38.95816666666693,
+            "median_elapsed_seconds": 31.89850000000024
+          }
+        },
+        "multi_needle": {
+          "baseline_rlm": {
+            "num_examples": 6,
+            "correct": 6,
+            "strict_exact_match": 1.0,
+            "token_f1": 1.0,
+            "wilson_95_low": 0.6096657120978346,
+            "wilson_95_high": 1.0,
+            "failures": 0,
+            "mean_elapsed_seconds": 5.46866666666665,
+            "median_elapsed_seconds": 5.46100000000024
+          },
+          "baseline_rsa_long_context": {
+            "num_examples": 6,
+            "correct": 6,
+            "strict_exact_match": 1.0,
+            "token_f1": 1.0,
+            "wilson_95_low": 0.6096657120978346,
+            "wilson_95_high": 1.0,
+            "failures": 0,
+            "mean_elapsed_seconds": 34.08066666666673,
+            "median_elapsed_seconds": 31.875
+          },
+          "combined": {
+            "num_examples": 6,
+            "correct": 5,
+            "strict_exact_match": 0.8333333333333334,
+            "token_f1": 0.8333333333333334,
+            "wilson_95_low": 0.43649717781352987,
+            "wilson_95_high": 0.9699466302516935,
+            "failures": 0,
+            "mean_elapsed_seconds": 31.96349999999984,
+            "median_elapsed_seconds": 32.05499999999938
+          }
+        },
+        "variable_tracking": {
+          "baseline_rlm": {
+            "num_examples": 6,
+            "correct": 6,
+            "strict_exact_match": 1.0,
+            "token_f1": 1.0,
+            "wilson_95_low": 0.6096657120978346,
+            "wilson_95_high": 1.0,
+            "failures": 0,
+            "mean_elapsed_seconds": 8.401000000000144,
+            "median_elapsed_seconds": 5.78150000000096
+          },
+          "baseline_rsa_long_context": {
+            "num_examples": 6,
+            "correct": 6,
+            "strict_exact_match": 1.0,
+            "token_f1": 1.0,
+            "wilson_95_low": 0.6096657120978346,
+            "wilson_95_high": 1.0,
+            "failures": 0,
+            "mean_elapsed_seconds": 31.95049999999992,
+            "median_elapsed_seconds": 31.94499999999971
+          },
+          "combined": {
+            "num_examples": 6,
+            "correct": 6,
+            "strict_exact_match": 1.0,
+            "token_f1": 1.0,
+            "wilson_95_low": 0.6096657120978346,
+            "wilson_95_high": 1.0,
+            "failures": 0,
+            "mean_elapsed_seconds": 31.963500000000447,
+            "median_elapsed_seconds": 32.02350000000024
+          }
+        },
+        "aggregation": {
+          "baseline_rlm": {
+            "num_examples": 6,
+            "correct": 6,
+            "strict_exact_match": 1.0,
+            "token_f1": 1.0,
+            "wilson_95_low": 0.6096657120978346,
+            "wilson_95_high": 1.0,
+            "failures": 0,
+            "mean_elapsed_seconds": 8.213333333333443,
+            "median_elapsed_seconds": 9.30450000000019
+          },
+          "baseline_rsa_long_context": {
+            "num_examples": 6,
+            "correct": 6,
+            "strict_exact_match": 1.0,
+            "token_f1": 1.0,
+            "wilson_95_low": 0.6096657120978346,
+            "wilson_95_high": 1.0,
+            "failures": 0,
+            "mean_elapsed_seconds": 32.018333333333125,
+            "median_elapsed_seconds": 32.00800000000072
+          },
+          "combined": {
+            "num_examples": 6,
+            "correct": 6,
+            "strict_exact_match": 1.0,
+            "token_f1": 1.0,
+            "wilson_95_low": 0.6096657120978346,
+            "wilson_95_high": 1.0,
+            "failures": 0,
+            "mean_elapsed_seconds": 31.958500000000033,
+            "median_elapsed_seconds": 31.96849999999995
+          }
+        },
+        "real_qa": {
+          "baseline_rlm": {
+            "num_examples": 6,
+            "correct": 5,
+            "strict_exact_match": 0.8333333333333334,
+            "token_f1": 0.9444444444444444,
+            "wilson_95_low": 0.43649717781352987,
+            "wilson_95_high": 0.9699466302516935,
+            "failures": 0,
+            "mean_elapsed_seconds": 7.981666666667176,
+            "median_elapsed_seconds": 9.156500000000051
+          },
+          "baseline_rsa_long_context": {
+            "num_examples": 6,
+            "correct": 3,
+            "strict_exact_match": 0.5,
+            "token_f1": 0.6666666666666666,
+            "wilson_95_low": 0.1876163064826506,
+            "wilson_95_high": 0.8123836935173494,
+            "failures": 0,
+            "mean_elapsed_seconds": 31.89333333333343,
+            "median_elapsed_seconds": 31.93749999999909
+          },
+          "combined": {
+            "num_examples": 6,
+            "correct": 5,
+            "strict_exact_match": 0.8333333333333334,
+            "token_f1": 0.9444444444444444,
+            "wilson_95_low": 0.43649717781352987,
+            "wilson_95_high": 0.9699466302516935,
+            "failures": 0,
+            "mean_elapsed_seconds": 32.002333333333205,
+            "median_elapsed_seconds": 31.99199999999928
+          }
+        }
+      },
+      "dataset_sha256": "6f0640af324cc975494ccce6b89199aa92567623244515a849e03712ec65a811"
+    }
+  ],
+  "figures": [
+    {
+      "file": "01_quality_and_resources.png",
+      "title": "Compact QA: answer quality and computational cost\n12 evaluation questions per method",
+      "caption": "Recorded 14 November 2026 results. Cost scenario: USD 0.15 per million input tokens; USD 0.60 per million output tokens."
+    },
+    {
+      "file": "02_token_composition.png",
+      "title": "Input and output token usage",
+      "caption": "Proxy tokens are included once. Missing failed-attempt usage is not estimated."
+    },
+    {
+      "file": "03_llm_call_breakdown.png",
+      "title": "Count upstream model work, including the aggregation proxy",
+      "caption": "Combined: 12 root + 48 aggregation calls = 60. Its 12 proxy requests are not added again."
+    },
+    {
+      "file": "04_attempts_and_retries.png",
+      "title": "Physical attempts: measured portions and honest coverage",
+      "caption": "RLM/direct root retries were not retained. Unknown complete totals are not reported as zero."
+    },
+    {
+      "file": "05_latency_distribution.png",
+      "title": "Latency distribution across the same twelve questions",
+      "caption": "Wall time includes pacing, retries and provider waits. Quantiles interpolate at (n-1)q."
+    },
+    {
+      "file": "06_estimated_cost.png",
+      "title": "Estimated cost from recorded tokens",
+      "caption": "Historical scenario: input $0.15/M and output $0.6/M. No invoice or current-price claim."
+    },
+    {
+      "file": "07_resources_per_correct.png",
+      "title": "Resource efficiency, retaining every question",
+      "caption": "Totals divide by 9 RLM, 9 RSA or 11 Combined correct answers; unsuccessful answers still consume resources."
+    },
+    {
+      "file": "08_paired_outcomes.png",
+      "title": "Combined gained two answers and lost none in this saved run",
+      "caption": "Two-sided paired exact p=0.5 against each baseline. Twelve questions do not establish general superiority."
+    },
+    {
+      "file": "09_item_correctness.png",
+      "title": "Every original answer outcome",
+      "caption": "Original references, predictions, aliases, primary scoring and denominator are unchanged."
+    },
+    {
+      "file": "10_item_latency.png",
+      "title": "Per-question latency on identical tasks",
+      "caption": "Connecting lines follow item order; they do not represent time trends or independent repetitions."
+    },
+    {
+      "file": "11_quality_resource_tradeoff.png",
+      "title": "The observed accuracy gain used additional resources",
+      "caption": "Descriptive tradeoffs for this saved run. Extra work and higher accuracy do not establish a causal benefit."
+    },
+    {
+      "file": "13_recorded_multibench_accuracy.png",
+      "title": "Five-family benchmark: strict exact-match accuracy\nTwo recorded evaluations on the same 30 questions",
+      "caption": "Six questions per family. The two panels reuse the same frozen items; they are not independent datasets or a pooled sample."
+    }
+  ]
+}

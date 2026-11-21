@@ -1,0 +1,60 @@
+{
+  "run_id": "challenge_improved_2026-11-21_dev_network",
+  "methods": {
+    "baseline_rlm": {
+      "num_examples": 10,
+      "correct": 10,
+      "task_success_rate": 1.0,
+      "descriptive_wilson_95_low": 0.7224672001371107,
+      "descriptive_wilson_95_high": 0.9999999999999999,
+      "execution_failures": 0,
+      "total_seconds": 104.76700000000028,
+      "mean_seconds": 10.476700000000028,
+      "prompt_tokens": 15694,
+      "completion_tokens": 2654,
+      "total_tokens": 18348,
+      "direct_logical_calls": 20,
+      "aggregation_logical_calls": 0,
+      "logical_upstream_calls": 20,
+      "upstream_attempts": 31,
+      "retry_attempts": 11
+    },
+    "baseline_rsa_long_context": {
+      "num_examples": 10,
+      "correct": 10,
+      "task_success_rate": 1.0,
+      "descriptive_wilson_95_low": 0.7224672001371107,
+      "descriptive_wilson_95_high": 0.9999999999999999,
+      "execution_failures": 0,
+      "total_seconds": 369.26399999999967,
+      "mean_seconds": 36.926399999999965,
+      "prompt_tokens": 41941.0,
+      "completion_tokens": 9261.0,
+      "total_tokens": 51202.0,
+      "direct_logical_calls": 0,
+      "aggregation_logical_calls": 40,
+      "logical_upstream_calls": 40,
+      "upstream_attempts": 47,
+      "retry_attempts": 7
+    },
+    "combined": {
+      "num_examples": 10,
+      "correct": 10,
+      "task_success_rate": 1.0,
+      "descriptive_wilson_95_low": 0.7224672001371107,
+      "descriptive_wilson_95_high": 0.9999999999999999,
+      "execution_failures": 0,
+      "total_seconds": 368.5619999999999,
+      "mean_seconds": 36.85619999999999,
+      "prompt_tokens": 48979.0,
+      "completion_tokens": 9190.0,
+      "total_tokens": 58169.0,
+      "direct_logical_calls": 10,
+      "aggregation_logical_calls": 40.0,
+      "logical_upstream_calls": 50.0,
+      "upstream_attempts": 59.0,
+      "retry_attempts": 9.0
+    }
+  },
+  "analysis": "results\\graphs\\challenge_dev\\challenge_improved_2026-11-21_dev_network\\analysis.md"
+}

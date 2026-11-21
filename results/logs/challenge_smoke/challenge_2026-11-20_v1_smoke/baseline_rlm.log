@@ -1,0 +1,641 @@
+[baseline_rlm] Running RLM over 5 example(s). At least ~10 groq calls expected under the required verification protocol (1 root + 1 verification calls per example); extra RLM iterations may add more.
+
+Example 1/5: temporal_updates_dev_00
+
+┌─ ◆ RLM ━ Recursive Language Model ──────────────────────────────────────────┐
+│                                                                             │
+│    Backend             thesis_fall…    Environment         evidence_loc…    │
+│    Model               openai/gpt-…    Max Iterations      6                │
+│    Sub-models          thesis_fall…    Max Depth           2                │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+BadRequestError; retrying in 2.00 seconds after attempt 1 on backend 'active'.
+────────────────────────────────  Iteration 1  ────────────────────────────────
+┌─ ◇ LLM Response  (9.89s) ───────────────────────────────────────────────────┐
+│ ```repl                                                                     │
+│ verify(context)                                                             │
+│ ```                                                                         │
+│                                                                             │
+│ ~3 words                                                                    │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─ ▸ Code Execution  (1.263s) ────────────────────────────────────────────────┐
+│ Code:                                                                       │
+│ verify(context)                                                             │
+│                                                                             │
+│ ↳ 1 sub-call(s)                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─   ↳ LLM Sub-call: openai/gpt-oss-120b-direct-subcall  (1.26s) ─────────────┐
+│ Prompt: Answer the question using only the supplied evidence. Resolve the   │
+│ exact entity, date, quantity or relationship requested. Return only the     │
+│ shortest precise answer, with no explanation, alternatives, co…             │
+│ Response: D-TU00-Permit-BFNF3L6T                                            │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─ ★ Final Answer ────────────────────────────────────────────────────────────┐
+│                                                                             │
+│  D-TU00-Permit-BFNF3L6T                                                     │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                            Iterations       1                                 
+                            Total Time       10.45s                            
+                            Input Tokens     1,528                             
+                            Output Tokens    277                               
+═══════════════════════════════════════════════════════════════════════════════
+
+
+Example 2/5: multi_hop_dev_00
+
+┌─ ◆ RLM ━ Recursive Language Model ──────────────────────────────────────────┐
+│                                                                             │
+│    Backend             thesis_fall…    Environment         evidence_loc…    │
+│    Model               openai/gpt-…    Max Iterations      6                │
+│    Sub-models          thesis_fall…    Max Depth           2                │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+────────────────────────────────  Iteration 1  ────────────────────────────────
+┌─ ◇ LLM Response  (1.37s) ───────────────────────────────────────────────────┐
+│ ```repl                                                                     │
+│ verify(context)                                                             │
+│ ```                                                                         │
+│                                                                             │
+│ ~3 words                                                                    │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─ ▸ Code Execution  (0.767s) ────────────────────────────────────────────────┐
+│ Code:                                                                       │
+│ verify(context)                                                             │
+│                                                                             │
+│ ↳ 1 sub-call(s)                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─   ↳ LLM Sub-call: openai/gpt-oss-120b-direct-subcall  (0.76s) ─────────────┐
+│ Prompt: Answer the question using only the supplied evidence. Resolve the   │
+│ exact entity, date, quantity or relationship requested. Return only the     │
+│ shortest precise answer, with no explanation, alternatives, co…             │
+│ Response: D-MH00-Seal-3QTWF8ZG                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─ ★ Final Answer ────────────────────────────────────────────────────────────┐
+│                                                                             │
+│  D-MH00-Seal-3QTWF8ZG                                                       │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                            Iterations       1                                 
+                            Total Time       1.40s                             
+                            Input Tokens     1,539                             
+                            Output Tokens    124                               
+═══════════════════════════════════════════════════════════════════════════════
+
+
+Example 3/5: conditional_aggregation_dev_00
+
+┌─ ◆ RLM ━ Recursive Language Model ──────────────────────────────────────────┐
+│                                                                             │
+│    Backend             thesis_fall…    Environment         evidence_loc…    │
+│    Model               openai/gpt-…    Max Iterations      6                │
+│    Sub-models          thesis_fall…    Max Depth           2                │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+────────────────────────────────  Iteration 1  ────────────────────────────────
+┌─ ◇ LLM Response  (3.20s) ───────────────────────────────────────────────────┐
+│ ```repl                                                                     │
+│ verify(context)                                                             │
+│ ```                                                                         │
+│                                                                             │
+│ ~3 words                                                                    │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─ ▸ Code Execution  (1.465s) ────────────────────────────────────────────────┐
+│ Code:                                                                       │
+│ verify(context)                                                             │
+│                                                                             │
+│ ↳ 1 sub-call(s)                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─   ↳ LLM Sub-call: openai/gpt-oss-120b-direct-subcall  (1.44s) ─────────────┐
+│ Prompt: Answer the question using only the supplied evidence. Resolve the   │
+│ exact entity, date, quantity or relationship requested. Return only the     │
+│ shortest precise answer, with no explanation, alternatives, co…             │
+│ Response: 41                                                                │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─ ★ Final Answer ────────────────────────────────────────────────────────────┐
+│                                                                             │
+│  41                                                                         │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                            Iterations       1                                 
+                            Total Time       3.22s                             
+                            Input Tokens     1,446                             
+                            Output Tokens    308                               
+═══════════════════════════════════════════════════════════════════════════════
+
+
+Example 4/5: source_precedence_dev_00
+
+┌─ ◆ RLM ━ Recursive Language Model ──────────────────────────────────────────┐
+│                                                                             │
+│    Backend             thesis_fall…    Environment         evidence_loc…    │
+│    Model               openai/gpt-…    Max Iterations      6                │
+│    Sub-models          thesis_fall…    Max Depth           2                │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+────────────────────────────────  Iteration 1  ────────────────────────────────
+┌─ ◇ LLM Response  (1.63s) ───────────────────────────────────────────────────┐
+│ ```repl                                                                     │
+│ verify(context)                                                             │
+│ ```                                                                         │
+│                                                                             │
+│ ~3 words                                                                    │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─ ▸ Code Execution  (0.845s) ────────────────────────────────────────────────┐
+│ Code:                                                                       │
+│ verify(context)                                                             │
+│                                                                             │
+│ ↳ 1 sub-call(s)                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─   ↳ LLM Sub-call: openai/gpt-oss-120b-direct-subcall  (0.83s) ─────────────┐
+│ Prompt: Answer the question using only the supplied evidence. Resolve the   │
+│ exact entity, date, quantity or relationship requested. Return only the     │
+│ shortest precise answer, with no explanation, alternatives, co…             │
+│ Response: D-SP00-Permit-QD5ETL7B                                            │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─ ★ Final Answer ────────────────────────────────────────────────────────────┐
+│                                                                             │
+│  D-SP00-Permit-QD5ETL7B                                                     │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                            Iterations       1                                 
+                            Total Time       1.64s                             
+                            Input Tokens     1,484                             
+                            Output Tokens    178                               
+═══════════════════════════════════════════════════════════════════════════════
+
+
+Example 5/5: ordered_constraints_dev_00
+
+┌─ ◆ RLM ━ Recursive Language Model ──────────────────────────────────────────┐
+│                                                                             │
+│    Backend             thesis_fall…    Environment         evidence_loc…    │
+│    Model               openai/gpt-…    Max Iterations      6                │
+│    Sub-models          thesis_fall…    Max Depth           2                │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+────────────────────────────────  Iteration 1  ────────────────────────────────
+┌─ ◇ LLM Response  (9.87s) ───────────────────────────────────────────────────┐
+│ ```repl                                                                     │
+│ verify(context)                                                             │
+│ ```                                                                         │
+│                                                                             │
+│ ~3 words                                                                    │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─ ▸ Code Execution  (9.487s) ────────────────────────────────────────────────┐
+│ Code:                                                                       │
+│ verify(context)                                                             │
+│                                                                             │
+│ Error:                                                                      │
+│ RateLimitError; retrying in 1.50 seconds after attempt 1 on backend         │
+│ 'active'.                                                                   │
+│                                                                             │
+│                                                                             │
+│ ↳ 1 sub-call(s)                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─   ↳ LLM Sub-call: openai/gpt-oss-120b-direct-subcall  (9.46s) ─────────────┐
+│ Prompt: Answer the question using only the supplied evidence. Resolve the   │
+│ exact entity, date, quantity or relationship requested. Return only the     │
+│ shortest precise answer, with no explanation, alternatives, co…             │
+│ Response: D-OC00-Cert1-4DZJBY67,D-OC00-Cert0-CPAKJ238,D-OC00-Cert2-NKPF8QSZ │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─ ★ Final Answer ────────────────────────────────────────────────────────────┐
+│                                                                             │
+│  D-OC00-Cert1-4DZJBY67,D-OC00-Cert0-CPAKJ238,D-OC00-Cert2-NKPF8QSZ          │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                            Iterations       1                                 
+                            Total Time       9.89s                             
+                            Input Tokens     1,845                             
+                            Output Tokens    458                               
+═══════════════════════════════════════════════════════════════════════════════
+
+{
+  "condition": "baseline_rlm",
+  "created_at": "2026-11-20T22:13:19.404747",
+  "run_config": {
+    "benchmark_path": "C:\\Users\\KIIT01\\Desktop\\Thesis\\results\\metrics\\challenge_smoke\\challenge_2026-11-20_v1_smoke\\dataset.json",
+    "benchmark_sha256": "2c14c9f42230755245dd588721730fc463e02287a941e5f40acb406935348580",
+    "scoring_version": "qa-alias-exact-f1-v1",
+    "max_input_characters": 16000,
+    "max_request_token_bound": 7600,
+    "allow_cross_provider_fallback": false,
+    "method_version": "evidence-verified-rlm-v2",
+    "verification_protocol": "evidence-verified-rlm-v2",
+    "evidence_max_characters": 8000,
+    "verification_fallback": "budget_checked_full_context",
+    "evidence_policy": "full_context_when_budget_fits",
+    "root_temperature": 0.0,
+    "compact_root_action": "verify_context_without_initial_exploration",
+    "root_backend": "thesis_fallback",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "max_completion_tokens": 1000,
+    "fallback_backends": [
+      {
+        "label": "active",
+        "model": "openai/gpt-oss-120b"
+      },
+      {
+        "label": "groq-2",
+        "model": "openai/gpt-oss-120b"
+      },
+      {
+        "label": "groq-3",
+        "model": "openai/gpt-oss-120b"
+      }
+    ],
+    "reasoning_effort": "low",
+    "rlm_max_iterations": 6,
+    "rlm_max_depth": 2,
+    "rlm_max_concurrent_subcalls": 1,
+    "population_size": 3,
+    "aggregation_k": 2,
+    "num_rounds": 1,
+    "aggregation_outputs_per_round": 1,
+    "aggregation_temperature": 0.7,
+    "aggregation_seed": 7,
+    "consensus_guard_min_votes": 2
+  },
+  "summary": {
+    "num_examples": 5,
+    "accuracy": 0.8,
+    "failure_rate": 0.0,
+    "tokens": {
+      "model_usage_summaries": {
+        "openai/gpt-oss-120b": {
+          "total_calls": 5,
+          "total_input_tokens": 2861,
+          "total_output_tokens": 200
+        },
+        "openai/gpt-oss-120b:direct-subcall": {
+          "total_calls": 5,
+          "total_input_tokens": 4981,
+          "total_output_tokens": 1145
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "temporal_updates_dev_00",
+      "question": "At the close of 2026-06-18, which permit applies to D-TU00-StationA? Return only the permit identifier, with its original case and punctuation.",
+      "answer": "D-TU00-Permit-BFNF3L6T",
+      "prediction": "D-TU00-Permit-BFNF3L6T",
+      "extracted_answer": "D-TU00-Permit-BFNF3L6T",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 1,
+            "total_input_tokens": 573,
+            "total_output_tokens": 40
+          },
+          "openai/gpt-oss-120b:direct-subcall": {
+            "total_calls": 1,
+            "total_input_tokens": 955,
+            "total_output_tokens": 237
+          }
+        }
+      },
+      "context_words": 494,
+      "context_utf8_bytes": 3542,
+      "dataset_family": "temporal_updates",
+      "depth_fraction": null,
+      "actual_depth_fraction": 0.05263157894736842,
+      "difficulty": "explicit multi-evidence rules",
+      "source": "Locally generated synthetic records; no human or model-generated answers.",
+      "task_type": "long_context",
+      "answer_aliases": [
+        "D-TU00-Permit-BFNF3L6T"
+      ],
+      "answer_type": "identifier",
+      "split": "dev",
+      "benchmark_version": "targeted-multievidence-v1",
+      "context_sha256": "c9489734ac4ec79c305882d5289c78748de05ae1c1cb9ea803254a63c6a527db",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "D-TU00-Permit-BFNF3L6T",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 10.702999999994063,
+      "rlm_recorded_subcalls": 1,
+      "verification_protocol": "evidence-verified-rlm-v2",
+      "verification_attempts": 1,
+      "rlm_subcalls": 1,
+      "root_verification_used": true,
+      "full_context_fallback": false,
+      "selected_full_context": true,
+      "evidence_selection_source": "rlm_selected_passage",
+      "evidence_characters": 3542,
+      "selected_passages": [
+        "Office note D-TU00-N09. The building caretaker checked the lamps in the east corridor during the morning round. Replacement bulbs are stored in a separate maintenance cupboard.\n\nUpdate D-TU00-U1: station D-TU00-StationA; effective 2026-06-26; permit D-TU00-Permit-94LSCS83. The dated assignment remains subject to the cancellation register.\n\nUpdate D-TU00-U4: station D-TU00-StationB; effective 2026-06-16; permit D-TU00-Permit-H6VDQPS3. The dated assignment remains subject to the cancellation register.\n\nOffice note D-TU00-N08. The office keeps the weekly room booking sheet beside the reception desk. This sheet records meetings and does not change operational registers.\n\nUpdate D-TU00-U2: station D-TU00-StationA; effective 2026-06-08; permit D-TU00-Permit-BFNF3L6T. The dated assignment remains subject to the cancellation register.\n\nOffice note D-TU00-N11. The monthly stationery order lists paper, folders, envelopes and pens for the office. This order is handled separately from shipment and equipment records.\n\nOffice note D-TU00-N02. Staff enter visitor appointments in the front desk calendar before the end of each working day. Calendar entries do not grant access permissions.\n\nPermit rule. At an as-of date, use the station update with the latest effective date on or before that date. Ignore the order in which records appear. A cancellation removes the named update only when its filing date is on or before the as-of date. A later cancellation has no effect on an earlier lookup. Different stations have separate permits.\n\nOffice note D-TU00-N03. The monthly stationery order lists paper, folders, envelopes and pens for the office. This order is handled separately from shipment and equipment records.\n\nCancellation filed 2026-06-27: update D-TU00-U2 is cancelled. The filing date determines when this cancellation may be applied.\n\nOffice note D-TU00-N07. The finance clerk files utility receipts in month order after checking the invoice number. Utility receipts are separate from the records used for these questions.\n\nOffice note D-TU00-N10. Staff enter visitor appointments in the front desk calendar before the end of each working day. Calendar entries do not grant access permissions.\n\nUpdate D-TU00-U3: station D-TU00-StationA; effective 2026-06-12; permit D-TU00-Permit-XRPEG83Z. The dated assignment remains subject to the cancellation register.\n\nOffice note D-TU00-N00. The office keeps the weekly room booking sheet beside the reception desk. This sheet records meetings and does not change operational registers.\n\nOffice note D-TU00-N01. The building caretaker checked the lamps in the east corridor during the morning round. Replacement bulbs are stored in a separate maintenance cupboard.\n\nCancellation filed 2026-06-14: update D-TU00-U3 is cancelled. The filing date determines when this cancellation may be applied.\n\nOffice note D-TU00-N04. A delivery driver left empty storage crates beside the loading door after lunch. The facilities team will collect these crates during the evening round.\n\nOffice note D-TU00-N05. The training room notice lists the next fire drill and the assembly point. Attendance at the drill does not change any item in a register.\n\nUpdate D-TU00-U0: station D-TU00-StationA; effective 2026-06-03; permit D-TU00-Permit-S8XTDDG5. The dated assignment remains subject to the cancellation register.\n\nOffice note D-TU00-N06. The cleaning team signed the daily room checklist after checking windows, tables and floor space. This checklist contains no changes to operational assignments."
+      ],
+      "verification_error": null,
+      "direct_inference": {
+        "schema_version": "direct-inference-v1",
+        "logical_calls": 2,
+        "physical_attempts": 3,
+        "successful_calls": 2,
+        "prompt_tokens": 1528,
+        "completion_tokens": 277,
+        "responses_with_usage": 2
+      }
+    },
+    {
+      "id": "multi_hop_dev_00",
+      "question": "Which seal is reached from dispatch D-MH00-Dispatch0 by following all four recorded links? Return only the seal identifier.",
+      "answer": "D-MH00-Seal-3QTWF8ZG",
+      "prediction": "D-MH00-Seal-3QTWF8ZG",
+      "extracted_answer": "D-MH00-Seal-3QTWF8ZG",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 1,
+            "total_input_tokens": 562,
+            "total_output_tokens": 40
+          },
+          "openai/gpt-oss-120b:direct-subcall": {
+            "total_calls": 1,
+            "total_input_tokens": 977,
+            "total_output_tokens": 84
+          }
+        }
+      },
+      "context_words": 495,
+      "context_utf8_bytes": 3563,
+      "dataset_family": "multi_hop",
+      "depth_fraction": null,
+      "actual_depth_fraction": 0.06060606060606061,
+      "difficulty": "explicit multi-evidence rules",
+      "source": "Locally generated synthetic records; no human or model-generated answers.",
+      "task_type": "long_context",
+      "answer_aliases": [
+        "D-MH00-Seal-3QTWF8ZG"
+      ],
+      "answer_type": "identifier",
+      "split": "dev",
+      "benchmark_version": "targeted-multievidence-v1",
+      "context_sha256": "c3a4cf779030c6bf6b21c4bd42ec0ce85b335e23422ed91f68c71f981aa4c60f",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "D-MH00-Seal-3QTWF8ZG",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 1.639999999999418,
+      "rlm_recorded_subcalls": 1,
+      "verification_protocol": "evidence-verified-rlm-v2",
+      "verification_attempts": 1,
+      "rlm_subcalls": 1,
+      "root_verification_used": true,
+      "full_context_fallback": false,
+      "selected_full_context": true,
+      "evidence_selection_source": "rlm_selected_passage",
+      "evidence_characters": 3563,
+      "selected_passages": [
+        "Cabinet D-MH00-Cabinet2 has seal D-MH00-Seal-E9NGMFBQ. This is a static assignment in the current operations register.\n\nTeam D-MH00-Team0 uses cabinet D-MH00-Cabinet0. This is a static assignment in the current operations register.\n\nAssignment rule. Follow the recorded dispatch-to-route, route-to-team, team-to-cabinet and cabinet-to-seal links. Each left-hand identifier has exactly one assignment of its stated kind. Similar identifier endings have no meaning. Record order does not change an assignment.\n\nTeam D-MH00-Team1 uses cabinet D-MH00-Cabinet2. This is a static assignment in the current operations register.\n\nOffice note D-MH00-N01. The building caretaker checked the lamps in the east corridor during the morning round. Replacement bulbs are stored in a separate maintenance cupboard.\n\nRoute D-MH00-Route2 is handled by team D-MH00-Team0. This is a static assignment in the current operations register.\n\nOffice note D-MH00-N04. A delivery driver left empty storage crates beside the loading door after lunch. The facilities team will collect these crates during the evening round.\n\nDispatch D-MH00-Dispatch0 uses route D-MH00-Route1. This is a static assignment in the current operations register.\n\nCabinet D-MH00-Cabinet3 has seal D-MH00-Seal-5HP5ZH2M. This is a static assignment in the current operations register.\n\nOffice note D-MH00-N00. The office keeps the weekly room booking sheet beside the reception desk. This sheet records meetings and does not change operational registers.\n\nDispatch D-MH00-Dispatch3 uses route D-MH00-Route2. This is a static assignment in the current operations register.\n\nDispatch D-MH00-Dispatch1 uses route D-MH00-Route0. This is a static assignment in the current operations register.\n\nCabinet D-MH00-Cabinet1 has seal D-MH00-Seal-3QTWF8ZG. This is a static assignment in the current operations register.\n\nRoute D-MH00-Route0 is handled by team D-MH00-Team1. This is a static assignment in the current operations register.\n\nOffice note D-MH00-N03. The monthly stationery order lists paper, folders, envelopes and pens for the office. This order is handled separately from shipment and equipment records.\n\nTeam D-MH00-Team2 uses cabinet D-MH00-Cabinet3. This is a static assignment in the current operations register.\n\nOffice note D-MH00-N07. The finance clerk files utility receipts in month order after checking the invoice number. Utility receipts are separate from the records used for these questions.\n\nTeam D-MH00-Team3 uses cabinet D-MH00-Cabinet1. This is a static assignment in the current operations register.\n\nOffice note D-MH00-N02. Staff enter visitor appointments in the front desk calendar before the end of each working day. Calendar entries do not grant access permissions.\n\nCabinet D-MH00-Cabinet0 has seal D-MH00-Seal-QBV96VG5. This is a static assignment in the current operations register.\n\nRoute D-MH00-Route3 is handled by team D-MH00-Team2. This is a static assignment in the current operations register.\n\nOffice note D-MH00-N06. The cleaning team signed the daily room checklist after checking windows, tables and floor space. This checklist contains no changes to operational assignments.\n\nRoute D-MH00-Route1 is handled by team D-MH00-Team3. This is a static assignment in the current operations register.\n\nOffice note D-MH00-N05. The training room notice lists the next fire drill and the assembly point. Attendance at the drill does not change any item in a register.\n\nDispatch D-MH00-Dispatch2 uses route D-MH00-Route3. This is a static assignment in the current operations register."
+      ],
+      "verification_error": null,
+      "direct_inference": {
+        "schema_version": "direct-inference-v1",
+        "logical_calls": 2,
+        "physical_attempts": 2,
+        "successful_calls": 2,
+        "prompt_tokens": 1539,
+        "completion_tokens": 124,
+        "responses_with_usage": 2
+      }
+    },
+    {
+      "id": "conditional_aggregation_dev_00",
+      "question": "What is the total number of units in west-zone medical shipments with final status released under the shipment rule? Return only one integer.",
+      "answer": "41",
+      "prediction": "41",
+      "extracted_answer": "41",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 1,
+            "total_input_tokens": 562,
+            "total_output_tokens": 40
+          },
+          "openai/gpt-oss-120b:direct-subcall": {
+            "total_calls": 1,
+            "total_input_tokens": 884,
+            "total_output_tokens": 268
+          }
+        }
+      },
+      "context_words": 502,
+      "context_utf8_bytes": 3300,
+      "dataset_family": "conditional_aggregation",
+      "depth_fraction": null,
+      "actual_depth_fraction": 0.0,
+      "difficulty": "explicit multi-evidence rules",
+      "source": "Locally generated synthetic records; no human or model-generated answers.",
+      "task_type": "long_context",
+      "answer_aliases": [
+        "41"
+      ],
+      "answer_type": "integer",
+      "split": "dev",
+      "benchmark_version": "targeted-multievidence-v1",
+      "context_sha256": "dc531a1cf868fcaa23cea07bab1e1f145648e9e9f5d05baafb3df62cfa082ccf",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "41",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 3.2809999999954016,
+      "rlm_recorded_subcalls": 1,
+      "verification_protocol": "evidence-verified-rlm-v2",
+      "verification_attempts": 1,
+      "rlm_subcalls": 1,
+      "root_verification_used": true,
+      "full_context_fallback": false,
+      "selected_full_context": true,
+      "evidence_selection_source": "rlm_selected_passage",
+      "evidence_characters": 3300,
+      "selected_passages": [
+        "Shipment D-CA00-S7: zone east; class general; row status released; units 12. The units belong to this shipment only.\n\nOffice note D-CA00-N00. The office keeps the weekly room booking sheet beside the reception desk. This sheet records meetings and does not change operational registers.\n\nStatus notice for D-CA00-S0: sequence 15; unsigned; status released. This notice concerns status only and does not change recorded units.\n\nStatus notice for D-CA00-S0: sequence 4; signed; status released. This notice concerns status only and does not change recorded units.\n\nOffice note D-CA00-N05. The training room notice lists the next fire drill and the assembly point. Attendance at the drill does not change any item in a register.\n\nShipment D-CA00-S8: zone east; class medical; row status held; units 16. The units belong to this shipment only.\n\nShipment D-CA00-S0: zone west; class medical; row status released; units 33. The units belong to this shipment only.\n\nOffice note D-CA00-N03. The monthly stationery order lists paper, folders, envelopes and pens for the office. This order is handled separately from shipment and equipment records.\n\nShipment D-CA00-S1: zone west; class medical; row status held; units 13. The units belong to this shipment only.\n\nStatus notice for D-CA00-S0: sequence 9; signed; status held. This notice concerns status only and does not change recorded units.\n\nOffice note D-CA00-N06. The cleaning team signed the daily room checklist after checking windows, tables and floor space. This checklist contains no changes to operational assignments.\n\nShipment D-CA00-S5: zone west; class medical; row status held; units 9. The units belong to this shipment only.\n\nStatus notice for D-CA00-S1: sequence 7; signed; status released. This notice concerns status only and does not change recorded units.\n\nShipment D-CA00-S3: zone east; class medical; row status released; units 14. The units belong to this shipment only.\n\nOffice note D-CA00-N01. The building caretaker checked the lamps in the east corridor during the morning round. Replacement bulbs are stored in a separate maintenance cupboard.\n\nShipment D-CA00-S9: zone east; class general; row status released; units 32. The units belong to this shipment only.\n\nShipment D-CA00-S2: zone west; class medical; row status released; units 28. The units belong to this shipment only.\n\nOffice note D-CA00-N02. Staff enter visitor appointments in the front desk calendar before the end of each working day. Calendar entries do not grant access permissions.\n\nShipment rule. Include only west-zone medical shipments whose final status is released. For each shipment, the signed status notice with the largest sequence number replaces its row status. Unsigned notices never replace a status, even if their sequence is larger. Without a signed notice, keep the row status. Count shipments or add units only as the question requests.\n\nShipment D-CA00-S6: zone east; class medical; row status held; units 21. The units belong to this shipment only.\n\nOffice note D-CA00-N04. A delivery driver left empty storage crates beside the loading door after lunch. The facilities team will collect these crates during the evening round.\n\nShipment D-CA00-S4: zone west; class medical; row status held; units 19. The units belong to this shipment only."
+      ],
+      "verification_error": null,
+      "direct_inference": {
+        "schema_version": "direct-inference-v1",
+        "logical_calls": 2,
+        "physical_attempts": 2,
+        "successful_calls": 2,
+        "prompt_tokens": 1446,
+        "completion_tokens": 308,
+        "responses_with_usage": 2
+      }
+    },
+    {
+      "id": "source_precedence_dev_00",
+      "question": "Under the authority rule, what permit is authoritative for site D-SP00-SiteA, register D-SP00-Register1? Return only the permit identifier.",
+      "answer": "D-SP00-Permit-QD5ETL7B",
+      "prediction": "D-SP00-Permit-QD5ETL7B",
+      "extracted_answer": "D-SP00-Permit-QD5ETL7B",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 1,
+            "total_input_tokens": 568,
+            "total_output_tokens": 40
+          },
+          "openai/gpt-oss-120b:direct-subcall": {
+            "total_calls": 1,
+            "total_input_tokens": 916,
+            "total_output_tokens": 138
+          }
+        }
+      },
+      "context_words": 481,
+      "context_utf8_bytes": 3458,
+      "dataset_family": "source_precedence",
+      "depth_fraction": null,
+      "actual_depth_fraction": 0.05405405405405406,
+      "difficulty": "explicit multi-evidence rules",
+      "source": "Locally generated synthetic records; no human or model-generated answers.",
+      "task_type": "long_context",
+      "answer_aliases": [
+        "D-SP00-Permit-QD5ETL7B"
+      ],
+      "answer_type": "identifier",
+      "split": "dev",
+      "benchmark_version": "targeted-multievidence-v1",
+      "context_sha256": "a6ff555dcfbac28d18b33213f7a99e5ee499cb88b7c3c61baaa39383c8907670",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "D-SP00-Permit-QD5ETL7B",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 1.8130000000019209,
+      "rlm_recorded_subcalls": 1,
+      "verification_protocol": "evidence-verified-rlm-v2",
+      "verification_attempts": 1,
+      "rlm_subcalls": 1,
+      "root_verification_used": true,
+      "full_context_fallback": false,
+      "selected_full_context": true,
+      "evidence_selection_source": "rlm_selected_passage",
+      "evidence_characters": 3458,
+      "selected_passages": [
+        "Office note D-SP00-N06. The cleaning team signed the daily room checklist after checking windows, tables and floor space. This checklist contains no changes to operational assignments.\n\nDocument type correction: site D-SP00-SiteA; register D-SP00-Register1; sequence 10; signed; permit D-SP00-Permit-62Q7B4W3. The document applies only to its stated site and register.\n\nOffice note D-SP00-N04. A delivery driver left empty storage crates beside the loading door after lunch. The facilities team will collect these crates during the evening round.\n\nAuthority rule. For the site and register named in the question, start with its signed register. A signed correction for that same site and register replaces the register value. If several such corrections exist, use the largest sequence number. Unsigned corrections, other sites and other register numbers do not apply. A draft never replaces a signed register or a signed correction, regardless of sequence.\n\nOffice note D-SP00-N03. The monthly stationery order lists paper, folders, envelopes and pens for the office. This order is handled separately from shipment and equipment records.\n\nDocument type draft: site D-SP00-SiteA; register D-SP00-Register1; sequence 18; unsigned; permit D-SP00-Permit-GYRM99V6. The document applies only to its stated site and register.\n\nOffice note D-SP00-N08. The office keeps the weekly room booking sheet beside the reception desk. This sheet records meetings and does not change operational registers.\n\nDocument type correction: site D-SP00-SiteA; register D-SP00-Register1; sequence 11; signed; permit D-SP00-Permit-QD5ETL7B. The document applies only to its stated site and register.\n\nOffice note D-SP00-N01. The building caretaker checked the lamps in the east corridor during the morning round. Replacement bulbs are stored in a separate maintenance cupboard.\n\nOffice note D-SP00-N00. The office keeps the weekly room booking sheet beside the reception desk. This sheet records meetings and does not change operational registers.\n\nDocument type correction: site D-SP00-SiteB; register D-SP00-Register1; sequence 25; signed; permit D-SP00-Permit-JRV35VGR. The document applies only to its stated site and register.\n\nOffice note D-SP00-N02. Staff enter visitor appointments in the front desk calendar before the end of each working day. Calendar entries do not grant access permissions.\n\nDocument type correction: site D-SP00-SiteA; register D-SP00-Register1; sequence 20; unsigned; permit D-SP00-Permit-KT4FFCV4. The document applies only to its stated site and register.\n\nOffice note D-SP00-N05. The training room notice lists the next fire drill and the assembly point. Attendance at the drill does not change any item in a register.\n\nDocument type register: site D-SP00-SiteA; register D-SP00-Register1; sequence 1; signed; permit D-SP00-Permit-8JTJFRH5. The document applies only to its stated site and register.\n\nOffice note D-SP00-N07. The finance clerk files utility receipts in month order after checking the invoice number. Utility receipts are separate from the records used for these questions.\n\nDocument type correction: site D-SP00-SiteA; register D-SP00-Register9; sequence 23; signed; permit D-SP00-Permit-VWYLLPLE. The document applies only to its stated site and register.\n\nOffice note D-SP00-N09. The building caretaker checked the lamps in the east corridor during the morning round. Replacement bulbs are stored in a separate maintenance cupboard."
+      ],
+      "verification_error": null,
+      "direct_inference": {
+        "schema_version": "direct-inference-v1",
+        "logical_calls": 2,
+        "physical_attempts": 2,
+        "successful_calls": 2,
+        "prompt_tokens": 1484,
+        "completion_tokens": 178,
+        "responses_with_usage": 2
+      }
+    },
+    {
+      "id": "ordered_constraints_dev_00",
+      "question": "On 2026-07-15, which certificates apply to assets D-OC00-Asset1, D-OC00-Asset0, D-OC00-Asset2, in exactly that order? Return only the three certificate identifiers separated by ASCII commas. Preserve their case and punctuation.",
+      "answer": "D-OC00-Cert1-4DZJBY67, D-OC00-Cert0-CPAKJ238, D-OC00-Cert2-NKPF8QSZ",
+      "prediction": "D-OC00-Cert1-4DZJBY67,D-OC00-Cert0-CPAKJ238,D-OC00-Cert2-NKPF8QSZ",
+      "extracted_answer": "D-OC00-Cert1-4DZJBY67,D-OC00-Cert0-CPAKJ238,D-OC00-Cert2-NKPF8QSZ",
+      "correct": false,
+      "extraction_failed": false,
+      "match_type": "none",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 1,
+            "total_input_tokens": 596,
+            "total_output_tokens": 40
+          },
+          "openai/gpt-oss-120b:direct-subcall": {
+            "total_calls": 1,
+            "total_input_tokens": 1249,
+            "total_output_tokens": 418
+          }
+        }
+      },
+      "context_words": 481,
+      "context_utf8_bytes": 3727,
+      "dataset_family": "ordered_constraints",
+      "depth_fraction": null,
+      "actual_depth_fraction": 0.02702702702702703,
+      "difficulty": "explicit multi-evidence rules",
+      "source": "Locally generated synthetic records; no human or model-generated answers.",
+      "task_type": "long_context",
+      "answer_aliases": [
+        "D-OC00-Cert1-4DZJBY67, D-OC00-Cert0-CPAKJ238, D-OC00-Cert2-NKPF8QSZ"
+      ],
+      "answer_type": "ordered_identifiers",
+      "split": "dev",
+      "benchmark_version": "targeted-multievidence-v1",
+      "context_sha256": "8a0cace42eba82bc8ac1cdc88df3067fb6e4689cb853493d5d010f6c29427339",
+      "strict_correct": false,
+      "token_f1": 0.0,
+      "strict_extracted_answer": "D-OC00-Cert1-4DZJBY67,D-OC00-Cert0-CPAKJ238,D-OC00-Cert2-NKPF8QSZ",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 10.046000000002095,
+      "rlm_recorded_subcalls": 1,
+      "verification_protocol": "evidence-verified-rlm-v2",
+      "verification_attempts": 1,
+      "rlm_subcalls": 1,
+      "root_verification_used": true,
+      "full_context_fallback": false,
+      "selected_full_context": true,
+      "evidence_selection_source": "rlm_selected_passage",
+      "evidence_characters": 3727,
+      "selected_passages": [
+        "Certificate D-OC00-Cert3-KF4YCGVG: asset D-OC00-Asset3; issued 2026-07-12; valid from 2026-07-01 until 2026-07-31; status active.\n\nCertificate D-OC00-Cert2-Q3LKUNA3: asset D-OC00-Asset2; issued 2026-07-07; valid from 2026-07-01 until 2026-07-13; status active.\n\nOffice note D-OC00-N02. Staff enter visitor appointments in the front desk calendar before the end of each working day. Calendar entries do not grant access permissions.\n\nCertificate D-OC00-Cert0-DKKXGMYV: asset D-OC00-Asset0; issued 2026-07-12; valid from 2026-07-01 until 2026-07-31; status revoked.\n\nOffice note D-OC00-N08. The office keeps the weekly room booking sheet beside the reception desk. This sheet records meetings and does not change operational registers.\n\nCertificate D-OC00-Cert1-4DZJBY67: asset D-OC00-Asset1; issued 2026-07-12; valid from 2026-07-01 until 2026-07-31; status active.\n\nOffice note D-OC00-N09. The building caretaker checked the lamps in the east corridor during the morning round. Replacement bulbs are stored in a separate maintenance cupboard.\n\nOffice note D-OC00-N05. The training room notice lists the next fire drill and the assembly point. Attendance at the drill does not change any item in a register.\n\nCertificate D-OC00-Cert0-CPAKJ238: asset D-OC00-Asset0; issued 2026-07-07; valid from 2026-07-01 until 2026-07-31; status active.\n\nCertificate D-OC00-Cert3-YEF2YT8C: asset D-OC00-Asset3; issued 2026-07-07; valid from 2026-07-01 until 2026-07-31; status active.\n\nCertificate D-OC00-Cert2-639CQKVJ: asset D-OC00-Asset2; issued 2026-07-02; valid from 2026-07-01 until 2026-07-31; status active.\n\nOffice note D-OC00-N04. A delivery driver left empty storage crates beside the loading door after lunch. The facilities team will collect these crates during the evening round.\n\nCertificate D-OC00-Cert0-52HUR8D6: asset D-OC00-Asset0; issued 2026-07-02; valid from 2026-07-01 until 2026-07-31; status active.\n\nOffice note D-OC00-N01. The building caretaker checked the lamps in the east corridor during the morning round. Replacement bulbs are stored in a separate maintenance cupboard.\n\nCertificate D-OC00-Cert1-XSHR3TJS: asset D-OC00-Asset1; issued 2026-07-07; valid from 2026-07-20 until 2026-07-31; status active.\n\nOffice note D-OC00-N00. The office keeps the weekly room booking sheet beside the reception desk. This sheet records meetings and does not change operational registers.\n\nOffice note D-OC00-N07. The finance clerk files utility receipts in month order after checking the invoice number. Utility receipts are separate from the records used for these questions.\n\nCertificate D-OC00-Cert1-LF2W3UEN: asset D-OC00-Asset1; issued 2026-07-02; valid from 2026-07-01 until 2026-07-31; status active.\n\nCertificate D-OC00-Cert3-76UZYFZG: asset D-OC00-Asset3; issued 2026-07-02; valid from 2026-07-01 until 2026-07-31; status revoked.\n\nCertificate D-OC00-Cert2-NKPF8QSZ: asset D-OC00-Asset2; issued 2026-07-12; valid from 2026-07-01 until 2026-07-31; status active.\n\nOffice note D-OC00-N03. The monthly stationery order lists paper, folders, envelopes and pens for the office. This order is handled separately from shipment and equipment records.\n\nCertificate rule. On the query date, a certificate is eligible only if its status is active and its valid-from and valid-until dates include that date. Both boundary dates are included. A revoked certificate is never eligible. For each asset, choose the eligible certificate with the latest issue date. Report certificates in the asset order stated in the question, not in document order.\n\nOffice note D-OC00-N06. The cleaning team signed the daily room checklist after checking windows, tables and floor space. This checklist contains no changes to operational assignments."
+      ],
+      "verification_error": null,
+      "direct_inference": {
+        "schema_version": "direct-inference-v1",
+        "logical_calls": 2,
+        "physical_attempts": 3,
+        "successful_calls": 2,
+        "prompt_tokens": 1845,
+        "completion_tokens": 458,
+        "responses_with_usage": 2
+      }
+    }
+  ]
+}

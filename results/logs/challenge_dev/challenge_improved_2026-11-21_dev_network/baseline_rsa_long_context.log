@@ -1,0 +1,1579 @@
+RateLimitError; retrying in 1.50 seconds after attempt 1 on backend 'active'.
+[baseline_rsa_long_context] Running the aggregator over 10 example(s) at N=3, T=1: exactly 40 groq calls.
+
+Example 1/10: temporal_updates_dev_00
+  1/4 calls done (8.8s)  2/4 calls done (16.8s)  3/4 calls done (25.0s)  4/4 calls done (32.9s)
+
+Example 2/10: temporal_updates_dev_01
+  1/4 calls done (7.9s)  2/4 calls done (16.1s)  3/4 calls done (24.0s)RateLimitError; retrying in 2.50 seconds after attempt 1 on backend 'active'.
+  4/4 calls done (40.1s)
+
+Example 3/10: multi_hop_dev_00
+  1/4 calls done (7.4s)  2/4 calls done (15.4s)  3/4 calls done (23.5s)  4/4 calls done (31.5s)
+
+Example 4/10: multi_hop_dev_01
+  1/4 calls done (7.9s)  2/4 calls done (16.0s)  3/4 calls done (24.0s)  4/4 calls done (32.2s)
+
+Example 5/10: conditional_aggregation_dev_00
+  1/4 calls done (8.3s)  2/4 calls done (16.5s)  3/4 calls done (24.3s)  4/4 calls done (32.4s)
+
+Example 6/10: conditional_aggregation_dev_01
+  1/4 calls done (7.9s)  2/4 calls done (16.3s)  3/4 calls done (23.8s)  4/4 calls done (31.9s)
+
+Example 7/10: source_precedence_dev_00
+  1/4 calls done (7.8s)  2/4 calls done (16.1s)  3/4 calls done (23.8s)  4/4 calls done (31.8s)
+
+Example 8/10: source_precedence_dev_01
+  1/4 calls done (8.0s)  2/4 calls done (16.1s)  3/4 calls done (23.8s)  4/4 calls done (32.0s)
+
+Example 9/10: ordered_constraints_dev_00
+  1/4 calls done (8.9s)RateLimitError; retrying in 6.50 seconds after attempt 1 on backend 'active'.
+  2/4 calls done (25.8s)RateLimitError; retrying in 4.50 seconds after attempt 1 on backend 'active'.
+  3/4 calls done (40.8s)RateLimitError; retrying in 4.50 seconds after attempt 1 on backend 'active'.
+  4/4 calls done (56.7s)
+
+Example 10/10: ordered_constraints_dev_01
+  1/4 calls done (8.1s)  2/4 calls done (15.8s)RateLimitError; retrying in 4.50 seconds after attempt 1 on backend 'active'.
+  3/4 calls done (32.2s)RateLimitError; retrying in 4.50 seconds after attempt 1 on backend 'active'.
+  4/4 calls done (47.8s)
+{
+  "condition": "baseline_rsa_long_context",
+  "created_at": "2026-11-21T11:16:26.214553",
+  "run_config": {
+    "benchmark_path": "C:\\Users\\KIIT01\\Desktop\\Thesis\\results\\metrics\\challenge_dev\\challenge_improved_2026-11-21_dev_network\\dataset.json",
+    "benchmark_sha256": "6f86f497948677ea04deeadfd48541606c62b0aea20ce2016e88a48ef3322124",
+    "scoring_version": "qa-alias-exact-f1-v1",
+    "max_input_characters": 16000,
+    "max_request_token_bound": 7600,
+    "allow_cross_provider_fallback": false,
+    "aggregation_method_version": "evidence-consensus-v3",
+    "max_completion_tokens": 1000,
+    "fallback_backends": [
+      {
+        "label": "active",
+        "model": "openai/gpt-oss-120b"
+      },
+      {
+        "label": "groq-2",
+        "model": "openai/gpt-oss-120b"
+      },
+      {
+        "label": "groq-3",
+        "model": "openai/gpt-oss-120b"
+      }
+    ],
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "reasoning_effort": "low",
+    "population_size": 3,
+    "aggregation_k": 2,
+    "num_rounds": 1,
+    "aggregation_outputs_per_round": 1,
+    "aggregation_temperature": 0.7,
+    "aggregation_seed": 7,
+    "consensus_guard_min_votes": 2,
+    "benchmark": "long_context"
+  },
+  "summary": {
+    "num_examples": 10,
+    "accuracy": 0.8,
+    "failure_rate": 0.0,
+    "tokens": {
+      "model_usage_summaries": {
+        "openai/gpt-oss-120b": {
+          "total_calls": 40,
+          "total_input_tokens": 41941,
+          "total_output_tokens": 9261
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "temporal_updates_dev_00",
+      "question": "At the close of 2026-06-18, which permit applies to D-TU00-StationA? Return only the permit identifier, with its original case and punctuation.",
+      "answer": "D-TU00-Permit-BFNF3L6T",
+      "prediction": "D-TU00-Permit-BFNF3L6T",
+      "extracted_answer": "D-TU00-Permit-BFNF3L6T",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 4018,
+            "total_output_tokens": 772
+          }
+        }
+      },
+      "context_words": 494,
+      "context_utf8_bytes": 3542,
+      "dataset_family": "temporal_updates",
+      "depth_fraction": null,
+      "actual_depth_fraction": 0.05263157894736842,
+      "difficulty": "explicit multi-evidence rules",
+      "source": "Locally generated synthetic records; no human or model-generated answers.",
+      "task_type": "long_context",
+      "answer_aliases": [
+        "D-TU00-Permit-BFNF3L6T"
+      ],
+      "answer_type": "identifier",
+      "split": "dev",
+      "benchmark_version": "targeted-multievidence-v1",
+      "context_sha256": "c9489734ac4ec79c305882d5289c78748de05ae1c1cb9ea803254a63c6a527db",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "D-TU00-Permit-BFNF3L6T",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 32.922000000000025,
+      "num_calls": 4,
+      "initial_candidates": [
+        "D-TU00-Permit-BFNF3L6T",
+        "D-TU00-Permit-BFNF3L6T",
+        "D-TU00-Permit-BFNF3L6T"
+      ],
+      "rounds": [
+        [
+          "D-TU00-Permit-BFNF3L6T"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v3",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 922,
+          "completion_tokens": 193,
+          "total_tokens": 1115,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 2,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": false,
+              "error_type": "RateLimitError",
+              "status_code": 429,
+              "error_code": "rate_limit_exceeded"
+            },
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 922,
+              "completion_tokens": 193,
+              "total_tokens": 1115
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 967,
+          "completion_tokens": 171,
+          "total_tokens": 1138,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 967,
+              "completion_tokens": 171,
+              "total_tokens": 1138
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 981,
+          "completion_tokens": 192,
+          "total_tokens": 1173,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 981,
+              "completion_tokens": 192,
+              "total_tokens": 1173
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 1148,
+          "completion_tokens": 216,
+          "total_tokens": 1364,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 1148,
+              "completion_tokens": 216,
+              "total_tokens": 1364
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "D-TU00-Permit-BFNF3L6T",
+      "single_shot_correct": true,
+      "initial_majority_answer": "D-TU00-Permit-BFNF3L6T",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "temporal_updates_dev_01",
+      "question": "At the close of 2026-06-19, which permit applies to D-TU01-StationA? Return only the permit identifier, with its original case and punctuation.",
+      "answer": "D-TU01-Permit-WD2GMYAV",
+      "prediction": "D-TU01-Permit-WD2GMYAV",
+      "extracted_answer": "D-TU01-Permit-WD2GMYAV",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 4023,
+            "total_output_tokens": 898
+          }
+        }
+      },
+      "context_words": 494,
+      "context_utf8_bytes": 3542,
+      "dataset_family": "temporal_updates",
+      "depth_fraction": null,
+      "actual_depth_fraction": 0.05060728744939271,
+      "difficulty": "explicit multi-evidence rules",
+      "source": "Locally generated synthetic records; no human or model-generated answers.",
+      "task_type": "long_context",
+      "answer_aliases": [
+        "D-TU01-Permit-WD2GMYAV"
+      ],
+      "answer_type": "identifier",
+      "split": "dev",
+      "benchmark_version": "targeted-multievidence-v1",
+      "context_sha256": "21e4508bbedd54ee9c3f1c8889ce801fe1cf2eee66cc35dd6978d8134d540644",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "D-TU01-Permit-WD2GMYAV",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 40.108999999999924,
+      "num_calls": 4,
+      "initial_candidates": [
+        "D-TU01-Permit-WD2GMYAV",
+        "D-TU01-Permit-WD2GMYAV",
+        "D-TU01-Permit-WD2GMYAV"
+      ],
+      "rounds": [
+        [
+          "D-TU01-Permit-WD2GMYAV"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v3",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 924,
+          "completion_tokens": 225,
+          "total_tokens": 1149,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 924,
+              "completion_tokens": 225,
+              "total_tokens": 1149
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 969,
+          "completion_tokens": 215,
+          "total_tokens": 1184,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 969,
+              "completion_tokens": 215,
+              "total_tokens": 1184
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 983,
+          "completion_tokens": 241,
+          "total_tokens": 1224,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 983,
+              "completion_tokens": 241,
+              "total_tokens": 1224
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 1147,
+          "completion_tokens": 217,
+          "total_tokens": 1364,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 2,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": false,
+              "error_type": "RateLimitError",
+              "status_code": 429,
+              "error_code": "rate_limit_exceeded"
+            },
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 1147,
+              "completion_tokens": 217,
+              "total_tokens": 1364
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "D-TU01-Permit-WD2GMYAV",
+      "single_shot_correct": true,
+      "initial_majority_answer": "D-TU01-Permit-WD2GMYAV",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "multi_hop_dev_00",
+      "question": "Which seal is reached from dispatch D-MH00-Dispatch0 by following all four recorded links? Return only the seal identifier.",
+      "answer": "D-MH00-Seal-3QTWF8ZG",
+      "prediction": "D-MH00-Seal-3QTWF8ZG",
+      "extracted_answer": "D-MH00-Seal-3QTWF8ZG",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 4103,
+            "total_output_tokens": 297
+          }
+        }
+      },
+      "context_words": 495,
+      "context_utf8_bytes": 3563,
+      "dataset_family": "multi_hop",
+      "depth_fraction": null,
+      "actual_depth_fraction": 0.06060606060606061,
+      "difficulty": "explicit multi-evidence rules",
+      "source": "Locally generated synthetic records; no human or model-generated answers.",
+      "task_type": "long_context",
+      "answer_aliases": [
+        "D-MH00-Seal-3QTWF8ZG"
+      ],
+      "answer_type": "identifier",
+      "split": "dev",
+      "benchmark_version": "targeted-multievidence-v1",
+      "context_sha256": "c3a4cf779030c6bf6b21c4bd42ec0ce85b335e23422ed91f68c71f981aa4c60f",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "D-MH00-Seal-3QTWF8ZG",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 31.467999999999847,
+      "num_calls": 4,
+      "initial_candidates": [
+        "D-MH00-Seal-3QTWF8ZG",
+        "D-MH00-Seal-3QTWF8ZG",
+        "D-MH00-Seal-3QTWF8ZG"
+      ],
+      "rounds": [
+        [
+          "D-MH00-Seal-3QTWF8ZG"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v3",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 944,
+          "completion_tokens": 56,
+          "total_tokens": 1000,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 944,
+              "completion_tokens": 56,
+              "total_tokens": 1000
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 989,
+          "completion_tokens": 94,
+          "total_tokens": 1083,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 989,
+              "completion_tokens": 94,
+              "total_tokens": 1083
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 1003,
+          "completion_tokens": 60,
+          "total_tokens": 1063,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 1003,
+              "completion_tokens": 60,
+              "total_tokens": 1063
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 1167,
+          "completion_tokens": 87,
+          "total_tokens": 1254,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 1167,
+              "completion_tokens": 87,
+              "total_tokens": 1254
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "D-MH00-Seal-3QTWF8ZG",
+      "single_shot_correct": true,
+      "initial_majority_answer": "D-MH00-Seal-3QTWF8ZG",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "multi_hop_dev_01",
+      "question": "Which seal is reached from dispatch D-MH01-Dispatch1 by following all four recorded links? Return only the seal identifier.",
+      "answer": "D-MH01-Seal-E77FMYEV",
+      "prediction": "D-MH01-Seal-E77FMYEV",
+      "extracted_answer": "D-MH01-Seal-E77FMYEV",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 4104,
+            "total_output_tokens": 278
+          }
+        }
+      },
+      "context_words": 495,
+      "context_utf8_bytes": 3563,
+      "dataset_family": "multi_hop",
+      "depth_fraction": null,
+      "actual_depth_fraction": 0.08080808080808081,
+      "difficulty": "explicit multi-evidence rules",
+      "source": "Locally generated synthetic records; no human or model-generated answers.",
+      "task_type": "long_context",
+      "answer_aliases": [
+        "D-MH01-Seal-E77FMYEV"
+      ],
+      "answer_type": "identifier",
+      "split": "dev",
+      "benchmark_version": "targeted-multievidence-v1",
+      "context_sha256": "11486c08b5e2ac4298f028bc8f24fff00d2ece4c7923b1a22b3fcd898dedcf84",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "D-MH01-Seal-E77FMYEV",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 32.172000000000025,
+      "num_calls": 4,
+      "initial_candidates": [
+        "D-MH01-Seal-E77FMYEV",
+        "D-MH01-Seal-E77FMYEV",
+        "D-MH01-Seal-E77FMYEV"
+      ],
+      "rounds": [
+        [
+          "D-MH01-Seal-E77FMYEV"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v3",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 945,
+          "completion_tokens": 66,
+          "total_tokens": 1011,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 945,
+              "completion_tokens": 66,
+              "total_tokens": 1011
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 990,
+          "completion_tokens": 70,
+          "total_tokens": 1060,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 990,
+              "completion_tokens": 70,
+              "total_tokens": 1060
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 1004,
+          "completion_tokens": 64,
+          "total_tokens": 1068,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 1004,
+              "completion_tokens": 64,
+              "total_tokens": 1068
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 1165,
+          "completion_tokens": 78,
+          "total_tokens": 1243,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 1165,
+              "completion_tokens": 78,
+              "total_tokens": 1243
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "D-MH01-Seal-E77FMYEV",
+      "single_shot_correct": true,
+      "initial_majority_answer": "D-MH01-Seal-E77FMYEV",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "conditional_aggregation_dev_00",
+      "question": "What is the total number of units in west-zone medical shipments with final status released under the shipment rule? Return only one integer.",
+      "answer": "41",
+      "prediction": "41",
+      "extracted_answer": "41",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 3698,
+            "total_output_tokens": 980
+          }
+        }
+      },
+      "context_words": 502,
+      "context_utf8_bytes": 3300,
+      "dataset_family": "conditional_aggregation",
+      "depth_fraction": null,
+      "actual_depth_fraction": 0.0,
+      "difficulty": "explicit multi-evidence rules",
+      "source": "Locally generated synthetic records; no human or model-generated answers.",
+      "task_type": "long_context",
+      "answer_aliases": [
+        "41"
+      ],
+      "answer_type": "integer",
+      "split": "dev",
+      "benchmark_version": "targeted-multievidence-v1",
+      "context_sha256": "dc531a1cf868fcaa23cea07bab1e1f145648e9e9f5d05baafb3df62cfa082ccf",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "41",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 32.38999999999987,
+      "num_calls": 4,
+      "initial_candidates": [
+        "41",
+        "41",
+        "41"
+      ],
+      "rounds": [
+        [
+          "41"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v3",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 851,
+          "completion_tokens": 281,
+          "total_tokens": 1132,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 851,
+              "completion_tokens": 281,
+              "total_tokens": 1132
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 896,
+          "completion_tokens": 214,
+          "total_tokens": 1110,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 896,
+              "completion_tokens": 214,
+              "total_tokens": 1110
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 910,
+          "completion_tokens": 275,
+          "total_tokens": 1185,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 910,
+              "completion_tokens": 275,
+              "total_tokens": 1185
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 1041,
+          "completion_tokens": 210,
+          "total_tokens": 1251,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 1041,
+              "completion_tokens": 210,
+              "total_tokens": 1251
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "41",
+      "single_shot_correct": true,
+      "initial_majority_answer": "41",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "conditional_aggregation_dev_01",
+      "question": "How many shipments are there in west-zone medical shipments with final status released under the shipment rule? Return only one integer.",
+      "answer": "5",
+      "prediction": "5",
+      "extracted_answer": "5",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 3690,
+            "total_output_tokens": 924
+          }
+        }
+      },
+      "context_words": 502,
+      "context_utf8_bytes": 3308,
+      "dataset_family": "conditional_aggregation",
+      "depth_fraction": null,
+      "actual_depth_fraction": 0.0,
+      "difficulty": "explicit multi-evidence rules",
+      "source": "Locally generated synthetic records; no human or model-generated answers.",
+      "task_type": "long_context",
+      "answer_aliases": [
+        "5"
+      ],
+      "answer_type": "integer",
+      "split": "dev",
+      "benchmark_version": "targeted-multievidence-v1",
+      "context_sha256": "7d9ea8bc1a527fe788e475fba667262b8203d0eb34706d9a346a532d8bfd6e77",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "5",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 31.90599999999995,
+      "num_calls": 4,
+      "initial_candidates": [
+        "5",
+        "5",
+        "5"
+      ],
+      "rounds": [
+        [
+          "5"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v3",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 849,
+          "completion_tokens": 236,
+          "total_tokens": 1085,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 849,
+              "completion_tokens": 236,
+              "total_tokens": 1085
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 894,
+          "completion_tokens": 251,
+          "total_tokens": 1145,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 894,
+              "completion_tokens": 251,
+              "total_tokens": 1145
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 908,
+          "completion_tokens": 195,
+          "total_tokens": 1103,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 908,
+              "completion_tokens": 195,
+              "total_tokens": 1103
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 1039,
+          "completion_tokens": 242,
+          "total_tokens": 1281,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 1039,
+              "completion_tokens": 242,
+              "total_tokens": 1281
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "5",
+      "single_shot_correct": true,
+      "initial_majority_answer": "5",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "source_precedence_dev_00",
+      "question": "Under the authority rule, what permit is authoritative for site D-SP00-SiteA, register D-SP00-Register1? Return only the permit identifier.",
+      "answer": "D-SP00-Permit-QD5ETL7B",
+      "prediction": "D-SP00-Permit-QD5ETL7B",
+      "extracted_answer": "D-SP00-Permit-QD5ETL7B",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 3859,
+            "total_output_tokens": 483
+          }
+        }
+      },
+      "context_words": 481,
+      "context_utf8_bytes": 3458,
+      "dataset_family": "source_precedence",
+      "depth_fraction": null,
+      "actual_depth_fraction": 0.05405405405405406,
+      "difficulty": "explicit multi-evidence rules",
+      "source": "Locally generated synthetic records; no human or model-generated answers.",
+      "task_type": "long_context",
+      "answer_aliases": [
+        "D-SP00-Permit-QD5ETL7B"
+      ],
+      "answer_type": "identifier",
+      "split": "dev",
+      "benchmark_version": "targeted-multievidence-v1",
+      "context_sha256": "a6ff555dcfbac28d18b33213f7a99e5ee499cb88b7c3c61baaa39383c8907670",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "D-SP00-Permit-QD5ETL7B",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 31.797000000000025,
+      "num_calls": 4,
+      "initial_candidates": [
+        "D-SP00-Permit-QD5ETL7B",
+        "D-SP00-Permit-QD5ETL7B",
+        "D-SP00-Permit-QD5ETL7B"
+      ],
+      "rounds": [
+        [
+          "D-SP00-Permit-QD5ETL7B"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v3",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 883,
+          "completion_tokens": 128,
+          "total_tokens": 1011,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 883,
+              "completion_tokens": 128,
+              "total_tokens": 1011
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 928,
+          "completion_tokens": 116,
+          "total_tokens": 1044,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 928,
+              "completion_tokens": 116,
+              "total_tokens": 1044
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 942,
+          "completion_tokens": 114,
+          "total_tokens": 1056,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 942,
+              "completion_tokens": 114,
+              "total_tokens": 1056
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 1106,
+          "completion_tokens": 125,
+          "total_tokens": 1231,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 1106,
+              "completion_tokens": 125,
+              "total_tokens": 1231
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "D-SP00-Permit-QD5ETL7B",
+      "single_shot_correct": true,
+      "initial_majority_answer": "D-SP00-Permit-QD5ETL7B",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "source_precedence_dev_01",
+      "question": "Under the authority rule, what permit is authoritative for site D-SP01-SiteA, register D-SP01-Register1? Return only the permit identifier.",
+      "answer": "D-SP01-Permit-SPFXY3RA",
+      "prediction": "D-SP01-Permit-SPFXY3RA",
+      "extracted_answer": "D-SP01-Permit-SPFXY3RA",
+      "correct": true,
+      "extraction_failed": false,
+      "match_type": "exact",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 3857,
+            "total_output_tokens": 614
+          }
+        }
+      },
+      "context_words": 481,
+      "context_utf8_bytes": 3458,
+      "dataset_family": "source_precedence",
+      "depth_fraction": null,
+      "actual_depth_fraction": 0.05405405405405406,
+      "difficulty": "explicit multi-evidence rules",
+      "source": "Locally generated synthetic records; no human or model-generated answers.",
+      "task_type": "long_context",
+      "answer_aliases": [
+        "D-SP01-Permit-SPFXY3RA"
+      ],
+      "answer_type": "identifier",
+      "split": "dev",
+      "benchmark_version": "targeted-multievidence-v1",
+      "context_sha256": "760d98fec1a104ee4c097d9eb0c293dd47263cddf35d36fdadc6b563f6594362",
+      "strict_correct": true,
+      "token_f1": 1.0,
+      "strict_extracted_answer": "D-SP01-Permit-SPFXY3RA",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 32.03099999999995,
+      "num_calls": 4,
+      "initial_candidates": [
+        "D-SP01-Permit-SPFXY3RA",
+        "D-SP01-Permit-SPFXY3RA",
+        "D-SP01-Permit-SPFXY3RA"
+      ],
+      "rounds": [
+        [
+          "D-SP01-Permit-SPFXY3RA"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v3",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 884,
+          "completion_tokens": 110,
+          "total_tokens": 994,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 884,
+              "completion_tokens": 110,
+              "total_tokens": 994
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 929,
+          "completion_tokens": 207,
+          "total_tokens": 1136,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 929,
+              "completion_tokens": 207,
+              "total_tokens": 1136
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 943,
+          "completion_tokens": 178,
+          "total_tokens": 1121,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 943,
+              "completion_tokens": 178,
+              "total_tokens": 1121
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 1101,
+          "completion_tokens": 119,
+          "total_tokens": 1220,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 1101,
+              "completion_tokens": 119,
+              "total_tokens": 1220
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "D-SP01-Permit-SPFXY3RA",
+      "single_shot_correct": true,
+      "initial_majority_answer": "D-SP01-Permit-SPFXY3RA",
+      "initial_majority_correct": true
+    },
+    {
+      "id": "ordered_constraints_dev_00",
+      "question": "On 2026-07-15, which certificates apply to assets D-OC00-Asset1, D-OC00-Asset0, D-OC00-Asset2, in exactly that order? Return only the three certificate identifiers separated by ASCII commas. Preserve their case and punctuation.",
+      "answer": "D-OC00-Cert1-4DZJBY67, D-OC00-Cert0-CPAKJ238, D-OC00-Cert2-NKPF8QSZ",
+      "prediction": "D-OC00-Cert1-4DZJBY67,D-OC00-Cert0-CPAKJ238,D-OC00-Cert2-NKPF8QSZ",
+      "extracted_answer": "D-OC00-Cert1-4DZJBY67,D-OC00-Cert0-CPAKJ238,D-OC00-Cert2-NKPF8QSZ",
+      "correct": false,
+      "extraction_failed": false,
+      "match_type": "none",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 5271,
+            "total_output_tokens": 2117
+          }
+        }
+      },
+      "context_words": 481,
+      "context_utf8_bytes": 3727,
+      "dataset_family": "ordered_constraints",
+      "depth_fraction": null,
+      "actual_depth_fraction": 0.02702702702702703,
+      "difficulty": "explicit multi-evidence rules",
+      "source": "Locally generated synthetic records; no human or model-generated answers.",
+      "task_type": "long_context",
+      "answer_aliases": [
+        "D-OC00-Cert1-4DZJBY67, D-OC00-Cert0-CPAKJ238, D-OC00-Cert2-NKPF8QSZ"
+      ],
+      "answer_type": "ordered_identifiers",
+      "split": "dev",
+      "benchmark_version": "targeted-multievidence-v1",
+      "context_sha256": "8a0cace42eba82bc8ac1cdc88df3067fb6e4689cb853493d5d010f6c29427339",
+      "strict_correct": false,
+      "token_f1": 0.0,
+      "strict_extracted_answer": "D-OC00-Cert1-4DZJBY67,D-OC00-Cert0-CPAKJ238,D-OC00-Cert2-NKPF8QSZ",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 56.71900000000005,
+      "num_calls": 4,
+      "initial_candidates": [
+        "D-OC00-Cert1-4DZJBY67, D-OC00-Cert0-CPAKJ238, D-OC00-Cert2-NKPF8QSZ",
+        "D-OC00-Cert1-4DZJBY67,D-OC00-Cert0-CPAKJ238,D-OC00-Cert2-NKPF8QSZ",
+        "D-OC00-Cert1-4DZJBY67,D-OC00-Cert0-CPAKJ238,D-OC00-Cert2-NKPF8QSZ"
+      ],
+      "rounds": [
+        [
+          "D-OC00-Cert1-4DZJBY67,D-OC00-Cert0-CPAKJ238,D-OC00-Cert2-NKPF8QSZ"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v3",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 1216,
+          "completion_tokens": 536,
+          "total_tokens": 1752,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 1216,
+              "completion_tokens": 536,
+              "total_tokens": 1752
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 1261,
+          "completion_tokens": 515,
+          "total_tokens": 1776,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 2,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": false,
+              "error_type": "RateLimitError",
+              "status_code": 429,
+              "error_code": "rate_limit_exceeded"
+            },
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 1261,
+              "completion_tokens": 515,
+              "total_tokens": 1776
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 1275,
+          "completion_tokens": 564,
+          "total_tokens": 1839,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 2,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": false,
+              "error_type": "RateLimitError",
+              "status_code": 429,
+              "error_code": "rate_limit_exceeded"
+            },
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 1275,
+              "completion_tokens": 564,
+              "total_tokens": 1839
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 1519,
+          "completion_tokens": 502,
+          "total_tokens": 2021,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 2,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": false,
+              "error_type": "RateLimitError",
+              "status_code": 429,
+              "error_code": "rate_limit_exceeded"
+            },
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 1519,
+              "completion_tokens": 502,
+              "total_tokens": 2021
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "D-OC00-Cert1-4DZJBY67, D-OC00-Cert0-CPAKJ238, D-OC00-Cert2-NKPF8QSZ",
+      "single_shot_correct": true,
+      "initial_majority_answer": "D-OC00-Cert1-4DZJBY67,D-OC00-Cert0-CPAKJ238,D-OC00-Cert2-NKPF8QSZ",
+      "initial_majority_correct": false
+    },
+    {
+      "id": "ordered_constraints_dev_01",
+      "question": "On 2026-07-15, which certificates apply to assets D-OC01-Asset2, D-OC01-Asset0, D-OC01-Asset1, in exactly that order? Return only the three certificate identifiers separated by ASCII commas. Preserve their case and punctuation.",
+      "answer": "D-OC01-Cert2-VZ5Z9XNH, D-OC01-Cert0-UFA3GYKR, D-OC01-Cert1-7H2TP8R5",
+      "prediction": "D-OC01-Cert2-VZ5Z9XNH,D-OC01-Cert0-UFA3GYKR,D-OC01-Cert1-7H2TP8R5",
+      "extracted_answer": "D-OC01-Cert2-VZ5Z9XNH,D-OC01-Cert0-UFA3GYKR,D-OC01-Cert1-7H2TP8R5",
+      "correct": false,
+      "extraction_failed": false,
+      "match_type": "none",
+      "execution_failed": false,
+      "usage": {
+        "model_usage_summaries": {
+          "openai/gpt-oss-120b": {
+            "total_calls": 4,
+            "total_input_tokens": 5318,
+            "total_output_tokens": 1898
+          }
+        }
+      },
+      "context_words": 481,
+      "context_utf8_bytes": 3727,
+      "dataset_family": "ordered_constraints",
+      "depth_fraction": null,
+      "actual_depth_fraction": 0.02702702702702703,
+      "difficulty": "explicit multi-evidence rules",
+      "source": "Locally generated synthetic records; no human or model-generated answers.",
+      "task_type": "long_context",
+      "answer_aliases": [
+        "D-OC01-Cert2-VZ5Z9XNH, D-OC01-Cert0-UFA3GYKR, D-OC01-Cert1-7H2TP8R5"
+      ],
+      "answer_type": "ordered_identifiers",
+      "split": "dev",
+      "benchmark_version": "targeted-multievidence-v1",
+      "context_sha256": "b4fde3333837aa1b6d1220c2c06c9f63b8841852d15b907524700f534f146dd5",
+      "strict_correct": false,
+      "token_f1": 0.0,
+      "strict_extracted_answer": "D-OC01-Cert2-VZ5Z9XNH,D-OC01-Cert0-UFA3GYKR,D-OC01-Cert1-7H2TP8R5",
+      "scoring_version": "qa-alias-exact-f1-v1",
+      "elapsed_seconds": 47.75,
+      "num_calls": 4,
+      "initial_candidates": [
+        "D-OC01-Cert2-VZ5Z9XNH,D-OC01-Cert0-UFA3GYKR,D-OC01-Cert1-7H2TP8R5",
+        "D-OC01-Cert2-VZ5Z9XNH,D-OC01-Cert0-UFA3GYKR,D-OC01-Cert1-7H2TP8R5",
+        "D-OC01-Cert2-VZ5Z9XNH,D-OC01-Cert0-UFA3GYKR,D-OC01-Cert1-7H2TP8R5"
+      ],
+      "rounds": [
+        [
+          "D-OC01-Cert2-VZ5Z9XNH,D-OC01-Cert0-UFA3GYKR,D-OC01-Cert1-7H2TP8R5"
+        ]
+      ],
+      "selection_source": "aggregated_population",
+      "aggregation_method_version": "evidence-consensus-v3",
+      "completions": [
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 1226,
+          "completion_tokens": 504,
+          "total_tokens": 1730,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 1226,
+              "completion_tokens": 504,
+              "total_tokens": 1730
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 1271,
+          "completion_tokens": 422,
+          "total_tokens": 1693,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 1,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 1271,
+              "completion_tokens": 422,
+              "total_tokens": 1693
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 1285,
+          "completion_tokens": 609,
+          "total_tokens": 1894,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 2,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": false,
+              "error_type": "RateLimitError",
+              "status_code": 429,
+              "error_code": "rate_limit_exceeded"
+            },
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 1285,
+              "completion_tokens": 609,
+              "total_tokens": 1894
+            }
+          ],
+          "metadata_available": true
+        },
+        {
+          "model_name": "openai/gpt-oss-120b",
+          "backend_label": "active",
+          "prompt_tokens": 1536,
+          "completion_tokens": 363,
+          "total_tokens": 1899,
+          "finish_reason": "stop",
+          "success": true,
+          "physical_attempts": 2,
+          "attempt_history": [
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": false,
+              "error_type": "RateLimitError",
+              "status_code": 429,
+              "error_code": "rate_limit_exceeded"
+            },
+            {
+              "backend_label": "active",
+              "model_name": "openai/gpt-oss-120b",
+              "success": true,
+              "prompt_tokens": 1536,
+              "completion_tokens": 363,
+              "total_tokens": 1899
+            }
+          ],
+          "metadata_available": true
+        }
+      ],
+      "single_shot_answer": "D-OC01-Cert2-VZ5Z9XNH,D-OC01-Cert0-UFA3GYKR,D-OC01-Cert1-7H2TP8R5",
+      "single_shot_correct": false,
+      "initial_majority_answer": "D-OC01-Cert2-VZ5Z9XNH,D-OC01-Cert0-UFA3GYKR,D-OC01-Cert1-7H2TP8R5",
+      "initial_majority_correct": false
+    }
+  ]
+}

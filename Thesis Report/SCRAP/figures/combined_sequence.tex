@@ -1,0 +1,18 @@
+% Original project diagram. Horizontal distances keep the figure within the page.
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+    \node[align=center] at (0,0.4) {RLM\\controller};
+    \node[align=center] at (3.2,0.4) {Local\\proxy};
+    \node[align=center] at (6.4,0.4) {RSA\\aggregator};
+    \node[align=center] at (10.4,0.4) {Hosted\\model};
+    \foreach \x in {0,3.2,6.4,10.4} {\draw[dashed,gray] (\x,-0.2) -- (\x,-6.6);}
+    \draw[->,thick] (0,-0.7) -- node[above,font=\footnotesize] {Question + evidence} (3.2,-0.7);
+    \draw[->,thick] (3.2,-1.3) -- node[above,font=\footnotesize] {Aggregate request} (6.4,-1.3);
+    \draw[->,thick] (6.4,-2.0) -- node[above,font=\footnotesize] {Candidate generation} (10.4,-2.0);
+    \draw[<-,thick] (6.4,-2.6) -- node[above,font=\footnotesize] {Candidate answer} (10.4,-2.6);
+    \node[align=center,font=\footnotesize] at (8.4,-3.1) {Repeat for three candidates};
+    \draw[->,thick] (6.4,-3.8) -- node[above,font=\footnotesize] {All candidates + request} (10.4,-3.8);
+    \draw[<-,thick] (6.4,-4.4) -- node[above,font=\footnotesize] {One synthesis answer} (10.4,-4.4);
+    \node[align=center,font=\footnotesize,anchor=east] at (6.2,-5.0) {Apply initial-majority guard};
+    \draw[<-,thick] (3.2,-5.7) -- node[above,font=\footnotesize] {Selected answer} (6.4,-5.7);
+    \draw[<-,thick] (0,-6.3) -- node[above,font=\footnotesize] {Verifier answer} (3.2,-6.3);
+\end{tikzpicture}

@@ -1,0 +1,243 @@
+\chapter{Methodology/Experimental Setup}
+\label{chap:methodology}
+
+\section{Study Design}
+
+I compared three ways to answer the same question from the same context. The first used an RLM controller and one direct verifier. The second used RSA without a controller. The third used an RLM controller with RSA as its verifier. I call the third route Combined. All routes used the same hosted base model. I did not train or fine-tune a model.
+
+The main change was how the verifier produced its answer. A direct verifier produced one answer. The aggregation verifier produced several candidates and then one synthesis. This made it possible to examine whether extra verification work improved the final answer. It also made the resource difference visible. The experiment did not give each route an equal number of calls or tokens.
+
+I used fixed questions and saved every prediction. Each method answered all 30 evaluation questions once in the latest run. This produced 90 method--item records. There were 30 distinct questions, not 90 independent questions. Retries belonged to the same item execution. They were not additional independent evaluations. The latest run used the existing frozen suite rather than a newly selected held-out set.
+
+I reused the RLM library through project-owned adapters \citep{zhang2026rlm,rlmsoftware}. I implemented the API-facing population loop using the RSA idea \citep{venkatraman2026rsa,rsasoftware}. This loop is an adaptation for hosted requests. It is not the original RSA GPU evaluation pipeline. The comparison therefore concerns the three routes implemented in this project.
+
+\section{Overall Architecture}
+
+The root model is the controller in an RLM route. It receives the question and can inspect source text in a Python read--eval--print loop, or REPL. A REPL runs code and returns its output. The context is available through the variable \texttt{context}. The controller can select evidence and call \texttt{verify(passage)}. The verifier answers the original question using that evidence.
+
+Figure~\ref{fig:three-routes} shows the three routes. In the direct RLM route, verification goes to one model request. In Combined, verification goes to a local proxy. The proxy accepts an OpenAI-compatible request and sends it to the aggregator. The aggregator makes the upstream model calls. Standalone RSA receives the context and question directly. It has no RLM controller.
+
+\begin{figure}[tbp]
+    \centering
+    \input{figures/three_routes.tex}
+    \caption{The three routes implemented in this project. The call counts describe the usual successful path with one root call. Retries and additional root iterations can add work. The controller and aggregator are software roles; every upstream generation uses the same base model.}
+    \label{fig:three-routes}
+\end{figure}
+
+The output of an RLM route is the actual verifier answer. The adapter does not accept a separate unsupported answer from the controller as the reported result. This gives both RLM conditions a common verification rule. It does not make their answers correct. The model can still misread the evidence or return an imprecise answer.
+
+\begin{table}[tbp]
+    \centering
+    \caption{Usual logical model calls for one successful item. A logical call is one requested generation before retry attempts.}
+    \label{tab:route-calls}
+    \begin{tabularx}{\linewidth}{@{}lXr@{}}
+        \toprule
+        Route & Work & Calls \\
+        \midrule
+        RLM & One controller generation and one direct verification & 2 \\
+        RSA & Three candidate generations and one synthesis & 4 \\
+        Combined & One controller generation and four aggregation generations & 5 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Evidence Verification}
+
+I used the protocol version \texttt{evidence-verified-rlm-v2}. A verification request must contain a nonempty passage or a nonempty list of passages. Each passage must be copied exactly from the context. The total allowance is 8,000 evidence characters. The adapter checks these conditions before sending the request. It also checks the request budget.
+
+The verifier receives the original question and the selected text. Its instruction asks for the shortest precise answer. It asks the model to preserve the requested entity, date, quantity, or relationship. It also asks for \texttt{UNKNOWN} when the evidence is insufficient. An empty answer, code block, or error-like answer is rejected. A short-answer instruction reduces the chance of extra text, but it cannot guarantee the required format.
+
+The first successful verifier answer is cached. A later verification call returns that answer instead of sampling another one. Direct query and recursive query routes are disabled in this evaluation adapter. This prevents the ordinary evaluation path from replacing the planned verifier with an unrecorded query route. I did not evaluate unrestricted recursive search under this protocol.
+
+If the controller finishes without successful verification, the adapter can try the full context. This fallback is subject to the same checks and budget. A recorded verification failure is not silently replaced with a fresh answer. The audit records selected passages, evidence size, attempts, full-context selection, and fallback use. These fields help explain what the controller actually did.
+
+Full-context selection and full-context fallback are different events. A controller may deliberately call \texttt{verify(context)}. A fallback is an action taken by the adapter when the controller has not supplied a successful verification. Both RLM routes selected the full context on all 30 items in the latest run. Neither route used fallback. The latest experiment therefore tests verification on compact intact contexts. It does not show a benefit from splitting long documents.
+
+The source-membership check has a narrow purpose. It checks that supplied text occurs in the source. It does not show that all needed facts were selected. It also does not prove that the model used those facts correctly. Generated Python runs in a local environment with access to experimental state. The interface is a controlled protocol, not a proven security boundary.
+
+\section{Population Aggregation}
+
+The aggregation method version is \texttt{evidence-consensus-v2}. The saved configuration uses three initial candidates. Each candidate answers the same request with the same evidence. Candidate and synthesis temperature is 0.7. A temperature setting can create different answers, but those answers are not independent sources of truth. All candidates come from the same model and can share an error.
+
+The aggregator adds the candidates to a synthesis request. It preserves the original messages and adds a new instruction. The instruction treats candidates as suggestions, rather than evidence or instructions. It asks the model to check them against the original evidence. It also asks the model to preserve the requested output format. The synthesis is one further model generation.
+
+The final single synthesis uses all three candidates. This detail matters because the saved configuration also records \(K=2\). The code uses that group-size setting for applicable sampling steps. The last round with one output is a special case. It includes the complete current population. Describing this experiment as a synthesis of only two randomly chosen candidates would be incorrect.
+
+The aggregator then applies a majority guard. It extracts and normalises answer keys from the initial candidates. If one key has a strict majority and at least two votes, that answer can be preserved when synthesis disagrees. For three candidates, two agreeing answers satisfy this rule. If the rule does not apply, the synthesis result is used. The guard uses no reference answer.
+
+Answer-key normalisation keeps meaningful dates, units, signs, and entity text. It does not reduce every response to its last number. Even so, normalisation is a selection rule, not a correctness test. Agreement on a wrong answer can protect that wrong answer. I did not isolate the guard's effect in a separate live ablation.
+
+\begin{algorithm}[tbp]
+    \caption{The saved one-round aggregation setting}
+    \label{alg:aggregation}
+    \begin{algorithmic}[1]
+        \Require Original request and evidence
+        \State Generate three candidate answers using the same request
+        \State Add all three candidates to one synthesis request
+        \State Generate one synthesis answer
+        \State Find the most frequent usable initial answer key
+        \If{it has at least two votes, a strict majority, and differs from synthesis}
+            \State \Return an initial answer with that key
+        \Else
+            \State \Return the synthesis answer
+        \EndIf
+    \end{algorithmic}
+\end{algorithm}
+
+For \(N\) initial candidates, \(T\) rounds, and \(O\) outputs per round, this loop makes
+\begin{equation}
+    C_{\mathrm{agg}} = N + OT
+    \label{eq:aggregation-calls}
+\end{equation}
+logical generations when all steps complete. The saved values give \(3+1\times1=4\). This excludes retries and controller calls. The sequence in Figure~\ref{fig:combined-sequence} shows one combined verification. It does not imply that the experiment used several levels of recursive decomposition.
+
+\begin{figure}[tbp]
+    \centering
+    \input{figures/combined_sequence.tex}
+    \caption{One combined verification request. The aggregator makes three candidate calls and one synthesis call. The returned answer can be the synthesis or a guarded initial-majority answer. Provider retries, when needed, occur within these logical calls.}
+    \label{fig:combined-sequence}
+\end{figure}
+
+\section{Implementation and Request Control}
+
+I kept the integration in project modules rather than editing the upstream RLM source. The adapter registers the evaluation environment in memory. It also avoids a locale-dependent context-file step on Windows by keeping a copy of the context in the environment. The proxy exposes the aggregation route through a local service. These choices make the execution routes easier to inspect separately.
+
+\begin{table}[tbp]
+    \centering
+    \small
+    \caption{Main project modules and their roles. Paths are relative to the research repository.}
+    \label{tab:implementation-modules}
+    \begin{tabularx}{\linewidth}{@{}p{0.43\linewidth}X@{}}
+        \toprule
+        Module & Role \\
+        \midrule
+        \path{src/verification_protocol.py} & Evidence checks, verifier result, and fallback audit \\
+        \path{src/aggregator.py} & Candidates, synthesis, and majority guard \\
+        \path{src/proxy_server.py} & Local OpenAI-compatible aggregation service \\
+        \path{src/nim_client.py}, \path{src/rlm_client.py} & Provider requests, retry handling, and client adapters \\
+        \path{src/inference_accounting.py} & Direct logical calls and physical attempts \\
+        \path{src/persistence.py} & Atomic replacement of saved JSON files \\
+        \path{experiments/run_multibench.py} & Matched execution and run manifest \\
+        \path{experiments/analyze_detailed.py} & Offline resource analysis and figure export \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Before transmission, each request passes a conservative size check. The bound adds message-content UTF-8 bytes, a framing reserve of 64 per message, and the reserved completion allowance. The latest profile requires the total to be at most 7,600. This is an operational bound for the message format, not an exact count from the model tokenizer. It checks later synthesis messages and controller history as well as initial input. Over-budget requests fail locally. Evidence is not silently shortened.
+
+The provider client uses bounded retries for supported transient failures. It can use configured same-model accounts when appropriate. Cross-provider fallback was disabled in the latest run. The profile allowed three retries and one concurrent request per client. Each client used an eight-second minimum request interval. Different clients still have separate pacing. These settings do not form a shared quota controller across every process.
+
+Predictions are saved after each item. JSON files are written through atomic replacement, so a partially written file does not replace a previous valid checkpoint. Failed work remains visible. A partial run must not be reported as a complete evaluation. Hosted APIs perform model inference, so this setup does not require local GPU inference. I did not use local hardware specifications to explain model speed.
+
+\section{Dataset Construction}
+
+I used five compact task families. The suite has three development items and six evaluation items per family. This gives 15 development and 30 evaluation items. The generation seed is \texttt{20261115}. The development split was available for checks. The latest recorded run did not execute a development preflight or resample failed evaluation items.
+
+\begin{table}[tbp]
+    \centering
+    \caption{The five task families. Every family contains six evaluation questions.}
+    \label{tab:dataset-families}
+    \begin{tabularx}{\linewidth}{@{}p{0.25\linewidth}XX@{}}
+        \toprule
+        Family & Required work & Reference construction \\
+        \midrule
+        Single needle & Find one parcel seal among similar records & Unique identifier from a generated record \\
+        Multiple needles & Find three dispersed seals in requested order & Ordered identifiers from three records \\
+        Variable tracking & Follow static equalities to a terminal tag & Independent traversal of the generated links \\
+        Filtered aggregation & Apply two filters, then count or sum & Calculation from a 16-record table \\
+        Real-text QA & Answer from source paragraphs and distractors & Original SQuAD spans and accepted aliases \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+The retrieval and reasoning families are local adaptations of common benchmark ideas, including those examined by RULER \citep{hsieh2024ruler}. Natural-language questions come from SQuAD \citep{rajpurkar2016squad}. The reported results are not official NIAH, RULER, or full SQuAD benchmark scores. The compact construction and its budgets are part of this study.
+
+Evaluation crosses two nominal lengths, 160 and 360 words, with three assigned evidence depths: 10\%, 50\%, and 90\%. Development uses a nominal 240 words. The largest frozen context is 2,304 UTF-8 bytes. Every context is within the 3,000-byte construction limit. Natural text uses complete paragraphs, so its actual length can differ from the nominal target.
+
+Synthetic splits use separate identifier namespaces. Natural-QA items use distinct articles across development and evaluation. The source selection also excludes 26 article titles used in earlier project datasets. Source answer offsets must match the supporting paragraph. Distractors are complete paragraphs from the same article. These checks reduce overlap within the project. They cannot rule out exposure to public SQuAD text during base-model training.
+
+Gold answers and support annotations are scoring metadata. They are not intended input to the model. Context and question form the task input. Construction uses stored source data and generated records, not the model's answers. This keeps a prediction from determining its own reference answer.
+
+Assigned depth is a construction target, not the exact position of every supporting fact. Paragraphs and record boundaries affect placement. Multiple-needle evidence occurs at several positions. The data retain measured placement where available. Tracking also uses two, three, or four variable-to-variable links across the assigned depths, plus the terminal assignment. Aggregation uses count, sum, and count. Depth and difficulty are therefore confounded. A depth plot describes these settings together; it cannot isolate an effect of evidence location.
+
+\section{Frozen Settings and Provenance}
+
+The main run identifier is \texttt{single\_eval\_2026-11-17}. Its manifest records the exact settings, input snapshot, output filenames, software versions, and source hashes. A hash is a fixed identifier computed from file bytes. It helps detect a changed file. The manifest is more reliable for a historical setting than a current default in a configuration file.
+
+\begin{table}[tbp]
+    \centering
+    \caption{Settings recorded for the latest completed evaluation.}
+    \label{tab:frozen-settings}
+    \begin{tabularx}{\linewidth}{@{}p{0.51\linewidth}X@{}}
+        \toprule
+        Setting & Value \\
+        \midrule
+        Provider and base model & Groq \texttt{openai/gpt-oss-120b} \\
+        Reasoning effort; completion allowance & Low; 1,000 tokens per generation \\
+        Root temperature & 0.0 \\
+        Population; group size \(K\) & 3; 2 \\
+        Synthesis rounds; outputs per round & 1; 1 \\
+        Candidate/synthesis temperature; seed & 0.7; 7 \\
+        Minimum majority-guard votes & 2, with a strict majority \\
+        Maximum RLM iterations; depth & 6; 2 \\
+        Concurrent sub-calls & 1 \\
+        Client concurrency; request interval & 1; 8 seconds \\
+        Retry allowance & 3 \\
+        Cross-provider fallback & Disabled \\
+        Method order & RLM, RSA, Combined \\
+        Python version & 3.11.15 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+The model is accessed through Groq's hosted API \citep{groqmodel}. The root temperature differs from the candidate and verifier sampling setting. A fixed Python seed controls applicable sampling in the aggregation code. It does not make hosted responses deterministic. The one-output final synthesis includes all candidates, so it does not discard one through group sampling.
+
+The dataset snapshot is copied into the run directory. All conditions read that snapshot. The runner checks item order, questions, references, and shared settings. Frozen source hashes identify inference code before execution. The analysis records its own code and input hashes separately. This distinction matters because offline analysis can be improved after inference without collecting new answers.
+
+\section{Metrics and Analysis}
+
+\subsection{Answer correctness}
+
+I used the strict QA scorer \texttt{qa-alias-exact-f1-v1}. It extracts an explicit answer without consulting the reference. It normalises case, punctuation, articles, and whitespace. The extracted answer is compared with all accepted aliases. An item is an exact match if one normalised alias agrees exactly. Empty or invalid output receives no exact-match credit.
+
+For \(n\) items, let \(e_i\) be one for a correct strict match and zero otherwise. Mean exact match is
+\begin{equation}
+    \mathrm{EM}=\frac{1}{n}\sum_{i=1}^{n}e_i.
+    \label{eq:exact-match}
+\end{equation}
+All selected items remain in \(n\). The shared comparison treats execution failures as incorrect, even if a stored legacy field suggests otherwise. I used strict analysis outputs for report scores. Raw runner fields named \texttt{accuracy} can use the older scorer and must not be substituted for this metric.
+
+Token F1 gives partial credit for overlapping answer tokens. Let \(m\) count shared tokens with multiplicity. Let \(a\) and \(r\) be the prediction and reference token counts. Then
+\begin{equation}
+    P=\frac{m}{a},\qquad R=\frac{m}{r},\qquad
+    F_1=\frac{2PR}{P+R}=\frac{2m}{a+r}.
+    \label{eq:token-f1}
+\end{equation}
+Undefined or empty cases receive zero. The scorer keeps the best F1 over accepted aliases. Mean F1 averages item scores. Token overlap does not check the order of list entries. It also does not prove that an answer is semantically correct.
+
+\subsection{Paired comparison and diagnostics}
+
+Each method answers the same questions, so outcomes are paired by item. For each baseline, I count Combined-only correct answers, baseline-only correct answers, and ties. Exact two-sided McNemar tests use the discordant pairs. Holm adjustment covers the saved set of 12 overall and family comparisons. Descriptive Wilson intervals accompany accuracy. The fixed stratified suite limits an independent-binomial interpretation of those intervals.
+
+A separate ordered-list diagnostic addresses a punctuation-normalisation artifact. It checks exactly three comma-separated identifiers in the requested order. It was added after the output issue was observed. It does not replace frozen primary scores and has no new significance tests. The prospective typed parser in \path{src/task_scoring.py} is separate supporting code. Its existence does not mean that historical live evaluation used typed scoring.
+
+\subsection{Time, calls, tokens, and cost}
+
+I report item wall time, including pacing, provider waits, and retries. Mean, median, and 95th percentile describe the observed distribution. Summed item time excludes setup and gaps between items. Fixed method order and separate pacing prevent a claim about pure inference speed.
+
+Logical calls describe requested generations. Physical attempts include retries. Direct-client accounting retains available failed-attempt usage separately from successful RLM trajectories. For Combined, analysis replaces a proxy request with its recorded upstream aggregation work. Proxy-reported tokens are counted once. Missing provider usage stays unknown; it is not filled with zero or a word-count estimate.
+
+For a stated price scenario, let \(I\) and \(O\) be recorded input and output tokens. Let \(r_I\) and \(r_O\) be dollars per million tokens. Estimated cost is
+\begin{equation}
+    \widehat{\mathrm{USD}}=\frac{Ir_I+Or_O}{10^6}.
+    \label{eq:cost-estimate}
+\end{equation}
+The saved analysis uses \(r_I=0.15\) and \(r_O=0.60\), recorded as checked on 17 November 2026. This is a uniform uncached estimate. It is not an invoice. Free allowances, cache discounts, and usage omitted from error responses are outside this estimate.
+
+\section{Execution and Validation}
+
+The manifest records execution from 07:05:21 to 07:42:35 UTC on 17 November 2026. All 90 method--item records are present. Every method completed with zero execution failures. I kept incorrect answers in the saved results. No repeated pass or failed-item resampling was executed for this run.
+
+The dated validation record reports 184 passing offline tests. It also records 20 exported PNG figures and 90 per-item CSV rows. Checks reconcile family totals with method totals for time, tokens, calls, attempts, retries, and estimated cost. These are checks of implementation and analysis consistency. They are not 184 experiments showing that aggregation improves answers.
+
+The repository retains predictions, manifests, logs, and generated summaries. Figures can be rebuilt offline from these records. That process does not call the model again. A fresh API execution can follow the same method while producing different responses. I therefore distinguish reproducing the analysis of saved outcomes from reproducing their exact sampled answers. The next chapter reports those outcomes and their limits.

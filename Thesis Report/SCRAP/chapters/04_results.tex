@@ -1,0 +1,316 @@
+\chapter{Results}
+\label{chap:results}
+
+This chapter presents the saved results of my experiments. I use the latest completed run as the main comparison. Its run ID is \texttt{single\_eval\_2026-11-17}. I report the primary score first. I then examine individual answers, resource use, and earlier runs. A separate output-format check is clearly marked as a diagnostic.
+
+The main sources are the run manifest, the saved predictions, and the strict analysis. The analysis files are \texttt{analysis.md}, \texttt{detailed\_analysis.md}, \texttt{summary.json}, and \texttt{per\_item.csv} in the latest graph folder. These files link each measurement to its input and method. I did not use the older \texttt{summary.accuracy} field as the primary result. That field uses a different, less strict scorer.
+
+\section{Completion and Overall Results}
+
+Each method answered the same 30 evaluation questions once. The five task families each contributed six questions. All 90 method--question records are present. No method had an execution failure in this run. No failed item was removed or replaced. A completed execution can still produce a wrong answer, so completion and correctness are reported separately.
+
+Table~\ref{tab:latest-primary} gives the primary strict exact-match result. RLM answered 29 questions correctly. RSA answered 27 correctly. The combined method answered 28 correctly. The combined method therefore had one fewer primary match than RLM. It had one more match than RSA. Figure~\ref{fig:primary-accuracy} shows the same comparison.
+
+\begin{table}[tbp]
+\centering
+\caption{Primary results for \texttt{single\_eval\_2026-11-17}. Each method was evaluated on all 30 questions.}
+\label{tab:latest-primary}
+\begin{tabular}{lrrrr}
+\toprule
+Method & Exact matches & Accuracy & Mean token F1 & Failures \\
+\midrule
+RLM & 29/30 & 96.7\% & 98.9\% & 0 \\
+RSA & 27/30 & 90.0\% & 93.3\% & 0 \\
+Combined & 28/30 & 93.3\% & 95.6\% & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth,height=.58\textheight,keepaspectratio]{figures/01_overall_accuracy.png}
+\caption{Primary strict accuracy on the 30 questions in \texttt{single\_eval\_2026-11-17}. The intervals are descriptive. One run does not measure variation between repeated runs.}
+\label{fig:primary-accuracy}
+\end{figure}
+
+The F1 values give partial credit for shared answer tokens. They help explain answers that are close to a reference span. They do not replace exact match. They also do not check whether identifiers appear in the requested order. I kept the same metric rules for all three methods.
+
+\section{Paired Outcomes and Uncertainty}
+
+An overall score does not show whether methods fail on the same questions. I therefore compared their outcomes question by question. In Table~\ref{tab:paired-latest}, a win means that Combined alone was correct. A loss means that the baseline alone was correct. A tie means that both were correct or both were wrong.
+
+\begin{table}[tbp]
+\centering
+\caption{Paired primary outcomes for Combined in the latest run. Both exact two-sided McNemar tests and Holm-adjusted tests give $p=1.0$.}
+\label{tab:paired-latest}
+\begin{tabular}{lrrrrr}
+\toprule
+Baseline & Wins & Losses & Ties & Difference & Exact $p$ \\
+\midrule
+RLM & 0 & 1 & 29 & $-3.3$ points & 1.0 \\
+RSA & 2 & 1 & 27 & $+3.3$ points & 1.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Only one question separates Combined and RLM under primary scoring. Against RSA, Combined gains two answers and loses one. Figure~\ref{fig:paired-outcomes} makes these small numbers visible. The exact paired tests use the disagreements rather than treating the method totals as unrelated samples.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth,height=.58\textheight,keepaspectratio]{figures/06_paired_outcomes.png}
+\caption{Paired primary wins, losses, and ties in \texttt{single\_eval\_2026-11-17}. There are 30 paired questions for each comparison. Most outcomes are ties.}
+\label{fig:paired-outcomes}
+\end{figure}
+
+The saved analysis applies Holm correction across 12 overall and family comparisons. Both overall adjusted values remain 1.0. This evidence does not establish an accuracy advantage. It also does not prove that the methods have equal performance. The small number of disagreements leaves considerable uncertainty.
+
+The descriptive Wilson intervals are 83.3--99.4\% for RLM, 74.4--96.5\% for RSA, and 78.7--98.2\% for Combined. Their usual interpretation assumes independent binomial observations. This fixed, stratified collection only partly fits that assumption. The intervals do not measure variation caused by new API samples on the same questions.
+
+\FloatBarrier
+\section{Results by Task Family}
+
+Table~\ref{tab:family-latest} separates the five task families. All methods solved single-needle retrieval, variable tracking, and filtered aggregation. RLM and RSA also solved all multiple-needle questions. Combined missed one under the primary scorer. The real-text questions caused most of the remaining differences.
+
+\begin{table}[tbp]
+\centering
+\caption{Primary exact matches by family in the latest run. Each cell has a denominator of six.}
+\label{tab:family-latest}
+\begin{tabular}{lrrr}
+\toprule
+Task family & RLM & RSA & Combined \\
+\midrule
+Single needle & 6/6 & 6/6 & 6/6 \\
+Multiple needles & 6/6 & 6/6 & 5/6 \\
+Variable tracking & 6/6 & 6/6 & 6/6 \\
+Filtered aggregation & 6/6 & 6/6 & 6/6 \\
+Real-text QA & 5/6 & 3/6 & 5/6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth,height=.58\textheight,keepaspectratio]{figures/02_family_method_matrix.png}
+\caption{Family-level primary results for \texttt{single\_eval\_2026-11-17}. Each family contains six questions. These small cells support description, rather than a broad ranking of methods.}
+\label{fig:family-matrix}
+\end{figure}
+
+The high synthetic scores show a ceiling in the present suite. Once the list-format diagnostic is applied, every method solves all 24 synthetic questions. The suite then offers little evidence about harder retrieval or reasoning. A larger number of similarly easy questions would not fully solve this problem. Future questions should also have a wider range of difficulty.
+
+The two RLM routes both obtain five real-text matches. RSA obtains three. Its lower score comes partly from longer answer wording, as the next section explains. Six natural-language questions are too few to support a general claim about language understanding. These are local compact adaptations and SQuAD selections, not official full benchmark scores.
+
+\section{Output Formatting and Error Cases}
+
+\subsection{The ordered-list diagnostic}
+
+The Combined answer for item \texttt{multi\_needle\_eval\_w360\_d90\_r000} was:
+\begin{center}
+\texttt{V702595,V513492,V518805}
+\end{center}
+The reference used the same identifiers in the same order, with spaces after commas:
+\begin{center}
+\texttt{V702595, V513492, V518805}
+\end{center}
+The primary QA normalizer removes punctuation. Without the spaces, this joins the three identifiers into one token. The answer receives zero exact match and zero token F1. This failure concerns formatting under the scorer. It is not evidence that the method retrieved a different set of identifiers.
+
+I retained that primary outcome. The saved analysis also contains a post-hoc ordered-list diagnostic. It accepts three correctly ordered identifiers with optional spaces after commas. It checks cardinality and order rather than using token overlap. Its version is \texttt{posthoc-ordered-three-v-identifiers-v1}.
+
+\begin{table}[tbp]
+\centering
+\caption{Primary and post-hoc diagnostic exact matches on the latest 30 questions. The diagnostic changes only multiple-needle scoring.}
+\label{tab:list-diagnostic}
+\begin{tabular}{lrr}
+\toprule
+Method & Primary & Diagnostic \\
+\midrule
+RLM & 29/30 & 29/30 \\
+RSA & 27/30 & 27/30 \\
+Combined & 28/30 & 29/30 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth,height=.58\textheight,keepaspectratio]{figures/08_posthoc_ordered_list_diagnostic.png}
+\caption{Primary scoring and the separate post-hoc ordered-list diagnostic for \texttt{single\_eval\_2026-11-17}. Combined gains one match. The primary results and paired tests remain unchanged.}
+\label{fig:list-diagnostic}
+\end{figure}
+
+This diagnostic was added after the formatting issue was observed. It is useful for explaining the result. It is not a newly confirmed primary metric. I did not use it to introduce another significance claim. A future evaluation should choose suitable answer-type rules before generating predictions.
+
+\subsection{Natural-language answer precision}
+
+All three methods missed item \texttt{real\_qa\_eval\_w360\_d50\_r000}. The reference was ``solar''. RLM and Combined returned ``solar energy''. RSA returned ``Solar energy.'' Case and the final full stop do not change the normalized comparison. The extra word still prevents exact equality. Each answer receives token F1 of about 0.667.
+
+RSA also returned a sentence about the BBC's drama department for a question whose reference was ``BBC''. On another question, it returned an ownership sentence rather than the short reference ``The Walt Disney Company''. These observations show the importance of answer extraction and concise output. They do not prove that RSA lacked the underlying facts.
+
+\begin{table}[tbp]
+\centering
+\caption{Selected latest-run answer issues. The BBC and ownership rows describe longer saved answers without replacing them with edited predictions.}
+\label{tab:error-cases}
+\small
+\begin{tabularx}{\linewidth}{@{}p{.22\linewidth}XX@{}}
+\toprule
+Case & Saved behaviour & What the case shows \\
+\midrule
+Multiple needles & Combined omitted spaces after commas. & Correct order can fail a generic QA normalizer. \\
+Solar answer & All methods added the word ``energy''. & Strict span equality differs from partial token overlap. \\
+BBC answer & RSA returned a production-company sentence. & A factual sentence may fail the expected short-answer format. \\
+Ownership answer & RSA returned a full ownership sentence. & Output length and extraction affect exact match. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+I did not manually shorten these predictions to improve the score. The original text remains in the per-item evidence. The cases support a limited conclusion: part of the measured difference concerns output precision. They do not isolate a new reasoning ability gained through aggregation.
+
+\FloatBarrier
+\section{Time, Tokens, Calls, and Estimated Cost}
+
+\subsection{Observed time}
+
+Table~\ref{tab:latency-latest} shows item wall time. RLM had the lowest recorded mean in this run. RSA and Combined had similar means and medians. Their near-equal times do not mean they used equal computation. The call and token records show important differences.
+
+\begin{table}[tbp]
+\centering
+\caption{Latest-run item wall times in seconds. Time includes client pacing, provider waits, and retries.}
+\label{tab:latency-latest}
+\begin{tabular}{lrrrr}
+\toprule
+Method & Mean & Median & 95th percentile & Sum of item times \\
+\midrule
+RLM & 6.88 & 9.03 & 12.30 & 206.28 \\
+RSA & 33.72 & 31.95 & 39.46 & 1,011.58 \\
+Combined & 33.37 & 32.01 & 32.24 & 1,001.08 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth,height=.58\textheight,keepaspectratio]{figures/11_latency_distribution.png}
+\caption{Item wall-time distributions for \texttt{single\_eval\_2026-11-17}, with 30 items per method. Unequal client pacing and provider waits prevent a pure inference-speed comparison.}
+\label{fig:latency-latest}
+\end{figure}
+
+The methods ran in the fixed order RLM, RSA, then Combined. Provider load could change during that sequence. Each client also paced its own requests. The time measurements therefore describe this execution, including its waiting rules. They are not measurements of model generation speed alone. The sum of item times excludes setup and between-item overhead. It is different from the full manifest duration.
+
+\subsection{Recorded tokens and price scenario}
+
+Combined used 89,615 recorded tokens. RLM used 34,657 and RSA used 67,859. Table~\ref{tab:tokens-latest} separates input and output usage. Input tokens form most of the recorded work. Candidate generation and synthesis add requests that carry context and earlier answers.
+
+\begin{table}[tbp]
+\centering
+\caption{Recorded provider usage and estimated uncached cost for the latest run. Costs use the saved historical rate scenario, not an invoice.}
+\label{tab:tokens-latest}
+\begin{tabular}{lrrrr}
+\toprule
+Method & Input tokens & Output tokens & Total tokens & Estimated USD \\
+\midrule
+RLM & 31,687 & 2,970 & 34,657 & 0.00653505 \\
+RSA & 61,161 & 6,698 & 67,859 & 0.01319295 \\
+Combined & 81,652 & 7,963 & 89,615 & 0.01702560 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth,height=.58\textheight,keepaspectratio]{figures/12_token_and_cost_composition.png}
+\caption{Recorded token and estimated cost composition in \texttt{single\_eval\_2026-11-17}. The price scenario uses USD~0.15 per million input tokens and USD~0.60 per million output tokens. It is not measured account billing.}
+\label{fig:token-cost-latest}
+\end{figure}
+
+The saved rates were checked on 17 November 2026. The calculation assumes uncached input and output at those uniform rates. It does not include free-tier allowances or cache discounts. Some failed provider responses do not contain usage. That missing amount stays unknown. I therefore use the term estimated cost rather than amount paid.
+
+Combined proxy usage is included once in the resource calculation. It is not added a second time to the RLM totals. The latest accounting also retains reported usage from unsuccessful direct attempts where it is available. Older experiments have less complete retry information, so their resource records need separate qualifications.
+
+\subsection{Logical calls, physical attempts, and retries}
+
+A logical call is an intended model generation. A physical attempt is a request sent to the provider. A retry adds another attempt to a logical call. Table~\ref{tab:calls-latest} keeps these quantities separate. The totals match the expected successful paths of two, four, and five logical calls per item.
+
+\begin{table}[tbp]
+\centering
+\caption{Latest-run model work, including recorded retries. Proxy requests are replaced by their upstream aggregation work.}
+\label{tab:calls-latest}
+\begin{tabular}{lrrr}
+\toprule
+Method & Logical calls & Physical attempts & Retry attempts \\
+\midrule
+RLM & 60 & 79 & 19 \\
+RSA & 120 & 124 & 4 \\
+Combined & 150 & 153 & 3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth,height=.58\textheight,keepaspectratio]{figures/13_llm_invocations_and_retries.png}
+\caption{Logical calls, physical attempts, and retries for \texttt{single\_eval\_2026-11-17}. Each method covers 30 questions. A combined proxy request causes several upstream generations.}
+\label{fig:calls-retries}
+\end{figure}
+
+RLM had more retries but still used fewer physical attempts overall. A lower retry count alone is therefore not an efficiency gain. It must be considered with the number of intended calls and their token use. Counting only the 30 combined verification requests would hide the aggregation work.
+
+Figure~\ref{fig:quality-resources} brings quality and resources together. Under primary scoring, RLM has the highest observed accuracy and the lowest recorded token total. Under the list diagnostic, its accuracy ties Combined while its recorded usage remains lower. This is evidence against a practical combined advantage in this run. It does not establish the same ordering on harder tasks or under a matched compute budget.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth,height=.58\textheight,keepaspectratio]{figures/14_quality_resource_frontiers.png}
+\caption{Observed quality and resource tradeoffs in \texttt{single\_eval\_2026-11-17}. These are three measured configurations on 30 questions, not a general efficiency frontier across models or budgets.}
+\label{fig:quality-resources}
+\end{figure}
+
+\FloatBarrier
+\section{Relation to Earlier Runs}
+
+Table~\ref{tab:cohort-ledger} retains the earlier strict results. The 12-question compact QA evaluation favoured Combined. The first five-family run also gave Combined the highest primary score. The latest primary ranking is different. Reporting only the best earlier result would hide that change.
+
+\begin{table}[tbp]
+\centering
+\caption{Separate saved cohorts and their primary strict matches. The two 30-question runs reuse the same frozen suite.}
+\label{tab:cohort-ledger}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Evaluation & Questions & RLM & RSA & Combined \\
+\midrule
+Compact QA, 14 November & 12 & 9/12 & 9/12 & 11/12 \\
+Five families, 15 November & 30 & 28/30 & 26/30 & 29/30 \\
+Five families, 17 November & 30 & 29/30 & 27/30 & 28/30 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the compact QA run, Combined gained two matches without a loss against either baseline. The exact paired value was 0.5 for both comparisons. In the 15 November run, its one-match advantage over RLM disappears under the list diagnostic. Neither comparison establishes a broad accuracy gain.
+
+The two five-family runs are not 60 independent questions. They are separate sampled executions on the same 30 questions. The compact QA data is different and also stays separate. Earlier 11-item experiments used different data and historical scoring. Their unfavourable combined outcomes remain in the repository. Dataset and protocol changes prevent a clean before-and-after claim about code improvements.
+
+\section{Discussion of the Research Questions}
+
+For answer correctness, I found no consistent combined gain over the direct-verifier RLM. The latest primary difference is negative. Its list-format diagnostic becomes a tie. The saved earlier results are also sensitive to the cohort and scoring rules.
+
+For resource use, the combined route required more recorded tokens and logical calls. Its short-answer quality did not offset that extra work in the latest evaluation. Wall time also includes waiting behaviour, so it cannot isolate the cost of aggregation computation alone.
+
+For error interpretation, exact output form matters. The list case and longer QA answers explain part of the observed score differences. They support choosing task-aware rules before a future run. They do not justify changing historical primary results.
+
+For the mechanism, important questions remain open. Both RLM routes selected full context on all 30 questions. Neither used automatic full-context fallback. This study therefore did not test useful long-document decomposition. It also lacked equal-call controls and mechanism ablations. The result cannot isolate aggregation from its extra computation or prompt wrapper.
+
+\section{Limitations and Threats to Validity}
+
+The suite is small and has a strong ceiling. Each family contains six questions and each length--depth cell contains one question. One successful answer can change a family score by 16.7 percentage points. Larger and harder independent samples are needed for stronger conclusions.
+
+The latest run uses one response per method and question. It gives no estimate of variation across repeated runs. The changing primary ranking across saved runs makes that missing evidence relevant. Repeated responses should be analysed as repetitions of the same questions, rather than new independent tasks.
+
+The contexts fit intact into verification. This limits claims about recursion and context-window extension. Public SQuAD data may also have appeared in model training. Article-disjoint project splits reduce local overlap, but they cannot rule out that exposure.
+
+Assigned evidence depth is not always exact measured placement. Tracking uses different link counts at the three assigned depths. Aggregation changes between counting and summation. These choices mix placement with difficulty. A depth plot cannot establish a causal lost-in-the-middle effect under this design.
+
+The routes have unequal call budgets and partly different prompt roles. Standalone RSA answers a flat task. The RLM routes use a verifier wrapper. A combined-versus-RSA difference cannot isolate the controller alone. Equal-budget controls are needed to study whether aggregation itself adds value.
+
+Fixed method order and per-client pacing affect timing. Incomplete provider usage affects cost totals. Neither the wall times nor estimated dollars should be treated as universal speed or billing measurements. Unknown usage cannot safely be replaced with zero.
+
+The historical QA normalizer is unsuitable for some identifier lists. The post-hoc diagnostic explains one artifact, but it was chosen after outcomes were inspected. A prospective typed scorer is implemented separately. It has not replaced the historical primary live scoring.
+
+Finally, the verifier is not a proven security boundary. A dated architecture review demonstrated possible mutation of protocol state from generated Python. There is no reported evidence that the saved evaluations used that bypass. Later work improved persistence, validation, completion checks, and attempt accounting. Those changes do not prove isolation of generated code. The results should be understood as a controlled prototype study with these remaining limits.

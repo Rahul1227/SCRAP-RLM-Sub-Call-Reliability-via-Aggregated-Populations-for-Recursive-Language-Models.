@@ -1,0 +1,106 @@
+\chapter{Literature Survey}
+\label{ch:literature}
+
+This chapter reviews the ideas needed to understand my experiment. I focus on how a system uses source text, generates more than one answer, and selects a final answer. The figures in this chapter come from the papers discussed in my seminar. They explain the original methods. They are not diagrams of the exact compact setup evaluated in this thesis.
+
+\section{Using Long Inputs}
+
+A model may accept a long input but still fail to use a relevant detail. \citet{liu2024lostmiddle} studied multi-document question answering and key-value retrieval. They found that moving relevant information could change performance. In their experiments, information near the beginning or end was often easier to use than information in the middle. This motivates testing evidence placement instead of treating input capacity as a complete measure of performance.
+
+The phrase \emph{context rot} describes a fall in useful performance as input grows. Here, it is a motivation for careful evaluation, not a new measurement from my compact suite. A long-input test should describe both the amount of text and the work needed to answer the question. Retrieving one value is different from combining many records. A method that succeeds on the first task may still fail on the second.
+
+My thesis does not repeat the large-input experiments reviewed in the seminar. Its questions are smaller and fit within the request budget. I therefore use the long-context literature to explain the origin of the design. I use my own saved experiment to judge its behaviour on compact inputs. Keeping these two forms of evidence separate avoids giving the local result a wider meaning than it supports.
+
+\section{Recursive Language Models}
+
+\citet{zhang2026rlm} introduced RLM as an inference method that treats a prompt as part of an external environment. A language model writes code to inspect that environment. It can read selected parts of the source and invoke a model on those parts. A read--evaluate--print loop (REPL) runs the code and returns its output to the controller. The controller can then choose another action or produce an answer.
+
+Figure~\ref{fig:literature_rlm} shows this design. The source is stored as a variable. The controller can inspect it, split it, and ask sub-questions. Selected source text can enter later model calls. External storage does not mean that evidence never enters a model's input.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.56\textheight,keepaspectratio]{figures/rlm_architecture.png}
+  \caption[Original RLM architecture]{Original RLM architecture from \citet{zhang2026rlm}, retained from the seminar figure collection. The image shows the published external-context and sub-call design. It does not describe an observed decomposition trace from my experiment. Source paper: CC BY 4.0.}
+  \label{fig:literature_rlm}
+\end{figure}
+
+I used the upstream RLM inference library through project-owned adapters \citep{rlmsoftware}. My experimental adapter exposes a controlled verification function. It limits how the verifier is called and records the selected evidence. This is a narrower setup than the general design in Figure~\ref{fig:literature_rlm}. In particular, the latest evaluated controllers selected the full context on every item. This behaviour must be stated when interpreting the local results.
+
+The distinction between a library and an experiment matters. A library may support many environments and recursive paths. An experiment uses one configuration and may visit only a small part of that design space. I report the path actually used rather than assuming that every supported feature contributed to the result.
+
+\section{Recursive Self-Aggregation}
+
+\citet{venkatraman2026rsa} proposed RSA as a way to use more computation during inference. The method begins with a population of candidate solutions. It forms groups from that population and asks a model to combine their useful parts. The new solutions can become the population for another round. This combines parallel candidate generation with sequential updates.
+
+Figure~\ref{fig:literature_rsa} shows the published population update. The aggregation prompt treats candidates as suggestions that may contain mistakes. Synthesis can produce a new answer, rather than only select an existing one. The paper also studies training an aggregator. My thesis uses inference-time aggregation only. I did not reproduce that training procedure or the paper's benchmark experiments.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{figures/rsa_algorithm_overview.png}
+  \caption[Original RSA population update]{Original RSA population update and aggregation prompt from \citet{venkatraman2026rsa}, retained from the seminar figure collection. The illustrated population and repeated rounds differ from my three-candidate, one-synthesis setup. Source paper: CC BY 4.0.}
+  \label{fig:literature_rsa}
+\end{figure}
+
+I wrote a separate API-facing population loop for the thesis. The upstream RSA repository served as a reference \citep{rsasoftware}. I did not run its GPU evaluation pipeline as the main experiment. My saved setting generated three candidates, followed by one synthesis response. The final synthesis received all three candidates. A guard could retain an initial strict majority when the synthesis disagreed.
+
+This adaptation makes the local call budget clear. It also limits the conclusion. A test of this small loop is not a test of every population size or round count in the original method. If the default has little benefit, a different setting may still behave differently. Testing that possibility would require another named experiment with its settings fixed before inference.
+
+\section{Other Ways to Use Extra Computation}
+
+\subsection{Self-consistency}
+
+Self-consistency samples several reasoning paths and selects an answer supported by those paths \citep{wang2023selfconsist}. It is useful background for the majority guard in my implementation. However, voting and synthesis are different operations. Voting chooses using agreement. Synthesis asks the model to read the candidates and generate an answer. A comparison between these operations would help identify which part of aggregation matters. My three-route evaluation does not provide an equal-budget voting ablation.
+
+\subsection{Self-refinement}
+
+Self-Refine starts with one output, asks the model for feedback, and uses that feedback to revise the output \citep{madaan2023selfrefine}. The same model can carry out these steps without extra model training. This is different from beginning with several candidate answers. Both approaches add inference work, but they organise that work differently. I did not include Self-Refine as a fourth evaluated route. Its published findings therefore belong to related work rather than my result tables.
+
+\subsection{Self-reflective program search}
+
+SRLM uses uncertainty signals to select programs that interact with an external context \citep{alizadeh2026srlm}. Its signals include answer consistency, reasoning length, and stated confidence. The selection takes place at the program or trajectory level. My experiment changes the answer returned by a verifier instead. These are different places to intervene in the process. I reviewed SRLM in the seminar, but did not implement or evaluate it in the thesis.
+
+Table~\ref{tab:related_methods} summarises these distinctions. It compares mechanisms, not scores. Each paper used its own models, tasks, and budgets. Putting their reported accuracy values into one ranking would not create a controlled comparison.
+
+\begin{table}[tbp]
+  \caption[Comparison of related mechanisms]{Related mechanisms and their connection to my research question. The table describes published designs; it is not a shared benchmark result.}
+  \label{tab:related_methods}
+  \centering
+  \small
+  \begin{tabularx}{\linewidth}{@{}p{0.18\linewidth}X X@{}}
+    \toprule
+    Method & Main extra computation & Question left for this thesis \\
+    \midrule
+    RLM \citep{zhang2026rlm} & Program actions and model sub-calls on source text. & Can an aggregated verifier improve the returned answer? \\
+    RSA \citep{venkatraman2026rsa} & Candidate populations and synthesis rounds. & What happens when a small API loop is used inside verification? \\
+    Self-consistency \citep{wang2023selfconsist} & Several sampled paths followed by answer selection. & How much does agreement explain compared with synthesis? \\
+    Self-Refine \citep{madaan2023selfrefine} & Feedback and repeated revision of an output. & Does a population help more than sequential revision at a fixed budget? \\
+    SRLM \citep{alizadeh2026srlm} & Search and selection among context-interaction programs. & Would program selection help more than changing one verifier? \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Evaluation Tasks and Answer Scoring}
+
+\subsection{Retrieval, tracing, and aggregation}
+
+A needle-in-a-haystack test places a target fact among distractor text \citep{gkamradtneedle}. It asks whether the model can retrieve that fact. RULER broadens this idea with different needle tasks, tracing, and aggregation \citep{hsieh2024ruler}. This gives a useful reason to test more than one task family. Retrieving one value does not require the same operations as following a chain or filtering a table.
+
+I used those task ideas to build compact local instances. The synthetic families were single needle, multiple needles, variable tracking, and filtered aggregation. Their answers came from the structured construction rules. I did not download and run the full RULER benchmark. The local contexts, task details, and item counts are described in Chapter~\ref{ch:methodology}. They define the scope of my scores.
+
+\subsection{Real-text question answering}
+
+SQuAD contains questions based on Wikipedia passages, with answers marked as spans in the source \citep{rajpurkar2016squad}. The official project provides the dataset and its evaluation resources \citep{squadwebsite}. I used selected SQuAD v1.1 questions to add natural-language evidence to the suite. The project preserved reference aliases and checked answer locations in complete supporting paragraphs. Same-article paragraphs supplied distractors.
+
+This selection is not an official full SQuAD evaluation. I used distinct articles across my development and evaluation splits. I also excluded articles used by earlier project datasets. These choices reduce overlap within the project. They do not show whether the hosted base model saw SQuAD during training. Public-data exposure remains a limitation.
+
+\subsection{Why the output format matters}
+
+A score compares an output with an accepted answer under stated rules. It does not directly reveal the reason for a failure. A long sentence can contain the right entity and still fail exact match. A list can contain the requested identifiers but differ in punctuation. These cases need inspection alongside the overall score.
+
+My historical primary scorer was fixed and applied to every route. I retained it even after finding an identifier-list formatting problem. A separate diagnostic examined that problem. It did not replace the primary score. This distinction keeps the report clear about what was measured before the issue was examined and what was added later.
+
+\section{Research Gap and Position of This Thesis}
+
+The literature provides several ways to add computation. My thesis studies a specific combination: a small population loop inside an RLM evidence verifier. I compare it with a direct verifier and with standalone aggregation on the same compact questions. I also record the model work needed to produce each answer. This is the local question addressed by the prototype, rather than a claim that no other related system exists.
+
+The comparison can show whether the saved setting helped on the selected items. It can also expose costs and failure modes. It cannot isolate every mechanism because the routes use unequal computation and different task wrappers. Larger, harder, equal-budget studies remain necessary. The next chapter explains the exact implementation so that these boundaries are visible before the results are presented.

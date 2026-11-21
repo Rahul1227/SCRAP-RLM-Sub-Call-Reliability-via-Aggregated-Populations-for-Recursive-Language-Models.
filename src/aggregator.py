@@ -1,3 +1,4 @@
+import json
 import random
 import re
 import threading
@@ -9,10 +10,29 @@ from typing import Optional
 
 from src import config
 from src.nim_client import Message, NIMClient
-from src.prompts import build_aggregation_prompt
+from src.prompts import build_aggregation_prompt, build_candidate_messages
 from src.scoring import clean_extracted_text, extract_labeled_answer
 
-AGGREGATION_METHOD_VERSION = "evidence-consensus-v2"
+AGGREGATION_METHOD_VERSION = "evidence-consensus-v3"
+
+
+def _unique_json_object(pairs: list[tuple[str, object]]) -> dict:
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("Duplicate JSON object key cannot establish consensus.")
+        result[key] = value
+    return result
+
+
+def _reject_json_constant(value: str) -> None:
+    raise ValueError(f"Non-finite JSON value cannot establish consensus: {value}")
+
+
+def _preserve_json_decimal(value: str) -> None:
+    # Keep decimal JSON literal text rather than introducing binary rounding or
+    # conflating a numeric value with a string through a serialization fallback.
+    raise ValueError(f"Decimal JSON retains its literal spelling for consensus: {value}")
 
 
 class AggregationTrace:
@@ -96,10 +116,10 @@ class RSAAggregator:
             exc.aggregation_completions = completions
             raise
 
-        final_answer = self._select_final_answer(population)
-        initial_answer, initial_votes = self._majority_answer(initial_candidates)
-        final_key = self._answer_key(final_answer)
-        initial_key = self._answer_key(initial_answer)
+        final_answer = self._select_final_answer(population, messages)
+        initial_answer, initial_votes = self._majority_answer(initial_candidates, messages)
+        final_key = self._answer_key(final_answer, messages)
+        initial_key = self._answer_key(initial_answer, messages)
 
         # A single budgeted synthesis can occasionally invent a new answer
         # despite an independent initial majority. Preserve that majority when
@@ -124,8 +144,8 @@ class RSAAggregator:
     ) -> list[str]:
         with ThreadPoolExecutor(max_workers=self.max_workers) as executor:
             futures = [
-                executor.submit(self._complete, messages, completions)
-                for _ in range(self.population_size)
+                executor.submit(self._complete, build_candidate_messages(messages, index), completions)
+                for index in range(self.population_size)
             ]
             results = []
             for future in futures:
@@ -192,15 +212,19 @@ class RSAAggregator:
     def _sample_candidates(self, population: Sequence[str]) -> list[str]:
         return self._rng.sample(list(population), self.aggregation_k)
 
-    def _select_final_answer(self, population: Sequence[str]) -> str:
-        answer, _ = self._majority_answer(population)
+    def _select_final_answer(
+        self, population: Sequence[str], messages: Sequence[Message] = (),
+    ) -> str:
+        answer, _ = self._majority_answer(population, messages)
         return answer
 
-    def _majority_answer(self, population: Sequence[str]) -> tuple[str, int]:
+    def _majority_answer(
+        self, population: Sequence[str], messages: Sequence[Message] = (),
+    ) -> tuple[str, int]:
         if not population:
             raise ValueError("Cannot select from an empty population.")
 
-        extracted = [self._answer_key(candidate) for candidate in population]
+        extracted = [self._answer_key(candidate, messages) for candidate in population]
         if not any(extracted):
             raise ValueError("Cannot select from a population without usable answers.")
         # Exclude empty outputs so they cannot form an apparent consensus.
@@ -213,12 +237,51 @@ class RSAAggregator:
         ]
         return min(tied_candidates, key=len), len(tied_candidates)
 
-    def _answer_key(self, answer: str) -> str:
+    def _answer_key(self, answer: str, messages: Sequence[Message] = ()) -> str:
         # Keep dates, units, percentages and entity names intact: taking the
         # last number falsely makes "August 1944" and "July 1944" agree.
         boxed = re.findall(r"\\boxed\{([^{}]+)\}", answer)
         extracted = boxed[-1].strip() if boxed else extract_labeled_answer(answer)
-        return self._normalize_answer(extracted if extracted else answer)
+        value = extracted if extracted else answer
+        # Exact-output tasks accept only whole wrappers. The legacy extractor
+        # removes punctuation and underscores, which can change an identifier.
+        exact_value = answer.strip()
+        whole_box = re.fullmatch(r"(?P<dollar>\$?)\\boxed\{(?P<answer>[^{}]+)\}(?P=dollar)", exact_value)
+        whole_label = re.fullmatch(r"(?:final answer|answer)\s*:\s*(.+)", exact_value, re.I | re.S)
+        if whole_box:
+            exact_value = whole_box.group("answer").strip()
+        elif whole_label:
+            exact_value = whole_label.group(1).strip()
+        request = "\n".join(str(message.get("content", "")) for message in messages)
+        # A requested verbatim identifier must not acquire a false majority by
+        # folding case, dropping an article, punctuation or leading zeros.
+        exact_contract = re.search(
+            r"original case|case[- ]sensitive|exact case|case and punctuation|"
+            r"\b(?:identifiers?|serial number|access code)\b", request, re.I,
+        )
+        opaque_code = (
+            re.fullmatch(r"[\w.-]+", exact_value)
+            and re.search(r"[A-Za-z]", exact_value)
+            and re.search(r"[0-9_-]", exact_value)
+        )
+        comma_separated = re.search(
+            r"comma[- ]separated|separated\s+by\s+(?:ASCII\s+)?commas\b", request, re.I)
+        if exact_contract or opaque_code:
+            return re.sub(r"\s*,\s*", ",", exact_value) if comma_separated else exact_value
+        # JSON whitespace and object-key order are presentation; array order,
+        # duplicate members, case and types remain meaningful.
+        if exact_value.startswith(("[", "{")):
+            try:
+                parsed = json.loads(exact_value, object_pairs_hook=_unique_json_object,
+                                    parse_constant=_reject_json_constant,
+                                    parse_float=_preserve_json_decimal)
+                return json.dumps(parsed, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+            except (ValueError, TypeError):
+                return exact_value
+        normalized = self._normalize_answer(value)
+        if comma_separated:
+            normalized = re.sub(r"\s*,\s*", ",", normalized)
+        return normalized
 
     def _normalize_answer(self, answer: str) -> str:
         cleaned = clean_extracted_text(answer).strip("\"'").strip()

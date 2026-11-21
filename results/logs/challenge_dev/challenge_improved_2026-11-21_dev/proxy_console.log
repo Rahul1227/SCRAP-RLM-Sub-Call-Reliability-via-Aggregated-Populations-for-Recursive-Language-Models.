@@ -1,0 +1,15 @@
+C:\Users\KIIT01\Desktop\Thesis\src\proxy_server.py:136: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+INFO:     Started server process [22384]
+INFO:     Waiting for application startup.
+2026-11-21 10:34:18,622 INFO proxy_server Proxy server started.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:64084 (Press CTRL+C to quit)
+INFO:     127.0.0.1:64089 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62211 - "POST /metrics/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64130 - "GET /metrics HTTP/1.1" 200 OK

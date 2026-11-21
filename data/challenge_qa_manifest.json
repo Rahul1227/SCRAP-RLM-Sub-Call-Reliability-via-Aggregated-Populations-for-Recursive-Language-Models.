@@ -1,0 +1,45 @@
+{
+  "version": "targeted-multievidence-v1",
+  "seed": 20261120,
+  "dev_seed": 20262129,
+  "eval_seed": 21261123,
+  "family_counts": {
+    "temporal_updates": {
+      "dev": 2,
+      "eval": 6
+    },
+    "multi_hop": {
+      "dev": 2,
+      "eval": 6
+    },
+    "conditional_aggregation": {
+      "dev": 2,
+      "eval": 6
+    },
+    "source_precedence": {
+      "dev": 2,
+      "eval": 6
+    },
+    "ordered_constraints": {
+      "dev": 2,
+      "eval": 6
+    }
+  },
+  "primary_scoring": "task_specific_exact",
+  "scoring_version": "task-specific-exact-v1",
+  "scoring_policy": "Freeze answer types and task-specific-exact-v1 before inference. Invalid output or any execution failure is incorrect. Retain every item in denominators. QA-style historical scores may be secondary only.",
+  "selection_policy": "All deterministically constructed items are retained. No model responses, desired method ranking, output-based filtering, repeated evaluation selection or favorable stopping determine inclusion. Run smoke for execution/budget validation only, never to select a winning score.",
+  "hypothesis": "Explicit multi-evidence joins and rule conflicts may reveal benefits or costs of population verification. No method is promised to win.",
+  "scope": "Targeted exploratory synthetic challenge, not random real-world sampling or an official benchmark. The design cannot establish long-context decomposition or secure worker isolation.",
+  "input_policy": "Only context and question are task input. Oracle, references and support fields are evaluation metadata. No source-support markers appear in task text.",
+  "length_policy": "Complete record paragraphs; 450-650 words and <=5000 UTF-8 bytes. No evidence truncation. Actual full model requests require their own budget check.",
+  "max_context_utf8_bytes": 3727,
+  "minimum_context_words": 481,
+  "maximum_context_words": 502,
+  "planned_minimum_calls_evaluation": 330,
+  "generator_sha256": "6d94b023979ebef0d9493ae46c9dbc7654652fb54c126f5883f6885d0fa1adbe",
+  "scoring_code_sha256": "a58e8bcfab3c235192af0dad02434d25f12dbd176b213a8b268756e2862ccebf",
+  "dev_sha256": "6f86f497948677ea04deeadfd48541606c62b0aea20ce2016e88a48ef3322124",
+  "eval_sha256": "fc33890f6d2f4e05be8a8bf843a756aaf8d10015aa8a2274e8d5ffb6427c7bb3",
+  "smoke_sha256": "2c14c9f42230755245dd588721730fc463e02287a941e5f40acb406935348580"
+}

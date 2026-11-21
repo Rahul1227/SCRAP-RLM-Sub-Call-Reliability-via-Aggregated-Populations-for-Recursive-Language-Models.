@@ -48,6 +48,11 @@ def source_hashes() -> dict[str, str]:
     return {str(p.relative_to(ROOT)): digest(p.read_bytes()) for p in paths}
 
 
+def verify_frozen_sources(manifest: dict) -> None:
+    if source_hashes() != manifest["source_sha256"]:
+        raise RuntimeError("Source changed during frozen run; preserve this attempt and use a new run ID")
+
+
 def wait_proxy(port: int, process: subprocess.Popen, timeout: float = 45) -> None:
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
@@ -72,6 +77,9 @@ def verify_run(path: Path, condition: str, rows: list[dict], dataset_hash: str) 
         for key in ("question", "answer", "answer_aliases"):
             if result.get(key) != source.get(key):
                 raise ValueError(f"Frozen reference mismatch: {source['id']} {key}")
+        for key in ("answer_type", "context_sha256"):
+            if key in source and result.get(key) != source[key]:
+                raise ValueError(f"Frozen task metadata mismatch: {source['id']} {key}")
     expected = {"provider": "groq", "model": PROFILE["GROQ_MODEL_NAME"],
         "reasoning_effort": "low", "allow_cross_provider_fallback": False}
     for key in ("max_completion_tokens", "max_input_characters", "max_request_token_bound",
@@ -91,6 +99,12 @@ def verify_run(path: Path, condition: str, rows: list[dict], dataset_hash: str) 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--split", choices=("dev", "eval"), default="dev")
+    parser.add_argument("--dataset", type=Path,
+                        help="Explicit frozen dataset; requires --dataset-manifest and --suite-name")
+    parser.add_argument("--dataset-manifest", type=Path,
+                        help="Construction manifest with dev/eval/smoke SHA-256 fields")
+    parser.add_argument("--suite-name", default="multibench",
+                        help="Output namespace for a separate frozen task suite")
     parser.add_argument("--output-root", type=Path, default=ROOT / "results")
     parser.add_argument("--run-id", default=datetime.now().strftime("%Y-%m-%d_%H-%M-%S"))
     parser.add_argument("--resume", type=Path, help="Resume completed conditions using their exact manifest; partial conditions are never silently rerun")
@@ -104,25 +118,63 @@ def main() -> None:
         parser.error("--method-order must contain each method exactly once")
     if not args.run_id or Path(args.run_id).name != args.run_id or args.run_id in (".", ".."):
         parser.error("--run-id must be a single directory name")
+    if (not args.suite_name or Path(args.suite_name).name != args.suite_name
+            or args.suite_name in (".", "..")
+            or not all(char.isascii() and (char.isalnum() or char in "_-")
+                       for char in args.suite_name)):
+        parser.error("--suite-name must contain only ASCII letters, digits, underscores or hyphens")
+    if bool(args.dataset) != bool(args.dataset_manifest):
+        parser.error("--dataset and --dataset-manifest must be supplied together")
+    if args.dataset and args.suite_name == "multibench":
+        parser.error("An explicit dataset requires a separate --suite-name")
+    if not args.dataset and args.suite_name != "multibench":
+        parser.error("A separate --suite-name requires an explicit frozen dataset")
+    if args.dataset and args.preflight_smoke:
+        parser.error("For a custom suite, run its explicit frozen development smoke dataset first")
     if args.smoke and args.split != "dev":
         parser.error("Smoke checks must use development data")
     selection = "smoke" if args.smoke else args.split
-    dataset = ROOT / "data" / f"multibench_{selection}.json"
+    dataset = args.dataset or ROOT / "data" / f"multibench_{selection}.json"
+    construction_path = args.dataset_manifest or ROOT / "data/multibench_manifest.json"
     dataset_bytes = dataset.read_bytes()
     dataset_hash = digest(dataset_bytes)
-    frozen = json.loads((ROOT / "data/multibench_manifest.json").read_text(encoding="utf-8"))
+    frozen_bytes = construction_path.read_bytes()
+    frozen = json.loads(frozen_bytes)
     if frozen[f"{selection}_sha256"] != dataset_hash:
         raise ValueError("Dataset differs from frozen construction manifest; regenerate intentionally before evaluation")
     rows = json.loads(dataset_bytes)
     if not rows or any(r["split"] != args.split for r in rows):
         raise ValueError("Dataset contains invalid splits")
-    tag = f"multibench_{selection}"
+    if len({row["id"] for row in rows}) != len(rows):
+        raise ValueError("Dataset contains duplicate item IDs")
+    for row in rows:
+        if ("context_sha256" in row
+                and row["context_sha256"] != digest(row["context"].encode("utf-8"))):
+            raise ValueError(f"Incorrect source-context fingerprint: {row['id']}")
+    if frozen.get("primary_scoring") == "task_specific_exact":
+        from src.task_scoring import SCORING_VERSION, score_task
+        if frozen.get("scoring_version") != SCORING_VERSION:
+            raise ValueError("Prospective scoring version differs from construction manifest")
+        for row in rows:
+            if row.get("answer") not in row.get("answer_aliases", []):
+                raise ValueError("Dataset primary answer is missing from reference aliases")
+            score_task("", row["answer_aliases"], row["answer_type"])
+    tag = f"{args.suite_name}_{selection}"
     metrics = args.output_root / "metrics" / tag / args.run_id
     logs = args.output_root / "logs" / tag / args.run_id
     manifest_path = metrics / "run_manifest.json"
-    manifest = {"split": args.split, "run_id": args.run_id,
+    manifest = {"split": args.split, "run_id": args.run_id, "suite_name": args.suite_name,
         "started_at": datetime.now(timezone.utc).isoformat(), "dataset": str(dataset),
         "dataset_sha256": dataset_hash, "profile": PROFILE, "source_sha256": source_hashes(),
+        "construction_manifest": str(construction_path.resolve()),
+        "construction_manifest_sha256": digest(frozen_bytes),
+        "construction_metadata": frozen,
+        "primary_scoring": frozen.get("primary_scoring", "strict_qa_exact"),
+        "scoring_version": frozen.get("scoring_version"),
+        "scoring_policy": ({"primary": frozen["scoring_version"],
+                            "frozen_before_inference": True,
+                            "answer_type_field": "answer_type"}
+                           if frozen.get("primary_scoring") == "task_specific_exact" else None),
         "minimum_upstream_calls": len(rows) * 11, "runs": {}, "status": "planned",
         "method_order": order, "runtime": {"python": sys.version,
             "packages": {name: importlib.metadata.version(name) for name in
@@ -136,6 +188,11 @@ def main() -> None:
         order = saved_order
         if manifest["dataset_sha256"] != dataset_hash or manifest["split"] != args.split or manifest["profile"] != PROFILE:
             raise ValueError("Resume requires identical dataset, split and profile")
+        if manifest.get("suite_name", "multibench") != args.suite_name:
+            raise ValueError("Resume requires identical suite namespace")
+        if (manifest.get("construction_manifest_sha256") is not None
+                and manifest["construction_manifest_sha256"] != digest(frozen_bytes)):
+            raise ValueError("Construction manifest changed since frozen run")
         if manifest["source_sha256"] != source_hashes():
             raise ValueError("Source changed since frozen run; use a new run ID")
         metrics = manifest_path.parent
@@ -173,6 +230,7 @@ def main() -> None:
     flags = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
     try:
         for condition in order:
+            verify_frozen_sources(manifest)
             command = COMMANDS[condition]
             if condition in manifest["runs"]:
                 verify_run(Path(manifest["runs"][condition]), condition, rows, dataset_hash)
@@ -190,6 +248,7 @@ def main() -> None:
             with (logs / f"{condition}.log").open("w", encoding="utf-8") as log:
                 subprocess.run([sys.executable, "-m", *command], cwd=ROOT, env=env, stdout=log,
                                stderr=subprocess.STDOUT, check=True, creationflags=flags)
+            verify_frozen_sources(manifest)
             paths = list(metrics.glob(f"{condition}_2*.json"))
             if len(paths) != 1:
                 raise RuntimeError(f"Expected exactly one output for {condition}, found {len(paths)}")

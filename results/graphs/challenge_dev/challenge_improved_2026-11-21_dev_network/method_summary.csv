@@ -1,0 +1,4 @@
+condition,num_examples,correct,task_success_rate,descriptive_wilson_95_low,descriptive_wilson_95_high,execution_failures,total_seconds,mean_seconds,prompt_tokens,completion_tokens,total_tokens,direct_logical_calls,aggregation_logical_calls,logical_upstream_calls,upstream_attempts,retry_attempts
+baseline_rlm,10,10,1.0,0.7224672001371107,0.9999999999999999,0,104.76700000000028,10.476700000000028,15694,2654,18348,20,0,20,31,11
+baseline_rsa_long_context,10,10,1.0,0.7224672001371107,0.9999999999999999,0,369.26399999999967,36.926399999999965,41941.0,9261.0,51202.0,0,40,40,47,7
+combined,10,10,1.0,0.7224672001371107,0.9999999999999999,0,368.5619999999999,36.85619999999999,48979.0,9190.0,58169.0,10,40.0,50.0,59.0,9.0

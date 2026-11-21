@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "model_calls_made": 0,
+  "network_calls_made": 0,
+  "dataset_items": 12,
+  "exported_method_item_rows": 36,
+  "png_figures": 12,
+  "original_scores_preserved": true,
+  "original_scorer_sha256_matches": true,
+  "all_source_inputs_unchanged": true,
+  "method_and_item_call_totals_match": true,
+  "proxy_tokens_counted_once": true,
+  "missing_full_attempt_totals_preserved": [
+    null,
+    52,
+    null
+  ],
+  "source_sha256": {
+    "data\\compact_qa_eval.json": "dfcb89431a9e219be8922b62ce6a8b7bc700aa6940d09e73c9af0784ff2a9cfd",
+    "results\\metrics\\compact_eval\\baseline_rlm_2026-11-14_19-12-58.json": "48b2d26b2b003b4b0d7949a61fa547208e3912aa8bf0f232be652776582a3aab",
+    "results\\metrics\\compact_eval\\baseline_rsa_long_context_2026-11-14_19-16-04.json": "f318acf0c7fcb1f311a58c9ed66ca18a572ec5676278b4968b94c08e08a4bf03",
+    "results\\metrics\\compact_eval\\combined_2026-11-14_19-20-39.json": "ac148313f7e4c728917cc36fc85e1178cd7e8652567c6c3b29ec6d0ba0cf4706",
+    "results\\metrics\\compact_eval\\three_way_comparison.json": "c559bd12da27375db07b02022b1dc0d7e80b70f14e1d0c6c04eb551ad0937363",
+    "results\\metrics\\compact_eval\\method_manifest.json": "e1d88b9faff09e113bea6660320803ced20176771f8e35332733d2376bb8a17e",
+    "results\\graphs\\multibench_eval\\single_eval_2026-11-17\\summary.json": "6a3cfbcd576cca58e137aac50e7e5d55a7d48ab02c8fdd176b10fcb21b0debdc",
+    "results\\logs\\compact_eval\\baseline_rlm_2026-11-14_19-12-58_87cc6b39.jsonl": "43edf87181d1369bc820bdca68462c48fec2f7baff9d48e957f63147585d66b5",
+    "results\\logs\\compact_eval\\combined_rlm_proxy_2026-11-14_19-20-39_a6dde38c.jsonl": "b523603697a8e8b6e3c4a9861c4513d3fce42b1e0c8a7091bb0a16883a2fb1b5",
+    "src\\qa_metrics.py": "3d01b2e9e5bb30c01fd5faa51305a0710141b1aa9b83263d6473c552303eb00e",
+    "src\\efficiency.py": "3534aa59af298e799a9db701d9b888603cbc4898b8755a7d3a4a030ef695dd21",
+    "experiments\\compare_runs.py": "0fc061a65b15b0c42fabbe38a4987b8001c343e967d0dd9807ccd0e6c550ccc2",
+    "results\\graphs\\multibench_eval\\matched_v1\\summary.json": "886de6cc2d272cf59821e33c7ab3af4e121861089edf2f4a1ab51d540dc6ccd4",
+    "results\\metrics\\multibench_eval\\matched_v1\\run_manifest.json": "0c27c52bfe1a2d56d169b969e1537a0181bbb2d84b72912766e4836d0abbc4b8",
+    "results\\metrics\\multibench_eval\\matched_v1\\baseline_rlm_2026-11-15_11-02-14.json": "f760f86218026be3b148747efb5d73d82d0b36583e00be311ad4980de5295b91",
+    "results\\metrics\\multibench_eval\\matched_v1\\baseline_rsa_long_context_2026-11-15_11-05-15.json": "5b1e2d6dac8d29519cee85013107400e46cbebd3777514cc924edea82b7016d4",
+    "results\\metrics\\multibench_eval\\matched_v1\\combined_2026-11-15_11-21-21.json": "d88bcb2822c7d3c4db9b63cad8c94decce1d2dd3393d2cc4384ba38ba77f804f",
+    "results\\metrics\\multibench_eval\\single_eval_2026-11-17\\run_manifest.json": "32b91d705d4128ed57f2ec59ceb49a30a1757a530d00d8a5c0edf7a48c46f802",
+    "results\\metrics\\multibench_eval\\single_eval_2026-11-17\\baseline_rlm_2026-11-17_12-35-24.json": "686538e29603d3f3580726433145618bd41a9bd6c7e05ded55d5911d629e83b9",
+    "results\\metrics\\multibench_eval\\single_eval_2026-11-17\\baseline_rsa_long_context_2026-11-17_12-38-54.json": "2c7dd704caafd3c9ab60bcbc20f63a224d4750cf5b9bc23cdb5cb123639c14d0",
+    "results\\metrics\\multibench_eval\\single_eval_2026-11-17\\combined_2026-11-17_12-55-53.json": "c670db6e887058bf10edd6e21a42e8e6eaa4881483dda97cc53d47511cd59c1b"
+  }
+}

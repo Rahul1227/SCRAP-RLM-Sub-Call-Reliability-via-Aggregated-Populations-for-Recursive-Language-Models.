@@ -9,6 +9,7 @@ __pycache__/
 .pytest_cache/
 results/graphs/.matplotlib/
 results/graphs/**/.matplotlib/
+final graphs/.matplotlib/
 .venv/
 venv/
 

@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "unique_items": 40,
+  "dev_items": 10,
+  "eval_items": 30,
+  "smoke_items": 5,
+  "source_only_references_checked": 40,
+  "construction_manifest_sha256": "2e1d5583d10f9c7c51ad0f738afd0bc6e4f45806b6692ac17c42ae6c9a0cb0a4",
+  "frozen_generator_sha256": "6d94b023979ebef0d9493ae46c9dbc7654652fb54c126f5883f6885d0fa1adbe",
+  "audit_source_sha256": "dff86cb4abdca166c02603903cc0fc86331d3c2b69d2ce188decf56404f058e6",
+  "dataset_sha256": {
+    "dev": "6f86f497948677ea04deeadfd48541606c62b0aea20ce2016e88a48ef3322124",
+    "eval": "fc33890f6d2f4e05be8a8bf843a756aaf8d10015aa8a2274e8d5ffb6427c7bb3",
+    "smoke": "2c14c9f42230755245dd588721730fc463e02287a941e5f40acb406935348580"
+  }
+}

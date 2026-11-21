@@ -1,0 +1,254 @@
+RuntimeError; retrying in 1.00 seconds after attempt 1 on backend 'one'.
+Backend 'one' exhausted after 2 attempts (RuntimeError); switching to backend 'two'.
+RuntimeError; retrying in 1.00 seconds after attempt 1 on backend 'two'.
+Backend 'two' exhausted after 2 attempts (RuntimeError); switching to backend 'three'.
+RuntimeError; retrying in 1.00 seconds after attempt 1 on backend 'three'.
+EmptyResponseError; retrying in 1.00 seconds after attempt 1 on backend 'one'.
+Backend 'one' is unavailable (RuntimeError); switching immediately to 'two'.
+Backend 'one' is unavailable (RuntimeError); switching immediately to 'two'.
+RuntimeError; retrying in 1.00 seconds after attempt 1 on backend 'one'.
+RuntimeError; retrying in 2.00 seconds after attempt 2 on backend 'one'.
+RuntimeError; retrying in 1.00 seconds after attempt 1 on backend 'one'.
+Backend 'one' is unavailable (RuntimeError); switching immediately to 'two'.
+Backend 'one' requires a wait above the retry budget; switching backend.
+Backend 'one' is unavailable (RuntimeError); switching immediately to 'two'.
+Backend 'two' is unavailable (RuntimeError); switching immediately to 'three'.
+Backend 'one' is unavailable (RuntimeError); switching immediately to 'two'.
+Backend 'one' is unavailable (RuntimeError); switching immediately to 'two'.
+RuntimeError; retrying in 4.50 seconds after attempt 1 on backend 'one'.
+Backend 'one' is unavailable (AuthenticationError); switching immediately to 'two'.
+Backend 'two' is unavailable (AuthenticationError); switching immediately to 'three'.
+RuntimeError; retrying in 1.00 seconds after attempt 1 on backend 'one'.
+RuntimeError; retrying in 1.00 seconds after attempt 1 on backend 'one'.
+APIConnectionError; retrying in 1.00 seconds after attempt 1 on backend 'one'.
+RuntimeError; retrying in 1.00 seconds after attempt 1 on backend 'one'.
+RuntimeError; retrying in 1.00 seconds after attempt 1 on backend 'one'.
+RuntimeError; retrying in 1.00 seconds after attempt 1 on backend 'one'.
+Backend 'one' is unavailable (RuntimeError); switching immediately to 'two'.
+Backend 'two' is unavailable (RuntimeError); switching immediately to 'three'.
+RuntimeError; retrying in 1.00 seconds after attempt 1 on backend 'one'.
+Backend 'one' exhausted after 2 attempts (RuntimeError); switching to backend 'two'.
+EmptyResponseError; retrying in 1.00 seconds after attempt 1 on backend 'one'.
+EmptyResponseError; retrying in 1.00 seconds after attempt 1 on backend 'one'.
+Proxy request chatcmpl-ca3c83c1a1bb4e098b658522dbf9b448 failed.
+Traceback (most recent call last):
+  File "C:\Users\KIIT01\Desktop\Thesis\src\proxy_server.py", line 169, in chat_completions
+    answer, trace = aggregator.aggregate_with_trace(request.messages)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KIIT01\Desktop\Thesis\tests\test_proxy_accounting.py", line 42, in fail
+    raise exc
+RuntimeError: upstream unavailable
+C:\Users\KIIT01\Desktop\Thesis\rlm\rlm\core\lm_handler.py:222: ResourceWarning: unclosed <socket.socket fd=4684, family=2, type=1, proto=0, laddr=('127.0.0.1', 64153)>
+  self._server = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\KIIT01\Desktop\Thesis\rlm\rlm\core\lm_handler.py:222: ResourceWarning: unclosed <socket.socket fd=4780, family=2, type=1, proto=0, laddr=('127.0.0.1', 56559)>
+  self._server = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\KIIT01\Desktop\Thesis\rlm\rlm\core\lm_handler.py:222: ResourceWarning: unclosed <socket.socket fd=4864, family=2, type=1, proto=0, laddr=('127.0.0.1', 56563)>
+  self._server = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\KIIT01\Desktop\Thesis\rlm\rlm\core\lm_handler.py:222: ResourceWarning: unclosed <socket.socket fd=4840, family=2, type=1, proto=0, laddr=('127.0.0.1', 56566)>
+  self._server = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\KIIT01\Desktop\Thesis\rlm\rlm\core\lm_handler.py:222: ResourceWarning: unclosed <socket.socket fd=4776, family=2, type=1, proto=0, laddr=('127.0.0.1', 56570)>
+  self._server = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\KIIT01\Desktop\Thesis\rlm\rlm\core\lm_handler.py:222: ResourceWarning: unclosed <socket.socket fd=4780, family=2, type=1, proto=0, laddr=('127.0.0.1', 59790)>
+  self._server = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\KIIT01\Desktop\Thesis\rlm\rlm\core\lm_handler.py:222: ResourceWarning: unclosed <socket.socket fd=4640, family=2, type=1, proto=0, laddr=('127.0.0.1', 59793)>
+  self._server = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\KIIT01\Desktop\Thesis\rlm\rlm\core\lm_handler.py:222: ResourceWarning: unclosed <socket.socket fd=4868, family=2, type=1, proto=0, laddr=('127.0.0.1', 59795)>
+  self._server = None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+----------------------------------------------------------------------
+Ran 230 tests in 55.949s
+
+OK
+Saved offline efficiency review to C:\Users\KIIT01\AppData\Local\Temp\tmp7_vr839e\output
+Saved offline efficiency review to C:\Users\KIIT01\AppData\Local\Temp\tmpzjwdxc28\output
+{
+  "run_id": "challenge_fixture",
+  "methods": {
+    "baseline_rlm": {
+      "num_examples": 5,
+      "correct": 5,
+      "task_success_rate": 1.0,
+      "descriptive_wilson_95_low": 0.5655175352168251,
+      "descriptive_wilson_95_high": 1.0,
+      "execution_failures": 0,
+      "total_seconds": 10.0,
+      "mean_seconds": 2.0,
+      "prompt_tokens": 550,
+      "completion_tokens": 100,
+      "total_tokens": 650,
+      "direct_logical_calls": 5,
+      "aggregation_logical_calls": 0,
+      "logical_upstream_calls": 5,
+      "upstream_attempts": 10,
+      "retry_attempts": 5
+    },
+    "baseline_rsa_long_context": {
+      "num_examples": 5,
+      "correct": 5,
+      "task_success_rate": 1.0,
+      "descriptive_wilson_95_low": 0.5655175352168251,
+      "descriptive_wilson_95_high": 1.0,
+      "execution_failures": 0,
+      "total_seconds": 10.0,
+      "mean_seconds": 2.0,
+      "prompt_tokens": 550.0,
+      "completion_tokens": 100.0,
+      "total_tokens": 650.0,
+      "direct_logical_calls": 0,
+      "aggregation_logical_calls": 10,
+      "logical_upstream_calls": 10,
+      "upstream_attempts": 15,
+      "retry_attempts": 5
+    },
+    "combined": {
+      "num_examples": 5,
+      "correct": 5,
+      "task_success_rate": 1.0,
+      "descriptive_wilson_95_low": 0.5655175352168251,
+      "descriptive_wilson_95_high": 1.0,
+      "execution_failures": 0,
+      "total_seconds": 10.0,
+      "mean_seconds": 2.0,
+      "prompt_tokens": 1550.0,
+      "completion_tokens": 200.0,
+      "total_tokens": 1750.0,
+      "direct_logical_calls": 5,
+      "aggregation_logical_calls": 10.0,
+      "logical_upstream_calls": 15.0,
+      "upstream_attempts": 25.0,
+      "retry_attempts": 10.0
+    }
+  },
+  "analysis": "C:\\Users\\KIIT01\\AppData\\Local\\Temp\\tmpdh44uyzv\\analysis\\analysis.md"
+}
+{
+  "run_id": "fixture",
+  "figures": 20,
+  "methods": {
+    "baseline_rlm": {
+      "num_examples": 4,
+      "correct": 1,
+      "exact_match": 0.25,
+      "token_f1": 0.25,
+      "execution_failures": 0,
+      "total_seconds": 10,
+      "mean_seconds": 2.5,
+      "p50_seconds": 2.5,
+      "p95_seconds": 3.8499999999999996,
+      "min_seconds": 1,
+      "max_seconds": 4,
+      "prompt_tokens": 800,
+      "mean_prompt_tokens": 200.0,
+      "completion_tokens": 400,
+      "mean_completion_tokens": 100.0,
+      "total_tokens": 1200,
+      "mean_total_tokens": 300.0,
+      "total_tokens_per_correct": 1200.0,
+      "direct_logical_calls": 4,
+      "mean_direct_logical_calls": 1.0,
+      "aggregation_logical_calls": 0,
+      "mean_aggregation_logical_calls": 0.0,
+      "logical_upstream_calls": 4,
+      "mean_logical_upstream_calls": 1.0,
+      "upstream_attempts": 8,
+      "mean_upstream_attempts": 2.0,
+      "upstream_attempts_per_correct": 8.0,
+      "retry_attempts": 4,
+      "mean_retry_attempts": 1.0,
+      "input_cost_usd": 0.00012,
+      "mean_input_cost_usd": 3e-05,
+      "output_cost_usd": 0.00024,
+      "mean_output_cost_usd": 6e-05,
+      "estimated_usd": 0.00036,
+      "mean_estimated_usd": 9e-05,
+      "estimated_usd_per_correct": 0.00036,
+      "seconds_per_correct": 10.0
+    },
+    "baseline_rsa_long_context": {
+      "num_examples": 4,
+      "correct": 1,
+      "exact_match": 0.25,
+      "token_f1": 0.25,
+      "execution_failures": 0,
+      "total_seconds": 10,
+      "mean_seconds": 2.5,
+      "p50_seconds": 2.5,
+      "p95_seconds": 3.8499999999999996,
+      "min_seconds": 1,
+      "max_seconds": 4,
+      "prompt_tokens": 400.0,
+      "mean_prompt_tokens": 100.0,
+      "completion_tokens": 40.0,
+      "mean_completion_tokens": 10.0,
+      "total_tokens": 440.0,
+      "mean_total_tokens": 110.0,
+      "total_tokens_per_correct": 440.0,
+      "direct_logical_calls": 0,
+      "mean_direct_logical_calls": 0.0,
+      "aggregation_logical_calls": 8,
+      "mean_aggregation_logical_calls": 2.0,
+      "logical_upstream_calls": 8,
+      "mean_logical_upstream_calls": 2.0,
+      "upstream_attempts": 12,
+      "mean_upstream_attempts": 3.0,
+      "upstream_attempts_per_correct": 12.0,
+      "retry_attempts": 4,
+      "mean_retry_attempts": 1.0,
+      "input_cost_usd": 6e-05,
+      "mean_input_cost_usd": 1.5e-05,
+      "output_cost_usd": 2.4e-05,
+      "mean_output_cost_usd": 6e-06,
+      "estimated_usd": 8.400000000000001e-05,
+      "mean_estimated_usd": 2.1000000000000002e-05,
+      "estimated_usd_per_correct": 8.400000000000001e-05,
+      "seconds_per_correct": 10.0
+    },
+    "combined": {
+      "num_examples": 4,
+      "correct": 3,
+      "exact_match": 0.75,
+      "token_f1": 0.75,
+      "execution_failures": 0,
+      "total_seconds": 10,
+      "mean_seconds": 2.5,
+      "p50_seconds": 2.5,
+      "p95_seconds": 3.8499999999999996,
+      "min_seconds": 1,
+      "max_seconds": 4,
+      "prompt_tokens": 2400.0,
+      "mean_prompt_tokens": 600.0,
+      "completion_tokens": 560.0,
+      "mean_completion_tokens": 140.0,
+      "total_tokens": 2960.0,
+      "mean_total_tokens": 740.0,
+      "total_tokens_per_correct": 986.6666666666666,
+      "direct_logical_calls": 4,
+      "mean_direct_logical_calls": 1.0,
+      "aggregation_logical_calls": 16.0,
+      "mean_aggregation_logical_calls": 4.0,
+      "logical_upstream_calls": 20.0,
+      "mean_logical_upstream_calls": 5.0,
+      "upstream_attempts": 28.0,
+      "mean_upstream_attempts": 7.0,
+      "upstream_attempts_per_correct": 9.333333333333334,
+      "retry_attempts": 8.0,
+      "mean_retry_attempts": 2.0,
+      "input_cost_usd": 0.00036,
+      "mean_input_cost_usd": 9e-05,
+      "output_cost_usd": 0.000336,
+      "mean_output_cost_usd": 8.4e-05,
+      "estimated_usd": 0.000696,
+      "mean_estimated_usd": 0.000174,
+      "estimated_usd_per_correct": 0.000232,
+      "seconds_per_correct": 3.3333333333333335
+    }
+  },
+  "report": "C:\\Users\\KIIT01\\AppData\\Local\\Temp\\tmpwru_xn2h\\graphs\\detailed_analysis.md"
+}

@@ -1,0 +1,545 @@
+%% ============================================================
+%% references.bib
+%% Recursive Language Models: Scaling Inference Beyond the Context Window
+%% Seminar Report — Rahul Yadav, IIT Roorkee, May 2026
+%%
+%% All entries verified against KnowledgeBase.json topic T022
+%% (Full Citation Registry) and topic-level citations throughout.
+%% Entries marked %% NEEDS VERIFICATION reflect best-effort
+%% reconstructions where source metadata was incomplete.
+%% ============================================================
+
+%% ============================================================
+%% PRIMARY PAPERS (the three frameworks and the survey)
+%% ============================================================
+
+@misc{zhang2026rlm,
+    author       = {Zhang, Alex L. and Kraska, Tim and Khattab, Omar},
+    title        = {Recursive Language Models},
+    year         = {2026},
+    eprint       = {2512.24601},
+    archivePrefix= {arXiv},
+    primaryClass = {cs.AI},
+    howpublished = {arXiv:2512.24601v3},
+    note         = {MIT CSAIL. Submitted December 31, 2025; revised May 11, 2026},
+    url          = {https://arxiv.org/abs/2512.24601}
+}
+
+@misc{alizadeh2026srlm,
+    author       = {Alizadeh, Keivan and Shojaee, Parshin and Cho, Minsik and Farajtabar, Mehrdad},
+    title        = {Recursive Language Models Meet Uncertainty: The Surprising Effectiveness
+                    of Self-Reflective Program Search for Long Context},
+    year         = {2026},
+    eprint       = {2603.15653},
+    archivePrefix= {arXiv},
+    primaryClass = {cs.CL},
+    howpublished = {arXiv:2603.15653v1},
+    note         = {Apple. Submitted March 7, 2026. Alizadeh and Shojaee contributed equally},
+    url          = {https://arxiv.org/abs/2603.15653}
+}
+
+@misc{venkatraman2025rsa,
+    author       = {Venkatraman, Siddarth and Jain, Vineet and Mittal, Sarthak and Shah, Vedant
+                    and Obando-Ceron, Johan and Bengio, Yoshua and Bartoldson, Brian and
+                    Kailkhura, Bhavya and Lajoie, Guillaume and Berseth, Glen and Malkin, Nikolay
+                    and Jain, Moksh},
+    title        = {Recursive Self-Aggregation Unlocks Deep Thinking in Large Language Models},
+    year         = {2025},
+    eprint       = {2509.26626},
+    archivePrefix= {arXiv},
+    primaryClass = {cs.LG},
+    howpublished = {arXiv:2509.26626v2},
+    note         = {Mila/Universit\'e de Montr\'eal, LLNL, McGill, U.~Edinburgh.
+                    Submitted September 30, 2025; revised February 24, 2026.
+                    Venkatraman, Jain, and Mittal contributed equally},
+    url          = {https://arxiv.org/abs/2509.26626}
+}
+
+@misc{liu2025survey,
+    author       = {Liu, Jian-Wei and Xu, Bo-Ren and Song, Zhao-Yang},
+    title        = {A Survey of Recursive and Recurrent Neural Networks},
+    year         = {2025},
+    eprint       = {2510.17867},
+    archivePrefix= {arXiv},
+    primaryClass = {cs.NE},
+    howpublished = {arXiv:2510.17867v1},
+    note         = {China University of Petroleum, Beijing},
+    url          = {https://arxiv.org/abs/2510.17867}
+}
+
+%% ============================================================
+%% CLASSICAL NEURAL NETWORK FOUNDATIONS
+%% ============================================================
+
+@inproceedings{socher2013rntn,
+    author    = {Socher, Richard and Perelygin, Alex and Wu, Jean Y. and Chuang, Jason
+                 and Manning, Christopher D. and Ng, Andrew Y. and Potts, Christopher},
+    title     = {Recursive Deep Models for Semantic Compositionality Over a Sentiment Treebank},
+    booktitle = {Proceedings of the 2013 Conference on Empirical Methods in Natural
+                 Language Processing (EMNLP)},
+    pages     = {1631--1642},
+    year      = {2013},
+    publisher = {Association for Computational Linguistics},
+    address   = {Seattle, Washington, USA},
+    url       = {https://aclanthology.org/D13-1170/}
+}
+
+@article{hochreiter1997lstm,
+    author  = {Hochreiter, Sepp and Schmidhuber, J{\"u}rgen},
+    title   = {Long Short-Term Memory},
+    journal = {Neural Computation},
+    volume  = {9},
+    number  = {8},
+    pages   = {1735--1780},
+    year    = {1997},
+    publisher = {MIT Press},
+    doi     = {10.1162/neco.1997.9.8.1735}
+}
+
+@inproceedings{cho2014gru,
+    author    = {Cho, Kyunghyun and van Merri{\"e}nboer, Bart and Gulcehre, Caglar
+                 and Bahdanau, Dzmitry and Bougares, Fethi and Schwenk, Holger and Bengio, Yoshua},
+    title     = {Learning Phrase Representations using {RNN} Encoder-Decoder for Statistical
+                 Machine Translation},
+    booktitle = {Proceedings of the 2014 Conference on Empirical Methods in Natural
+                 Language Processing (EMNLP)},
+    pages     = {1724--1734},
+    year      = {2014},
+    publisher = {Association for Computational Linguistics},
+    address   = {Doha, Qatar},
+    url       = {https://aclanthology.org/D14-1179/}
+}
+
+@article{bengio1994vanishing,
+    author  = {Bengio, Yoshua and Simard, Patrice and Frasconi, Paolo},
+    title   = {Learning Long-Term Dependencies with Gradient Descent is Difficult},
+    journal = {IEEE Transactions on Neural Networks},
+    volume  = {5},
+    number  = {2},
+    pages   = {157--166},
+    year    = {1994},
+    publisher = {IEEE},
+    doi     = {10.1109/72.279181}
+}
+
+@inproceedings{vaswani2017transformer,
+    author    = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob
+                 and Jones, Llion and Gomez, Aidan N. and Kaiser, {\L}ukasz and Polosukhin, Illia},
+    title     = {Attention Is All You Need},
+    booktitle = {Advances in Neural Information Processing Systems 30 (NeurIPS)},
+    pages     = {5998--6008},
+    year      = {2017},
+    address   = {Long Beach, CA, USA}
+}
+
+%% ============================================================
+%% TEST-TIME / INFERENCE-TIME SCALING WORKS
+%% ============================================================
+
+@inproceedings{wang2023selfconsist,
+    author    = {Wang, Xuezhi and Wei, Jason and Schuurmans, Dale and Le, Quoc and Chi, Ed and
+                 Narang, Sharan and Chowdhery, Aakanksha and Zhou, Denny},
+    title     = {Self-Consistency Improves Chain of Thought Reasoning in Language Models},
+    booktitle = {International Conference on Learning Representations (ICLR)},
+    year      = {2023}
+}
+
+@misc{yao2023react,
+    author       = {Yao, Shunyu and Zhao, Jeffrey and Yu, Dian and Du, Nan and Shafran, Izhak
+                    and Narasimhan, Karthik and Cao, Yuan},
+    title        = {{ReAct}: Synergizing Reasoning and Acting in Language Models},
+    year         = {2023},
+    eprint       = {2210.03629},
+    archivePrefix= {arXiv},
+    primaryClass = {cs.CL},
+    howpublished = {arXiv:2210.03629},
+    url          = {https://arxiv.org/abs/2210.03629}
+}
+
+@inproceedings{yao2023tot,
+    author    = {Yao, Shunyu and Yu, Dian and Zhao, Jeffrey and Shafran, Izhak
+                 and Griffiths, Thomas L. and Cao, Yuan and Narasimhan, Karthik},
+    title     = {Tree of Thoughts: Deliberate Problem Solving with Large Language Models},
+    booktitle = {Advances in Neural Information Processing Systems 36 (NeurIPS)},
+    year      = {2023}
+}
+
+@inproceedings{madaan2023selfrefine,
+    author    = {Madaan, Aman and Tandon, Niket and Gupta, Prakhar and Hallinan, Skyler and
+                 Gao, Luyu and Wiegreffe, Sarah and Alon, Uri and Dziri, Nouha and Prabhumoye,
+                 Shrimai and Yang, Yiming and Gupta, Shashank and Majumder, Bodhisattwa Prasad
+                 and Hermann, Katherine and Welleck, Sean and Yazdanbakhsh, Amir and Clark, Peter},
+    title     = {Self-Refine: Iterative Refinement with Self-Feedback},
+    booktitle = {Advances in Neural Information Processing Systems 36 (NeurIPS)},
+    year      = {2023}
+}
+
+@inproceedings{merrill2024cot,
+    author    = {Merrill, William and Sabharwal, Ashish},
+    title     = {The Expressive Power of Transformers with Chain of Thought},
+    booktitle = {International Conference on Learning Representations (ICLR)},
+    year      = {2024}
+}
+
+@inproceedings{zelikman2022star,
+    author    = {Zelikman, Eric and Wu, Yuhuai and Mu, Jesse and Goodman, Noah D.},
+    title     = {{STaR}: Bootstrapping Reasoning With Reasoning},
+    booktitle = {Advances in Neural Information Processing Systems 35 (NeurIPS)},
+    year      = {2022}
+}
+
+@misc{zelikman2024quietstar,
+    author       = {Zelikman, Eric and Harik, Georges and Shao, Yijia and Jayasiri, Varuna
+                    and Haber, Nick and Goodman, Noah D.},
+    title        = {{Quiet-STaR}: Language Models Can Teach Themselves to Think Before Speaking},
+    year         = {2024},
+    eprint       = {2403.09629},
+    archivePrefix= {arXiv},
+    primaryClass = {cs.CL},
+    howpublished = {arXiv:2403.09629},
+    url          = {https://arxiv.org/abs/2403.09629}
+}
+
+@article{guo2025deepseekr1,
+    author  = {Guo, Daya and Yang, Dejian and Zhang, Haowei and Song, Junxiao and Zhang, Ruoyu
+               and Xu, Runxin and Zhu, Qihao and Ma, Shirong and Wang, Peiyi and Bi, Xiao
+               and others},
+    title   = {{DeepSeek-R1}: Incentivizing Reasoning Capability in {LLMs} via Reinforcement Learning},
+    journal = {Nature},
+    volume  = {645},
+    pages   = {633--638},
+    year    = {2025},
+    note    = {arXiv:2501.12948},
+    doi     = {10.1038/s41586-025-XXXXX}
+%% NEEDS VERIFICATION: exact Nature DOI page numbers
+}
+
+@misc{openai2024o1,
+    author       = {{OpenAI}},
+    title        = {{OpenAI o1} System Card},
+    year         = {2024},
+    eprint       = {2412.16720},
+    archivePrefix= {arXiv},
+    primaryClass = {cs.CL},
+    howpublished = {arXiv:2412.16720},
+    url          = {https://arxiv.org/abs/2412.16720}
+}
+
+@misc{muennighoff2025s1,
+    author       = {Muennighoff, Niklas and Yang, Zitong and Shi, Weijia and Li, Xiang Lisa
+                    and Fei-Fei, Li and Hajishirzi, Hannaneh and Zettlemoyer, Luke and Liang, Percy
+                    and Cand{\`e}s, Emmanuel and Hashimoto, Tatsunori},
+    title        = {{s1}: Simple Test-Time Scaling},
+    year         = {2025},
+    eprint       = {2501.19393},
+    archivePrefix= {arXiv},
+    primaryClass = {cs.CL},
+    howpublished = {arXiv:2501.19393},
+    url          = {https://arxiv.org/abs/2501.19393}
+}
+
+@inproceedings{snell2025scaling,
+    author    = {Snell, Charlie and Lee, Jaehoon and Xu, Kelvin and Kumar, Aviral},
+    title     = {Scaling {LLM} Test-Time Compute Optimally Can Be More Effective than Scaling
+                 Model Parameters},
+    booktitle = {International Conference on Learning Representations (ICLR)},
+    year      = {2025}
+}
+
+@misc{kaplan2020scaling,
+    author       = {Kaplan, Jared and McCandlish, Sam and Henighan, Tom and Brown, Tom B.
+                    and Chess, Benjamin and Child, Rewon and Gray, Scott and Radford, Alec
+                    and Wu, Jeffrey and Amodei, Dario},
+    title        = {Scaling Laws for Neural Language Models},
+    year         = {2020},
+    eprint       = {2001.08361},
+    archivePrefix= {arXiv},
+    primaryClass = {cs.LG},
+    howpublished = {arXiv:2001.08361},
+    url          = {https://arxiv.org/abs/2001.08361}
+}
+
+%% ============================================================
+%% AGENTS, CODE-EXECUTION, AND SUB-AGENT FRAMEWORKS
+%% ============================================================
+
+@misc{wang2024codeact,
+    author       = {Wang, Xingyao and Chen, Yangyi and Yuan, Lifan and Zhang, Yizhe and Li, Yunzhu
+                    and Peng, Hao and Ji, Heng},
+    title        = {Executable Code Actions Elicit Better {LLM} Agents},
+    year         = {2024},
+    eprint       = {2402.01030},
+    archivePrefix= {arXiv},
+    primaryClass = {cs.CL},
+    howpublished = {arXiv:2402.01030},
+    url          = {https://arxiv.org/abs/2402.01030}
+}
+
+@misc{packer2024memgpt,
+    author       = {Packer, Charles and Wooders, Sarah and Lin, Kevin and Fang, Vivian
+                    and Patil, Shishir G. and Stoica, Ion and Gonzalez, Joseph E.},
+    title        = {{MemGPT}: Towards {LLMs} as Operating Systems},
+    year         = {2024},
+    eprint       = {2310.08560},
+    archivePrefix= {arXiv},
+    primaryClass = {cs.AI},
+    howpublished = {arXiv:2310.08560},
+    url          = {https://arxiv.org/abs/2310.08560}
+}
+
+@misc{schroeder2025thread,
+    author       = {Schroeder, Philip and Morgan, Nathaniel and Luo, Hongyin and Glass, James},
+    title        = {{THREAD}: Thinking Deeper with Recursive Spawning},
+    year         = {2025},
+    eprint       = {2405.17402},
+    archivePrefix= {arXiv},
+    primaryClass = {cs.AI},
+    howpublished = {arXiv:2405.17402},
+    url          = {https://arxiv.org/abs/2405.17402}
+}
+
+@misc{zhu2024redel,
+    author       = {Zhu, Andrew and Dugan, Liam and Callison-Burch, Chris},
+    title        = {{ReDel}: A Toolkit for {LLM}-Powered Recursive Multi-Agent Systems},
+    year         = {2024},
+    eprint       = {2408.02248},
+    archivePrefix= {arXiv},
+    primaryClass = {cs.CL},
+    howpublished = {arXiv:2408.02248},
+    url          = {https://arxiv.org/abs/2408.02248}
+}
+
+@misc{sun2025folding,
+    author       = {Sun, Weizhi and others},
+    title        = {Scaling Long-Horizon {LLM} Agent via Context-Folding},
+    year         = {2025},
+    eprint       = {2510.11967},
+    archivePrefix= {arXiv},
+    primaryClass = {cs.CL},
+    howpublished = {arXiv:2510.11967},
+    url          = {https://arxiv.org/abs/2510.11967}
+%% NEEDS VERIFICATION: full author list
+}
+
+@misc{wang2024moa,
+    author       = {Wang, Junlin and Wang, Jue and Athiwaratkun, Ben and Zhang, Ce and Zou, James},
+    title        = {Mixture-of-Agents Enhances Large Language Model Capabilities},
+    year         = {2024},
+    eprint       = {2406.04692},
+    archivePrefix= {arXiv},
+    primaryClass = {cs.CL},
+    howpublished = {arXiv:2406.04692},
+    url          = {https://arxiv.org/abs/2406.04692}
+}
+
+@inproceedings{besta2024got,
+    author    = {Besta, Maciej and Blach, Nils and Kubicek, Ales and Gerstenberger, Robert
+                 and Podstawski, Michal and Gianinazzi, Lukas and Gajda, Joanna and Lehmann,
+                 Tomasz and Niewiadomski, Hubert and Nyczyk, Piotr and Hoefler, Torsten},
+    title     = {Graph of Thoughts: Solving Elaborate Problems with Large Language Models},
+    booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+    year      = {2024}
+}
+
+@misc{wu2025resum,
+    author       = {Wu, Junyi and others},
+    title        = {{ReSum}: Scalable Context Compression for Long-Horizon {LLM} Agents},
+    year         = {2025},
+    eprint       = {2509.13313},
+    archivePrefix= {arXiv},
+    primaryClass = {cs.CL},
+    howpublished = {arXiv:2509.13313},
+    url          = {https://arxiv.org/abs/2509.13313}
+%% NEEDS VERIFICATION: full author list and exact title
+}
+
+%% ============================================================
+%% LONG-CONTEXT, CONTEXT ROT, AND BENCHMARKS
+%% ============================================================
+
+@techreport{hong2025contextrot,
+    author      = {Hong, Kelly and Troynikov, Anton and Huber, Jeff},
+    title       = {Context Rot: How Context Degradation Affects {LLM} Performance},
+    institution = {Chroma Research},
+    year        = {2025},
+    note        = {Technical report, Chroma},
+    url         = {https://research.trychroma.com/context-rot}
+%% NEEDS VERIFICATION: exact URL slug
+}
+
+@misc{hsieh2024ruler,
+    author       = {Hsieh, Cheng-Ping and Sun, Simeng and Kriman, Samuel and Acharya, Shantanu
+                    and Rekesh, Dima and Jia, Fei and Zhang, Yang and Ginsburg, Boris},
+    title        = {{RULER}: What's the Real Context Size of Your Long-Context Language Models?},
+    year         = {2024},
+    eprint       = {2404.06654},
+    archivePrefix= {arXiv},
+    primaryClass = {cs.CL},
+    howpublished = {arXiv:2404.06654},
+    url          = {https://arxiv.org/abs/2404.06654}
+}
+
+@misc{bertsch2025oolong,
+    author       = {Bertsch, Amanda and others},
+    title        = {{OOLONG}: Evaluating Long-Context Reasoning and Aggregation Capabilities},
+    year         = {2025},
+    eprint       = {2511.02817},
+    archivePrefix= {arXiv},
+    primaryClass = {cs.CL},
+    howpublished = {arXiv:2511.02817},
+    url          = {https://arxiv.org/abs/2511.02817}
+%% NEEDS VERIFICATION: full author list
+}
+
+@misc{bai2025longbench2,
+    author       = {Bai, Yushi and others},
+    title        = {{LongBench v2}: Towards Deeper Understanding and Reasoning on Realistic
+                    Long-Context Multitasks},
+    year         = {2025},
+    eprint       = {2412.15204},
+    archivePrefix= {arXiv},
+    primaryClass = {cs.CL},
+    howpublished = {arXiv:2412.15204},
+    url          = {https://arxiv.org/abs/2412.15204}
+%% NEEDS VERIFICATION: full author list
+}
+
+@misc{chen2025browsecomp,
+    author       = {Chen, Hongyi and others},
+    title        = {{BrowseComp-Plus}: A Long-Document Multi-Hop Question Answering Benchmark},
+    year         = {2025},
+    eprint       = {2508.06600},
+    archivePrefix= {arXiv},
+    primaryClass = {cs.CL},
+    howpublished = {arXiv:2508.06600},
+    url          = {https://arxiv.org/abs/2508.06600}
+%% NEEDS VERIFICATION: full author list and exact title
+}
+
+%% ============================================================
+%% ARCHITECTURAL APPROACHES TO LONG CONTEXT
+%% ============================================================
+
+@inproceedings{gu2022s4,
+    author    = {Gu, Albert and Goel, Karan and R{\'e}, Christopher},
+    title     = {Efficiently Modeling Long Sequences with Structured State Spaces},
+    booktitle = {International Conference on Learning Representations (ICLR)},
+    year      = {2022}
+}
+
+@misc{gu2024mamba,
+    author       = {Gu, Albert and Dao, Tri},
+    title        = {Mamba: Linear-Time Sequence Modeling with Selective State Spaces},
+    year         = {2024},
+    eprint       = {2312.00752},
+    archivePrefix= {arXiv},
+    primaryClass = {cs.LG},
+    howpublished = {arXiv:2312.00752},
+    note         = {First Conference on Language Modeling (COLM) 2024},
+    url          = {https://arxiv.org/abs/2312.00752}
+}
+
+@misc{munkhdalai2024infini,
+    author       = {Munkhdalai, Tsendsuren and Faruqui, Manaal and Gopal, Siddharth},
+    title        = {Leave No Context Behind: Efficient Infinite Context Transformers
+                    with {Infini-attention}},
+    year         = {2024},
+    eprint       = {2404.07143},
+    archivePrefix= {arXiv},
+    primaryClass = {cs.CL},
+    howpublished = {arXiv:2404.07143},
+    url          = {https://arxiv.org/abs/2404.07143}
+}
+
+@inproceedings{press2022alibi,
+    author    = {Press, Ofir and Smith, Noah A. and Lewis, Mike},
+    title     = {Train Short, Test Long: Attention with Linear Biases Enables Input Length
+                 Extrapolation},
+    booktitle = {International Conference on Learning Representations (ICLR)},
+    year      = {2022}
+}
+
+%% ============================================================
+%% MODELS, REINFORCEMENT LEARNING, AND UNCERTAINTY SIGNALS
+%% ============================================================
+
+@misc{yang2025qwen3,
+    author       = {Yang, An and others},
+    title        = {{Qwen3} Technical Report},
+    year         = {2025},
+    eprint       = {2505.09388},
+    archivePrefix= {arXiv},
+    primaryClass = {cs.CL},
+    howpublished = {arXiv:2505.09388},
+    url          = {https://arxiv.org/abs/2505.09388}
+%% NEEDS VERIFICATION: full Qwen team author list
+}
+
+@misc{ahmadian2024rloo,
+    author       = {Ahmadian, Arash and Cremer, Chris and Gall{\'e}, Matthias and Fadaee, Marzieh
+                    and Kreutzer, Julia and Pietquin, Olivier and {\"U}st{\"u}n, Ahmet and
+                    Hooker, Sara},
+    title        = {Back to Basics: Revisiting {REINFORCE}-Style Optimization for Learning
+                    from Human Feedback in {LLMs}},
+    year         = {2024},
+    eprint       = {2402.14740},
+    archivePrefix= {arXiv},
+    primaryClass = {cs.LG},
+    howpublished = {arXiv:2402.14740},
+    url          = {https://arxiv.org/abs/2402.14740}
+}
+
+@misc{devic2025trace,
+    author       = {Devic, Siddartha and others},
+    title        = {Trace Length is a Simple Uncertainty Signal in Reasoning Models},
+    year         = {2025},
+    eprint       = {2510.10409},
+    archivePrefix= {arXiv},
+    primaryClass = {cs.LG},
+    howpublished = {arXiv:2510.10409},
+    url          = {https://arxiv.org/abs/2510.10409}
+%% NEEDS VERIFICATION: full author list
+}
+
+%% ============================================================
+%% SELF-CORRECTION CRITICAL LITERATURE
+%% ============================================================
+
+@article{kamoi2024selfcorrect,
+    author  = {Kamoi, Ryo and Zhang, Yusen and Zhang, Nan and Han, Jiawei and Zhang, Rui},
+    title   = {When Can {LLMs} Actually Correct Their Own Mistakes? A Critical Survey of
+               Self-Correction of {LLMs}},
+    journal = {Transactions of the Association for Computational Linguistics},
+    year    = {2024},
+    note    = {arXiv:2406.01297},
+    doi     = {10.1162/tacl_a_00713}
+}
+
+@inproceedings{kumar2025score,
+    author    = {Kumar, Aviral and Zhuang, Vincent and Agarwal, Rishabh and Su, Yi and
+                 Co-Reyes, John D. and Singh, Avi and Baumli, Kate and Iqbal, Shariq
+                 and Bishop, Colton and Roelofs, Rebecca and Zhang, Lei and McKinney, Kay
+                 and Shrivastava, Disha and Paduraru, Cosmin and Tucker, George and Precup,
+                 Doina and Behbahani, Feryal and Faust, Aleksandra},
+    title     = {Training Language Models to Self-Correct via Reinforcement Learning},
+    booktitle = {International Conference on Learning Representations (ICLR)},
+    year      = {2025}
+}
+
+%% ============================================================
+%% RECURSIVE SYNTAX AND LINGUISTIC RECURSION
+%% ============================================================
+
+@article{lampinen2024recursive,
+    author  = {Lampinen, Andrew K.},
+    title   = {Can Language Models Handle Recursively Nested Grammatical Structures?
+               A Case Study on Comparing Models and Humans},
+    journal = {Computational Linguistics},
+    volume  = {50},
+    number  = {4},
+    pages   = {1441--1476},
+    year    = {2024},
+    publisher = {MIT Press},
+    doi     = {10.1162/coli_a_00525},
+    note    = {arXiv:2210.15303}
+}
