@@ -17,3 +17,16 @@ venv/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Local thesis build and visual review files
+Thesis Report/.qa/
+Thesis Report/.qa_tools/
+Thesis Report/SCRAP/**/*.aux
+Thesis Report/SCRAP/**/*.blg
+Thesis Report/SCRAP/**/*.bbl
+Thesis Report/SCRAP/*.log
+Thesis Report/SCRAP/*.lof
+Thesis Report/SCRAP/*.lot
+Thesis Report/SCRAP/*.toc
+Thesis Report/SCRAP/*.out
+Thesis Report/SCRAP/main.pdf
